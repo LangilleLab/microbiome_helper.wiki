@@ -16,7 +16,7 @@ If you there are tools you think we are missing from this list then please let u
 # 16S Processing Toolkits
 * mothur* ([website](https://www.mothur.org/), [paper](http://aem.asm.org/content/75/23/7537.full))
 * QIIME* ([website](http://qiime.org/), [paper](http://www.nature.com/nmeth/journal/v7/n5/full/nmeth.f.303.html))
-* QIIME2 - alpha release ([website](https://qiime2.org/))
+* QIIME2** - alpha release ([website](https://qiime2.org/))
 
 # Pre-processing
 
@@ -37,7 +37,7 @@ If you there are tools you think we are missing from this list then please let u
 ## Error Correction 
 * AmpliconNoise
 * DADA2*
-* Deblur
+* Deblur**
 
 # Amplicon Functional Prediction
 * PanFP
