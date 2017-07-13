@@ -55,4 +55,4 @@ If you there are tools you think we are missing from this list then please let u
 * RAxML**
 
 # Tree analyzing
-* TreeStat
+* TreeStat ([website](http://tree.bio.ed.ac.uk/software/treestat/))
