@@ -39,7 +39,7 @@ If you there are tools you think we are missing from this list then please let u
 * DADA2*
 * Deblur
 
-# Amplicon Functional Prediction
+# Amplicon functional prediction
 * PanFP
 * PAPRICA
 * PICRUSt*
@@ -47,3 +47,12 @@ If you there are tools you think we are missing from this list then please let u
 * SINAPS
 * Tax4Fun
 * Vikodak
+
+# Tree building
+* BEAST
+* FastTree*
+* MEGA
+* RAxML**
+
+# Tree analyzing
+* TreeStat
