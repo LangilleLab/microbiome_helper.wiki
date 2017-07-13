@@ -13,7 +13,7 @@ Some of the below tools are highlighted by asterisks, which correspond to:
 
 If you there are tools you think we are missing from this list then please let us know! 
 
-# Toolkits
+# 16S Processing Toolkits
 * mothur* ([website](https://www.mothur.org/), [paper](http://aem.asm.org/content/75/23/7537.full))
 * QIIME* ([website](http://qiime.org/), [paper](http://www.nature.com/nmeth/journal/v7/n5/full/nmeth.f.303.html))
 * QIIME2 - alpha release ([website](https://qiime2.org/))
@@ -24,22 +24,22 @@ If you there are tools you think we are missing from this list then please let u
 * FastQC* ([website](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/)) - Java program that provides simple graphical user interface (GUI) or command-line options to quickly generate summary graphs and tables describing raw sequence files.  
 * fastqp ([website](https://github.com/mdshw5/fastqp)) - Python alternative to FastQC that produces similar summaries.  
 
-## Read filtering and/or trimming  
+## Read Filtering and/or Trimming  
 * BBDuk* ([website](https://sourceforge.net/projects/bbmap/), [helpful seqanswers thread](http://seqanswers.com/forums/showthread.php?t=41057)) - Java program implemented in the BBMap package, which includes bioinformatic tools for a number of diverse purposes. BBDuk's focus is on filtering, trimming, or masking reads based on matches to user-specified sequences/kmers, but can also be used for other purposes such as filtering reads by length and quality cut-off.
 * FASTX-Toolkit* ([website](http://hannonlab.cshl.edu/fastx_toolkit/)) - Many different C and C++ command-line programs for filtering and transforming sequence files. 
 
-## Chimera filtering  
+## Chimera Filtering  
 * CATCh ([website](http://science.sckcen.be/en/Institutes/EHS/MCB/MIC/Bioinformatics/CATCh), [paper](http://aem.asm.org/content/81/5/1573.full))
 * ChimeraSlayer
 * UCHIME
 * VSEARCH* ([website](https://github.com/torognes/vsearch), [paper](https://peerj.com/articles/2584/)) - open-source implementation of the UCHIME algorithm.
 
-## Error correction 
+## Error Correction 
 * AmpliconNoise
 * DADA2*
 * Deblur
 
-# Amplicon functional prediction
+# Amplicon Functional Prediction
 * PanFP
 * PAPRICA
 * PICRUSt*
@@ -48,11 +48,18 @@ If you there are tools you think we are missing from this list then please let u
 * Tax4Fun
 * Vikodak
 
-# Tree building
+# Tree Building
 * BEAST
 * FastTree*
 * MEGA
 * RAxML**
 
-# Tree analyzing
+# Phylogenetic Placement
+* Evolutionary Placement Algorithm (EPA) in RAxML ([website](https://sco.h-its.org/exelixis/web/software/epa/index.html))
+* MLTreeMap ([paper](https://bmcgenomics.biomedcentral.com/articles/10.1186/1471-2164-11-461))
+* PAGAN ([website](http://wasabiapp.org/software/pagan/pagan_phylogenetic_placement/), [paper](https://academic.oup.com/bioinformatics/article/28/13/1684/234353/Accurate-extension-of-multiple-sequence-alignments))
+* pplacer ([website](http://matsen.fhcrc.org/pplacer/), [paper](https://bmcbioinformatics.biomedcentral.com/articles/10.1186/1471-2105-11-538))
+
+
+# Tree Analyzing
 * TreeStat ([website](http://tree.bio.ed.ac.uk/software/treestat/))
