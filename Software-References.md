@@ -56,7 +56,6 @@ If you there are tools you think we are missing from this list then please let u
 
 # Phylogenetic Placement
 * Evolutionary Placement Algorithm (EPA) in RAxML ([website](https://sco.h-its.org/exelixis/web/software/epa/index.html))
-* MLTreeMap ([paper](https://bmcgenomics.biomedcentral.com/articles/10.1186/1471-2164-11-461))
 * PAGAN ([website](http://wasabiapp.org/software/pagan/pagan_phylogenetic_placement/), [paper](https://academic.oup.com/bioinformatics/article/28/13/1684/234353/Accurate-extension-of-multiple-sequence-alignments))
 * pplacer ([website](http://matsen.fhcrc.org/pplacer/), [paper](https://bmcbioinformatics.biomedcentral.com/articles/10.1186/1471-2105-11-538))
 
