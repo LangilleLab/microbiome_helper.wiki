@@ -14,3 +14,9 @@ Since we don't want to do that manually for each file we can get parallel to hel
 This assumes that the SRR ids are all in the file SraAccList.txt that was downloaded in Step 1.                                                                                                                                 
 The -j 1 option limits to download one file at a time (simultaneous downloads shouldn't be faster).
 
+### Step 3:
+Convert from FastQ to SRA:
+
+    parallel -j 1 fastq-dump -F --split-files -O fastq {} ::: *.sra
+
+    
