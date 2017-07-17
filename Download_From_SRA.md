@@ -1,8 +1,10 @@
- ##Download From SRA ##
-Step 1:
+## Download From SRA
+
+### Step 1:
 Using an SRA id, obtain a list of all SRR ids associated with project in a single plain text file (with one SRR id per line). This is done through NCBI (example: https://www.ncbi.nlm.nih.gov/sra?term=SRA045646) and selecting "Send to"-> File (choose "Accession List" for the format). (More information about this is here: https://www.ncbi.nlm.nih.gov/books/NBK158899/)
 
-2) Download each file using wget. You can form the URL for each file like so (note that the first 3 digits of the identifier is used as a subdirectory):
+### Step 2:
+Download each file using wget. You can form the URL for each file like so (note that the first 3 digits of the identifier is used as a subdirectory):
 "wget ftp://ftp-trace.ncbi.nih.gov/sra/sra-instant/reads/ByRun/sra/SRR/SRR304/SRR304976/SRR304976.sra"                                                                                               
 
 Since we don't want to do that manually for each file we can get parallel to help:
