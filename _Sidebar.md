@@ -21,6 +21,7 @@
    * [Metagenomics Tutorial](https://github.com/mlangill/microbiome_helper/wiki/Metagenomics-Tutorial-(Humann2))
    * [PICRUSt Tutorial](https://github.com/mlangill/microbiome_helper/wiki/PICRUSt-tutorial)
    * [Download From SRA](https://github.com/LangilleLab/microbiome_helper/wiki/Download_From_SRA)
+   * [Random Forest Tutorial in R](https://github.com/mlangill/microbiome_helper/wiki/Random-Forest-Tutorial)  
    * [2017 Summer School](https://github.com/mlangill/microbiome_helper/wiki/2017-Summer-School)
    * [Other tutorials](https://github.com/mlangill/microbiome_helper/wiki/other-tutorials)
 
