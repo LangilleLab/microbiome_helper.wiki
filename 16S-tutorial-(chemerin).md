@@ -59,6 +59,10 @@ If you get an error referring to "ImportError: No module named externals" when r
 ## Initial Set-up
 Open a terminal window (by clicking on the little black box icon).
 
+As of v0.1 of the amplicon-only and v2.0.0 of the full VBox you should activate the qiime1 anaconda environment before running this workflow:
+
+    source activate qiime1
+
 Now we need to download the data using 'wget':
 
     wget https://www.dropbox.com/s/r2jqqc7brxg4jhx/16S_chemerin_tutorial.zip?dl=1 -O 16S_chemerin_tutorial.zip
