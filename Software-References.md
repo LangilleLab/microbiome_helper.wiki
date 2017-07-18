@@ -14,8 +14,8 @@ Some of the below tools are highlighted by asterisks, which correspond to:
 If you there are tools you think we are missing from this list then please let us know! 
 
 # Amplicon Sequence Processing Toolkits
-* **mothur*** ([website](https://www.mothur.org/), [paper](http://aem.asm.org/content/75/23/7537.full))
-* **QIIME*** ([website](http://qiime.org/), [paper](http://www.nature.com/nmeth/journal/v7/n5/full/nmeth.f.303.html))
+* **mothur*** ([paper](http://aem.asm.org/content/75/23/7537.full), [website](https://www.mothur.org/))
+* **QIIME*** ([paper](http://www.nature.com/nmeth/journal/v7/n5/full/nmeth.f.303.html), [website](http://qiime.org/))
 * **QIIME2**** - alpha release ([website](https://qiime2.org/))
 
 # Pre-processing
