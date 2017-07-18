@@ -29,8 +29,8 @@ If you there are tools you think we are missing from this list then please let u
 * **FASTX-Toolkit*** ([website](http://hannonlab.cshl.edu/fastx_toolkit/)) - Many different C and C++ command-line programs for filtering and transforming sequence files. 
 
 ## Chimera Filtering  
-* **CATCh** ([website](http://science.sckcen.be/en/Institutes/EHS/MCB/MIC/Bioinformatics/CATCh), [paper](http://aem.asm.org/content/81/5/1573.full))
-* **ChimeraSlayer**
+* **CATCh** ([paper](http://aem.asm.org/content/81/5/1573.full), [website](http://science.sckcen.be/en/Institutes/EHS/MCB/MIC/Bioinformatics/CATCh))
+* **ChimeraSlayer** ([website](http://microbiomeutil.sourceforge.net/#A_CS))
 * **UCHIME** ([paper](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3150044/), [website](http://drive5.com/usearch/manual/uchime_algo.html)) - Uses either a _de novo_ or reference-based approach by analyzing the abundance of amplicon sequences.
 * **VSEARCH*** ([website](https://github.com/torognes/vsearch), [paper](https://peerj.com/articles/2584/)) - open-source implementation of the UCHIME algorithm.
 
