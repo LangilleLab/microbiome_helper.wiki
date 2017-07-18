@@ -13,9 +13,11 @@ The Microbiome Helper Virtual Box includes several [bioinformatic packages and d
 
 ## Installation
 1. Download and install VirtualBox for the operating system you are using from here: https://www.virtualbox.org/wiki/Downloads
-2. Download the latest version of [Microbiome Helper Vbox (v2.0.0)](http://kronos.pharmacology.dal.ca/public_files/Microbiome_Helper_Vbox/MicrobiomeHelper_v2.0.0.ova) (21 GB - OVA file). 
+2. Download a version of the Microbiome Helper virtual box below.
 
-    **If you only want to run amplicon data than you may want to download our amplicon-specific version which is substantially smaller**: [Microbiome Helper Vbox Amplicon-only (v0.1)](http://kronos.pharmacology.dal.ca/public_files/Microbiome_Helper_Vbox/MicrobiomeHelper_amplicon_v0.1.ova) (7 GB - OVA file).
+    If you only want to run amplicon data than you may want to download our amplicon-specific version which is substantially smaller: [Microbiome Helper Vbox Amplicon-only (v0.1)](http://kronos.pharmacology.dal.ca/public_files/Microbiome_Helper_Vbox/MicrobiomeHelper_amplicon_v0.1.ova) (7 GB - OVA file).
+
+    If you would like to run shotgun metagenomic data and/or use all features that were available during workshops then you can download the full version: [Microbiome Helper Vbox (v2.0.0)](http://kronos.pharmacology.dal.ca/public_files/Microbiome_Helper_Vbox/MicrobiomeHelper_v2.0.0.ova) (21 GB - OVA file). 
 
     Check out the [CHANGELOG](http://kronos.pharmacology.dal.ca/public_files/Microbiome_Helper_Vbox/CHANGELOG) for details.
 
