@@ -2,11 +2,11 @@ Below is the quick description of our recommended 16S pipeline. See the sidebar 
   
 _Note that this workflow is continually being updated. If you want to use the below commands be sure to keep track of them locally._  
   
-_Last updated: 4 July 2017 (see "revisions" above for earlier versions)_  
+_Last updated: 18 July 2017 (see "revisions" above for earlier versions)_  
    
 *This workflow starts with raw paired-end MiSeq data in demultiplexed FASTQ format assumed to be located within a folder called `raw_data`*
 
-1. As of v2.0.0 of the virtual box we recommend you use a conda environment to run this workflow, which makes sure the correct version of the Python packages required by qiime are being used. You can activate this conda environment with this command:
+1. As of v2.0.0 of the virtual box (and v0.1 of the amplicon-only virtual box) you should run this workflow in a conda environment, which makes sure the correct version of the Python packages required by qiime are being used. You can activate this conda environment with this command:
 ```
 source activate qiime1
 ```
