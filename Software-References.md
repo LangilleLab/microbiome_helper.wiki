@@ -35,9 +35,11 @@ If you there are tools you think we are missing from this list then please let u
 * **VSEARCH*** ([website](https://github.com/torognes/vsearch), [paper](https://peerj.com/articles/2584/)) - open-source implementation of the UCHIME algorithm.
 
 ## Error Correction 
-* **AmpliconNoise**
-* **DADA2***
+* **AmpliconNoise** ([paper](https://bmcbioinformatics.biomedcentral.com/articles/10.1186/1471-2105-12-38), [website](https://code.google.com/archive/p/ampliconnoise/)) - A collection of programs for removing noise from 454 amplicons.
+* **DADA2*** ([paper](http://www.nature.com/nmeth/journal/v13/n7/full/nmeth.3869.html), [website](http://benjjneb.github.io/dada2/index.html))
 * **Deblur****
+* **IPED*** ([paper](https://bmcbioinformatics.biomedcentral.com/articles/10.1186/s12859-016-1061-2), [website](http://science.sckcen.be/en/Institutes/EHS/MCB/MIC/Bioinformatics/IPED))
+* **MED*** ([paper](https://www.ncbi.nlm.nih.gov/pubmed/25325381), [website](http://merenlab.org/software/oligotyping/))
 
 # Amplicon Functional Prediction
 * **PanFP** ([paper](https://bmcresnotes.biomedcentral.com/articles/10.1186/s13104-015-1462-8), [website](https://github.com/srjun/PanFP)) - Perl program that infers functions by pooling together all genes at a given OTU's taxonomic lineage. This package comes with a database of prokaryotic genomes functionally annotated by KEGG.
