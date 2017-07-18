@@ -9,10 +9,16 @@ The Microbiome Helper Virtual Box includes several [bioinformatic packages and d
 * Must be 64-bit
 * More than 4 GB RAM to process the tutorial data. You may require additional RAM depending on the commands and size of the data you're processing.   
 * At least 60 GB available hard drive space: the OVA file is 21 GB and the imported image is 36.5 GB (**note that you should delete the OVA file once the image is imported to save space**).
+* **Using the amplicon-only version of the virtual box will drastically save download time and disk space** (OVA is 7GB and imported image is 19 GB).
 
 ## Installation
 1. Download and install VirtualBox for the operating system you are using from here: https://www.virtualbox.org/wiki/Downloads
-2. Download the latest version of [Microbiome Helper Vbox (v2.0.0)](http://kronos.pharmacology.dal.ca/public_files/Microbiome_Helper_Vbox/MicrobiomeHelper_v2.0.0.ova) (21 GB - OVA file).  Check out the [CHANGELOG](http://kronos.pharmacology.dal.ca/public_files/Microbiome_Helper_Vbox/CHANGELOG) for details.
+2. Download the latest version of [Microbiome Helper Vbox (v2.0.0)](http://kronos.pharmacology.dal.ca/public_files/Microbiome_Helper_Vbox/MicrobiomeHelper_v2.0.0.ova) (21 GB - OVA file). 
+
+    **If you only want to run amplicon data than you may want to download our amplicon-specific version which is substantially smaller**: [Microbiome Helper Vbox Amplicon-only (v0.1)](http://kronos.pharmacology.dal.ca/public_files/Microbiome_Helper_Vbox/http://kronos.pharmacology.dal.ca/public_files/Microbiome_Helper_Vbox/MicrobiomeHelper_amplicon_v0.1.ova) (7 GB - OVA file).
+
+    Check out the [CHANGELOG](http://kronos.pharmacology.dal.ca/public_files/Microbiome_Helper_Vbox/CHANGELOG) for details.
+
 3. "Import" the Microbiome Helper Vbox into VirtualBox by opening the OVA file or within VirtualBox `File->Import Appliance`. More detailed and graphical instructions for importing the image are [available here](https://www.maketecheasier.com/import-export-ova-files-in-virtualbox). You can delete the OVA file once it is finished importing to save space!
 
 ## Optional Configuration
