@@ -1,7 +1,7 @@
 1) First reduce OTU table to just the reference OTUs. Note that the path to the reference below is for the latest version of our virtual box, you may need to swap out the path to something like "/usr/local/lib/python2.7/dist-packages/qiime_default_reference/gg_13_8_otus/rep_set/97_otus.fasta".  
 
 ```    
-filter_otus_from_otu_table.py -i final_otu_tables/otu_table.biom -o final_otu_tables/closed_otus.biom --negate_ids_to_exclude -e /usr/local/lib/python2.7/dist-packages/qiime_default_reference/gg_13_8_otus/rep_set/97_otus.fasta 
+filter_otus_from_otu_table.py -i final_otu_tables/otu_table.biom -o final_otu_tables/closed_otus.biom --negate_ids_to_exclude -e /home/mh_user/anaconda2/envs/qiime1/lib/python2.7/site-packages/qiime_default_reference/gg_13_8_otus/rep_set/97_otus.fasta 
 ```
   
 2) PICRUSt: normalize OTU table by predicted 16S copy numbers. 
