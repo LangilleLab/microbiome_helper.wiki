@@ -17,7 +17,7 @@ The Microbiome Helper Virtual Box includes several [bioinformatic packages and d
 
     If you only want to run amplicon data than you may want to download our amplicon-specific version which is substantially smaller: [Microbiome Helper Vbox Amplicon-only (v0.1)](http://kronos.pharmacology.dal.ca/public_files/Microbiome_Helper_Vbox/MicrobiomeHelper_amplicon_v0.1.ova) (7 GB - OVA file).
 
-    If you would like to run shotgun metagenomic data and/or use all features that were available during workshops then you can download the full version: [Microbiome Helper Vbox (v2.0.1)](http://kronos.pharmacology.dal.ca/public_files/Microbiome_Helper_Vbox/MicrobiomeHelper_v2.0.1.ova) (20 GB - OVA file). 
+    If you would like to run shotgun metagenomic data and/or use all features that were available during workshops then you can download the expanded version: [Microbiome Helper Vbox (v2.0.1)](http://kronos.pharmacology.dal.ca/public_files/Microbiome_Helper_Vbox/MicrobiomeHelper_v2.0.1.ova) (20 GB - OVA file). 
 
     Check out the [CHANGELOG](http://kronos.pharmacology.dal.ca/public_files/Microbiome_Helper_Vbox/CHANGELOG) for details.
 
