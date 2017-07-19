@@ -15,7 +15,7 @@ This assumes that the SRR ids are all in the file SraAccList.txt that was downlo
 The -j 1 option limits to download one file at a time (simultaneous downloads shouldn't be faster).
 
 ### Step 3:
-Convert from FastQ to SRA:
+Convert from SRA to FASTQ:
 
     parallel -j 1 fastq-dump -F --split-files -O fastq {} ::: *.sra
 
