@@ -24,7 +24,7 @@ Since we don't want to do that manually for each file we can get parallel to hel
 ### Step 3:
 Convert from SRA to FASTQ:
 
-    parallel -j 1 fastq-dump -F --split-files -O fastq {} ::: sra/*
+    parallel -j 1 fastq-dump --skip-technical -F --split-files -O fastq {} ::: sra/*
 
 * `::: sra/*.sra` feeds the downloaded sra files from step 2 and pipes that list to parallel for processing
 * `-j 1` specifies number of threads to use. Can increase this number to allow parallel processing of files. 
