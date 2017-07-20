@@ -23,9 +23,10 @@ Convert from SRA to FASTQ:
 * `::: sra/*.sra` feeds the downloaded sra files from step 2 and pipes that list to parallel for processing
 * `-j 1` specifies number of threads to use. Can increase this number to allow parallel processing of files. 
 * `-F` specifies that the original ids be used (instead of those changed by the SRA)
-* `--skip-technical` 
+* `--skip-technical` some sequencing technologies will have other reads besides forward and reverse. This skips those.
 * `--split-files` will split the files into forward and reverse reads
 * `-O fastq` specifies the directory to place the converted fastq files
+
 A nice explanation of other fastq-dump options are provided by Rob Edward's group: https://edwards.sdsu.edu/research/fastq-dump/
 
 
