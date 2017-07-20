@@ -1,6 +1,7 @@
 ## Download From SRA
 
 ### Step 1:
+Obtain a list of SRA ids and place them one per line in a text file.
 Using an SRA id, obtain a list of all SRR ids associated with project in a single plain text file (with one SRR id per line). This is done through NCBI (example: https://www.ncbi.nlm.nih.gov/sra?term=SRA045646) and selecting "Send to"-> File (choose "Accession List" for the format). (More information about this is here: https://www.ncbi.nlm.nih.gov/books/NBK158899/)
 
 ### Step 2:
