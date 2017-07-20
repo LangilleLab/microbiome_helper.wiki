@@ -9,10 +9,11 @@ Download each file using wget. You can form the URL for each file like so (note 
 
 Since we don't want to do that manually for each file we can get parallel to help:
 
-    cat SraAccList.txt | parallel -j 1 wget ftp://ftp-trace.ncbi.nih.gov/sra/sra-instant/reads/ByRun/sra/{='$_=substr($_,0,3)'=}/{='$_=substr($_,0,6)'=}/{}/{}.sra                                       
+    cat SraAccList.txt | parallel -j 1 wget -P sra ftp://ftp-trace.ncbi.nih.gov/sra/sra-instant/reads/ByRun/sra/{='$_=substr($_,0,3)'=}/{='$_=substr($_,0,6)'=}/{}/{}.sra                                       
 
-This assumes that the SRR ids are all in the file SraAccList.txt that was downloaded in Step 1.                                                                                                                                 
-The -j 1 option limits to download one file at a time (simultaneous downloads shouldn't be faster).
+* This assumes that the SRR ids are all in the file SraAccList.txt that was downloaded in Step 1.                                                                                                                                 
+* The `-j 1` option limits to download one file at a time (simultaneous downloads shouldn't be faster).
+* The `-P sra` specifies that the download files should be place in the directory 'sra'.
 
 ### Step 3:
 Convert from SRA to FASTQ:
