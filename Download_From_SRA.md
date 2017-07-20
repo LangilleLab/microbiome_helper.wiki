@@ -32,6 +32,7 @@ Convert from SRA to FASTQ:
 * `--skip-technical` some sequencing technologies will have other reads besides forward and reverse. This skips those.
 * `--split-files` will split the files into forward and reverse reads
 * `-O fastq` specifies the directory to place the converted fastq files
+* `--gzip` can be added as an option if you would like the fastq files to be gzipped (this saves space, but takes much longer to do the conversion).
 
 A nice explanation of other fastq-dump options are provided by Rob Edward's group: https://edwards.sdsu.edu/research/fastq-dump/
 
