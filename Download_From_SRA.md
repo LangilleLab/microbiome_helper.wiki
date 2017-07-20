@@ -18,9 +18,9 @@ Since we don't want to do that manually for each file we can get parallel to hel
 ### Step 3:
 Convert from SRA to FASTQ:
 
-    ls sra | parallel -j 1 fastq-dump -F --split-files -O fastq {}
+    parallel -j 1 fastq-dump -F --split-files -O fastq {} ::: sra/*.sra
 
-* `ls sra` simply lists the downloaded sra files from step 2 and pipes that list to parallel for processing
+* `::: sra/*.sra` feeds the downloaded sra files from step 2 and pipes that list to parallel for processing
 * `-j 1` specifies number of threads to use. Can increase this number to allow parallel processing of files. 
 * `-F` specifies that the original ids be used (instead of those changed by the SRA)
 * `--split-files` will split the files into forward and reverse reads
