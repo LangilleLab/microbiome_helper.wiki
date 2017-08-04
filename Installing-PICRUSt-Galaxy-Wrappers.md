@@ -33,3 +33,4 @@ An example file is shown below. Note that tabs should separate the two columns a
 <dbname>       <file_base>
 16S 13_5    /path/to/16S_13_5_precalculated.tab.gz
 ko 13_5    /path/to/ko_13_5_precalculated.tab.gz
+```
