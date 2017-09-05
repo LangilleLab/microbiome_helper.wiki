@@ -60,6 +60,7 @@ If you there are tools you think we are missing from this list then please let u
 * **Evolutionary Placement Algorithm (EPA)** in RAxML ([website](https://sco.h-its.org/exelixis/web/software/epa/index.html))
 * **PAGAN** ([website](http://wasabiapp.org/software/pagan/pagan_phylogenetic_placement/), [paper](https://academic.oup.com/bioinformatics/article/28/13/1684/234353/Accurate-extension-of-multiple-sequence-alignments))
 * **pplacer** ([website](http://matsen.fhcrc.org/pplacer/), [paper](https://bmcbioinformatics.biomedcentral.com/articles/10.1186/1471-2105-11-538))
+* **SEPP** ([website](https://github.com/smirarab/sepp), [paper](https://www.ncbi.nlm.nih.gov/pubmed/22174280#)
 
 
 # Tree Analyzing
