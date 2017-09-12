@@ -63,6 +63,10 @@ As of v0.1 of the amplicon-only and v2.0.0 of the full VBox you should activate 
 
     source activate qiime1
 
+We are going to work within the Desktop directory so you can easily see the files you are creating in the tutorial:
+
+    cd ~/Desktop
+
 Now we need to download the data using 'wget':
 
     wget https://www.dropbox.com/s/r2jqqc7brxg4jhx/16S_chemerin_tutorial.zip?dl=1 -O 16S_chemerin_tutorial.zip
