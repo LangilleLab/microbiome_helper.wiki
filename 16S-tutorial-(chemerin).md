@@ -59,9 +59,9 @@ If you get an error referring to "ImportError: No module named externals" when r
 ## Initial Set-up
 Open a terminal window (by clicking on the little black box icon).
 
-As of v0.1 of the amplicon-only and v2.0.0 of the full VBox you should activate the qiime1 anaconda environment before running this workflow:
+As of v0.2 of the amplicon-only and v2.0.0 of the full VBox you should activate the qiime1 anaconda environment before running this workflow:
 
-    source activate qiime1
+    source /home/mh_user/anaconda2/bin/activate qiime1
 
 We are going to work within the Desktop directory so you can easily see the files you are creating in the tutorial:
 
