@@ -80,8 +80,9 @@ Rscript dada2_filter.R \
 
 ```
 Rscript dada2_inference.R \
-        -f filtered_fastqs/ --seed 4124 -t 4 --verbose &> dada2_inference_log.txt \
-        --plot_errors
+        -f filtered_fastqs/ --seed 4124 -t 4 --verbose --plot_errors \
+        &> dada2_inference_log.txt
+        
 ```
 
 ```
