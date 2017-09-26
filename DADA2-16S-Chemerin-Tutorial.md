@@ -76,6 +76,8 @@ Rscript dada2_filter.R \
         --r_match _R2_.*fastq.gz --verbose &> dada2_filter_log.txt
 ```
 
+### DADA2 Algorithm
+
 ```
 Rscript dada2_inference.R \
         -f filtered_fastqs/ --seed 4124 -t 4 --verbose &> dada2_inference_log.txt \
@@ -89,11 +91,15 @@ Rscript dada2_chimera_taxa.R -i seqtab.rds \
         -t 4 --verbose &> dada2_chimera_taxa_log.txt
 ```
 
+### Combining logfiles to this point
+
 ```
 Rscript merge_logfiles.R \
         -i cutadapt_log.txt,dada2_filter_read_counts.txt,dada2_inferred_read_counts.txt,dada2_nonchimera_counts.txt \
         -n cutadapt,filter,infer,chimera
 ```
+
+### Convert DADA2 output to BIOM and FASTA
 
 ```
 Rscript convert_dada2_out.R -i \
@@ -106,5 +112,40 @@ biom add-metadata -i seqtab.biom -o seqtab_tax.biom --observation-metadata-fp \
 ```
 
 ```
+biom summarize-table -i seqtab.biom -o seqtab_summary.txt
+```
+
+```
+single_rarefaction.py -i seqtab_tax.biom -o seqtab_tax_rarified.biom -d 200
+```
+
+```
+align_seqs.py -i seqtab.fasta -o pynast_aligned_seqs
+```
+
+```
+filter_alignment.py -o pynast_aligned_seqs -i pynast_aligned_seqs/seqtab_aligned.fasta
+```
+
+```
+make_phylogeny.py -i pynast_aligned_seqs/seqtab_aligned_pfiltered.fasta -o dada2_seqs.tre
+```
+
+```
+beta_diversity_through_plots.py -m map.txt -t dada2_seqs.tre -i seqtab.biom -o plots/bdiv_otu
+```
+
+[[images/dada2_16S_tutorial/weighted_unifrac_genotype.png]]
+
+[[images/dada2_16S_tutorial/weighted_unifrac_source.png]]
+
+```
+alpha_rarefaction.py -i seqtab_tax_rarified.biom -o plots/alpha_rarefaction_plot -t dada2_seqs.tre -m map.txt --min_rare_depth 25 --max_rare_depth 200 --num_steps 8
+```
+
+[[images/dada2_16S_tutorial/rarefaction_curve_observed_OTUs.png]]
+
+```
 biom_to_stamp.py -m taxonomy seqtab_tax.biom > seqtab_tax.spf
 ```
+
