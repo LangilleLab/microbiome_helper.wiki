@@ -18,6 +18,12 @@ Amplicon sequencing is a common method of identifying which taxa are present in 
 
 This tutorial dataset was originally used in a project to determine whether knocking out the protein [chemerin](https://en.wikipedia.org/wiki/Chemerin) affects gut microbial composition. Originally 116 mouse samples acquired from two different facilities were used for this project (**only a subset of samples were used in this tutorial dataset, for simplicity**). Metadata associated with each sample is indicated in the mapping file (map.txt). In this mapping file the genotypes of interest can be seen: wildtype (WT), chemerin knockout (chemerin_KO), chemerin receptor knockout (CMKLR1_KO) and a heterozygote for the receptor knockout (HET). Also of importance are the two source facilities: "BZ" and "CJS". It is generally a good idea to include as much metadata as possible, since this data can easily be explored later on.
 
+## Download data
+
+```
+wget X
+```
+
 ## Pre-processing
 
 DADA2 infers the error rates from the reads themselves and will have trouble if primer sequences are included in the reads so we first need to remove these sequences. We will do so by running cutadapt on all FASTQs with GNU parallel. 
