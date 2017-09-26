@@ -50,13 +50,13 @@ Rscript /home/gavin/github_repos/microbiome_helper/merge_logfiles.R \
 ```
 
 ```
-Rscript /home/gavin/github_repos/microbiome_helper/convert_dada2_out.R -i seqtab_final.rds \
-        -b seqtab.biom -f seqtab.fasta --taxa_in tax_final.rds
+Rscript /home/gavin/github_repos/microbiome_helper/convert_dada2_out.R -i \
+         seqtab_final.rds -b seqtab.biom -f seqtab.fasta --taxa_in tax_final.rds
 ```
 
 ```
-biom add-metadata -i seqtab.biom -o seqtab_tax.biom --observation-metadata-fp taxa_metadata.txt \
-        --observation-header OTUID,taxonomy --sc-separated taxonomy
+biom add-metadata -i seqtab.biom -o seqtab_tax.biom --observation-metadata-fp \ 
+        taxa_metadata.txt --observation-header OTUID,taxonomy --sc-separated taxonomy
 ```
 
 ```
