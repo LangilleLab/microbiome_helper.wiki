@@ -7,6 +7,7 @@ This tutorial outlines how to process 16S rRNA sequencing data with the DADA2 pi
 * The exact commands we'll be running assume that you're running this tutorial on our [Ubuntu Desktop virtual box](https://github.com/mlangill/microbiome_helper/wiki/MicrobiomeHelper-Virtual-Box). If you are running it elsewhere just be aware you will need to change the file paths. If you are not using our virtual box you will need:
     * [cutadapt](http://cutadapt.readthedocs.io/en/stable/guide.html)
     * [DADA2 R package](https://benjjneb.github.io/dada2/)
+    * [FASTQC](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/)
     * [GNU parallel](https://www.gnu.org/software/parallel/)
     * [Microbiome Helper wrapper scripts](https://github.com/LangilleLab/microbiome_helper)
     * [QIIME](http://qiime.org/install/install.html)
@@ -19,9 +20,17 @@ This tutorial dataset was originally used in a project to determine whether knoc
 
 ## Pre-processing
 
-DADA2 infers the error rates from the reads themselves and will have trouble if primer sequences are included in the reads so we first need to remove these sequences.
+DADA2 infers the error rates from the reads themselves and will have trouble if primer sequences are included in the reads so we first need to remove these sequences. We will do so by running cutadapt on all FASTQs with GNU parallel. 
+  
+GNU parallel has slightly confusing syntax at first, but is extremely useful once you master it! You can see a brief tutorial on GNU parallel [here](https://github.com/LangilleLab/microbiome_helper/wiki/Quick-Introduction-to-GNU-Parallel).
+
+**Note:** the **\\** characters in the below commands are just used to break up commands over multiple lines for clarity. These are not necessary to use for your own commands.
+
+Running parallel with the --dry-run option is a good way to double-check that the commands are being run correctly.
 
 ```
+mkdir primer_trimmed_fastqs
+
 parallel --eta --link --jobs 4 --noswap \
   'cutadapt \
     --pair-filter any \
@@ -36,44 +45,52 @@ parallel --eta --link --jobs 4 --noswap \
   ::: fastq/*_R1_*.fastq.gz ::: fastq/*_R2_*.fastq.gz
 ```
 
+Each sample's logfile created above can be parsed to put the counts of passing reads into a single table.
 ```
 python /home/gavin/github_repos/microbiome_helper/parse_cutadapt_logs.py \
        -i primer_trimmed_fastqs/*log.txt
 ```
 
+We will now be filtering out low quality reads from the dataset so we should take a look at the quality distribution of our reads. The commands below will generate a quality report per sample which you can open in a browser.
 ```
 mkdir primer_trimmed_fastqc_out
+
 fastqc -t 4 primer_trimmed_fastqs/*fastq.gz -o primer_trimmed_fastqc_out/
 ```
 
+You should see plots like this for the distribution of quality scores per base-pair:
+**BOXPLOTS**
+
+Notice that the reverse reads' quality scores dips off much sooner than the forward reads. Why would this be?
+
 ```
-Rscript /home/gavin/github_repos/microbiome_helper/dada2_filter.R \
+Rscript dada2_filter.R \
         -f primer_trimmed_fastqs --truncLen 270,210 --maxN 0 \
         --maxEE 3,7 --truncQ 2 --threads 4 --f_match _R1_.*fastq.gz \
         --r_match _R2_.*fastq.gz --verbose &> dada2_filter_log.txt
 ```
 
 ```
-Rscript /home/gavin/github_repos/microbiome_helper/dada2_inference.R \
+Rscript dada2_inference.R \
         -f filtered_fastqs/ --seed 4124 -t 4 --verbose &> dada2_inference_log.txt \
         --plot_errors
 ```
 
 ```
-Rscript /home/gavin/github_repos/microbiome_helper/dada2_chimera_taxa.R -i seqtab.rds \
+Rscript dada2_chimera_taxa.R -i seqtab.rds \
         -r /scratch/db/dada2_ref_db/rdp_train_set_16.fa.gz \
         -s /scratch/db/dada2_ref_db/rdp_species_assignment_16.fa.gz \
         -t 4 --verbose &> dada2_chimera_taxa_log.txt
 ```
 
 ```
-Rscript /home/gavin/github_repos/microbiome_helper/merge_logfiles.R \
+Rscript merge_logfiles.R \
         -i cutadapt_log.txt,dada2_filter_read_counts.txt,dada2_inferred_read_counts.txt,dada2_nonchimera_counts.txt \
         -n cutadapt,filter,infer,chimera
 ```
 
 ```
-Rscript /home/gavin/github_repos/microbiome_helper/convert_dada2_out.R -i \
+Rscript convert_dada2_out.R -i \
          seqtab_final.rds -b seqtab.biom -f seqtab.fasta --taxa_in tax_final.rds
 ```
 
