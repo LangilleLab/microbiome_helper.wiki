@@ -1,3 +1,5 @@
+**Under Construction**
+
 ## Introduction
 
 This tutorial outlines how to process 16S rRNA sequencing data with the DADA2 pipeline. This tutorial is based on the [DADA2 Big Data Tutorial](https://benjjneb.github.io/dada2/bigdata.html) and our [previous 16S tutorial](https://github.com/LangilleLab/microbiome_helper/wiki/16S-tutorial-(chemerin)). We have written R scripts to allow the DADA2 pipeline to be run from the command-line.
@@ -33,6 +35,8 @@ GNU parallel has slightly confusing syntax at first, but is extremely useful onc
 **Note:** the **\\** characters in the below commands are just used to break up commands over multiple lines for clarity. These are not necessary to use for your own commands.
 
 Running parallel with the --dry-run option is a good way to double-check that the commands are being run correctly.
+
+**ADD SIMPLE CUTADAPT CMD HERE**
 
 ```
 mkdir primer_trimmed_fastqs
