@@ -37,7 +37,7 @@ Running parallel with the --dry-run option is a good way to double-check that th
 ```
 mkdir primer_trimmed_fastqs
 
-parallel --eta --link --jobs 4 --noswap \
+parallel --eta --link --jobs 4 \
   'cutadapt \
     --pair-filter any \
     --no-indels \
