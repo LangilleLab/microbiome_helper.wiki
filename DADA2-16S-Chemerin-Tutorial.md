@@ -4,7 +4,7 @@ This tutorial outlines how to process 16S rRNA sequencing data with the DADA2 pi
 
 ### Requirements
 * Basic unix skills (This is a good introductory tutorial: http://korflab.ucdavis.edu/bootcamp.html).
-* The exact commands we'll be running assume that you're running this tutorial on our [Ubuntu Desktop virtual box](https://github.com/mlangill/microbiome_helper/wiki/MicrobiomeHelper-Virtual-Box). If you are running it elsewhere just be aware you will need to change the file paths. If you are not using our virtual box you will need:
+* The exact commands we'll be running assume that you're running this tutorial on our [Ubuntu Desktop virtual image](https://github.com/mlangill/microbiome_helper/wiki/MicrobiomeHelper-Virtual-Box). If you are running it elsewhere just be aware you will need to change the file paths. If you are not using our virtual box you will need:
     * [cutadapt](http://cutadapt.readthedocs.io/en/stable/guide.html)
     * [DADA2 R package](https://benjjneb.github.io/dada2/)
     * [FASTQC](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/)
