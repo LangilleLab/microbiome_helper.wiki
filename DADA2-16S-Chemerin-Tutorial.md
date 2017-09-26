@@ -21,7 +21,7 @@ This tutorial dataset was originally used in a project to determine whether knoc
 ## Download data
 
 ```
-wget X
+wget https://www.dropbox.com/s/r2jqqc7brxg4jhx/16S_chemerin_tutorial.zip?dl=1 -O 16S_chemerin_tutorial.zip
 ```
 
 ## Pre-processing
