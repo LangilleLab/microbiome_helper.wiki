@@ -192,7 +192,7 @@ convert_dada2_out.R -i \
 The taxonomy labels can be added as metadata to the BIOM file using the below command.
 
 ```
-biom add-metadata -i seqtab.biom -o seqtab_tax.biom --observation-metadata-fp  taxa_metadata.txt\ 
+biom add-metadata -i seqtab.biom -o seqtab_tax.biom --observation-metadata-fp  taxa_metadata.txt \ 
        --observation-header OTUID,taxonomy --sc-separated taxonomy
 ```
 
@@ -232,7 +232,7 @@ Based on this phylogenetic tree UniFrac distances can be calculated between samp
 beta_diversity_through_plots.py -m map.txt -t dada2_seqs.tre -i seqtab_tax_rarified.biom -o plots/bdiv_otu
 ```
 
-The output plots of interest are in ```plots/bdiv_otu/
+The output plots of interest are in ```plots/bdiv_otu//weighted_unifrac_emperor_pcoa_plot/index.html```, which you can open in your browser. They should look similar to this:
 
 [[images/dada2_16S_tutorial/weighted_unifrac_genotype.png]]
 
