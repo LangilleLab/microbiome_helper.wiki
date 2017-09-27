@@ -66,6 +66,7 @@ predict_traits.py -i format/KO/trait_table.tab -t format/KO/reference_tree.newic
 ### Add metadata to KO table
 
 ```
+echo "" >> predicted/KO_precalculated.tab
 cat img_gg_starting_files/metadata/precalc_meta >> predicted/KO_precalculated.tab
 ```
 
