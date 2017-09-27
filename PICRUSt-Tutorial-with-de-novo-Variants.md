@@ -67,3 +67,19 @@ python /home/gavin/github_repos/microbiome_helper/add_picrust_metadata.py -i img
 cat img_kegg_description_metadata.txt >> predict_traits/KO_precalculated.tab
 cat img_kegg_pathway_metadata.txt >> predict_traits/KO_precalculated.tab
 ```
+
+### Get predictions per sample based on the abundance of each variant.
+
+```
+normalize_by_copy_number.py -i dada2_out/seqtab_tax_rarified.biom -c predicted/16S_precalculated.tab -o seqtab_tax_rarified_norm.biom
+
+predict_metagenomes.py -i dada2_out/seqtab_tax_rarified.biom -c predicted/KO_precalculated.tab -o seqtab_tax_rarified_norm_ko.biom
+
+categorize_by_function.py -i seqtab_tax_rarified_norm_ko.biom -o seqtab_tax_rarified_norm_ko_l3.biom -c KEGG_Pathways -l 3
+```
+
+Convert to STAMP format.
+```
+biom_to_stamp.py -m "KEGG_Description" seqtab_tax_rarified_norm_ko.biom > seqtab_tax_rarified_norm_ko.spf
+biom_to_stamp.py -m "KEGG_Pathways" seqtab_tax_rarified_norm_ko_l3.biom > seqtab_tax_rarified_norm_ko_l3.spf
+```
