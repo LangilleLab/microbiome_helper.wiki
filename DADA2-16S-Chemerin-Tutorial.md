@@ -156,7 +156,7 @@ Once again it is helpful to look at the read counts in the logfile (```dada2_inf
 
 ### DADA2 Chimera Checking and Taxonomy Assignment
 
-Note that the 
+The final DADA2 steps are to remove chimeric variants and assign taxonomy to the variants. 
 
 ```
 dada2_chimera_taxa.R -i seqtab.rds \
@@ -164,49 +164,75 @@ dada2_chimera_taxa.R -i seqtab.rds \
         --skip_species -t 9
 ```
 
+The ```--skip_species``` option means that only taxonomy assignment until the genus level will be outputted (when this option is not set an additional output file is created).
+
+The above command created a sequence count table written to ```seqtab_final.rds``` by default. The logfile ```dada2_nonchimera_counts.txt``` is again helpful to look at to see how many reads and variants were discarded at the chimera checking step.
+
 ### Combining logfiles to this point
+
+The above commands each generated a logfile. We have written an Rscript that will take in logfiles in this format and combine them into one as shown by the below command.
 
 ```
 merge_logfiles.R \
         -i cutadapt_log.txt,dada2_filter_read_counts.txt,dada2_inferred_read_counts.txt,dada2_nonchimera_counts.txt \
-        -n cutadapt,filter,infer,chimera
+        -n cutadapt,filter,infer,chimera -o combined_log.txt
 ```
 
 ### Convert DADA2 output to BIOM and FASTA
+
+At this point there are a number of different analysis workflows you could use. The DADA2 authors recommend ```phyloseq```, which you can read about in their tutorial. Here, we will present a more straight-forward workflow using QIIME.
+
+To begin we first need to convert the sequence count table into a BIOM and FASTA file respectively. The ```--taxa_in``` option also specified taxonomic identifiers which will be outputted per DADA2 variant into a textfile.
 
 ```
 convert_dada2_out.R -i \
          seqtab_final.rds -b seqtab.biom -f seqtab.fasta --taxa_in tax_final.rds
 ```
 
+The taxonomy labels can be added as metadata to the BIOM file using the below command.
+
 ```
 biom add-metadata -i seqtab.biom -o seqtab_tax.biom --observation-metadata-fp \ 
         taxa_metadata.txt --observation-header OTUID,taxonomy --sc-separated taxonomy
 ```
 
+Now that we have our BIOM file we can see a summary report with the below command. This is especially useful for choosing a reasonable rarefaction cut-off in the next step.
+
 ```
 biom summarize-table -i seqtab.biom -o seqtab_summary.txt
 ```
 
+Based on the above report most samples have > 200 reads so we will rarify to this depth. **Note that this is extremely low depth and in most cases you should not be using a cut-off this low on your own data**. 
 ```
 single_rarefaction.py -i seqtab_tax.biom -o seqtab_tax_rarified.biom -d 200
 ```
 
+## Beta diversity
+
+The below commands will determine if there are community-level differences between sample groupings based on weighted UniFrac distances.
+
+Firstly, we need to align all of the DADA2 variants together. The below command uses PyNAST, which uses the Greengenes reference alignment to improve the study alignment.
+ 
 ```
 align_seqs.py -i seqtab.fasta -o pynast_aligned_seqs
 ```
 
+Importantly, whenever you use PyNAST you need to filter the alignment for low quality columns since the Greengenes alignment is based on full 16S sequences and typically study variants are of only smaller regions.
 ```
 filter_alignment.py -o pynast_aligned_seqs -i pynast_aligned_seqs/seqtab_aligned.fasta
 ```
 
+Finally we can use the below command to build a phylogenetic tree using fasttree.
 ```
 make_phylogeny.py -i pynast_aligned_seqs/seqtab_aligned_pfiltered.fasta -o dada2_seqs.tre
 ```
 
+Based on this phylogenetic tree UniFrac distances can be calculated between samples and a PCoA plot can be used to visualize these distances in multi-dimensional space.
 ```
-beta_diversity_through_plots.py -m map.txt -t dada2_seqs.tre -i seqtab.biom -o plots/bdiv_otu
+beta_diversity_through_plots.py -m map.txt -t dada2_seqs.tre -i seqtab_tax_rarified.biom -o plots/bdiv_otu
 ```
+
+The output plots of interest are in ```plots/bdiv_otu/
 
 [[images/dada2_16S_tutorial/weighted_unifrac_genotype.png]]
 
