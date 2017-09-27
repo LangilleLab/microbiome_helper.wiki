@@ -66,12 +66,7 @@ predict_traits.py -i format/KO/trait_table.tab -t format/KO/reference_tree.newic
 ### Add metadata to KO table
 
 ```
-python /home/gavin/github_repos/microbiome_helper/add_picrust_metadata.py -i img_gg_starting_files/img_400_ko.tab -m img_gg_starting_files/KEGG_Pathways.tab -o img_kegg_pathway_metadata.txt
-
-python /home/gavin/github_repos/microbiome_helper/add_picrust_metadata.py -i img_gg_starting_files/img_400_ko.tab -m img_gg_starting_files/KEGG_Description.tab -o img_kegg_description_metadata.txt
-
-cat img_kegg_description_metadata.txt >> predict_traits/KO_precalculated.tab
-cat img_kegg_pathway_metadata.txt >> predict_traits/KO_precalculated.tab
+cat img_gg_starting_files/metadata/precalc_meta >> predict_traits/KO_precalculated.tab
 ```
 
 ### Get predictions per sample based on the abundance of each variant.
