@@ -130,22 +130,38 @@ Notice that the reverse reads' quality scores dips off much sooner than the forw
 dada2_filter.R \
         -f primer_trimmed_fastqs --truncLen 270,210 --maxN 0 \
         --maxEE 3,7 --truncQ 2 --threads 9 --f_match _R1_.*fastq.gz \
-        --r_match _R2_.*fastq.gz --verbose &> dada2_filter_log.txt
+        --r_match _R2_.*fastq.gz
 ```
+
+The output read count table (```dada2_filter_read_counts.txt``` by default) is helpful to look at to help determine if cut-offs were too lenient or stringent.
+
+The output filtered reads are written to ```filtered_fastqs/``` by default.
 
 ### DADA2 Algorithm
 
+Now that we have our filtered reads in hand, we are ready to actually infer the error models from the reads and identify "variants" (as opposed to "OTUs"). Paired-end reads will also be merged at this step.
+
 ```
 dada2_inference.R \
-        -f filtered_fastqs/ --seed 4124 -t 9 --verbose --plot_errors \
-        &> dada2_inference_log.txt
-        
+        -f filtered_fastqs/ --seed 4124 -t 9 --verbose --plot_errors
 ```
+Options:
+* ```-f filtered_fastqs/```: input reads.
+* ```--seed 4124```: random seed which should be set for reproducibility.
+* ```--plot_errors```: output plots of the inferred error rates (for sanity check).
+
+The output R object containing the inferred variants and read counts per sample is written to ```seqtab.rds``` by default. This is a binary object that can be read into R by downstream steps or by yourself with the ```readRDS``` command in R.
+
+Once again it is helpful to look at the read counts in the logfile (```dada2_inferred_read_counts.txt``` by default). It is typical to see some drop in reads at the merging step, but if this is too restrictive then you may need to change the upstream filtering cut-offs.
+
+### DADA2 Chimera Checking and Taxonomy Assignment
+
+Note that the 
 
 ```
 dada2_chimera_taxa.R -i seqtab.rds \
         -r ~/Documents/dada2_rdp_ref/rdp_train_set_16.fa.gz \
-        --skip_species -t 9 --verbose &> dada2_chimera_taxa_log.txt
+        --skip_species -t 9
 ```
 
 ### Combining logfiles to this point
