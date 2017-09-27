@@ -71,7 +71,7 @@ cutadapt \
     -G ACGGGCRGTGWGTRCAA \
     -o primer_trimmed_fastqs/109CHE6WT_S369_L001_R1_001.fastq.gz \
     -p primer_trimmed_fastqs/109CHE6WT_S369_L001_R2_001.fastq.gz \
-    109CHE6WT_S369_L001_R1_001.fastq  109CHE6WT_S369_L001_R2_001.fastq
+    fastq/109CHE6WT_S369_L001_R1_001.fastq  fastq/109CHE6WT_S369_L001_R2_001.fastq
 ```
 
 This command is being run on paired FASTQs: ```109CHE6WT_S369_L001_R1_001.fastq``` and ```109CHE6WT_S369_L001_R2_001.fastq```. The options mean:
