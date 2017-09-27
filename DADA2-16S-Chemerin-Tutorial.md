@@ -40,7 +40,7 @@ Otherwise you can download the tutorial files by replacing the ```cp``` command 
 wget http://kronos.pharmacology.dal.ca/public_files/tutorial_datasets/16S_chemerin_tutorial.zip
 ```
 
-## Activate ```anaconda``` environment
+## Activate anaconda environment
 
 Before going any further we will need to specify the anaconda environment to work in, which is a helpful package manager. Using different anaconda environments is convenient on systems where there could be different versions of programs used for different projects. In this case we will be using the ```qiime1``` environment, which is already set-up.
 
@@ -48,22 +48,49 @@ Before going any further we will need to specify the anaconda environment to wor
 source /anaconda2/bin/activate qiime1
 ```
 
+Note when you want to deactivate this environment you can type:
+
+```
+source /anaconda2/bin/deactivate
+```
+
 ## Pre-processing
 
-DADA2 infers the error rates from the reads themselves and will have trouble if primer sequences are included so we first need to remove them. We will do so by running ```cutadapt``` on all FASTQs with GNU parallel. 
-  
-GNU parallel has slightly confusing syntax at first, but is extremely useful once you master it! You can see a brief tutorial on GNU parallel [here](https://github.com/LangilleLab/microbiome_helper/wiki/Quick-Introduction-to-GNU-Parallel).
+DADA2 infers the error rates from the reads themselves and will have trouble if primer sequences are included so we first need to remove them. We will do so by running ```cutadapt``` on each pair of FASTQs with GNU ```parallel```.
+
+Before running all FASTQs in parallel however, it may be helpful to look at a single ```cutadapt``` command, **which you do not need to run**. This command will first determine if the matching primer sequences arefound at the beginning of each read in a pair (with up to 10% of bases differing) and if so this pair will be trimmed and written to output.
 
 **Note:** the **\\** characters in the below commands are just used to break up commands over multiple lines for clarity. These are not necessary to use for your own commands.
 
-Running parallel with the --dry-run option is a good way to double-check that the commands are being run correctly.
+```
+cutadapt \
+    --pair-filter any \
+    --no-indels \
+    --discard-untrimmed \
+    -g ACGCGHNRAACCTTACC \
+    -G ACGGGCRGTGWGTRCAA \
+    -o primer_trimmed_fastqs/109CHE6WT_S369_L001_R1_001.fastq.gz \
+    -p primer_trimmed_fastqs/109CHE6WT_S369_L001_R2_001.fastq.gz \
+    109CHE6WT_S369_L001_R1_001.fastq  109CHE6WT_S369_L001_R2_001.fastq
+```
 
-**ADD SIMPLE CUTADAPT CMD HERE**
+This command is being run on paired FASTQs: ```109CHE6WT_S369_L001_R1_001.fastq``` and ```109CHE6WT_S369_L001_R2_001.fastq```. The options mean:
+
+* ```--pair-filter any```: if either read fails the filtering criterion, both will be discarded.
+* ```--no-indels```: no INDELs are permitted in primer sequences.
+* ```--discard-untrimmed```: discard reads that do not contain the matching sequence.
+* ```-g``` and ```-G```: the forward and reverse primer sequences to be matched respectively (note they contain IUPAC characters).
+
+```parallel``` is a handy way to get around writing out this command for each pair of reads. It can be slightly confusing at first, but it is extremely useful once you master it! You can see a brief tutorial on GNU parallel [here](https://github.com/LangilleLab/microbiome_helper/wiki/Quick-Introduction-to-GNU-Parallel). 
+
+The below command will run ```cutadapt``` on all FASTQs. The ```--link``` option is extremely important in this case as it specifies that there are two input files to each ```parallel``` command. 
+
+Running parallel with the ```--dry-run``` option is a good way to double-check that the commands are being specified correctly (they will be printed to screen, but not run).
 
 ```
 mkdir primer_trimmed_fastqs
 
-parallel --eta --link --jobs 4 \
+parallel --link --jobs 9 \
   'cutadapt \
     --pair-filter any \
     --no-indels \
@@ -77,7 +104,7 @@ parallel --eta --link --jobs 4 \
   ::: fastq/*_R1_*.fastq ::: fastq/*_R2_*.fastq
 ```
 
-Each sample's logfile created above can be parsed to put the counts of passing reads into a single table.
+Each sample's logfile created above can be parsed to put the counts of passing reads into a single table (```.
 ```
 parse_cutadapt_logs.py \
        -i primer_trimmed_fastqs/*log.txt
