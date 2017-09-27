@@ -48,11 +48,11 @@ parallel --eta --link --jobs 4 \
     --discard-untrimmed \
     -g ACGCGHNRAACCTTACC \
     -G ACGGGCRGTGWGTRCAA \
-    -o primer_trimmed_fastqs/{1/.}.gz \
-    -p primer_trimmed_fastqs/{2/.}.gz \
+    -o primer_trimmed_fastqs/{1/}.gz \
+    -p primer_trimmed_fastqs/{2/}.gz \
     {1} {2} \
-    > primer_trimmed_fastqs/{1/.}_cutadapt_log.txt' \
-  ::: fastq/*_R1_*.fastq.gz ::: fastq/*_R2_*.fastq.gz
+    > primer_trimmed_fastqs/{1/}_cutadapt_log.txt' \
+  ::: fastq/*_R1_*.fastq ::: fastq/*_R2_*.fastq
 ```
 
 Each sample's logfile created above can be parsed to put the counts of passing reads into a single table.
