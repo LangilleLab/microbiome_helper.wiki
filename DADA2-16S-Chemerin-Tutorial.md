@@ -76,7 +76,7 @@ Notice that the reverse reads' quality scores dips off much sooner than the forw
 ```
 dada2_filter.R \
         -f primer_trimmed_fastqs --truncLen 270,210 --maxN 0 \
-        --maxEE 3,7 --truncQ 2 --threads 4 --f_match _R1_.*fastq.gz \
+        --maxEE 3,7 --truncQ 2 --threads 9 --f_match _R1_.*fastq.gz \
         --r_match _R2_.*fastq.gz --verbose &> dada2_filter_log.txt
 ```
 
@@ -84,7 +84,7 @@ dada2_filter.R \
 
 ```
 dada2_inference.R \
-        -f filtered_fastqs/ --seed 4124 -t 4 --verbose --plot_errors \
+        -f filtered_fastqs/ --seed 4124 -t 9 --verbose --plot_errors \
         &> dada2_inference_log.txt
         
 ```
@@ -93,7 +93,7 @@ dada2_inference.R \
 dada2_chimera_taxa.R -i seqtab.rds \
         -r /scratch/db/dada2_ref_db/rdp_train_set_16.fa.gz \
         -s /scratch/db/dada2_ref_db/rdp_species_assignment_16.fa.gz \
-        -t 4 --verbose &> dada2_chimera_taxa_log.txt
+        -t 9 --verbose &> dada2_chimera_taxa_log.txt
 ```
 
 ### Combining logfiles to this point
