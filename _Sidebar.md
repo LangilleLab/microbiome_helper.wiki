@@ -17,9 +17,11 @@
    * [Metagenomic SOP](https://github.com/mlangill/microbiome_helper/wiki/Metagenomic-standard-operating-procedure)
 
 **Tutorials**
-   * [16S tutorial](https://github.com/mlangill/microbiome_helper/wiki/16S-tutorial-(chemerin))
+   * [16S Tutorial](https://github.com/mlangill/microbiome_helper/wiki/16S-tutorial-(chemerin))
+   * [DADA2 16S Tutorial](https://github.com/LangilleLab/microbiome_helper/wiki/DADA2-16S-Chemerin-Tutorial)
    * [Metagenomics Tutorial](https://github.com/mlangill/microbiome_helper/wiki/Metagenomics-Tutorial-(Humann2))
    * [PICRUSt Tutorial](https://github.com/mlangill/microbiome_helper/wiki/PICRUSt-tutorial)
+   * [PICRUSt Tutorial with de novo Variants](https://github.com/LangilleLab/microbiome_helper/wiki/PICRUSt-Tutorial-with-de-novo-Variants)
    * [Download From SRA](https://github.com/LangilleLab/microbiome_helper/wiki/Download_From_SRA)
    * [Random Forest Tutorial in R](https://github.com/mlangill/microbiome_helper/wiki/Random-Forest-Tutorial)  
    * [2017 Summer School](https://github.com/mlangill/microbiome_helper/wiki/2017-Summer-School)
