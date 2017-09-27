@@ -43,7 +43,11 @@ Run ancestral state reconstruction steps for both traits (~30s and ~24min respec
 
 ```
 ancestral_state_reconstruction.py -i format/16S/trait_table.tab -t format/16S/pruned_tree.newick -o asr/16S_asr_counts.tab -c asr/asr_ci_16S.tab -p -j multithreaded -n 9
+```
 
+You could also run this command to run ASR for the KO table. This command takes ~24 minutes so we have made the output files available in ```img_gg_starting_files/KO_asr_precalc```.
+
+```
 ancestral_state_reconstruction.py -i format/KO/trait_table.tab -t format/KO/pruned_tree.newick -o asr/KO_asr_counts.tab -c asr/asr_ci_KO.tab -p -j multithreaded -n 9
 ```
 
@@ -56,7 +60,7 @@ Run predict traits:
 ```
 predict_traits.py -i format/16S/trait_table.tab -t format/16S/reference_tree.newick -r asr/16S_asr_counts.tab -o predict_traits/16S_precalculated.tab -a -c asr/asr_ci_16S.tab -g "$(< study_ids.txt)"
 
-predict_traits.py -i format/KO/trait_table.tab -t format/KO/reference_tree.newick -r asr/KO_asr_counts.tab -o predict_traits/KO_precalculated.tab -a -c asr/asr_ci_KO.tab -g "$(< study_ids.txt)" 
+predict_traits.py -i format/KO/trait_table.tab -t format/KO/reference_tree.newick -r img_gg_starting_files/KO_asr_precalc/KO_asr_counts.tab -o predict_traits/KO_precalculated.tab -a -c img_gg_starting_files/KO_asr_precalc/asr_ci_KO.tab -g "$(< study_ids.txt)" 
 ```
 
 ### Add metadata to KO table
