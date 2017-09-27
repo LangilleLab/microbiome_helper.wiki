@@ -150,6 +150,6 @@ alpha_rarefaction.py -i seqtab_tax_rarified.biom -o plots/alpha_rarefaction_plot
 [[images/dada2_16S_tutorial/rarefaction_curve_observed_OTUs.png]]
 
 ```
-biom_to_stamp.py -m taxonomy seqtab_tax_rarified.biom > seqtab_tax.spf
+biom_to_stamp.py -m taxonomy seqtab_tax_rarified.biom > seqtab_tax_rarified.spf
 ```
 
