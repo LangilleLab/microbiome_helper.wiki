@@ -57,7 +57,7 @@ parallel --eta --link --jobs 4 \
 
 Each sample's logfile created above can be parsed to put the counts of passing reads into a single table.
 ```
-python /home/gavin/github_repos/microbiome_helper/parse_cutadapt_logs.py \
+python parse_cutadapt_logs.py \
        -i primer_trimmed_fastqs/*log.txt
 ```
 
