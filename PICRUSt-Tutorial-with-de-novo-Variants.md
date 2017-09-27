@@ -80,6 +80,16 @@ predict_metagenomes.py -i dada2_out/seqtab_tax_rarified.biom -c predicted/KO_pre
 categorize_by_function.py -i seqtab_tax_rarified_norm_ko.biom -o seqtab_tax_rarified_norm_ko_l3.biom -c KEGG_Pathways -l 3
 ```
 
+Run metagenome contributions:
+```
+metagenome_contributions.py -i seqtab_tax_rarified_norm.biom -l K08602,K03699 -o metagenome_contributions.txt -c predicted/KO_precalculated.tab
+```
+
+Plot stacked barcharts of metagenome contributions:
+```
+plot_metagenome_contributions.R --input metagenome_contributions.txt --output K03699_contrib.pdf --function_id K03699 --rank Genus 
+```
+
 Convert to STAMP format.
 ```
 biom_to_stamp.py -m "KEGG_Description" seqtab_tax_rarified_norm_ko.biom > seqtab_tax_rarified_norm_ko.spf
