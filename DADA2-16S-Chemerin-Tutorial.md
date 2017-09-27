@@ -91,8 +91,8 @@ dada2_inference.R \
 
 ```
 dada2_chimera_taxa.R -i seqtab.rds \
-        -r /scratch/db/dada2_ref_db/rdp_train_set_16.fa.gz \
-        -s /scratch/db/dada2_ref_db/rdp_species_assignment_16.fa.gz \
+        -r ~/Documents/dada2_rdp_ref/rdp_train_set_16.fa.gz \
+        -s ~/Documents/dada2_rdp_ref/rdp_species_assignment_16.fa.gz \
         -t 9 --verbose &> dada2_chimera_taxa_log.txt
 ```
 
