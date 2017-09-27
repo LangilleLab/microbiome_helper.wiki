@@ -192,8 +192,8 @@ convert_dada2_out.R -i \
 The taxonomy labels can be added as metadata to the BIOM file using the below command.
 
 ```
-biom add-metadata -i seqtab.biom -o seqtab_tax.biom --observation-metadata-fp \ 
-        taxa_metadata.txt --observation-header OTUID,taxonomy --sc-separated taxonomy
+biom add-metadata -i seqtab.biom -o seqtab_tax.biom --observation-metadata-fp  taxa_metadata.txt\ 
+       --observation-header OTUID,taxonomy --sc-separated taxonomy
 ```
 
 Now that we have our BIOM file we can see a summary report with the below command. This is especially useful for choosing a reasonable rarefaction cut-off in the next step.
