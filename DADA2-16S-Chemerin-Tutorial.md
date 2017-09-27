@@ -4,6 +4,10 @@
 
 This tutorial outlines how to process 16S rRNA sequencing data with the DADA2 pipeline. This tutorial is based on the [DADA2 Big Data Tutorial](https://benjjneb.github.io/dada2/bigdata.html) and our [previous 16S tutorial](https://github.com/LangilleLab/microbiome_helper/wiki/16S-tutorial-(chemerin)). We have written R scripts to allow the DADA2 pipeline to be run from the command-line.
 
+__Author:__ Gavin Douglas   
+
+__First created:__ Sept 2017 
+
 ### Requirements
 * Basic unix skills (This is a good introductory tutorial: http://korflab.ucdavis.edu/bootcamp.html).
 * The exact commands we'll be running assume that you're running this tutorial on our [Ubuntu Desktop virtual image](https://github.com/mlangill/microbiome_helper/wiki/MicrobiomeHelper-Virtual-Box). If you are running it elsewhere just be aware you will need to change the file paths. If you are not using our virtual box you will need:
@@ -18,17 +22,35 @@ This tutorial outlines how to process 16S rRNA sequencing data with the DADA2 pi
 ### Background
 Amplicon sequencing is a common method of identifying which taxa are present in a sample based on amplified marker genes. This approach contrasts with shotgun metagenomics where all the DNA in a sample is sequenced. The most common marker gene used for prokaryotes is the 16S ribosomal RNA gene. It features regions that are conserved among these organisms, as well as variable regions that allow distinction among organisms. These characteristics make this gene useful for analyzing microbial communities at reduced cost compared to shotgun metagenomics approaches. Only a subset of variable regions are generally sequenced for amplicon studies and you will see them referred to as V3-V4 (i.e. variable regions 3 to 4) in scientific papers. For this tutorial we will process V6-V8 amplified sequences.
 
-This tutorial dataset was originally used in a project to determine whether knocking out the protein [chemerin](https://en.wikipedia.org/wiki/Chemerin) affects gut microbial composition. Originally 116 mouse samples acquired from two different facilities were used for this project (**only a subset of samples were used in this tutorial dataset, for simplicity**). Metadata associated with each sample is indicated in the mapping file (map.txt). In this mapping file the genotypes of interest can be seen: wildtype (WT), chemerin knockout (chemerin_KO), chemerin receptor knockout (CMKLR1_KO) and a heterozygote for the receptor knockout (HET). Also of importance are the two source facilities: "BZ" and "CJS". It is generally a good idea to include as much metadata as possible, since this data can easily be explored later on.
+This tutorial dataset was originally used in a project to determine whether knocking out the protein [chemerin](https://en.wikipedia.org/wiki/Chemerin) affects gut microbial composition. Originally 116 mouse samples acquired from two different facilities were used for this project (**only a subset of samples were used in this tutorial dataset, for simplicity**). Metadata associated with each sample is indicated in the mapping file (map.txt). In this mapping file the genotypes of interest can be seen: wildtype (WT), chemerin knockout (chemerin_KO) and chemerin receptor knockout (CMKLR1_KO). Also of importance are the two source facilities: "BZ" and "CJS". It is generally a good idea to include as much metadata as possible, since this data can easily be explored later on.
 
-## Download data
+## Acquire data
+
+If you are running this tutorial as part of EMBL-EBI's Metagenomics workshop then the tutorial files should already be on your computer. You can copy the zipped folder to the Desktop, unzip it, and enter the folder to get started.
+```
+cd ~/Desktop
+cp ~/Documents/16S_chemerin_tutorial.zip ~/Desktop
+unzip 16S_chemerin_tutorial.zip
+cd 16S_chemerin_tutorial
+```
+
+Otherwise you can download the tutorial files by replacing the ```cp``` command above with the below ```wget``` command.
 
 ```
-wget https://www.dropbox.com/s/r2jqqc7brxg4jhx/16S_chemerin_tutorial.zip?dl=1 -O 16S_chemerin_tutorial.zip
+wget http://kronos.pharmacology.dal.ca/public_files/tutorial_datasets/16S_chemerin_tutorial.zip
+```
+
+## Activate ```anaconda``` environment
+
+Before going any further we will need to specify the anaconda environment to work in, which is a helpful package manager. Using different anaconda environments is convenient on systems where there could be different versions of programs used for different projects. In this case we will be using the ```qiime1``` environment, which is already set-up.
+
+```
+source /anaconda2/bin/activate qiime1
 ```
 
 ## Pre-processing
 
-DADA2 infers the error rates from the reads themselves and will have trouble if primer sequences are included in the reads so we first need to remove these sequences. We will do so by running cutadapt on all FASTQs with GNU parallel. 
+DADA2 infers the error rates from the reads themselves and will have trouble if primer sequences are included so we first need to remove them. We will do so by running ```cutadapt``` on all FASTQs with GNU parallel. 
   
 GNU parallel has slightly confusing syntax at first, but is extremely useful once you master it! You can see a brief tutorial on GNU parallel [here](https://github.com/LangilleLab/microbiome_helper/wiki/Quick-Introduction-to-GNU-Parallel).
 
