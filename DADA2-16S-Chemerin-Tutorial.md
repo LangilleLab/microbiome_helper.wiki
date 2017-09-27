@@ -104,7 +104,7 @@ parallel --link --jobs 9 \
   ::: fastq/*_R1_*.fastq ::: fastq/*_R2_*.fastq
 ```
 
-Each sample's logfile created above can be parsed to put the counts of passing reads into a single table (```.
+Each sample's logfile created above can be parsed to put the counts of passing reads into a single table (```cutadapt_log.txt``` by default).
 ```
 parse_cutadapt_logs.py \
        -i primer_trimmed_fastqs/*log.txt
