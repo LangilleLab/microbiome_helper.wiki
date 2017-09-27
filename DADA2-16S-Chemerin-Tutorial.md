@@ -110,17 +110,21 @@ parse_cutadapt_logs.py \
        -i primer_trimmed_fastqs/*log.txt
 ```
 
-We will now be filtering out low quality reads from the dataset so we should take a look at the quality distribution of our reads. The commands below will generate a quality report per sample which you can open in a browser.
+We will now be filtering out low quality reads from the dataset. To get an idea of what cut-offs should be used you should always take a look at the quality distribution across your reads. The commands below will generate a quality report per sample which you can open in a web browser.
+
 ```
 mkdir primer_trimmed_fastqc_out
 
-fastqc -t 4 primer_trimmed_fastqs/*fastq.gz -o primer_trimmed_fastqc_out/
+fastqc -t 9 primer_trimmed_fastqs/*fastq.gz -o primer_trimmed_fastqc_out/
 ```
 
-You should see plots like this for the distribution of quality scores per base-pair:
-**BOXPLOTS**
+You should see a plot like this for the distribution of quality scores per base-pair in forward reads:
+[[images/dada2_16S_tutorial/16S_chemerin_forward_read_qual_example.png]]
 
-Notice that the reverse reads' quality scores dips off much sooner than the forward reads. Why would this be?
+And like this for the reverse reads:
+[[images/dada2_16S_tutorial/16S_chemerin_reverse_read_qual_example.png]]
+
+Notice that the reverse reads' quality scores dips off much sooner than the forward reads, which is typical for Illumina sequencing.
 
 ```
 dada2_filter.R \
