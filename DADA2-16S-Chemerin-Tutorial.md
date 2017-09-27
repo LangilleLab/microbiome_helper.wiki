@@ -74,7 +74,7 @@ You should see plots like this for the distribution of quality scores per base-p
 Notice that the reverse reads' quality scores dips off much sooner than the forward reads. Why would this be?
 
 ```
-Rscript dada2_filter.R \
+dada2_filter.R \
         -f primer_trimmed_fastqs --truncLen 270,210 --maxN 0 \
         --maxEE 3,7 --truncQ 2 --threads 4 --f_match _R1_.*fastq.gz \
         --r_match _R2_.*fastq.gz --verbose &> dada2_filter_log.txt
@@ -83,14 +83,14 @@ Rscript dada2_filter.R \
 ### DADA2 Algorithm
 
 ```
-Rscript dada2_inference.R \
+dada2_inference.R \
         -f filtered_fastqs/ --seed 4124 -t 4 --verbose --plot_errors \
         &> dada2_inference_log.txt
         
 ```
 
 ```
-Rscript dada2_chimera_taxa.R -i seqtab.rds \
+dada2_chimera_taxa.R -i seqtab.rds \
         -r /scratch/db/dada2_ref_db/rdp_train_set_16.fa.gz \
         -s /scratch/db/dada2_ref_db/rdp_species_assignment_16.fa.gz \
         -t 4 --verbose &> dada2_chimera_taxa_log.txt
@@ -99,7 +99,7 @@ Rscript dada2_chimera_taxa.R -i seqtab.rds \
 ### Combining logfiles to this point
 
 ```
-Rscript merge_logfiles.R \
+merge_logfiles.R \
         -i cutadapt_log.txt,dada2_filter_read_counts.txt,dada2_inferred_read_counts.txt,dada2_nonchimera_counts.txt \
         -n cutadapt,filter,infer,chimera
 ```
@@ -107,7 +107,7 @@ Rscript merge_logfiles.R \
 ### Convert DADA2 output to BIOM and FASTA
 
 ```
-Rscript convert_dada2_out.R -i \
+convert_dada2_out.R -i \
          seqtab_final.rds -b seqtab.biom -f seqtab.fasta --taxa_in tax_final.rds
 ```
 
