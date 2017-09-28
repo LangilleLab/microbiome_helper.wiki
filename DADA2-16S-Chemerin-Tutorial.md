@@ -8,7 +8,7 @@ __First created:__ Sept 2017
 
 ### Requirements
 * Basic unix skills (This is a good introductory tutorial: http://korflab.ucdavis.edu/bootcamp.html).
-* The exact commands we'll be running assume that you're running this tutorial on our [Ubuntu Desktop virtual image](https://github.com/mlangill/microbiome_helper/wiki/MicrobiomeHelper-Virtual-Box). If you are running it elsewhere just be aware you will need to change the file paths. If you are not using our virtual box you will need:
+* If you are not using the prepared virtual box image you will need:
     * [cutadapt](http://cutadapt.readthedocs.io/en/stable/guide.html)
     * [DADA2 R package](https://benjjneb.github.io/dada2/)
     * [FASTQC](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/)
@@ -18,7 +18,7 @@ __First created:__ Sept 2017
     * [R](https://www.r-project.org/)
 
 ### Background
-Amplicon sequencing is a common method of identifying which taxa are present in a sample based on amplified marker genes. This approach contrasts with shotgun metagenomics where all the DNA in a sample is sequenced. The most common marker gene used for prokaryotes is the 16S ribosomal RNA gene. It features regions that are conserved among these organisms, as well as variable regions that allow distinction among organisms. These characteristics make this gene useful for analyzing microbial communities at reduced cost compared to shotgun metagenomics approaches. Only a subset of variable regions are generally sequenced for amplicon studies and you will see them referred to as V3-V4 (i.e. variable regions 3 to 4) in scientific papers. For this tutorial we will process V6-V8 amplified sequences.
+Amplicon sequencing is a common method of identifying which taxa are present in a sample based on amplified marker genes. This approach contrasts with shotgun metagenomics where all the DNA in a sample is sequenced. The most common marker gene used for prokaryotes is the 16S ribosomal RNA gene. It features regions that are conserved among these organisms, as well as variable regions that allow distinction among organisms. These characteristics make this gene useful for analyzing microbial communities at reduced cost compared to shotgun metagenomics approaches. Only a subset of variable regions are generally sequenced for amplicon studies and you will see them referred to using syntax like "V3-V4" (i.e. variable regions 3 to 4) in scientific papers. For this tutorial we will process V6-V8 amplified sequences.
 
 This tutorial dataset was originally used in a project to determine whether knocking out the protein [chemerin](https://en.wikipedia.org/wiki/Chemerin) affects gut microbial composition. Originally 116 mouse samples acquired from two different facilities were used for this project (**only a subset of samples were used in this tutorial dataset, for simplicity**). Metadata associated with each sample is indicated in the mapping file (map.txt). In this mapping file the genotypes of interest can be seen: wildtype (WT), chemerin knockout (chemerin_KO) and chemerin receptor knockout (CMKLR1_KO). Also of importance are the two source facilities: "BZ" and "CJS". It is generally a good idea to include as much metadata as possible, since this data can easily be explored later on.
 
@@ -40,7 +40,7 @@ wget http://kronos.pharmacology.dal.ca/public_files/tutorial_datasets/16S_chemer
 
 ## Activate anaconda environment
 
-Before going any further we will need to specify the anaconda environment to work in, which is a helpful package manager. Using different anaconda environments is convenient on systems where there could be different versions of programs used for different projects. In this case we will be using the ```qiime1``` environment, which is already set-up.
+Before going any further we will need to specify the anaconda environment to work in. Using different anaconda environments is convenient on systems where there could be different versions of programs used for different projects. In this case we will be using the ```qiime1``` environment, which is already set-up.
 
 ```
 source ~/anaconda2/bin/activate qiime1
@@ -54,9 +54,9 @@ source /anaconda2/bin/deactivate
 
 ## Pre-processing
 
-DADA2 infers the error rates from the reads themselves and will have trouble if primer sequences are included so we first need to remove them. We will do so by running ```cutadapt``` on each pair of FASTQs with GNU ```parallel```.
+DADA2 infers the error rates from the reads themselves and will have trouble if primer sequences are included, so we first need to remove them. We will do so by running ```cutadapt``` on each pair of FASTQs with GNU ```parallel```.
 
-Before running all FASTQs in parallel however, it may be helpful to look at a single ```cutadapt``` command, **which you do not need to run**. This command will first determine if the matching primer sequences arefound at the beginning of each read in a pair (with up to 10% of bases differing) and if so this pair will be trimmed and written to output.
+Before running all FASTQs in parallel however, it may be helpful to look at a single ```cutadapt``` command, **which you do not need to run**. This command will first determine if the matching primer sequences are found at the beginning of each read in a pair (with up to 10% of bases differing) and if so this pair will be trimmed and written to output.
 
 **Note:** the **\\** characters in the below commands are just used to break up commands over multiple lines for clarity. These are not necessary to use for your own commands.
 
@@ -241,7 +241,7 @@ The output plots of interest are in ```plots/bdiv_otu//weighted_unifrac_emperor_
 
 Since we know that source facility is such an important factor, we could analyze samples from each facility separately. This will lower our statistical power to detect a signal, but otherwise we cannot easily test for a difference between genotypes. 
 
-To compare the genotypes within the two source facilities separately we fortunately don't need to re-run the OTU-picking. Instead, we can just take different subsets of samples from the final OTU table. First though we need to make two new mapping files with the samples we want to subset:
+To compare the genotypes within the two source facilities separately we fortunately do not need to re-run the OTU-picking. Instead, we can just take different subsets of samples from the final OTU table. First though we need to make two new mapping files with the samples we want to subset:
 
 ```
 head -n 1 map.txt >> map_BZ.txt; awk '{ if ( $3 == "BZ" ) { print $0 } }' map.txt >>map_BZ.txt
@@ -257,7 +257,7 @@ tail -n +2  map_BZ.txt | awk '{print $1}' | grep -v "111CHE6KO\|113CHE6WT" > sam
 tail -n +2  map_CJS.txt | awk '{print $1}' > samples_CJS.txt
 ```
 
-These commands mean that the first line (the header) should be ignored and then the first column should be printed to a new file. We can now take the two subsets of samples from the BIOM file:
+These commands mean that the first line (the header) should be ignored and then the first column should be printed to a new file. The first line also excludes two BZ samples which were dropped. We can now take the two subsets of samples from the BIOM file:
 
 ```
 biom subset-table -i seqtab_tax_rarified.biom -a sample -s samples_BZ.txt -o seqtab_tax_rarified_BZ.biom
@@ -282,13 +282,15 @@ And for the CJS source facility:
 
 [[images/dada2_16S_tutorial/CJS_genotype_PCoA.png]]
 
-Just by looking at these PCoA plots it's clear that if there is any difference it's subtle. To statistically evaluate whether the weighted UniFrac beta diversities differ among genotypes within each source facility, you can run an analysis of similarity (ANOSIM) test. These commands will run the ANOSIM test and change the output filename:
+Just by looking at these PCoA plots it is clear that if there is any difference it is subtle. To statistically evaluate whether the weighted UniFrac beta diversities differ among genotypes within each source facility, you can run an analysis of similarity (ANOSIM) test. These commands will run the ANOSIM test and change the output filename:
 
-    compare_categories.py --method anosim -i plots/bdiv_otu_BZ/weighted_unifrac_dm.txt -m map_BZ.txt -c genotype -o beta_div_tests
-    mv beta_div_tests/anosim_results.txt  beta_div_tests/anosim_results_BZ.txt 
+```
+compare_categories.py --method anosim -i plots/bdiv_otu_BZ/weighted_unifrac_dm.txt -m map_BZ.txt -c genotype -o beta_div_tests
+mv beta_div_tests/anosim_results.txt  beta_div_tests/anosim_results_BZ.txt 
 
-    compare_categories.py --method anosim -i plots/bdiv_otu_CJS/weighted_unifrac_dm.txt -m map_CJS.txt -c genotype -o beta_div_tests
-    mv beta_div_tests/anosim_results.txt  beta_div_tests/anosim_results_CJS.txt 
+compare_categories.py --method anosim -i plots/bdiv_otu_CJS/weighted_unifrac_dm.txt -m map_CJS.txt -c genotype -o beta_div_tests
+mv beta_div_tests/anosim_results.txt  beta_div_tests/anosim_results_CJS.txt 
+```
 
 ## Alpha diversity
 
@@ -301,7 +303,7 @@ alpha_rarefaction.py -i seqtab_tax_rarified.biom -o plots/alpha_rarefaction_plot
 
 ## Using STAMP to Test for Taxonomic Differences
   
-Often we're interested in figuring out which particular taxa (or other feature such as functions) differs in relative abundance between groups. There are many ways this can be done, but one common method is to use the easy-to-use program [STAMP](http://kiwi.cs.dal.ca/Software/STAMP). We'll run STAMP on the full variant table to figure out which genera differ between the two source facilities as an example.
+Often we are interested in figuring out which particular taxa (or other feature such as functions) differs in relative abundance between groups. There are many ways this can be done, but one common method is to use the easy-to-use program [STAMP](http://kiwi.cs.dal.ca/Software/STAMP). We will run STAMP on the full variant table to figure out which genera differ between the two source facilities as an example.
 
 Before running STAMP we need to convert our BIOM table into a format that STAMP can read:
   
