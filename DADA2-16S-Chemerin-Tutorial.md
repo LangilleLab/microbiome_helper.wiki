@@ -278,11 +278,11 @@ We can now take a look at whether the genotypes separate in the re-generated wei
 
 For the BZ source facility:
 
-![images/dada2_16S_tutorial/BZ_genotype_PCoA.png]
+[[images/dada2_16S_tutorial/BZ_genotype_PCoA.png]]
 
 And for the CJS source facility:
 
-![images/dada2_16S_tutorial/CJS_genotype_PCoA.png]
+[[images/dada2_16S_tutorial/CJS_genotype_PCoA.png]]
 
 Just by looking at these PCoA plots it's clear that if there is any difference it's subtle. To statistically evaluate whether the weighted UniFrac beta diversities differ among genotypes within each source facility, you can run an analysis of similarity (ANOSIM) test. These commands will run the ANOSIM test and change the output filename:
 
@@ -292,6 +292,8 @@ Just by looking at these PCoA plots it's clear that if there is any difference i
     compare_categories.py --method anosim -i plots/bdiv_otu_CJS/weighted_unifrac_dm.txt -m map_CJS.txt -c genotype -o beta_div_tests
     mv beta_div_tests/anosim_results.txt  beta_div_tests/anosim_results_CJS.txt 
 
+## Alpha diversity
+
 ```
 alpha_rarefaction.py -i seqtab_tax_rarified.biom -o plots/alpha_rarefaction_plot -t dada2_seqs.tre -m map.txt \
 --min_rare_depth 25 --max_rare_depth 200 --num_steps 8
@@ -299,7 +301,30 @@ alpha_rarefaction.py -i seqtab_tax_rarified.biom -o plots/alpha_rarefaction_plot
 
 [[images/dada2_16S_tutorial/rarefaction_curve_observed_OTUs.png]]
 
+## Using STAMP to Test for Taxonomic Differences
+  
+Often we're interested in figuring out which particular taxa (or other feature such as functions) differs in relative abundance between groups. There are many ways this can be done, but one common method is to use the easy-to-use program [STAMP](http://kiwi.cs.dal.ca/Software/STAMP). We'll run STAMP on the full variant table to figure out which genera differ between the two source facilities as an example.
+
+Before running STAMP we need to convert our BIOM table into a format that STAMP can read:
+  
 ```
 biom_to_stamp.py -m taxonomy seqtab_tax_rarified.biom > seqtab_tax_rarified.spf
 ```
 
+If you take a look at this file with ```less``` you'll see that it's just a simple tab-delimited table.
+
+Now we're ready to open up STAMP, which you can either do by typing _STAMP_ on the command-line or by clicking the side-bar icon indicated below.  
+
+<img src="https://www.dropbox.com/s/y6kneqwfwf8zvtx/STAMP_icon.png?raw=1" width="233.5" height="293.5">
+
+To load data into STAMP click "File" and then "Load data..." as indicated below.
+
+<img src="https://www.dropbox.com/s/ug2p7812pmgxdv3/STAMP_load_data.png?raw=1" width="267.5" height="191">
+
+Load ```seqtab_tax_rarified.spf``` as the Profile file and ```map.txt``` as the Group metadata file.
+
+Change the Group field to "Source" and the profile level to "Level_6" (which corresponds to the genus level). Change the heading from "Multiple groups" to "Two groups". The statistical test to "Welch's t-test" and the multiple test correction to "Benjamini-Hochberg FDR" (as shown below).  
+
+<img src="https://www.dropbox.com/s/5fv7hcr5rx5eb2k/STAMP_settings.png?raw=1" width="242.5" height="328.5">
+
+Change the plot type to "Boxplot".
