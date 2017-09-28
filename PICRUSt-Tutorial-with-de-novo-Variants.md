@@ -114,8 +114,17 @@ Plot stacked barcharts of metagenome contributions:
 plot_metagenome_contributions.R --input metagenome_contributions.txt --output K03699_contrib.pdf --function_id K03699 --rank Genus 
 ```
 
+You should see this figure:
+[[images/dada2_16S_tutorial/coprobacter_boxplot.png]]
+
 Convert to STAMP format.
 ```
 biom_to_stamp.py -m "KEGG_Description" seqtab_tax_rarified_norm_ko.biom > seqtab_tax_rarified_norm_ko.spf
 biom_to_stamp.py -m "KEGG_Pathways" seqtab_tax_rarified_norm_ko_l3.biom > seqtab_tax_rarified_norm_ko_l3.spf
 ```
+
+The top KO after FDR multiple-test correction as barplot:
+[[images/dada2_16S_tutorial/KO3615_barplot.png]]
+
+The top KEGG pathway after FDR multiple-test correction as boxplot:
+[[images/dada2_16S_tutorial/mineral_absorb_KEGG_path.png]]
