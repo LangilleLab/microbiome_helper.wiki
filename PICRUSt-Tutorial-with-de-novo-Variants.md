@@ -117,7 +117,7 @@ plot_metagenome_contributions.R --input metagenome_contributions.txt --output K0
 ```
 
 You should see this figure:
-[[images/dada2_16S_tutorial/coprobacter_boxplot.png]]
+[[images/dada2_16S_tutorial/picrust_contrib_stacked_barchart.png]]
 
 ## Testing for Statistical Differences with STAMP
 
