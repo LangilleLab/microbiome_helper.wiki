@@ -45,7 +45,7 @@ wget http://kronos.pharmacology.dal.ca/public_files/tutorial_datasets/16S_chemer
 Before going any further we will need to specify the anaconda environment to work in, which is a helpful package manager. Using different anaconda environments is convenient on systems where there could be different versions of programs used for different projects. In this case we will be using the ```qiime1``` environment, which is already set-up.
 
 ```
-source /anaconda2/bin/activate qiime1
+source ~/anaconda2/bin/activate qiime1
 ```
 
 Note when you want to deactivate this environment you can type:
