@@ -117,6 +117,8 @@ plot_metagenome_contributions.R --input metagenome_contributions.txt --output K0
 You should see this figure:
 [[images/dada2_16S_tutorial/coprobacter_boxplot.png]]
 
+## Testing for Statistical Differences with STAMP
+
 Convert to STAMP format.
 ```
 biom_to_stamp.py -m "KEGG_Description" seqtab_tax_rarified_norm_ko.biom > seqtab_tax_rarified_norm_ko.spf
