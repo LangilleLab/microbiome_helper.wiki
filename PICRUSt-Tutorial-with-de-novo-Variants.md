@@ -26,12 +26,16 @@ In the ```picrust_tutorial_Oct2017``` directory you will see output files from t
 
 ## Create New Reference Tree
 
+Before proceeding with this workflow you will need to activate the ```qiime1``` anaconda environment.
+
+```
+source ~/anaconda2/bin/activate qiime1
+```
+
 Concatenate study and reference 16S rRNA gene sequences into a single file.
 ```
 cat dada2_out/seqtab.fasta img_gg_starting_files/gg_13_5_img_subset.fasta > study_seqs_gg_13_5_img_subset.fasta
 ```
-
-### Discuss optional vsearch step.
 
 Align all sequences to full Greengenes reference using PyNAST ~ 1m30s:
 ```
