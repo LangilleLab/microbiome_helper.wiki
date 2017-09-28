@@ -328,3 +328,7 @@ Change the Group field to "Source" and the profile level to "Level_6" (which cor
 <img src="https://www.dropbox.com/s/5fv7hcr5rx5eb2k/STAMP_settings.png?raw=1" width="242.5" height="328.5">
 
 Change the plot type to "Boxplot".
+
+Only one genus differs between the two source facilities: Coprobacter. The boxplots of relative abundance between source facilities is shown below.
+
+[[images/dada2_16S_tutorial/coprobacter_boxplot.png]]
