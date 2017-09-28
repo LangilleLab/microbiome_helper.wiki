@@ -4,6 +4,28 @@ One drawback of using PICRUSt is that it restricts users to picking against OTUs
 
 To get around this drawback the user can run the genome prediction steps of PICRUSt themselves (rather than having a pre-calculated supplied for reference OTUs). 
 
+## Acquire data
+
+If you are running this tutorial as part of EMBL-EBI's Metagenomics workshop then the tutorial files should already be on your computer. You can copy the zipped folder to the Desktop, unzip it, and enter the folder to get started.
+```
+cd ~/Desktop
+cp ~/Documents/picrust_tutorial_Oct2017.zip ~/Desktop
+unzip picrust_tutorial_Oct2017.zip
+cd picrust_tutorial_Oct2017
+```
+
+Otherwise you can download the tutorial files by replacing the ```cp``` command above with the below ```wget``` command.
+
+```
+wget http://kronos.pharmacology.dal.ca/public_files/tutorial_datasets/picrust_tutorial_Oct2017.zip
+```
+
+## Overview of data
+
+In the ```picrust_tutorial_Oct2017``` directory you will see output files from the DADA2 pipeline and required files that will be used for the genome prediction steps.
+
+## Create New Reference Tree
+
 Concatenate study and reference 16S rRNA gene sequences into a single file.
 ```
 cat dada2_out/seqtab.fasta img_gg_starting_files/gg_13_5_img_subset.fasta > study_seqs_gg_13_5_img_subset.fasta
