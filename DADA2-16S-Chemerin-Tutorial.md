@@ -124,7 +124,7 @@ You should see a plot like this for the distribution of quality scores per base-
 And like this for the reverse reads:
 [[images/dada2_16S_tutorial/16S_chemerin_reverse_read_qual_example.png]]
 
-Notice that the reverse reads' quality scores dips off much sooner than the forward reads, which is typical for Illumina sequencing.
+Notice that the reverse reads' quality scores dip off much sooner than the forward reads, which is typical for Illumina sequencing.
 
 ```
 dada2_filter.R \
@@ -132,6 +132,13 @@ dada2_filter.R \
         --maxEE 3,7 --truncQ 2 --threads 9 --f_match _R1_.*fastq.gz \
         --r_match _R2_.*fastq.gz
 ```
+* ```-f primer_trimmed_fastqs```: Input folder.
+* ```--truncLen 270,210```: Truncate forward and reverse reads to 270 and 210 bp respectively.
+* ```--maxN 0```: Allow no N characters in reads (DADA2 will fail if it encounters Ns).
+* ```--maxEE 3,7```: Max of 3 and 7 expected # of errors allowed in forward and reverse reads respectively. 
+* ```--truncQ 2```: Truncate reads at first instance of quality score <= 2.
+* ```--threads 9```: Run command over 9 cores in parallel.
+* ```--f_match``` and ```--r_match```: Strings to match forward and reverse FASTQs respectively.
 
 The output read count table (```dada2_filter_read_counts.txt``` by default) is helpful to look at to help determine if cut-offs were too lenient or stringent.
 
@@ -150,7 +157,7 @@ Options:
 * ```--seed 4124```: random seed which should be set for reproducibility.
 * ```--plot_errors```: output plots of the inferred error rates (for sanity check).
 
-The output R object containing the inferred variants and read counts per sample is written to ```seqtab.rds``` by default. This is a binary object that can be read into R by downstream steps or by yourself with the ```readRDS``` command in R.
+The output R object containing the inferred variants and read counts per sample is written to ```seqtab.rds``` by default. This is a binary object that can be read into R by downstream steps or by yourself with the ```readRDS()``` function in R.
 
 Once again it is helpful to look at the read counts in the logfile (```dada2_inferred_read_counts.txt``` by default). It is typical to see some drop in reads at the merging step, but if this is too restrictive then you may need to change the upstream filtering cut-offs.
 
@@ -163,8 +170,10 @@ dada2_chimera_taxa.R -i seqtab.rds \
         -r ~/Documents/dada2_rdp_ref/rdp_train_set_16.fa.gz \
         --skip_species -t 9
 ```
-
-The ```--skip_species``` option means that only taxonomy assignment until the genus level will be outputted (when this option is not set an additional output file is created).
+* ```-i seqtab.rds```: input sequence count table in RDS format.
+* ```-r ~/Documents/dada2_rdp_ref/rdp_train_set_16.fa.gz```: path to reference sequences for taxonomy assignment.
+* ```--skip_species```: flag to indicate that only taxonomy assignment until the genus level will be outputted (when this option is not set an additional output file is created).
+* ```-t 9```: run command over 9 cores in parallel.
 
 The above command created a sequence count table written to ```seqtab_final.rds``` by default. The logfile ```dada2_nonchimera_counts.txt``` is again helpful to look at to see how many reads and variants were discarded at the chimera checking step.
 
@@ -211,13 +220,13 @@ single_rarefaction.py -i seqtab_tax.biom -o seqtab_tax_rarified.biom -d 200
 
 The below commands will determine if there are community-level differences between sample groupings based on weighted UniFrac distances.
 
-Firstly, we need to align all of the DADA2 variants together. The below command uses PyNAST, which uses the Greengenes reference alignment to improve the study alignment.
+Firstly, we need to align all of the DADA2 variants together. The below command uses PyNAST, which uses the Greengenes reference alignment as a template for aligning.
  
 ```
 align_seqs.py -i seqtab.fasta -o pynast_aligned_seqs
 ```
 
-Importantly, whenever you use PyNAST you need to filter the alignment for low quality columns since the Greengenes alignment is based on full 16S sequences and typically study variants are of only smaller regions.
+Importantly, whenever you use PyNAST you need to filter the alignment for non-informative columns (i.e. columns that are all gaps) since the Greengenes alignment is based on full 16S sequences and typically study variants are of only smaller regions.
 ```
 filter_alignment.py -o pynast_aligned_seqs -i pynast_aligned_seqs/seqtab_aligned.fasta
 ```
