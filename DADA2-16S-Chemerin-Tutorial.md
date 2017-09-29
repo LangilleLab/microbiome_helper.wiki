@@ -239,7 +239,7 @@ Based on this phylogenetic tree UniFrac distances can be calculated between samp
 beta_diversity_through_plots.py -m map.txt -t dada2_seqs.tre -i seqtab_tax_rarified.biom \ 
 -o plots/bdiv_otu
 ```
-The output plots of interest are in ```plots/bdiv_otu//weighted_unifrac_emperor_pcoa_plot/index.html```, which you can open in your browser. They should look similar to this:
+The output plots of interest are in ```plots/bdiv_otu/weighted_unifrac_emperor_pcoa_plot/index.html```, which you can open in your browser. You can change by which metadata the samples are coloured. They should look similar to the below images for the genotype and source metadata, respectively. 
 
 [[images/dada2_16S_tutorial/weighted_unifrac_genotype.png]]
 
@@ -305,11 +305,17 @@ mv beta_div_tests/anosim_results.txt  beta_div_tests/anosim_results_CJS.txt
 </details>
 
 ## Alpha diversity
+There is a clear qualitative difference between the microbiota of mice from the two source facilities based on the above plots. It is also possible that there might also be differences between the rarefaction curves of samples from different source facilities. Rarefaction plots show estimates of alpha diversity at different read depths. They can help you determine if you have sufficiently sequenced your samples (based on whether they plateau) and whether the alpha diversity differs between your sample groupings.
 
 ```
 alpha_rarefaction.py -i seqtab_tax_rarified.biom -o plots/alpha_rarefaction_plot -t dada2_seqs.tre -m map.txt \
 --min_rare_depth 25 --max_rare_depth 200 --num_steps 8
 ```
+```--min_rare_depth``` and ```--max_rare_depth``` specify the min and max depths to rarify too (i.e. to subsample each of your samples to and then re-calculate the alpha diversity metric). ```--num_steps``` specifies the number of steps to take between these two values.
+
+Note that setting the num_steps higher will give you better resolution, but will take longer. As for the beta diversity plots, you can open the resulting HTML file to view the plots: plots/alpha_rarefaction_plot/alpha_rarefaction_plots/rarefaction_plots.html.
+
+Choose "observed_otus" as the metric and "Source" as the category. You should see this plot:
 
 [[images/dada2_16S_tutorial/rarefaction_curve_observed_OTUs.png]]
 
