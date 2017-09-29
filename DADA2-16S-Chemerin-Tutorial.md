@@ -311,7 +311,7 @@ There is a clear qualitative difference between the microbiota of mice from the 
 alpha_rarefaction.py -i seqtab_tax_rarified.biom -o plots/alpha_rarefaction_plot -t dada2_seqs.tre -m map.txt \
 --min_rare_depth 25 --max_rare_depth 200 --num_steps 8
 ```
-```--min_rare_depth``` and ```--max_rare_depth``` specify the min and max depths to rarify too (i.e. to subsample each of your samples to and then re-calculate the alpha diversity metric). ```--num_steps``` specifies the number of steps to take between these two values.
+```--min_rare_depth``` and ```--max_rare_depth``` specify the min and max depths to rarify too (i.e. to subsample each of your samples to and then re-calculate the alpha diversity metric). ```--num_steps``` specifies the number of steps to take between these two values. **Usually you would specify a much higher max_rare_depth, since again 200 is a very low depth to rarify to for actual data.**
 
 Note that setting the num_steps higher will give you better resolution, but will take longer. As for the beta diversity plots, you can open the resulting HTML file to view the plots: plots/alpha_rarefaction_plot/alpha_rarefaction_plots/rarefaction_plots.html.
 
