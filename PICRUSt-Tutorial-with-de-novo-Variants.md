@@ -139,7 +139,7 @@ The above command generated predicted metagenomes for KEGG orthologs (i.e. the g
 categorize_by_function.py -i seqtab_tax_rarified_norm_ko.biom -o seqtab_tax_rarified_norm_ko_l3.biom -c KEGG_Pathways -l 3
 ```
 
-### Breakdown taxonomic contributions
+### Breakdown of Taxonomic Contributions
 
 Although predicted metagenomes are useful often users want to know which taxa are actually conferring specific functions. To this end the below command will output a textfile that states what abundance of a function is being conferred by a given variant (and their taxonomic assignment). The below command will output these predicted contributions for two KEGG orthologs: K08602 and K03699.
 
@@ -157,14 +157,20 @@ plot_metagenome_contributions.R --input metagenome_contributions.txt --output K0
 
 ## Testing for Statistical Differences with STAMP
 
-Convert to STAMP format.
+There are numerous approaches that could be used to test for statistical differences in predicted function abundances between sample groupings. One simple approach is to use STAMP (as described in our [16S DADA2 tutorial](https://github.com/LangilleLab/microbiome_helper/wiki/DADA2-16S-Chemerin-Tutorial#using-stamp-to-test-for-taxonomic-differences)).
+
+The predicted metagenome tables can be converted to STAMP format with these commands.
 ```
 biom_to_stamp.py -m "KEGG_Description" seqtab_tax_rarified_norm_ko.biom > seqtab_tax_rarified_norm_ko.spf
 biom_to_stamp.py -m "KEGG_Pathways" seqtab_tax_rarified_norm_ko_l3.biom > seqtab_tax_rarified_norm_ko_l3.spf
 ```
 
-The top KO after FDR multiple-test correction as barplot:
+These .spf files can be read into STAMP with the metadata file (map.txt) and analyses can be run using the same approach as for taxonomic features. Change to 
+
+The top KO after FDR multiple-test correction as a barplot:
+
 [[images/dada2_16S_tutorial/KO3615_barplot.png]]
 
 The top KEGG pathway after FDR multiple-test correction as boxplot:
+
 [[images/dada2_16S_tutorial/mineral_absorb_KEGG_path.png]]
