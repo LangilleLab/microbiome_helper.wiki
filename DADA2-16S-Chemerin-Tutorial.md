@@ -1,5 +1,3 @@
-# UNDER CONSTRUCTION
-
 # Introduction
 
 This tutorial outlines how to process 16S rRNA sequencing data with the DADA2 pipeline. This tutorial is based on the [DADA2 Big Data Tutorial](https://benjjneb.github.io/dada2/bigdata.html) and our [previous 16S tutorial](https://github.com/LangilleLab/microbiome_helper/wiki/16S-tutorial-(chemerin)). We have written R scripts to allow the DADA2 pipeline to be run from the command-line.
@@ -248,7 +246,7 @@ The output plots of interest are in ```plots/bdiv_otu//weighted_unifrac_emperor_
 [[images/dada2_16S_tutorial/weighted_unifrac_source.png]]
 
 <details> 
-  <summary>Click to see how you could subset the samples to test the genotypes within each source facility separate (may want to skip these steps if short on time).</summary>
+  <summary>Click to see how you could subset the samples to test the genotypes within each source facility separately (may want to skip these steps if short on time).</summary>
 
 ### Testing for Statistical Differences in Beta Diversity
 
