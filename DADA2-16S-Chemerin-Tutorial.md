@@ -16,6 +16,8 @@ __First created:__ Sept 2017
     * [Microbiome Helper wrapper scripts](https://github.com/LangilleLab/microbiome_helper)
     * [QIIME](http://qiime.org/install/install.html)
     * [R](https://www.r-project.org/)
+    * [STAMP](http://kiwi.cs.dal.ca/Software/STAMP)
+
 
 ### Background
 Amplicon sequencing is a common method of identifying which taxa are present in a sample based on amplified marker genes. This approach contrasts with shotgun metagenomics where all the DNA in a sample is sequenced. The most common marker gene used for prokaryotes is the 16S ribosomal RNA gene. It features regions that are conserved among these organisms, as well as variable regions that allow distinction among organisms. These characteristics make this gene useful for analyzing microbial communities at reduced cost compared to shotgun metagenomics approaches. Only a subset of variable regions are generally sequenced for amplicon studies and you will see them referred to using syntax like "V3-V4" (i.e. variable regions 3 to 4) in scientific papers. For this tutorial we will process V6-V8 amplified sequences.
@@ -319,6 +321,8 @@ Choose "observed_otus" as the metric and "Source" as the category. You should se
 
 [[images/dada2_16S_tutorial/rarefaction_curve_observed_OTUs.png]]
 
+In this case the plot should be interpreted cautiously due to the low read depth in this example dataset: DADA2 did not have the power to detect rare variants and so mainly high frequency variants were identified. With higher sequencing depth the number of "observed_otus" would almost certainly increase.
+
 ## Using STAMP to Test for Taxonomic Differences
   
 Often we are interested in figuring out which particular taxa (or other feature such as functions) differs in relative abundance between groups. There are many ways this can be done, but one common method is to use the easy-to-use program [STAMP](http://kiwi.cs.dal.ca/Software/STAMP). We will run STAMP on the full variant table to figure out which genera differ between the two source facilities as an example.
@@ -341,7 +345,7 @@ To load data into STAMP click "File" and then "Load data..." as indicated below.
 
 Load ```seqtab_tax_rarified.spf``` as the Profile file and ```map.txt``` as the Group metadata file.
 
-Change the Group field to "Source" and the profile level to "Level_6" (which corresponds to the genus level). Change the heading from "Multiple groups" to "Two groups". The statistical test to "Welch's t-test" and the multiple test correction to "Benjamini-Hochberg FDR" (as shown below).  
+Change the Group field to "Source" and the profile level to "Level_6" (which corresponds to the genus level). Change the heading from "Multiple groups" to "Two groups". The statistical test to "Welch's t-test" and the multiple test correction to "Benjamini-Hochberg FDR" (as shown below).
 
 <img src="https://www.dropbox.com/s/5fv7hcr5rx5eb2k/STAMP_settings.png?raw=1" width="242.5" height="328.5">
 
