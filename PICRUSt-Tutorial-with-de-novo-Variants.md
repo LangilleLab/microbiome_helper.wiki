@@ -26,7 +26,7 @@ In the ```picrust_tutorial_Oct2017``` directory you will see output files from t
 
 * ```dada2_out/``` contains the counts of the variants identified with DADA2 (seqtab_tax_rarified.biom) and their sequences in FASTA format (seqtab.fasta). 
 * ```map.txt``` contains the metadata for each sample and will be used at the data analysis stage.
-* ```img_gg_starting_files/``` contains IMG KEGG ortholog counts that were used to create PICRUSt's precalculated files for the Greengenes database. There are additional files which in this directory which will be described when needed.
+* ```img_gg_starting_files/``` contains IMG KEGG ortholog counts that were used to create PICRUSt's precalculated files for the Greengenes database. The counts of 16S rRNA copies is also found in this folder. This trait is important to keep track to normalize PICRUSt results. There are additional files which in this directory which will be described when needed.
 
 ## Activate anaconda environment
 
@@ -106,7 +106,11 @@ predict_traits.py -i format/16S/trait_table.tab -t format/16S/reference_tree.new
 predict_traits.py -i format/KO/trait_table.tab -t format/KO/reference_tree.newick -r img_gg_starting_files/KO_asr_precalc/KO_asr_counts.tab -o predicted/KO_precalculated.tab -a -c img_gg_starting_files/KO_asr_precalc/asr_ci_KO.tab
 ```
 
+The output of these commands is the table of trait counts across study and reference variants for both 16S copy number and KOs.
+
 ### Add metadata to KO table
+
+You will need to add the metadata to the KEGG prediction table before proceeding. For this dataset this can easily be done with the below commands (the ```echo``` command is just adding a newline to the end of the trait table).
 
 ```
 echo "" >> predicted/KO_precalculated.tab
@@ -115,25 +119,40 @@ cat img_gg_starting_files/metadata/precalc_meta >> predicted/KO_precalculated.ta
 
 ### Get predictions per sample based on the abundance of each variant.
 
+Now that we have the predicted trait abundances per variant (i.e. for their predicted genome) we can get the predicted trait abundances for each sample (i.e. the predicted metagenome). The first step in this process is to normalize the variant abundances by the predicted 16S copy number. This is important so that the abundances of gene families and other functions are comparable in downstream steps.
+
+Note that the precalculated trait tables that we generated above are specified with the ```-c``` option in the below commands.
+
 ```
 normalize_by_copy_number.py -i dada2_out/seqtab_tax_rarified.biom -c predicted/16S_precalculated.tab -o seqtab_tax_rarified_norm.biom
+```
 
+Now that the variant table is normalized by 16S copy number we can determine the predicted number functions in each sample. Essentially this command multiplies each variant's normalized abundance by the abundance of each function in the precalculated table.
+
+```
 predict_metagenomes.py -i seqtab_tax_rarified_norm.biom -c predicted/KO_precalculated.tab -o seqtab_tax_rarified_norm_ko.biom
+```
 
+The above command generated predicted metagenomes for KEGG orthologs (i.e. the gene families). However, often we are interested in more readily interpretable categories like pathways. To collapse the KEGG orthologs to KEGG pathways the below command can be used.
+
+```
 categorize_by_function.py -i seqtab_tax_rarified_norm_ko.biom -o seqtab_tax_rarified_norm_ko_l3.biom -c KEGG_Pathways -l 3
 ```
 
-Run metagenome contributions:
+### Breakdown taxonomic contributions
+
+Although predicted metagenomes are useful often users want to know which taxa are actually conferring specific functions. To this end the below command will output a textfile that states what abundance of a function is being conferred by a given variant (and their taxonomic assignment). The below command will output these predicted contributions for two KEGG orthologs: K08602 and K03699.
+
 ```
 metagenome_contributions.py -i seqtab_tax_rarified_norm.biom -l K08602,K03699 -o metagenome_contributions.txt -c predicted/KO_precalculated.tab
 ```
 
-Plot stacked barcharts of metagenome contributions:
+To visualize these contributions you can plot stacked barcharts of abundances conferred at a specified taxonomic labels (Genus below).
+
 ```
 plot_metagenome_contributions.R --input metagenome_contributions.txt --output K03699_contrib.pdf --function_id K03699 --rank Genus 
 ```
 
-You should see this figure:
 [[images/dada2_16S_tutorial/picrust_contrib_stacked_barchart.png]]
 
 ## Testing for Statistical Differences with STAMP
