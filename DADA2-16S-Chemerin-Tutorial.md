@@ -241,14 +241,16 @@ Based on this phylogenetic tree UniFrac distances can be calculated between samp
 beta_diversity_through_plots.py -m map.txt -t dada2_seqs.tre -i seqtab_tax_rarified.biom \ 
 -o plots/bdiv_otu
 ```
-
 The output plots of interest are in ```plots/bdiv_otu//weighted_unifrac_emperor_pcoa_plot/index.html```, which you can open in your browser. They should look similar to this:
 
 [[images/dada2_16S_tutorial/weighted_unifrac_genotype.png]]
 
 [[images/dada2_16S_tutorial/weighted_unifrac_source.png]]
 
-### Testing for Statistical Differences in Beta Diversity 
+<details> 
+  <summary>Click to see how you could subset the samples to test the genotypes within each source facility separate (may want to skip these steps if short on time).</summary>
+
+### Testing for Statistical Differences in Beta Diversity
 
 Since we know that source facility is such an important factor, we could analyze samples from each facility separately. This will lower our statistical power to detect a signal, but otherwise we cannot easily test for a difference between genotypes. 
 
@@ -302,6 +304,7 @@ mv beta_div_tests/anosim_results.txt  beta_div_tests/anosim_results_BZ.txt
 compare_categories.py --method anosim -i plots/bdiv_otu_CJS/weighted_unifrac_dm.txt -m map_CJS.txt -c genotype -o beta_div_tests
 mv beta_div_tests/anosim_results.txt  beta_div_tests/anosim_results_CJS.txt 
 ```
+</details>
 
 ## Alpha diversity
 
