@@ -1,10 +1,8 @@
-# UNDER CONSTRUCTION
-
 ## **Note** this workflow is a work-in-progress and is still being altered. It is currently being tested and so should be used cautiously.
 
 One drawback of using PICRUSt is that it restricts users to picking against OTUs in the [Greengenes database](http://greengenes.lbl.gov/Download/). This is not ideal for several reasons including that a large proportion of OTUs are typically _de novo_ and OTU picking is gradually being replaced by error correction approaches like [DADA2](http://benjjneb.github.io/dada2/) and [deblur](https://github.com/biocore/deblur).
 
-To get around this drawback the user can run the genome prediction steps of PICRUSt themselves (rather than having a pre-calculated supplied for reference OTUs). 
+To get around this drawback the user can run the genome prediction steps of PICRUSt themselves (rather than having a pre-calculated supplied for reference OTUs). The below workflow will show users how they can run these steps themselves on DADA2 variants. The dataset we will be using is the output of our [DADA2 16S tutorial](https://github.com/LangilleLab/microbiome_helper/wiki/DADA2-16S-Chemerin-Tutorial). A description of this data and the accompanying metadata is available at the beginning of that tutorial. This approach is currently being refined so this will likely change over time. This tutorial is based partially on the steps laid out here: https://github.com/vmaffei/dada2_to_picrust. 
 
 ## Acquire data
 
@@ -24,9 +22,13 @@ wget http://kronos.pharmacology.dal.ca/public_files/tutorial_datasets/picrust_tu
 
 ## Overview of data
 
-In the ```picrust_tutorial_Oct2017``` directory you will see output files from the DADA2 pipeline and required files that will be used for the genome prediction steps.
+In the ```picrust_tutorial_Oct2017``` directory you will see output files from the DADA2 pipeline (the files produced by our [DADA2 16S tutorial](https://github.com/LangilleLab/microbiome_helper/wiki/DADA2-16S-Chemerin-Tutorial)) and required files that will be used for the genome prediction steps.
 
-## Create New Reference Tree
+* ```dada2_out/``` contains the counts of the variants identified with DADA2 (seqtab_tax_rarified.biom) and their sequences in FASTA format (seqtab.fasta). 
+* ```map.txt``` contains the metadata for each sample and will be used at the data analysis stage.
+* ```img_gg_starting_files/``` contains IMG KEGG ortholog counts that were used to create PICRUSt's precalculated files for the Greengenes database. There are additional files which in this directory which will be described when needed.
+
+## Activate anaconda environment
 
 Before proceeding with this workflow you will need to activate the ```qiime1``` anaconda environment.
 
@@ -34,59 +36,74 @@ Before proceeding with this workflow you will need to activate the ```qiime1``` 
 source ~/anaconda2/bin/activate qiime1
 ```
 
-Concatenate study and reference 16S rRNA gene sequences into a single file.
+## Create New Reference Tree
+
+Trait predictions with PICRUSt are based on ancestral state reconstruction (ASR). This method requires a phylogenetic tree of all the taxa of interest (the study and reference sequences in this case). To make this tree we need to align all of these sequences of interest together.
+
+The first step is to concatenate the study and reference 16S rRNA gene sequences into a single file. Note that the first argument below is the output of the DADA2 pipeline for our dataset. The second argument is the reference full-length 16S sequences for the subset of Greengenes OTUs that correspond to genomes in IMG with KEGG ortholog count data.
+
 ```
 cat dada2_out/seqtab.fasta img_gg_starting_files/gg_13_5_img_subset.fasta > study_seqs_gg_13_5_img_subset.fasta
 ```
 
-Align all sequences to full Greengenes reference using PyNAST ~ 1m30s:
+Next we need to align all of these sequences together. The below command will do this using PyNAST, which uses the full Greengenes reference alignment as a template.
 ```
 align_seqs.py -e 90 -p 0.1 -i study_seqs_gg_13_5_img_subset.fasta -o study_seqs_gg_13_5_img_subset_pynast
 ```
 
-Filter alignment:
+Non-default options:
+* ```-e 90```: Min sequence length of 90 to include in alignment.
+* ```-p 0.1```: Min percent id of 0.1 to include in the alignment.
+
+Filter low quality columns from alignment. This is important since the alignment is being made between full 16S sequences and shorter variants of variable regions.
 ```
 filter_alignment.py -i study_seqs_gg_13_5_img_subset_pynast/study_seqs_gg_13_5_img_subset_aligned.fasta -o study_seqs_gg_13_5_img_subset_pynast
 ```
 
-Run fasttree with topology constraints for reference sequences, ~1min
+We can now run fasttree to build a phylogenetic tree based on this alignment. The below command is the multi-threaded version of fasttree (you need to export a shell variable specifying the number of threads). 
 
 ```
 export OMP_NUM_THREADS=9
 FastTreeMP  -nt -gamma -fastest -no2nd -spr 4 -constraints img_gg_starting_files/99_otus_IMG_pruned_no_names_constraint.txt < study_seqs_gg_13_5_img_subset_pynast/study_seqs_gg_13_5_img_subset_aligned_pfiltered.fasta > study_seqs_gg_13_5_img_subset.tre
 ```
+There is a lot going on in this command, so here is the breakdown:
+* ```-nt```: specifies the alignment is of nucleotides.
+* ```-gamma```: rescale branch lengths and compute Gamma20-based likelihood.
+* ```-fastest```: speed up neighbour-joining phase.
+* ```-no2nd```: when used with ```-fastest``` yields an intermediate level of speed and search intensiveness.
+* ```-spr 4```: specifies 4 subtree-pruning-regrafting steps (see [paper](http://journals.plos.org/plosone/article?id=10.1371/journal.pone.0009490)).
+* ```-constraints img_gg_starting_files/99_otus_IMG_pruned_no_names_constraint.txt```: file containing topology constraints for Greengenes sequences included in the tree (calculated in advance and based on the original Greengenes tree).
+* ```< FILE```: this specifies the input file.
+* ```> FILE```: this specifies the output file.
+
 
 ## PICRUSt genome prediction
 
-Start by formatting input tree and trait table.
+Start by formatting input tree and trait table. The below commands perform a few different checks of the input files and prepares them for the ASR step.
 ```
 format_tree_and_trait_table.py -t study_seqs_gg_13_5_img_subset.tre -i img_gg_starting_files/gg_13_5_img_16S_counts.txt -o format/16S
 
 format_tree_and_trait_table.py -t study_seqs_gg_13_5_img_subset.tre -i img_gg_starting_files/img_400_ko.tab -o format/KO -m img_gg_starting_files/gg_13_5_img_fixed.txt
 ```
 
-Run ancestral state reconstruction steps for 16S rRNA gene counts.
+Run ancestral state reconstruction steps for 16S rRNA gene counts to get estimates for every internal node in the tree. The default method is phylogenetic independent contrasts although there are other methods available as well.
 
 ```
 ancestral_state_reconstruction.py -i format/16S/trait_table.tab -t format/16S/pruned_tree.newick -o asr/16S_asr_counts.tab -c asr/asr_ci_16S.tab
 ```
 
-You could also run this command to run ASR for the KO table. This command takes ~24 minutes so we have made the output files available in ```img_gg_starting_files/KO_asr_precalc```. **Again you do not need to run the below command.**
+You could also run this command to run ASR for the KO table. This command takes > 30 minutes so we have made the output files available in ```img_gg_starting_files/KO_asr_precalc```. **Again you do not need to run the below command.**
 
 ```
 ancestral_state_reconstruction.py -i format/KO/trait_table.tab -t format/KO/pruned_tree.newick -o asr/KO_asr_counts.tab -c asr/asr_ci_KO.tab
 ```
 
-Get names of dada2 variants
-```
-grep ">seq" dada2_out/seqtab.fasta | tr -d ">" | tr "\n" "," > study_ids.txt
-```
+Now that we have the trait predictions for all internal nodes we can extend this predictions to the tips of the tree (i.e. our study sequences of interest). Note that the ASR files for the KEGG orthologs have been pre-calculated. 
 
-Run predict traits:
 ```
-predict_traits.py -i format/16S/trait_table.tab -t format/16S/reference_tree.newick -r asr/16S_asr_counts.tab -o predicted/16S_precalculated.tab -a -c asr/asr_ci_16S.tab -g "$(< study_ids.txt)"
+predict_traits.py -i format/16S/trait_table.tab -t format/16S/reference_tree.newick -r asr/16S_asr_counts.tab -o predicted/16S_precalculated.tab -a -c asr/asr_ci_16S.tab
 
-predict_traits.py -i format/KO/trait_table.tab -t format/KO/reference_tree.newick -r img_gg_starting_files/KO_asr_precalc/KO_asr_counts.tab -o predicted/KO_precalculated.tab -a -c img_gg_starting_files/KO_asr_precalc/asr_ci_KO.tab -g "$(< study_ids.txt)" 
+predict_traits.py -i format/KO/trait_table.tab -t format/KO/reference_tree.newick -r img_gg_starting_files/KO_asr_precalc/KO_asr_counts.tab -o predicted/KO_precalculated.tab -a -c img_gg_starting_files/KO_asr_precalc/asr_ci_KO.tab
 ```
 
 ### Add metadata to KO table
