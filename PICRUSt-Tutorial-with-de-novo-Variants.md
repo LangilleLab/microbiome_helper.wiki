@@ -53,7 +53,7 @@ align_seqs.py -e 90 -p 0.1 -i study_seqs_gg_13_5_img_subset.fasta -o study_seqs_
 
 Non-default options:
 * ```-e 90```: Min sequence length of 90 to include in alignment.
-* ```-p 0.1```: Min percent id of 0.1 to include in the alignment.
+* ```-p 0.1```: Min percent identity of 10% to include in the alignment.
 
 Filter low quality columns from alignment. This is important since the alignment is being made between full 16S sequences and shorter variants of variable regions.
 ```
