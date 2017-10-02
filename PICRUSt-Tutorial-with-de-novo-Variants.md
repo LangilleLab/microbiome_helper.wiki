@@ -167,10 +167,10 @@ biom_to_stamp.py -m "KEGG_Description" seqtab_tax_rarified_norm_ko.biom > seqtab
 biom_to_stamp.py -m "KEGG_Pathways" seqtab_tax_rarified_norm_ko_l3.biom > seqtab_tax_rarified_norm_ko_l3.spf
 ```
 
-These .spf files can be read into STAMP with the metadata file (map.txt) and analyses can be run using the same approach as for taxonomic features. Change the Group field to "Source" and to a Two groups test. Add B-H FDR multiple test correction for two-sided Welch's t-test. Change plot-type to barplot and sort KOs by their correct P-values. The top KO should look similar to this:
+These .spf files can be read into STAMP with the metadata file (map.txt) and analyses can be run using the same approach as for taxonomic features. Change the Group field to "Source" and to a Two groups test. Add B-H FDR multiple test correction for two-sided Welch's t-test. Change plot-type to barplot and sort KOs by their correct P-values. You can make a barplot of top KO like this (yours may differ):
 
 [[images/dada2_16S_tutorial/KO3615_barplot.png]]
 
-You can also run similar tests on the KEGG pathways. You can read in the SPF for this data as well with the same settings as above except set the level to Level_3. Boxplots are another useful way to visualize the data. The boxplot of the top KEGG pathway after multiple-test correction should look like this: 
+You can also run similar tests on the KEGG pathways. You can read in the SPF for this data as well with the same settings as above except set the level to Level_3. Boxplots are another useful way to visualize the data. A boxplot of the top KEGG pathway after multiple-test correction can be viewed (yours may differ): 
 
 [[images/dada2_16S_tutorial/mineral_absorb_KEGG_path.png]]
