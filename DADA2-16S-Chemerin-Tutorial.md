@@ -201,7 +201,7 @@ convert_dada2_out.R -i \
 The taxonomy labels can be added as metadata to the BIOM file using the below command.
 
 ```
-biom add-metadata -i seqtab.biom -o seqtab_tax.biom --observation-metadata-fp  taxa_metadata.txt \ 
+biom add-metadata -i seqtab.biom -o seqtab_tax.biom --observation-metadata-fp  taxa_metadata.txt \
        --observation-header OTUID,taxonomy --sc-separated taxonomy
 ```
 
