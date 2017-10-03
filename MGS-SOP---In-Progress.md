@@ -23,7 +23,7 @@ _Last updated: 3 Oct 2017 (see "revisions" above for earlier versions)_
   
 4. Run Bowtie2 to screen out contaminant sequences: here we are screening out reads that map to the human or PhiX genomes (log written to "screened_reads.log" by default). Note: you can use run_deconseq.pl instead, but it is much slower.
     
-        echo "--local" >> ./bowtie2_config.txt ### add the bowtie2 options you want to use to a config file
+        echo "--very-sensitive-local" >> ./bowtie2_config.txt ### add the bowtie2 options you want to use to a config file
         run_contaminant_filter.pl -p 4 -o screened_reads/ stitched_reads/*.assembled* -d /home/shared/bowtiedb/GRCh38_PhiX -c ./bowtie2_config.txt
   
 5. Run Trimmomatic to trim off bases under specified quality values and to discard reads under a certain length after trimming (running FastQC on the screened reads is helpful for choosing these parameters). This script assumes that sample IDs are the first field when the filename is delimited by "_". You can instead use "." as the delimiter with "--delimiter .".  
