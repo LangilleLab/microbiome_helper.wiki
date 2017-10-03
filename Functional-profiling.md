@@ -8,7 +8,7 @@ A basic HUMAnN2 command is showing below, but you can see more options by typing
 humann2 --threads 1 --input cat_reads/SAMPLE.fastq  --output humann2_out/
 ```
 
-Typically you will want to run HUMAnN2 on a number of samples, which you can easily do using the ```parallel``` command. The below command will run HUMAnN2 on 4 FASTQs at a time in ```cat_reads/```, each command using 1 thread.
+Typically you will want to run HUMAnN2 on a number of samples, which you can easily do using the ```parallel``` command (see [this tutorial](https://github.com/LangilleLab/microbiome_helper/wiki/Quick-Introduction-to-GNU-Parallel) if you are new to ```parallel```). The below command will run HUMAnN2 on 4 FASTQs at a time in ```cat_reads/```, each command using 1 thread.
 
 ```
 parallel -j 4 'humann2 --threads 1 --input {} --output humann2_out/' ::: cat_reads/*fastq
