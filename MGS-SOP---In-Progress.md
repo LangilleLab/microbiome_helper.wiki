@@ -2,7 +2,12 @@ Below is the quick and dirty description of our recommended metagenomics pipelin
     
 _Note that this workflow is continually being updated. If you want to use the below commands be sure to keep track of them locally._   
     
-_Last updated: 3 Oct 2017 (see "revisions" above for earlier versions)_   
+_Last updated: 4 Oct 2017 (see "revisions" above for earlier versions)_   
+
+Points to keep in mind:
+* The below options are not necessarily best for your data; it is important to explore different options, especially at the read quality filtering stage.
+* If you are confused about a particular step be sure to check out the pages under ```Metagenomic Resources``` on the right side-bar.
+* The tool ```parallel``` comes up several times in this workflow. Be sure to check out our tutorial on this tool [here](https://github.com/LangilleLab/microbiome_helper/wiki/Quick-Introduction-to-GNU-Parallel)
 
 *This workflow starts with raw paired-end MiSeq or NextSeq data in demultiplexed FASTQ format assumed to be located within a folder called `raw_data`*     
     
@@ -21,14 +26,15 @@ _Last updated: 3 Oct 2017 (see "revisions" above for earlier versions)_
   
  _If you don't stitch your reads together at this step you will need to unzip your FASTQ files before running the below command._
   
-4. Run Bowtie2 to screen out contaminant sequences: here we are screening out reads that map to the human or PhiX genomes (log written to "screened_reads.log" by default). Note: you can use run_deconseq.pl instead, but it is much slower.
+4. Use kneaddata to run pre-processing tools. First Trimmomatic is run to remove low quality sequences. Then Bowtie2 is run to screen out contaminant sequences. Below we are screening out reads that map to the human or PhiX genomes. Note kneaddata is being run below on all FASTQ pairs with ```parallel```, you can see our quick tutorial on this tool [here](https://github.com/LangilleLab/microbiome_helper/wiki/Quick-Introduction-to-GNU-Parallel). For a detailed breakdown of the options in the below command see [this page](https://github.com/LangilleLab/microbiome_helper/wiki/Metagenomics-Sequencing-Pre-processing).
     
-        echo "--very-sensitive-local" >> ./bowtie2_config.txt ### add the bowtie2 options you want to use to a config file
-        run_contaminant_filter.pl -p 4 -o screened_reads/ stitched_reads/*.assembled* -d /home/shared/bowtiedb/GRCh38_PhiX -c ./bowtie2_config.txt
-  
-5. Run Trimmomatic to trim off bases under specified quality values and to discard reads under a certain length after trimming (running FastQC on the screened reads is helpful for choosing these parameters). This script assumes that sample IDs are the first field when the filename is delimited by "_". You can instead use "." as the delimiter with "--delimiter .".  
-
-        run_trimmomatic.pl -l 5 -t 5 -r 15 -w 4 -m 70 -j /usr/local/prg/Trimmomatic-0.36/trimmomatic-0.36.jar --thread 4 -o trimmomatic_filtered screened_reads/*fastq  
+```
+parallel -j 1 'kneaddata -i {1} -i {2} -o kneaddata_out/ \
+-db /home/shared/bowtiedb/GRCh38_PhiX --trimmomatic /usr/local/prg/Trimmomatic-0.36/ \
+-t 4 --trimmomatic-options "SLIDINGWINDOW:4:20 MINLEN:50" \
+--bowtie2-options "--very-sensitive --mm --dovetail" --remove-intermediate-output' \
+ ::: subsampled_fastqs/*_R1.fastq ::: subsampled_fastqs/*_R2.fastq
+```
 
 6. (Optional) Rarify Filtered MGS FASTQs - this can be helpful if you are concerned about differences in read depth among your samples influencing your results. See [this page](https://github.com/LangilleLab/microbiome_helper/wiki/Subsampling-Metagenomic-FASTQs) for details.
 
