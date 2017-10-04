@@ -12,7 +12,11 @@ You can move these MetaPhlAn2 tables to a new folder with the below commands (as
 mkdir metaphlan2_out
 cp humann2_out/*/*/*metaphlan_bugs_list.tsv metaphlan2_out/
 ```
- 
+
+You can then merge the output files using MetaPhlAn2's utility script ```merge_metaphlan_tables.py```:
+```
+/usr/local/metaphlan2/utils/merge_metaphlan_tables.py metaphlan2_out/*metaphlan_bugs_list.tsv > metaphlan_taxonomy.txt
+```
 ### Run basic MetaPhlAn2 commands using wrapper script.
 
 ```run_metaphlan2.pl``` is a Microbiome Helper script used to wrap MetaPhlAn2 for taxonomic composition using default options. Here is an example command, note that ```metaphlan_taxonomy.txt``` is the output of ```merge_metaphlan_tables.py```, which the wrapper script also runs.
