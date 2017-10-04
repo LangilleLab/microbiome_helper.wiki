@@ -52,7 +52,7 @@ kneaddata_read_count_table --input kneaddata_out --output kneaddata_read_counts.
 
 5. (Optional) Rarify Filtered MGS FASTQs - this can be helpful if you are concerned about differences in read depth among your samples influencing your results. See [this page](https://github.com/LangilleLab/microbiome_helper/wiki/Subsampling-Metagenomic-FASTQs) for details.
 
-6. (Optional) If you did not stitch your paired-end reads together with ```pear```, then you can concatenate the forward and reverse FASTQs together now. Note this is done after quality filtering so that both reads in a pair are either discarded or retained. It's important to only specify the "paired" FASTQs outputted by ```kneaddata``` in the below command. You will need to move the sequences called as contaminants to a separate folder first.
+6. (Optional) If you did not stitch your paired-end reads together with ```pear```, then you can concatenate the forward and reverse FASTQs together now. Note this is done after quality filtering so that both reads in a pair are either discarded or retained. It's important to only specify the "paired" FASTQs outputted by ```kneaddata``` in the below command. **You will need to move the sequences called as contaminants to a separate folder first (first two commands below).**
 
 ```
 mkdir kneaddata_out/contam_seq
