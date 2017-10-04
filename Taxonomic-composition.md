@@ -4,7 +4,7 @@ There are several ways you can run this tool in the Microbiome Helper Virtual Bo
 
 ### Use MetaPhlAn2 output produced by HUMAnN2
 
-As described on the [Functional Profiling](https://github.com/LangilleLab/microbiome_helper/wiki/Functional-profiling) page MetaPhlAn2 is run at the first step of HUMAnN2. You can pass options to MetaPhlAn2 through HUMAnN2 using the ```--metaphlan_options``` option. The table of abundances for this command is found in the "SAMPLE_humann2_temp" folder and is named "SAMPLE_metaphlan_bugs_list.tsv".
+As described on the [Functional Profiling](https://github.com/LangilleLab/microbiome_helper/wiki/Functional-profiling) page MetaPhlAn2 is run at the first step of HUMAnN2. You can pass options to MetaPhlAn2 through HUMAnN2 using the            ```--metaphlan-options``` option. The table of abundances for this command is found in the "SAMPLE_humann2_temp" folder and is named "SAMPLE_metaphlan_bugs_list.tsv".
 
 You can move these MetaPhlAn2 tables to a new folder with the below commands.
 
