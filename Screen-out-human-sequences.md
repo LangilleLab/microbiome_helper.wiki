@@ -6,4 +6,4 @@ run_contaminant_filter.pl -p 4 -o screened_reads/ stitched_reads/*.assembled*
 
 Note that the hg19 FASTA (or whatever reference you're using) and Bowtie2 index files need to be in ```/home/shared/bowtiedb/hg19``` and bowtie2 needs to be in your PATH if you want to filter out human reads.
 
-Alternatively you could use run_deconseq.pl instead, but it is much slower.
+Alternatively you could use ```run_deconseq.pl``` instead, but it is much slower.
