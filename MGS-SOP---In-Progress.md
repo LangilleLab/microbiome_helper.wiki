@@ -45,15 +45,23 @@ parallel -j 1 'kneaddata -i {1} -i {2} -o kneaddata_out/ \
 5. (Optional) Rarify Filtered MGS FASTQs - this can be helpful if you are concerned about differences in read depth among your samples influencing your results. See [this page](https://github.com/LangilleLab/microbiome_helper/wiki/Subsampling-Metagenomic-FASTQs) for details.
 
 6. (Optional) If you did not stitch your paired-end reads together with ```pear```, then you could concatenate the forward and reverse FASTQs together now. Note this is done after quality filtering so that both reads in a pair are either discarded or retained. It's important to only specify the "paired" FASTQs outputted by ```kneaddata``` in the below command.
-   
+
 ```
 concat_paired_end.pl -p 4 -o cat_reads kneaddata_out/*_paired*fastq 
 ```
 
-7. Run HUMAnN2 to calculate functional composition:
+7. Run ```humann2``` with ```parallel``` to calculate abundance of UniRef90 gene families and MetaCyc pathways.
 
-        run_metaphlan2.pl -p 4 -o metaphlan_taxonomy.txt trimmomatic_filtered/*fastq
-  
+```
+parallel -j 4 'humann2 --threads 1 --input {} --output humann2_out/{/.}' ::: cat_reads/*fastq
+```
+
+8. Join HUMAnN2 output per sample into one table.
+
+```
+humann2_join_tables --input humann2_out/ --file_name pathabundance --output humann2_pathabundance.tsv
+```
+
 8. Convert from MetaPhlAn2 to STAMP profile file.
 
         metaphlan_to_stamp.pl metaphlan_taxonomy.txt > metaphlan_taxonomy.spf
