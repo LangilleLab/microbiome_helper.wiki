@@ -37,7 +37,7 @@ run_pear.pl -p 4 -o stitched_reads raw_data/*
 4. Use ```kneaddata``` to run pre-processing tools. First Trimmomatic is run to remove low quality sequences. Then Bowtie2 is run to screen out contaminant sequences. Below we are screening out reads that map to the human or PhiX genomes. Note kneaddata is being run below on all FASTQ pairs with ```parallel```, you can see our quick tutorial on this tool [here](https://github.com/LangilleLab/microbiome_helper/wiki/Quick-Introduction-to-GNU-Parallel). For a detailed breakdown of the options in the below command see [this page](https://github.com/LangilleLab/microbiome_helper/wiki/Metagenomics-Sequencing-Pre-processing). Note that the ```/``` characters at the end of each line are just to split the command over multiple lines to make it easier to read.
     
 ```
-parallel -j 1 'kneaddata -i {1} -i {2} -o kneaddata_out/ \
+parallel -j 1 --link 'kneaddata -i {1} -i {2} -o kneaddata_out/ \
 -db /home/shared/bowtiedb/GRCh38_PhiX --trimmomatic /usr/local/prg/Trimmomatic-0.36/ \
 -t 4 --trimmomatic-options "SLIDINGWINDOW:4:20 MINLEN:50" \
 --bowtie2-options "--very-sensitive --mm --dovetail" --remove-intermediate-output' \
