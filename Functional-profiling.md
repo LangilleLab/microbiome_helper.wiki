@@ -1,6 +1,6 @@
 ### HUMAnN2 Commands
 
-Running [HUMAnN2](http://huttenhower.sph.harvard.edu/humann2) is much more straight-forward than HUMAnN1 and the authors have provided a great [standard workflow](https://bitbucket.org/biobakery/humann2/wiki/Home#markdown-header-standard-workflow), which describes usage examples. One appealing aspect of this tool is that you can specify which steps of the workflow should be skipped so you can input data at whatever step you want.
+Running [HUMAnN2](http://huttenhower.sph.harvard.edu/humann2) is much more straight-forward than HUMAnN1 and the authors have provided a great [standard workflow](https://bitbucket.org/biobakery/humann2/wiki/Home#markdown-header-standard-workflow), which describes usage examples. One appealing aspect of this tool is that you can specify which steps of the workflow should be skipped so you can input data at whatever step you want. Also, it first runs [MetaPhlAn2](https://bitbucket.org/biobakery/metaphlan2) to determine which taxa represent the majority of community variation and you can use this output file rather than running MetaPhlan2 again yourself.
 
 A basic HUMAnN2 command is showing below, but you can see more options by typing ```humann2 -h```.
 
