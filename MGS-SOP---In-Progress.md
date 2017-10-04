@@ -34,7 +34,7 @@ run_pear.pl -p 4 -o stitched_reads raw_data/*
 
  _If you don't stitch your reads together at this step you will need to unzip your FASTQ files before running the below command._
   
-4. Use ```kneaddata``` to run pre-processing tools. First Trimmomatic is run to remove low quality sequences. Then Bowtie2 is run to screen out contaminant sequences. Below we are screening out reads that map to the human or PhiX genomes. Note kneaddata is being run below on all FASTQ pairs with ```parallel```, you can see our quick tutorial on this tool [here](https://github.com/LangilleLab/microbiome_helper/wiki/Quick-Introduction-to-GNU-Parallel). For a detailed breakdown of the options in the below command see [this page](https://github.com/LangilleLab/microbiome_helper/wiki/Metagenomics-Sequencing-Pre-processing).
+4. Use ```kneaddata``` to run pre-processing tools. First Trimmomatic is run to remove low quality sequences. Then Bowtie2 is run to screen out contaminant sequences. Below we are screening out reads that map to the human or PhiX genomes. Note kneaddata is being run below on all FASTQ pairs with ```parallel```, you can see our quick tutorial on this tool [here](https://github.com/LangilleLab/microbiome_helper/wiki/Quick-Introduction-to-GNU-Parallel). For a detailed breakdown of the options in the below command see [this page](https://github.com/LangilleLab/microbiome_helper/wiki/Metagenomics-Sequencing-Pre-processing). Note that the ```/``` characters at the end of each line are just to split the command over multiple lines to make it easier to read.
     
 ```
 parallel -j 1 'kneaddata -i {1} -i {2} -o kneaddata_out/ \
@@ -61,17 +61,29 @@ parallel -j 4 'humann2 --threads 1 --input {} --output humann2_out/{/.}' ::: cat
 8. Join HUMAnN2 output per sample into one table.
 
 ```
-humann2_join_tables -s --input humann2_out/ --file_name pathabundance --output humann2_pathabundance.tsv
-humann2_join_tables -s --input humann2_out/ --file_name pathcoverage --output humann2_pathcoverage.tsv
-humann2_join_tables -s --input humann2_out/ --file_name genefamilies --output humann2_genefamilies.tsv
+mkdir humann2_final_out
+
+humann2_join_tables -s --input humann2_out/ --file_name pathabundance --output humann2_final_out/humann2_pathabundance.tsv
+humann2_join_tables -s --input humann2_out/ --file_name pathcoverage --output humann2_final_out/humann2_pathcoverage.tsv
+humann2_join_tables -s --input humann2_out/ --file_name genefamilies --output humann2_final_out/humann2_genefamilies.tsv
 ```
 
-9. Re-normalize gene family and pathway abundances (so that each sample's abundance sums to 100).
+9. Re-normalize gene family and pathway **abundances** (so that each sample's abundance sums to 100).
 
 ```
-humann2_renorm_table --input humann2_pathabundance.tsv --units relab --output humann2_pathabundance_relab.tsv
-humann2_renorm_table --input humann2_genefamilies.tsv --units relab --output humann2_genefamilies_relab.tsv
+humann2_renorm_table --input humann2_final_out/humann2_pathabundance.tsv --units relab --output humann2_final_out/humann2_pathabundance_relab.tsv
+humann2_renorm_table --input humann2_genefamilies.tsv --units relab --output humann2_final_out/humann2_genefamilies_relab.tsv
 ```
+
+10. Split HUMAnN2 output abundance tables in stratified and unstratified tables (stratified tables include the taxa associated with a functional profile).
+
+```
+humann2_split_stratified_table --input humann2_final_out/humann2_pathabundance_relab.tsv --output humann2_final_out
+humann2_split_stratified_table --input humann2_final_out/humann2_genefamilies_relab.tsv --output humann2_final_out
+humann2_split_stratified_table --input humann2_final_out.humann2_pathcoverage.tsv --output humann2_final_out
+```
+
+11. 
 
 8. Convert from MetaPhlAn2 to STAMP profile file.
 
