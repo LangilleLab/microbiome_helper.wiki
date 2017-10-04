@@ -45,6 +45,7 @@
    * [Metagenomics Sequencing Pre-processing](https://github.com/LangilleLab/microbiome_helper/wiki/Metagenomics-Sequencing-Pre-processing)
    * [Taxonomic composition](https://github.com/mlangill/microbiome_helper/wiki/Taxonomic-composition)
    * [Functional profiling](https://github.com/mlangill/microbiome_helper/wiki/Functional-profiling)
+   * [Subsample FASTQs](https://github.com/LangilleLab/microbiome_helper/wiki/Subsampling-Metagenomic-FASTQs)
 
 **Datasets**
    * [mSystems paper data](https://github.com/mlangill/microbiome_helper/wiki/mSystems-paper-data)
