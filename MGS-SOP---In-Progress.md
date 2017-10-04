@@ -67,24 +67,3 @@ humann2_join_tables --input humann2_out/ --file_name pathabundance --output huma
 8. Convert from MetaPhlAn2 to STAMP profile file.
 
         metaphlan_to_stamp.pl metaphlan_taxonomy.txt > metaphlan_taxonomy.spf
-
-9. Run pre-HUMAnN DIAMOND search (Note the input FASTQs will be in "cat_reads" if you ran step 6):
-  
-        mkdir pre_humann  
-        ls trimmomatic_filtered/* | parallel --eta -j 0 --load 90% diamond blastx -p 1 -d /home/shared/kegg/diamond_db/kegg.reduced -q {} -o pre_humann/{/.}.txt --quiet
-
-10. Run HUMAnN (link files to HUMAnN "input" directory and then run HUMAnN with scons command). Note that you can run this in parallel with `-j` option (e.g. scons -j 4), but I have found this often causes HUMAnN to unexpectedly error. Note that "/home/shared/humann-0.99/" is the location of HUMAnN on our virtual box. You should install this into your own home directory if you are running it on a different system (esp. if there are multiple users).
-  
-        rm /home/shared/humann-0.99/input/*txt 
-        rm /home/shared/humann-0.99/output/*
-    
-        ln -s $PWD/pre_humann/* /home/shared/humann-0.99/input/
-        cd /home/shared/humann-0.99/
-        scons
-  
-11. Convert HUMAnN output to STAMP format
-
-        cd output/
-        humann_to_stamp.pl 04b-hit-keg-mpm-cop-nul-nve-nve.txt > humann_modules.spf
-        humann_to_stamp.pl 04b-hit-keg-mpt-cop-nul-nve-nve.txt > humann_pathways.spf
-        humann_to_stamp.pl 01b-hit-keg-cat.txt > humann_kos.spf
