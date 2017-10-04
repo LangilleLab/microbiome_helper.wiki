@@ -2,6 +2,8 @@
 
 Running [HUMAnN2](http://huttenhower.sph.harvard.edu/humann2) is much more straight-forward than HUMAnN1 and the authors have provided a great [standard workflow](https://bitbucket.org/biobakery/humann2/wiki/Home#markdown-header-standard-workflow), which describes usage examples. One appealing aspect of this tool is that you can specify which steps of the workflow should be skipped so you can input data at whatever step you want. Also, it first runs [MetaPhlAn2](https://bitbucket.org/biobakery/metaphlan2) to determine which taxa represent the majority of community variation and you can use this output file rather than running MetaPhlan2 again yourself.
 
+HUMAnN2 functional predictions are based on [UniRef gene families](http://www.uniprot.org/help/uniref), usually UniRef90, and [MetaCyc](https://metacyc.org/) pathways (which are more interpretable higher-functions).
+
 A basic HUMAnN2 command is showing below, but you can see more options by typing ```humann2 -h```.
 
 ```
@@ -14,7 +16,22 @@ Typically you will want to run HUMAnN2 on a number of samples, which you can eas
 parallel -j 4 'humann2 --threads 1 --input {} --output humann2_out/{/.}' ::: cat_reads/*fastq
 ```
 
+You can read more about the output files in the HUMAnN2 authors' [standard workflow](https://bitbucket.org/biobakery/humann2/wiki/Home#markdown-header-standard-workflow), but briefly, there are three main output files:
+* "gene_families" - the abundance of UniRef gene families in each sample (either UniRef50 or Uniref90). These genes are collapsed internally to MetaCyc reactions ("RXNs") that make up the MetaCyc pathways. Note that many gene families have unknown functions.
+* "pathabundance" - the abundance of MetaCyc pathways in each sample.
+* "pathcoverage" - the coverage of each pathway in the "pathabundance" by genes in the "gene_families" file. This file can be helpful to explore to see if there are certain pathways whose abundance is based on only a small fraction of the genes that make up the pathway.
+
+These output files can be combined into a single study with ```humann2_join_tables```. This program will search a specified folder (```--input```) for all files that contain the specified string (```--file_name```) and combine them into one output file. The ```-s``` option indicates that subdirectories in the input folder should also be checked.
+
+```
+humann2_join_tables -s --input humann2_out/ --file_name pathabundance --output humann2_pathabundance.tsv
+humann2_join_tables -s --input humann2_out/ --file_name pathcoverage --output humann2_pathcoverage.tsv
+humann2_join_tables -s --input humann2_out/ --file_name genefamilies --output humann2_genefamilies.tsv
+```
+
 ### HUMAnN1 Commands
+
+HUMAnN1 functional profiles were based on the KEGG database. You can read more about this tool in the [publication](http://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1002358).
 
 Run pre-HUMAnN (DIAMOND search).
 
