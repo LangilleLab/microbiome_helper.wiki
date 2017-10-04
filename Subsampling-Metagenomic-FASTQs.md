@@ -21,7 +21,7 @@ Once your paired-end reads are in the same order you can use the ```sample``` co
 ```
 mkdir rarified_fastqs
 
-parallel -j 4 'seqtk sample -s SEED {} DEPTH > rarified_fastqs/{./}_subsampled.fastq' ::: path/to/fastqs/*_R1_*_paired.sorted.fastq
+parallel -j 4 'seqtk sample -s SEED {} DEPTH > rarified_fastqs/{/.}_subsampled.fastq' ::: path/to/fastqs/*_R1_*_paired.sorted.fastq
 
-parallel -j 4 'seqtk sample -s SEED {} DEPTH > rarified_fastqs/{./}_subsampled.fastq' ::: path/to/fastqs/*_R2_*_paired.sorted.fastq
+parallel -j 4 'seqtk sample -s SEED {} DEPTH > rarified_fastqs/{/.}_subsampled.fastq' ::: path/to/fastqs/*_R2_*_paired.sorted.fastq
 ```
