@@ -11,7 +11,7 @@ kneaddata -i sample_R1.fastq -i sample_R2.fastq -o kneaddata_out -db /path/to/bo
 To run an example on all FASTQs on the Virtual Box Image you can use a command like this (it's a good idea to use the ```--dry-run``` option with ```parallel``` to double-check the correct forward and reverse FASTQs are being run together):
 
 ```
-parallel -j 1 'kneaddata -i {1} -i {2} -o kneaddata_out/ \
+parallel -j 1 --link 'kneaddata -i {1} -i {2} -o kneaddata_out/ \
 -db /home/shared/bowtiedb/GRCh38_PhiX --trimmomatic /usr/local/prg/Trimmomatic-0.36/ \
 -t 4 --trimmomatic-options "SLIDINGWINDOW:4:20 MINLEN:50" \
 --bowtie2-options "--very-sensitive --mm --dovetail" --remove-intermediate-output' \
