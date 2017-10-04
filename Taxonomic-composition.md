@@ -17,7 +17,7 @@ You can then merge the output files using MetaPhlAn2's utility script ```merge_m
 ```
 /usr/local/metaphlan2/utils/merge_metaphlan_tables.py metaphlan2_out/*metaphlan_bugs_list.tsv > metaphlan_taxonomy.txt
 ```
-### Run basic MetaPhlAn2 commands using wrapper script.
+### Run basic MetaPhlAn2 commands using wrapper script
 
 ```run_metaphlan2.pl``` is a Microbiome Helper script used to wrap MetaPhlAn2 for taxonomic composition using default options. Here is an example command, note that ```metaphlan_taxonomy.txt``` is the output of ```merge_metaphlan_tables.py```, which the wrapper script also runs.
 
@@ -25,7 +25,7 @@ You can then merge the output files using MetaPhlAn2's utility script ```merge_m
 run_metaphlan2.pl -p 4 -o metaphlan_taxonomy.txt screened_reads/*
 ```
 
-### Converting merged MetaPhlAn2 count table to STAMP format.
+### Converting merged MetaPhlAn2 count table to STAMP format
 
 The merged taxonomy file can then be converted to a [STAMP](http://kiwi.cs.dal.ca/Software/STAMP) profile file with:
 
