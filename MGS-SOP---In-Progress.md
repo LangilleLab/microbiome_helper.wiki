@@ -29,7 +29,17 @@ _Last updated: 3 Oct 2017 (see "revisions" above for earlier versions)_
 5. Run Trimmomatic to trim off bases under specified quality values and to discard reads under a certain length after trimming (running FastQC on the screened reads is helpful for choosing these parameters). This script assumes that sample IDs are the first field when the filename is delimited by "_". You can instead use "." as the delimiter with "--delimiter .".  
 
         run_trimmomatic.pl -l 5 -t 5 -r 15 -w 4 -m 70 -j /usr/local/prg/Trimmomatic-0.36/trimmomatic-0.36.jar --thread 4 -o trimmomatic_filtered screened_reads/*fastq  
-  
+
+6. (Optional) Rarify Filtered MGS FASTQs - this can be helpeful if you are concerned about differences in read depth among your samples influencing your results. It's important to use the same random seed for forward and reverse reads.
+
+```
+mkdir subsampled_fastqs
+
+parallel -j 4 'seqtk sample -sSEED trimmomatic_filtered/ DEPTH > subsampled_fastqs/{./}_subsampled.fastq ::: trimmomatic_filtered/*_R1_*_paired.fastq' 
+
+parallel -j 4 'seqtk sample -sSEED trimmomatic_filtered/ DEPTH > subsampled_fastqs/{./}_subsampled.fastq ::: trimmomatic_filtered/*_R2_*_paired.fastq' 
+```
+
 6. (Optional) If you did not stitch your paired-end reads together with PEAR, then you could concatenate the forward and reverse FASTQs together now. Note this is done after quality filtering so that both reads in a pair are either discarded or retained. It's important to only specify the "paired" FASTQs outputted by Trimmomatic in the below command.
    
         concat_paired_end.pl -p 4 -o cat_reads trimmomatic_filtered/*_paired*fastq 
