@@ -40,7 +40,7 @@ run_pear.pl -p 4 -o stitched_reads raw_data/*
 parallel -j 1 --link 'kneaddata -i {1} -i {2} -o kneaddata_out/ \
 -db /home/shared/bowtiedb/GRCh38_PhiX --trimmomatic /usr/local/prg/Trimmomatic-0.36/ \
 -t 4 --trimmomatic-options "SLIDINGWINDOW:4:20 MINLEN:50" \
---bowtie2-options "--very-sensitive --mm --dovetail" --remove-intermediate-output' \
+--bowtie2-options "--very-sensitive --dovetail" --remove-intermediate-output' \
  ::: subsampled_fastqs/*_R1.fastq ::: subsampled_fastqs/*_R2.fastq
 ```
 
