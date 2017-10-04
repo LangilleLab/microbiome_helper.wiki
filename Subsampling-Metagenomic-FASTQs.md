@@ -19,9 +19,9 @@ parallel -j 20 'cat {} | paste - - - - | sort -k1,1 -t " " | tr "\t" "\n" > sort
 Once your paired-end reads are in the same order you can use the ```sample``` command to subsample the reads. The input parameters are the input FASTQ and the number of reads to subsample ("DEPTH" in the below commands). It is also important to set the random seed (especially for paired-end data) so that reads from the same pairs are subsampled in the forward and reverse FASTQs. This option is set as "SEED" in the below commands and can be any number as long as it is the same for the forward and reverse FASTQs.
 
 ```
-mkdir subsampled_fastqs
+mkdir rarified_fastqs
 
-parallel -j 4 'seqtk sample -s SEED {} DEPTH > subsampled_fastqs/{./}_subsampled.fastq' ::: path/to/fastqs/*_R1_*_paired.sorted.fastq
+parallel -j 4 'seqtk sample -s SEED {} DEPTH > rarified_fastqs/{./}_subsampled.fastq' ::: path/to/fastqs/*_R1_*_paired.sorted.fastq
 
-parallel -j 4 'seqtk sample -s SEED {} DEPTH > subsampled_fastqs/{./}_subsampled.fastq' ::: path/to/fastqs/*_R2_*_paired.sorted.fastq
+parallel -j 4 'seqtk sample -s SEED {} DEPTH > rarified_fastqs/{./}_subsampled.fastq' ::: path/to/fastqs/*_R2_*_paired.sorted.fastq
 ```
