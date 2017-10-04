@@ -13,20 +13,26 @@ Points to keep in mind:
     
 1. (Optional) Concatenate multiple lanes of sequencing together (e.g. for NextSeq data). If you do this step remember to change "raw_data" to "concat_data" below.
 
-        concat_lanes.pl raw_data/* -o concat_data -p 4
+```
+concat_lanes.pl raw_data/* -o concat_data -p 4
+```
 
-2. Run FastQC to allow manual inspection of the quality of sequences.
+2. Run ```fastqc``` to allow manual inspection of the quality of sequences.
 
-        mkdir fastqc_out
-        fastqc -t 4 raw_data/* -o fastqc_out/
+```
+mkdir fastqc_out
+fastqc -t 4 raw_data/* -o fastqc_out/
+```
 
 3. (Optional) Stitch paired-end reads together (summary of stitching results are written to "pear_summary_log.txt"). Note: it is important to check the % of reads assembled. It may be better to concatenate the forward and reverse reads together if the assembly % is too low (see step 6).
 
-        run_pear.pl -p 4 -o stitched_reads raw_data/*
-  
+```
+run_pear.pl -p 4 -o stitched_reads raw_data/*
+```
+
  _If you don't stitch your reads together at this step you will need to unzip your FASTQ files before running the below command._
   
-4. Use kneaddata to run pre-processing tools. First Trimmomatic is run to remove low quality sequences. Then Bowtie2 is run to screen out contaminant sequences. Below we are screening out reads that map to the human or PhiX genomes. Note kneaddata is being run below on all FASTQ pairs with ```parallel```, you can see our quick tutorial on this tool [here](https://github.com/LangilleLab/microbiome_helper/wiki/Quick-Introduction-to-GNU-Parallel). For a detailed breakdown of the options in the below command see [this page](https://github.com/LangilleLab/microbiome_helper/wiki/Metagenomics-Sequencing-Pre-processing).
+4. Use ```kneaddata``` to run pre-processing tools. First Trimmomatic is run to remove low quality sequences. Then Bowtie2 is run to screen out contaminant sequences. Below we are screening out reads that map to the human or PhiX genomes. Note kneaddata is being run below on all FASTQ pairs with ```parallel```, you can see our quick tutorial on this tool [here](https://github.com/LangilleLab/microbiome_helper/wiki/Quick-Introduction-to-GNU-Parallel). For a detailed breakdown of the options in the below command see [this page](https://github.com/LangilleLab/microbiome_helper/wiki/Metagenomics-Sequencing-Pre-processing).
     
 ```
 parallel -j 1 'kneaddata -i {1} -i {2} -o kneaddata_out/ \
@@ -36,13 +42,15 @@ parallel -j 1 'kneaddata -i {1} -i {2} -o kneaddata_out/ \
  ::: subsampled_fastqs/*_R1.fastq ::: subsampled_fastqs/*_R2.fastq
 ```
 
-6. (Optional) Rarify Filtered MGS FASTQs - this can be helpful if you are concerned about differences in read depth among your samples influencing your results. See [this page](https://github.com/LangilleLab/microbiome_helper/wiki/Subsampling-Metagenomic-FASTQs) for details.
+5. (Optional) Rarify Filtered MGS FASTQs - this can be helpful if you are concerned about differences in read depth among your samples influencing your results. See [this page](https://github.com/LangilleLab/microbiome_helper/wiki/Subsampling-Metagenomic-FASTQs) for details.
 
-6. (Optional) If you did not stitch your paired-end reads together with PEAR, then you could concatenate the forward and reverse FASTQs together now. Note this is done after quality filtering so that both reads in a pair are either discarded or retained. It's important to only specify the "paired" FASTQs outputted by Trimmomatic in the below command.
+6. (Optional) If you did not stitch your paired-end reads together with ```pear```, then you could concatenate the forward and reverse FASTQs together now. Note this is done after quality filtering so that both reads in a pair are either discarded or retained. It's important to only specify the "paired" FASTQs outputted by ```kneaddata``` in the below command.
    
-        concat_paired_end.pl -p 4 -o cat_reads trimmomatic_filtered/*_paired*fastq 
+```
+concat_paired_end.pl -p 4 -o cat_reads kneaddata_out/*_paired*fastq 
+```
 
-7. Run MetaPhlAn2 for taxonomic composition (note the input FASTQs will be in "cat_reads" if you ran step 6):
+7. Run HUMAnN2 to calculate functional composition:
 
         run_metaphlan2.pl -p 4 -o metaphlan_taxonomy.txt trimmomatic_filtered/*fastq
   
