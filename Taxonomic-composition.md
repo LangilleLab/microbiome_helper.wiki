@@ -10,7 +10,7 @@ You can move these MetaPhlAn2 tables to a new folder with the below commands.
 
 ```
 mkdir metaphlan2_out
-cp humann2_out/*/*metaphlan_bugs_list.tsv metaphlan2_out/
+cp humann2_out/*/*/*metaphlan_bugs_list.tsv metaphlan2_out/
 ```
  
 ### Run basic MetaPhlAn2 commands using wrapper script.
