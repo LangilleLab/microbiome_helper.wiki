@@ -36,7 +36,7 @@ Alternatively you could use ```run_deconseq.pl``` instead, but it is much slower
 
 ### Wrapper script for Trimmomatic
 
-```run_trimmomatic.pl``` is a wrapper script that will run [Trimmomatic](http://www.usadellab.org/cms/?page=trimmomatic) on specified FASTQs. This script will automatically identify forward and reverse FASTQ pairs from the filenames. **Note: Trimmomatic assumes that forward and reverse reads are in the same order!** See an example command below, you can type ```run_trimmomatic.pl -h``` to see all the options.
+```run_trimmomatic.pl``` is a wrapper script that will run [Trimmomatic](http://www.usadellab.org/cms/?page=trimmomatic) on specified FASTQs. This script will automatically identify forward and reverse FASTQ pairs from the filenames. **Note: Trimmomatic assumes that input forward and reverse reads are in the same order!** See an example command below, you can type ```run_trimmomatic.pl -h``` to see all the options.
 
 ```
 run_trimmomatic.pl -l 5 -t 5 -r 15 -w 4 -m 70 -j /usr/local/prg/Trimmomatic-0.36/trimmomatic-0.36.jar \
