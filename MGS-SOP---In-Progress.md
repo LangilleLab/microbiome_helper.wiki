@@ -8,6 +8,7 @@ Points to keep in mind:
 * The below options are not necessarily best for your data; it is important to explore different options, especially at the read quality filtering stage.
 * If you are confused about a particular step be sure to check out the pages under ```Metagenomic Resources``` on the right side-bar.
 * The tool ```parallel``` comes up several times in this workflow. Be sure to check out our tutorial on this tool [here](https://github.com/LangilleLab/microbiome_helper/wiki/Quick-Introduction-to-GNU-Parallel).
+* You can always run ```parallel``` with the ```--dry-run``` option to see what commands are being run to double-check they are doing what you want! 
 
 *This workflow starts with raw paired-end MiSeq or NextSeq data in demultiplexed FASTQ format assumed to be located within a folder called `raw_data`*     
     
