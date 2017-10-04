@@ -4,7 +4,8 @@
 
 A basic kneaddata command can be run like this (for paired-end data: note that the ```-i``` option is set twice):
 ```
-kneaddata -i sample_R1.fastq -i sample_R2.fastq -o kneaddata_out -db /path/to/bowtie2/db --trimmomatic /path/to/trimmomatic 
+kneaddata -i sample_R1.fastq -i sample_R2.fastq -o kneaddata_out -db /path/to/bowtie2/db \
+--trimmomatic /path/to/trimmomatic 
 ```
 
 To run an example on all FASTQs on the Virtual Box Image you can use a command like this (it's a good idea to use the ```--dry-run``` option with ```parallel``` to double-check the correct forward and reverse FASTQs are being run together):
@@ -38,5 +39,6 @@ Alternatively you could use ```run_deconseq.pl``` instead, but it is much slower
 ```run_trimmomatic.pl``` is a wrapper script that will run [Trimmomatic](http://www.usadellab.org/cms/?page=trimmomatic) on specified FASTQs. This script will automatically identify forward and reverse FASTQ pairs from the filenames. **Note: Trimmomatic assumes that forward and reverse reads are in the same order!** See an example command below, you can type ```run_trimmomatic.pl -h``` to see all the options.
 
 ```
-run_trimmomatic.pl -l 5 -t 5 -r 15 -w 4 -m 70 -j /usr/local/prg/Trimmomatic-0.36/trimmomatic-0.36.jar --thread 1 -o trimmomatic_filtered screened_reads/*fastq
+run_trimmomatic.pl -l 5 -t 5 -r 15 -w 4 -m 70 -j /usr/local/prg/Trimmomatic-0.36/trimmomatic-0.36.jar \
+--thread 1 -o trimmomatic_filtered screened_reads/*fastq
 ```
