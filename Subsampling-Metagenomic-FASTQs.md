@@ -11,7 +11,7 @@ If your paired-end read pairs are not in the same order you can use the below co
 ```
 mkdir sorted_fastqs
 
-parallel -j 20 'cat {} | paste - - - - | sort -k1,1 -t " " | tr "\t" "\n" > sorted_fastqs/{/.}.sorted.fastq' ::: trimmomatic_filtered/*_paired.fastq
+parallel -j 20 'cat {} | paste - - - - | sort -k1,1 -t " " | tr "\t" "\n" > sorted_fastqs/{/.}.sorted.fastq' ::: /path/to/fastqs/*.fastq
 ```
 
 ### Subsampling FASTQs
