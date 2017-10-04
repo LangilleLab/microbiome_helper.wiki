@@ -4,11 +4,12 @@ _Note that this workflow is continually being updated. If you want to use the be
     
 _Last updated: 4 Oct 2017 (see "revisions" above for earlier versions)_   
 
-Points to keep in mind:
+Important points to keep in mind:
 * The below options are not necessarily best for your data; it is important to explore different options, especially at the read quality filtering stage.
 * If you are confused about a particular step be sure to check out the pages under ```Metagenomic Resources``` on the right side-bar.
+* You should check that only the FASTQs of interest are being specified at each step (e.g. with the ```ls``` command). If you are re-running commands multiple times or using optional steps the input filenames and/or folders could differ.
 * The tool ```parallel``` comes up several times in this workflow. Be sure to check out our tutorial on this tool [here](https://github.com/LangilleLab/microbiome_helper/wiki/Quick-Introduction-to-GNU-Parallel).
-* You can always run ```parallel``` with the ```--dry-run``` option to see what commands are being run to double-check they are doing what you want! 
+* You can always run ```parallel``` with the ```--dry-run``` option to see what commands are being run to double-check they are doing what you want!
 
 *This workflow starts with raw paired-end MiSeq or NextSeq data in demultiplexed FASTQ format assumed to be located within a folder called `raw_data`*     
     
