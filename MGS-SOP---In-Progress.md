@@ -61,7 +61,16 @@ parallel -j 4 'humann2 --threads 1 --input {} --output humann2_out/{/.}' ::: cat
 8. Join HUMAnN2 output per sample into one table.
 
 ```
-humann2_join_tables --input humann2_out/ --file_name pathabundance --output humann2_pathabundance.tsv
+humann2_join_tables -s --input humann2_out/ --file_name pathabundance --output humann2_pathabundance.tsv
+humann2_join_tables -s --input humann2_out/ --file_name pathcoverage --output humann2_pathcoverage.tsv
+humann2_join_tables -s --input humann2_out/ --file_name genefamilies --output humann2_genefamilies.tsv
+```
+
+9. Re-normalize gene family and pathway abundances (so that each sample's abundance sums to 100).
+
+```
+humann2_renorm_table --input humann2_pathabundance.tsv --units relab --output humann2_pathabundance_relab.tsv
+humann2_renorm_table --input humann2_genefamilies.tsv --units relab --output humann2_genefamilies_relab.tsv
 ```
 
 8. Convert from MetaPhlAn2 to STAMP profile file.
