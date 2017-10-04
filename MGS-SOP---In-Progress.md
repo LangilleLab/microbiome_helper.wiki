@@ -32,13 +32,7 @@ _Last updated: 3 Oct 2017 (see "revisions" above for earlier versions)_
 
 6. (Optional) Rarify Filtered MGS FASTQs - this can be helpeful if you are concerned about differences in read depth among your samples influencing your results. It's important to use the same random seed for forward and reverse reads.
 
-```
-mkdir subsampled_fastqs
 
-parallel -j 4 'seqtk sample -sSEED trimmomatic_filtered/ DEPTH > subsampled_fastqs/{./}_subsampled.fastq ::: trimmomatic_filtered/*_R1_*_paired.fastq' 
-
-parallel -j 4 'seqtk sample -sSEED trimmomatic_filtered/ DEPTH > subsampled_fastqs/{./}_subsampled.fastq ::: trimmomatic_filtered/*_R2_*_paired.fastq' 
-```
 
 6. (Optional) If you did not stitch your paired-end reads together with PEAR, then you could concatenate the forward and reverse FASTQs together now. Note this is done after quality filtering so that both reads in a pair are either discarded or retained. It's important to only specify the "paired" FASTQs outputted by Trimmomatic in the below command.
    
