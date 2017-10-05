@@ -352,7 +352,7 @@ head -n 1 humann2_pathabundance_relab_unstratified.tsv >> humann2_pathabundance_
 grep "LACTOSECAT-PWY" humann2_pathabundance_relab_unstratified.tsv >> humann2_pathabundance_relab_LACTOSECAT-PWY.tsv
 ```
 
-Using _sed_ to make string replacements we can also format the header-line for input into STAMP.
+Using ```sed``` to make string replacements we can also format the header-line for input into STAMP.
 
 ```
 sed 's/_Abundance//g' humann2_pathabundance_relab_LACTOSECAT-PWY.tsv >  humann2_pathabundance_relab_LACTOSECAT-PWY.spf
