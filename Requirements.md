@@ -9,10 +9,13 @@ In addition, the following programs should be installed with commands accessible
    
 **Metagenomics**
 * Bowtie2: http://bowtie-bio.sourceforge.net/bowtie2/index.shtml
-* Human pre-indexed database: ftp://ftp.ccb.jhu.edu/pub/data/bowtie2_indexes/hg19.zip
 * DIAMOND (> v.0.7.0): http://ab.inf.uni-tuebingen.de/software/diamond/
+* Human pre-indexed database: ftp://ftp.ccb.jhu.edu/pub/data/bowtie2_indexes/hg19.zip
+* HUMAnN2: http://huttenhower.sph.harvard.edu/humann2
+* kneadData: https://bitbucket.org/biobakery/kneaddata/wiki/Home
 * MetaPhlAn2: https://bitbucket.org/biobakery/metaphlan2
-* HUMAnN: http://huttenhower.sph.harvard.edu/humann
+* Trimmomatic: http://www.usadellab.org/cms/?page=trimmomatic
+
 
 **16S**
 * FASTX toolkit (v0.0.14): http://hannonlab.cshl.edu/fastx_toolkit/download.html
@@ -40,7 +43,7 @@ In addition, the following programs should be installed with commands accessible
    * [UNITE_sh_refs_qiime_ver7_dynamic_20.11.2016.fasta](https://www.dropbox.com/s/pqa6kbxa8ojb75b/UNITE_sh_refs_qiime_ver7_dynamic_20.11.2016.fasta?dl=1) (16.9 MB).
    * [UNITE_sh_refs_qiime_ver7_dynamic_20.11.2016.goodASCII.txt](https://www.dropbox.com/s/9ya2smevrf0zdhz/UNITE_sh_refs_qiime_ver7_dynamic_20.11.2016.goodASCII.txt?dl=1) (4.2 MB) - we converted all non-ASCII characters to ASCII format.
   
-* To use "run_human_filter.pl" you will need to download the appropriate [Bowtie2 index](http://bowtie-bio.sourceforge.net/bowtie2/index.shtml). 
+* To use "run_contaminant_filter.pl" you will need to download the appropriate [Bowtie2 index](http://bowtie-bio.sourceforge.net/bowtie2/index.shtml). 
   
 * To use "run_pre_humann.pl" you will need to use a [database of KEGG orthologs](https://www.dropbox.com/s/hzduqabilbrqr36/kegg.reduced.dmnd?dl=1). You may also want to [download the raw FASTA](https://www.dropbox.com/s/8mw2kqg1xjv7lwf/kegg.reduced.fasta.tar.bz2?dl=1). 
 
