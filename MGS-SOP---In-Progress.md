@@ -67,6 +67,8 @@ You should check over the commands that are printed to screen to make sure the c
 7. Run ```humann2``` with ```parallel``` to calculate abundance of UniRef90 gene families and MetaCyc pathways.
 
 ```
+mkdir humann2_out
+
 parallel -j 4 'humann2 --threads 1 --input {} --output humann2_out/{/.}' ::: cat_reads/*fastq
 ```
 
