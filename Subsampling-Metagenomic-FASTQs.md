@@ -1,4 +1,4 @@
-Rarefaction is a commonly used, but controversial, method in amplicon sequencing studies to ensure that all samples have the same read depth (by randomly subsampling reads). This method is controversial as it requires that many reads are discarded. Shotgun metagenomics reads are not usually rarified in practice although the same arguments can be made as for amplicon data for why this should be the case.
+Rarefaction is a commonly used method in amplicon sequencing studies to ensure that all samples have the same read depth (by randomly subsampling reads). This method is controversial as it requires that many reads are discarded. Shotgun metagenomics reads are not usually rarified in practice although the same arguments can be made as for amplicon data for why this should be the case.
 
 If you want to rarify your data you can use ```seqtk``` to randomly subsample a set number of reads from a FASTQ. 
 
