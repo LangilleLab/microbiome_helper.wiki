@@ -134,15 +134,15 @@ concat_paired_end.pl -p 4 --no_R_match -o cat_reads kneaddata_out/*_paired_*.fas
 
 ## Taxonomic and Functional Profiling with Metaphlan2 and HUMAnN2 Respectively
 
-Metaphlan2 is a standalone tool and can be run with the _metaphlan2.py_ command. It is easier to run a custom analysis with this script directly. However, since HUMAnN2 runs this script anyway (with default options unless specified otherwise) we can use the output files produced by this pipeline instead, which is simpler! 
+MetaPhlAn2 is a standalone tool and can be run with the ```metaphlan2.py``` command. It is easier to run a custom analysis with this script directly. However, since HUMAnN2 runs this script anyway (with default options unless specified otherwise) we can use the output files produced by this pipeline instead, which is simpler! 
 
-To begin with make sure the program _humann2_ is in your PATH. This program is frequently updated so it's a good idea to check what version you're running.
+To begin with make sure the program ```humann2``` is in your PATH. This program is frequently updated so it's a good idea to check what version you're running.
 
-**Q5)** What version of HUMAnN2 are you using? What version of metaphlan2.py?
+**Q5)** What version of HUMAnN2 are you using? What version of MetaPhlAn2?
 
-### Running the HUMAnN2 Pipeline (which includes Metaphlan2)
+### Running the HUMAnN2 Pipeline (which includes MetaPhlAn2)
 
-Both humann2 and metaphlan2.py come with a large number of options which could be useful (take a look by running each program with the _-h_ option). Since humann2 can take a while to run we'll just run one sample for this tutorial (key output files are in the _precalculated_ folder already).
+Both ```humann2``` and ```metaphlan2.py``` come with a large number of options which could be useful (take a look by running each program with the _-h_ option). Since humann2 can take a while to run we'll just run one sample for this tutorial (key output files are in the _precalculated_ folder already).
 
 ```
 humann2 --threads 1 --input cat_reads/p144C.fastq  --output humann2_out/
