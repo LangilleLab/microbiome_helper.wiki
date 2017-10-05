@@ -274,16 +274,16 @@ Finally, notice that the sample names in ```map.txt``` don't match the column na
 sed -i 's/_metaphlan_bugs_list//g' metaphlan2_merged.spf 
 ```
 
-Now each sample is listed as a different column within this output file. You can view this file again using 'less' or you can import it into your favourite spreadsheet program.
+Now each sample is listed as a different column within this output file. You can view this file again using ```less``` or you can import it into your favourite spreadsheet program.
 
 ### Analyzing Metaphlan2 output with STAMP
 
 STAMP takes two main files as input the profile data which is a table that contains the abundance of features (i.e. taxonomic or functions) and a group metadata file which provides more information about each of the samples in the profile data file. 
 
-The metadata file is the **map.txt** file. This file is present already in the _mgs\_tutorial_ directory.
+The metadata file is the ```map.txt``` file. This file is present already in the ```_mgs_tutorial_Oct2017``` directory.
 You will also need the profile data file that we just created. 
 
-Load the profile file (metaphlan2_merged.spf and the metadata file (map.txt) files by going to "File->load data" within STAMP:
+Load the profile file (```metaphlan2_merged.spf``` and the metadata file (```map.txt```) files by going to ```File->load data``` within STAMP:
 
 ![](https://www.dropbox.com/s/o20hvb0m2fsgcyq/STAMP_File_Menu.png?raw=1)
 
@@ -291,7 +291,7 @@ You may have noticed that a "Cancer" and "Normal" samples was taken from the sam
 
 You should now be looking at a PCA plot that is coloured by which individual the samples came from (hit "Configure plot" to change settings):
 
-[[images/mgs_tutorial_2017_images/individual_pca.png]]
+[[images/mgs_tutorial_2017_images/MGS_tutorial_MetaPhlAn2_PCA.png]]
 
 As you can see there is no obvious separation in the data points when coloured by individual - at the very least this isn't driving the major axes of variation. 
 
