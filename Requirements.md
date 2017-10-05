@@ -1,6 +1,6 @@
 You'll need to download or clone our main GitHub repository (https://github.com/LangilleLab/microbiome_helper) if you want to use our scripts.
 
-In addition, the following programs should be installed with commands accessible from the user's PATH, before trying to run any of the scripts included in this repository.
+In addition, the following programs should be installed with commands accessible from the user's PATH, before trying to run any of the scripts included in this repository. These programs are required to run the main workflows, but there are many other tools available on our virtual box images.
 
 **Both pipelines**
 * FastQC (optional): http://www.bioinformatics.babraham.ac.uk/projects/fastqc/
