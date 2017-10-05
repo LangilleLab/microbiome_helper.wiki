@@ -142,7 +142,7 @@ To begin with make sure the program ```humann2``` is in your PATH. This program 
 
 ### Running the HUMAnN2 Pipeline (which includes MetaPhlAn2)
 
-Both ```humann2``` and ```metaphlan2.py``` come with a large number of options which could be useful (take a look by running each program with the _-h_ option). Since humann2 can take a while to run we'll just run one sample for this tutorial (key output files are in the _precalculated_ folder already).
+Both ```humann2``` and ```metaphlan2.py``` come with a large number of options which could be useful (take a look by running each program with the ```-h``` option). Since ```humann2``` can take a while to run we'll just run one sample for this tutorial (key output files are in the ```precalculated``` folder already).
 
 ```
 humann2 --threads 1 --input cat_reads/p144C.fastq  --output humann2_out/
@@ -166,7 +166,7 @@ Found g__Gemella.s__Gemella_haemolysans : 1.16% of mapped reads
 Total species selected from prescreen: 9
 ```
 
-The Metaphlan2 output file is the "*bugs_list.tsv" in the temp folder within the output folder. You can take a look at it with _less_. 
+The MetaPhlAn2 output file is the "*bugs_list.tsv" in the temp folder within the output folder. You can take a look at it with _less_. 
 
 Your should see something like this:
 
@@ -189,12 +189,14 @@ You can see that the output contains two columns, with the first column being th
 
 This output file provides summaries at each taxonomic level (e.g. phylum, class, family, genus, species, and sometimes strain level). At each taxonomic level the relative abundances will sum to 100. 
 
-If reads can only be assigned to a certain taxonomic level (e.g. say the family level), then Metaphlan2 will put those unassigned reads into a lower level taxonomic rank with the name "unclassified" appended.
+If reads can only be assigned to a certain taxonomic level (e.g. say the family level), then MetaPhlAn2 will put those unassigned reads into a lower level taxonomic rank with the name "unclassified" appended.
 
-For example lets pull out all the reads assigned to the genus _Gemella_ using the _grep_ command:
+For example lets pull out all the reads assigned to the genus _Gemella_ using the ```grep``` command:
 
-    grep g__Gemella humann2_out/p144C_humann2_temp/p144C_metaphlan_bugs_list.tsv
- 
+```
+grep g__Gemella humann2_out/p144C_humann2_temp/p144C_metaphlan_bugs_list.tsv
+```
+
 You should get output like this:
 
 ```
@@ -204,7 +206,7 @@ k__Bacteria|p__Firmicutes|c__Bacilli|o__Bacillales|f__Bacillales_noname|g__Gemel
 k__Bacteria|p__Firmicutes|c__Bacilli|o__Bacillales|f__Bacillales_noname|g__Gemella|s__Gemella_haemolysans|t__Gemella_haemolysans_unclassified	2.1573
 ```
 
-You can see that 6.54% of the metagenome is predicted from organisms in the genus _Gemella_. More precisely: 2.16% are assigned to the species _Gemella haemolysans_, while 4.38% are assigned to s__Gemella_unclassified, which means Metaphlan2 doesn't know what species to actually call them. 
+You can see that 6.54% of the metagenome is predicted from organisms in the genus _Gemella_. More precisely: 2.16% are assigned to the species _Gemella haemolysans_, while 4.38% are assigned to s__Gemella_unclassified, which means MetaPhlAn2 doesn't know what species to actually call them. 
 
 **Q6)** What is the relative abundance of organisms unclassified at the species level for the genus _Neisseria_? (Remember to use the ```grep``` command)
 
@@ -217,23 +219,22 @@ You can see that 6.54% of the metagenome is predicted from organisms in the genu
 * {} specifies each individual filename being looped over.
 * {/.} specifies the individual filename being looped over with the extension and PATH removed.
 
-**It's a good idea to run parallel with the _--dry-run_ option** the first time you are running a set of files. This option will echo the commands that would have been run to screen without running them. This can be very helpful for troubleshooting parallel syntax errors! (**Do Not Run This Command! It is for showing how all samples could be run!**)
-
+**It's a good idea to run parallel with the _--dry-run_ option** the first time you are running a set of files. This option will echo the commands that would have been run to screen without running them. This can be very helpful for troubleshooting parallel syntax errors! **Again you do not need to run this command, it just shows you how you could run ```humann2``` on all FASTQs in ```cat_reads```** (this is useful when you want to loop over many samples!).
 ```
 parallel -j 1 'humann2 --threads 1 --input {} --output humann2_out/' ::: cat_reads/*fastq
 ```
 
-Setting the option _--memory-use maximum_ will speed up the program **if you have enough available memory**.
+Setting the option ```--memory-use maximum``` will speed up the program **if you have enough available memory**.
 
 ### Merging Metaphlan2 Results 
 
-We've placed all of the Metaphlan2 output files in _precalculated/metaphlan2_out_. All of these files can be merged into one table with this command:
+We've placed all of the MetaPhlAn2 output files in ```precalculated/metaphlan2_out```. All of these files can be merged into one table with this command:
 
 ```
 /usr/local/prg/metaphlan2/utils/merge_metaphlan_tables.py precalculated/metaphlan2_out/*tsv > metaphlan2_merged.tsv
 ```
 
-Note that this script 'merge_metaphlan_tables.py' takes one or more Metaphlan2 output files as input and combines them into a single output file. 
+Note that this script ```merge_metaphlan_tables.py``` takes one or more MetaPhlAn2 output files as input and combines them into a single output file. 
 
 The merged output file should look like this:
 ```
