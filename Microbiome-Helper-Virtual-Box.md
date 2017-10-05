@@ -8,7 +8,7 @@ The Microbiome Helper Virtual Box includes several [bioinformatic packages and d
 * Any desktop or laptop purchased within the last 3-5 years should work.
 * Must be 64-bit
 * More than 4 GB RAM to process the tutorial data. You may require additional RAM depending on the commands and size of the data you're processing.   
-* At least 60 GB available hard drive space: the OVA file is 19 GB and the imported image is 36 GB (**note that you should delete the OVA file once the image is imported to save space**).
+* At least 60 GB available hard drive space: the OVA file is 20 GB and the imported image is 36 GB (**note that you should delete the OVA file once the image is imported to save space**).
 * **Using the amplicon-only version of the virtual box will drastically save download time and disk space** (OVA is 8GB and imported image is 20 GB).
 
 ## Installation
@@ -17,7 +17,7 @@ The Microbiome Helper Virtual Box includes several [bioinformatic packages and d
 
     If you only want to run amplicon data than you may want to download our amplicon-specific version which is substantially smaller: [Microbiome Helper Vbox Amplicon-only (v0.3)](http://kronos.pharmacology.dal.ca/public_files/Microbiome_Helper_Vbox/MicrobiomeHelper_amplicon_v0.3.ova) (8 GB - OVA file).
 
-    If you would like to run shotgun metagenomic data and/or use all features that were available during workshops then you can download the expanded version: [Microbiome Helper Vbox (v2.2.0)](http://kronos.pharmacology.dal.ca/public_files/Microbiome_Helper_Vbox/MicrobiomeHelper_v2.2.0.ova) (19 GB - OVA file). 
+    If you would like to run shotgun metagenomic data and/or use all features that were available during workshops then you can download the expanded version: [Microbiome Helper Vbox (v2.2.0)](http://kronos.pharmacology.dal.ca/public_files/Microbiome_Helper_Vbox/MicrobiomeHelper_v2.2.0.ova) (20 GB - OVA file). 
 
     Check out the [CHANGELOG](http://kronos.pharmacology.dal.ca/public_files/Microbiome_Helper_Vbox/CHANGELOG) for details.
 
