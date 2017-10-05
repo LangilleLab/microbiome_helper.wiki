@@ -200,13 +200,15 @@ grep g__Gemella humann2_out/p144C_humann2_temp/p144C_metaphlan_bugs_list.tsv
 You should get output like this:
 
 ```
-k__Bacteria|p__Firmicutes|c__Bacilli|o__Bacillales|f__Bacillales_noname|g__Gemella	6.54147
-k__Bacteria|p__Firmicutes|c__Bacilli|o__Bacillales|f__Bacillales_noname|g__Gemella|s__Gemella_unclassified	4.38417
-k__Bacteria|p__Firmicutes|c__Bacilli|o__Bacillales|f__Bacillales_noname|g__Gemella|s__Gemella_haemolysans	2.1573
-k__Bacteria|p__Firmicutes|c__Bacilli|o__Bacillales|f__Bacillales_noname|g__Gemella|s__Gemella_haemolysans|t__Gemella_haemolysans_unclassified	2.1573
+k__Bacteria|p__Firmicutes|c__Bacilli|o__Bacillales|f__Bacillales_noname|g__Gemella	7.02294
+k__Bacteria|p__Firmicutes|c__Bacilli|o__Bacillales|f__Bacillales_noname|g__Gemella|s__Gemella_unclassified	3.73681
+k__Bacteria|p__Firmicutes|c__Bacilli|o__Bacillales|f__Bacillales_noname|g__Gemella|s__Gemella_haemolysans	2.08571
+k__Bacteria|p__Firmicutes|c__Bacilli|o__Bacillales|f__Bacillales_noname|g__Gemella|s__Gemella_sanguinis	1.20042
+k__Bacteria|p__Firmicutes|c__Bacilli|o__Bacillales|f__Bacillales_noname|g__Gemella|s__Gemella_haemolysans|t__Gemella_haemolysans_unclassified	2.08571
+k__Bacteria|p__Firmicutes|c__Bacilli|o__Bacillales|f__Bacillales_noname|g__Gemella|s__Gemella_sanguinis|t__GCF_000204335	1.20042
 ```
 
-You can see that 6.54% of the metagenome is predicted from organisms in the genus _Gemella_. More precisely: 2.16% are assigned to the species _Gemella haemolysans_, while 4.38% are assigned to s__Gemella_unclassified, which means MetaPhlAn2 doesn't know what species to actually call them. 
+You can see that 7.02% of the metagenome is predicted from organisms in the genus _Gemella_. More precisely: 2.09% are assigned to the species _Gemella haemolysans_, 1.20% to the species _Gemella sanguinis_, and 3.74% are assigned to s__Gemella_unclassified (which means MetaPhlAn2 can't determine species-level assignment). 
 
 **Q6)** What is the relative abundance of organisms unclassified at the species level for the genus _Neisseria_? (Remember to use the ```grep``` command)
 
@@ -221,7 +223,7 @@ You can see that 6.54% of the metagenome is predicted from organisms in the genu
 
 **It's a good idea to run parallel with the _--dry-run_ option** the first time you are running a set of files. This option will echo the commands that would have been run to screen without running them. This can be very helpful for troubleshooting parallel syntax errors! **Again you do not need to run this command, it just shows you how you could run ```humann2``` on all FASTQs in ```cat_reads```** (this is useful when you want to loop over many samples!).
 ```
-parallel -j 1 'humann2 --threads 1 --input {} --output humann2_out/' ::: cat_reads/*fastq
+parallel -j 1 'humann2 --threads 1 --input {} --output humann2_out/{/.}' ::: cat_reads/*fastq
 ```
 
 Setting the option ```--memory-use maximum``` will speed up the program **if you have enough available memory**.
@@ -238,14 +240,27 @@ Note that this script ```merge_metaphlan_tables.py``` takes one or more MetaPhlA
 
 The merged output file should look like this:
 ```
-ID      p136C_metaphlan_bugs_list       p136N_metaphlan_bugs_list       p143C_metaphlan_bugs_list       p143N_metaphlan_bugs_list       p144C_metaphlan_bugs_list       p144N_metaphlan_bugs_list       p153C_metaphlan_bugs_list       p153N_metaphlan_bugs_list       p156C_metaphlan_bugs_list       p156N_metaphlan_bugs_list
-#SampleID       Metaphlan2_Analysis     Metaphlan2_Analysis     Metaphlan2_Analysis     Metaphlan2_Analysis     Metaphlan2_Analysis     Metaphlan2_Analysis     Metaphlan2_Analysis     Metaphlan2_Analysis     Metaphlan2_Analysis     Metaphlan2_Analysis
-k__Bacteria     100.0   100.0   100.0   100.0   100.0   100.0   100.0   100.0   100.0   100.0
-k__Bacteria|p__Actinobacteria   0.10365 0.72239 0.0     29.62481        0.0     13.21533        0.0     30.90135        0.36794 6.80878
-k__Bacteria|p__Actinobacteria|c__Actinobacteria 0.10365 0.72239 0.0     29.62481        0.0     13.21533        0.0     30.90135        0.36794 6.80878
-k__Bacteria|p__Actinobacteria|c__Actinobacteria|o__Actinomycetales      0.0     0.50942 0.0     29.62481        0.0     13.21533        0.0     30.90135        0.36794 6.80878
-k__Bacteria|p__Actinobacteria|c__Actinobacteria|o__Actinomycetales|f__Actinomycetaceae  0.0     0.0     0.0     0.22061 0.0     0.0     0.0     0.0     0.0     0.0
-k__Bacteria|p__Actinobacteria|c__Actinobacteria|o__Actinomycetales|f__Actinomycetaceae|g__Actinomyces   0.0     0.0     0.0     0.22061 0.0     0.0     0.0     0.0     0.0     0.0
+ID      p136C_metaphlan_bugs_list       p136N_metaphlan_bugs_list       p143C_metaphlan_bugs_list       p143N_metaphlan_bugs_list       p144C_metaphlan_bugs_list       p144N_metaphlan_bugs_list       p146C_metaphlan_bugs_list       p146N_metaphlan_bugs_list       p153C_metaphlan_bugs_list       p153N_metaphlan_bugs_list       p156C_metaphlan_bugs_list       p156N_metaphlan_bugs_list
+#SampleID       Metaphlan2_Analysis     Metaphlan2_Analysis     Metaphlan2_Analysis     Metaphlan2_Analysis     Metaphlan2_Analysis     Metaphlan2_Analysis
+     Metaphlan2_Analysis     Metaphlan2_Analysis     Metaphlan2_Analysis     Metaphlan2_Analysis     Metaphlan2_Analysis     Metaphlan2_Analysis
+k__Bacteria     100.0   100.0   99.19073        100.0   100.0   100.0   100.0   100.0   100.0   100.0   100.0   100.0
+k__Bacteria|p__Actinobacteria   0.0514  0.42566 0.0     32.47169        0.0     12.48777        6.76551 6.93423 0.0     28.91843        0.0     6.1563
+k__Bacteria|p__Actinobacteria|c__Actinobacteria 0.0514  0.42566 0.0     32.47169        0.0     12.48777        6.76551 6.93423 0.0     28.91843        0.0
+     6.1563
+k__Bacteria|p__Actinobacteria|c__Actinobacteria|o__Actinomycetales      0.0     0.0     0.0     32.47169        0.0     12.48777        6.76551 6.93423 0.0
+     28.91843        0.0     6.1563
+k__Bacteria|p__Actinobacteria|c__Actinobacteria|o__Actinomycetales|f__Actinomycetaceae  0.0     0.0     0.0     0.64587 0.0     0.0     0.0     0.0     0.0
+     0.05704 0.0     0.0
+k__Bacteria|p__Actinobacteria|c__Actinobacteria|o__Actinomycetales|f__Actinomycetaceae|g__Actinomyces   0.0     0.0     0.0     0.64587 0.0     0.0     0.0
+     0.0     0.0     0.05704 0.0     0.0
+k__Bacteria|p__Actinobacteria|c__Actinobacteria|o__Actinomycetales|f__Actinomycetaceae|g__Actinomyces|s__Actinomyces_odontolyticus      0.0     0.0     0.0
+     0.0     0.0     0.0     0.0     0.0     0.0     0.05704 0.0     0.0
+k__Bacteria|p__Actinobacteria|c__Actinobacteria|o__Actinomycetales|f__Actinomycetaceae|g__Actinomyces|s__Actinomyces_odontolyticus|t__Actinomyces_odontolyticus_unclassified    0.0     0.0     0.0     0.0     0.0     0.0     0.0     0.0     0.0     0.05704 0.0     0.0
+k__Bacteria|p__Actinobacteria|c__Actinobacteria|o__Actinomycetales|f__Actinomycetaceae|g__Actinomyces|s__Actinomyces_viscosus   0.0     0.0     0.0     0.64587 0.0     0.0     0.0     0.0     0.0     0.0     0.0     0.0
+k__Bacteria|p__Actinobacteria|c__Actinobacteria|o__Actinomycetales|f__Actinomycetaceae|g__Actinomyces|s__Actinomyces_viscosus|t__GCF_000175315  0.0     0.0
+     0.0     0.64587 0.0     0.0     0.0     0.0     0.0     0.0     0.0     0.0
+k__Bacteria|p__Actinobacteria|c__Actinobacteria|o__Actinomycetales|f__Corynebacteriaceae        0.0     0.0     0.0     19.2664 0.0     0.0     0.0     0.0
+     0.0     0.0     0.0     6.1563
 ```
 To read this table into [STAMP](http://kiwi.cs.dal.ca/Software/STAMP) we'll need to convert it to unstratified format with this command:
 
