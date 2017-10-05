@@ -59,7 +59,7 @@ gunzip raw_data/*gz
 
 [FASTQ format](https://en.wikipedia.org/wiki/FASTQ_format) is currently the most common format for raw sequencing reads. In this format, information for each read is split over 4 lines: a header (i.e. the read name and other details), the sequence, a line containing "+", and the quality scores for each nucleotide.  
   
-To visualize this we can look at the first 8 lines of one of the FASTQs using the _head_ command:
+To visualize this we can look at the first 8 lines of one of the FASTQs using the ```head``` command:
 
 ```
 head -n 8 raw_data/p136C_R1.fastq
