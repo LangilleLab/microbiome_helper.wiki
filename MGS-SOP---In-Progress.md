@@ -59,8 +59,10 @@ mkdir kneaddata_out/contam_seq
 
 mv kneaddata_out/*_contam_*fastq kneaddata_out/contam_seq
 
-concat_paired_end.pl -p 4 -o cat_reads kneaddata_out/*_paired_*.fastq 
+concat_paired_end.pl -p 4 --no_R_match -o cat_reads kneaddata_out/*_paired_*.fastq 
 ```
+
+You should check over the commands that are printed to screen to make sure the correct FASTQs are being concatenated together.
 
 7. Run ```humann2``` with ```parallel``` to calculate abundance of UniRef90 gene families and MetaCyc pathways.
 
