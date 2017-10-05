@@ -133,7 +133,7 @@ mv kneaddata_out/*_contam_*fastq kneaddata_out/contam_seq
 concat_paired_end.pl -p 4 --no_R_match -o cat_reads kneaddata_out/*_paired_*.fastq  
 ```
 
-## Taxonomic and Functional Profiling with Metaphlan2 and HUMAnN2 Respectively
+## Taxonomic and Functional Profiling with MetaPhlAn2 and HUMAnN2 Respectively
 
 MetaPhlAn2 is a standalone tool and can be run with the ```metaphlan2.py``` command. It is easier to run a custom analysis with this script directly. However, since HUMAnN2 runs this script anyway (with default options unless specified otherwise) we can use the output files produced by this pipeline instead, which is simpler! 
 
