@@ -2,7 +2,7 @@
 
 ```kneaddata``` is a helpful wrapper script for a number of pre-processing tools, including [Bowtie2](http://bowtie-bio.sourceforge.net/bowtie2/index.shtml) to screen out contaminant sequences and [Trimmomatic](http://www.usadellab.org/cms/?page=trimmomatic) to exclude low-quality sequences. We also have written wrapper scripts to run these tools (see below), but using ```kneaddata``` allows for more flexibility in options.
 
-A basic kneaddata command can be run like this:
+A basic kneaddata command can be run like this (the ```\``` characters just break the command over multiple lines to make it easier to read):
 ```
 kneaddata -i sample_R1.fastq -i sample_R2.fastq -o kneaddata_out \
 -db /home/shared/bowtiedb/GRCh38_PhiX --trimmomatic /usr/local/prg/Trimmomatic-0.36/ \
