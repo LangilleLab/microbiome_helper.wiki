@@ -33,7 +33,7 @@ cd mgs_tutorial_Oct2017
   
 The first step in any metagenomics pipeline should be to explore your raw files. For this tutorial there should be a "mapping file", which contains information about each of the samples called ```map.txt```, along with the sequence data for each sample contained within separate FASTQ files within the directory ```raw_data```.
 
-Lets take a look at the **map.txt** using _less_ (type q to quit out of the program when done)
+Lets take a look at ```map.txt``` using ```less``` (type q to quit out of the program when done)
 
 ```
 less map.txt
@@ -41,7 +41,7 @@ less map.txt
 
 You will have noticed that this map file contains four columns with the first being sample ids, then sample type (Cancer or Normal), sex, and the individual. Samples nearby an oral tumor and distal from oral tumors were taken for each individual. 
 
-Remember you can count the lines of a file using _wc -l_. For example,
+Remember you can count the lines of a file using ```wc -l```. For example,
 
 ```
 wc -l map.txt
@@ -206,7 +206,7 @@ k__Bacteria|p__Firmicutes|c__Bacilli|o__Bacillales|f__Bacillales_noname|g__Gemel
 
 You can see that 6.54% of the metagenome is predicted from organisms in the genus _Gemella_. More precisely: 2.16% are assigned to the species _Gemella haemolysans_, while 4.38% are assigned to s__Gemella_unclassified, which means Metaphlan2 doesn't know what species to actually call them. 
 
-**Q6)** What is the relative abundance of organisms unclassified at the species level for the genus _Neisseria_? (Remember to use the grep command)
+**Q6)** What is the relative abundance of organisms unclassified at the species level for the genus _Neisseria_? (Remember to use the ```grep``` command)
 
 ### Running HUMAnN2 on all FASTQs with GNU Parallel
 **You don't need to do this for the tutorial**, but the below command could be used to run HUMAnN2 on each FASTQ using default options with [GNU parallel](https://www.gnu.org/software/parallel/) to loop over each file. You can see [our tutorial](https://github.com/mlangill/microbiome_helper/wiki/Quick-Introduction-to-GNU-Parallel) for more details on this command, but briefly:
