@@ -336,7 +336,7 @@ humann2_renorm_table --input humann2_pathabundance.tsv --units relab --output hu
 
 We could read this entire table (after running the reformatting commands below) and run similar analyses as we did above.
 
-However, since HUMAnN2 yields functions stratified by taxa we could limit ourselves just to those functions that were found within the genus Streptococcus in order to focus on the above finding with the Metaphlan2 data. You could once again use _grep_ to slice out only those pathways that are linked to this genus specifically.
+However, since HUMAnN2 yields functions stratified by taxa we could limit ourselves just to those functions that were found within the genus Streptococcus in order to focus on the above finding with the Metaphlan2 data. You could once again use ```grep``` to slice out only those pathways that are linked to this genus specifically.
 
 In addition, more focused analyses could be based off of prior knowledge. For instance, pathways related to sugar degradation are especially of interest in the oral microbiome due to its relationship with dental health. We will test for differences between cancer and normal samples in STAMP similar to the earlier analysis based on this approach.
 
