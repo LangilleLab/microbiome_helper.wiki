@@ -117,5 +117,5 @@ sed -i 's/_metaphlan_bugs_list//g' metaphlan2_merged.txt
 13. Lastly we can convert this MetaPhlAn2 abundance table to STAMP format
 
 ```
-metaphlan_to_stamp.pl metaphlan2_merged.tsv > metaphlan2_merged.spf
+metaphlan_to_stamp.pl metaphlan2_merged.txt > metaphlan2_merged.spf
 ```
