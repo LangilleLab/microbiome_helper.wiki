@@ -80,73 +80,56 @@ For your own data you may identify outlier samples with low read depth at this s
 
 ## Pre-processing  
 
-Although you could run this workflow on all of the test files, we will just be running them on one sample: 
+Although you could run this workflow on all of the test files, we will just be running them on one sample, which is in the ```raw_data_example``` folder and should already be gunzipped.
 
 Two major pre-processing steps need to be performed on shotgun metagenomics sequences: quality filtering of reads and screening out of contaminant reads.
 
 [Trimmomatic](http://www.usadellab.org/cms/?page=trimmomatic) is one popular tool for filtering and trimming next-generation sequencing data. Typically you would first explore the quality of your data to choose sensible cut-offs using FASTQC or a similar alternative. Below we will run Trimmomatic on our test file with some typical cut-offs.
 
+It is also important to screen out contaminant sequences. This is because the strength of shotgun metagenomics is also its weakness: all DNA in your samples will be sequenced with similar efficiencies. This is a problem when host microbiome samples are taken since it's possible to get substantial amounts of host DNA included in your raw sequences. You should screen out these contaminant sequences before running taxonomic and functional classification. It's also a good idea to screen out PhiX sequences in your data: this virus is a common sequencing control since it has such a small genome. 
 
-The strength of shotgun metagenomics is also its weakness: all DNA in your samples will be sequenced with similar efficiencies. This is a problem when host microbiome samples are taken since it's possible to get substantial amounts of host DNA included in your raw sequences. You should screen out these contaminant sequences before running taxonomic and functional classification. It's also a good idea to screen out PhiX sequences in your data: this virus is a common sequencing control since it has such a small genome. 
+Below we will screen out reads that map to the human and/or PhiX genomes with [Bowtie2](http://bowtie-bio.sourceforge.net/bowtie2/index.shtml) in paired-end mode. If your samples were taken from a different host you will need to map your reads to that genome instead. (We will just run one of our samples for now).
 
-Below we will screen out reads that map to the human and/or PhiX genomes with [Bowtie2](http://bowtie-bio.sourceforge.net/bowtie2/index.shtml). If your samples were taken from a different host you will need to map your reads to that genome instead. (We will just run one of our samples for now).
-
-```
-echo "--very-sensitive-local" >> ./bowtie2_config.txt
-
-run_contaminant_filter.pl -p 1 -o screened_reads/ subsampled_fastqs/p144C* -d /home/shared/bowtiedb/GRCh38_PhiX -c ./bowtie2_config.txt 
-```
-The numbers and percentages of reads removed from each FASTQ are reported in the _screened\_reads.log_ file by default.
-
-**Q4)** How many reads were filtered from the sample p144C?
-
-
-
+[kneadData](https://bitbucket.org/biobakery/kneaddata/wiki/Home) is a helpful wrapper of both Trimmomatic and Bowtie2. You can use the below command to run ```kneaddata``` on a **single** sample.
 
 ```
-run_trimmomatic.pl -l 5 -t 5 -r 15 -w 4 -m 70 -j /usr/local/prg/Trimmomatic-0.36/trimmomatic-0.36.jar --thread 1 -o trimmomatic_filtered screened_reads/*fastq 
+kneaddata -i raw_data_example/p144C_R1.fastq -i raw_data_example/p144C_R2.fastq -o kneaddata_out \
+-db /home/shared/bowtiedb/GRCh38_PhiX --trimmomatic /usr/local/prg/Trimmomatic-0.36/ \
+-t 4 --trimmomatic-options "SLIDINGWINDOW:4:20 MINLEN:50" \
+--bowtie2-options "--very-sensitive --dovetail" --remove-intermediate-output
 ```
 
-To see what each option means you can type _run\_trimmomatic.pl -h_, which will output this description for the above options:
+The options above are:
+* ```-i``` Input FASTQ file. This option is given twice for paired-end data.
+* ```-o``` Output directory.
+* ```-db``` Path to bowtie2 database.
+* ```--trimmomatic``` Path to Trimmomatic folder containing jarfile.
+* ```-t 4``` Number of threads to use (4 in this case).
+* ```--trimmomatic-options``` Options for Trimmomatic to use, in quotations ("SLIDINGWINDOW:4:20 MINLEN:50" in this case). See [Trimmomatic website](http://www.usadellab.org/cms/?page=trimmomatic) for more options.
+* ```--bowtie2-options``` Options for bowtie2 to use, in quotations. The options "--very-sensitive" and "--dovetail" in this set alignment parameters to be very sensitive and sets cases where mates extend past each other to be concordant (i.e. they will be called as contaminants and be excluded).
+* ```--remove-intermediate-output``` Intermediate files, including large FASTQs, will be removed.
+
+The output files are in ```kneaddata_out```, which also contains a logfiles containing the commands run. There are a number of FASTQs in this directory, but we are only interested in the files ending in "_paired_1.fastq" and "_paired_2.fastq", which are the forward and reverse reads in pairs that both passed the filtering criteria and were not mapped as contaminants. If you are interested in seeing which reads were called as contaminants they are in the "contam" FASTQs. The passing reads where the other read-pair failed either pre-processing step are in the "unmatched" FASTQs. These sequences can still be useful, but in this case we will exclude them from downstream steps. **Note that you should ignore the "R1" in the output files - the reverse reads will end with "_2.fastq".**
+
+To run ```kneaddata``` on all samples with a single command check out [this page](https://github.com/LangilleLab/microbiome_helper/wiki/Metagenomics-Sequencing-Pre-processing), which describes how this can be done using the ```parallel``` command.
+
+You can get a summary of read counts passed at each step broken down by paired and unmatched reads with this command:
 
 ```
-    -o, --out_dir <file>
-        Output directory for filtered fastq files (default:
-        "trimmomatic_filtered").
-
-    --thread <# of CPUs>
-        Number of CPUs to thread each job on (default: 1).
-
-    -l,--leading_quality <int>
-        The minimum quality for leading bases to be kept as required by
-        Trimmomatic's LEADING command (default: 5).
-
-    -t,--trailing_quality <int>
-        The minimum quality for trailing bases to be kept as required by
-        Trimmomatic's TRAILING command (default: 5).
-
-    -r,--required_quality <int>
-        Average quality required by Trimmomatic's SLIDINGWINDOW command
-        (default: 15).
-
-    -w,--window_size <int>
-        Window sizes of sliding windows required by Trimmomatic's
-        SLIDINGWINDOW command (default: 4).
-
-    -m,--min_length <int>
-        Min length of reads to be retained as required by Trimmomatic's MINLEN
-        command (default: 70).
-
-    -j,--jar <jarfile>
-        Path to Trimmomatic jarfile (default:
-        /usr/local/prg/Trimmomatic-0.36/trimmomatic-0.36.jar).
+kneaddata_read_count_table --input kneaddata_out --output kneaddata_read_counts.txt
 ```
-The counts and percentages of reads dropped is reported in _trimmomatic\_tabular\_log.txt_ by default. Only read pairs that both passed the quality thresholds will be retained for downstream steps.    
 
-Lastly, since we didn't stitch the paired-end reads together at the beginning of this workflow we will concatenate the FASTQs together now before running Metaphlan2 and HUMAnN2 since these programs [do not use paired-end information](https://bitbucket.org/biobakery/humann2/wiki/Home#markdown-header-humann2-and-paired-end-sequencing-data). 
+**Q4)** How many reverse reads for p144C passed the Trimmomatic step without the other read in the pair (i.e. as an orphan)?
+
+
+Lastly, since we didn't stitch the paired-end reads together at the beginning of this workflow we will concatenate the FASTQs together now before running Metaphlan2 and HUMAnN2 since these programs [do not use paired-end information](https://bitbucket.org/biobakery/humann2/wiki/Home#markdown-header-humann2-and-paired-end-sequencing-data). We'll need to move the contaminated sequences to a different folder first since we are not interested in them and we will only retain read pairs where both forward and reverse reads passed the pre-processing steps.
 
 ```
-concat_paired_end.pl -p 1 -o cat_reads trimmomatic_filtered/*_paired*fastq 
+mkdir kneaddata_out/contam_seq
+
+mv kneaddata_out/*_contam_*fastq kneaddata_out/contam_seq
+
+concat_paired_end.pl -p 4 --no_R_match -o cat_reads kneaddata_out/*_paired_*.fastq  
 ```
 
 ## Taxonomic and Functional Profiling with Metaphlan2 and HUMAnN2 Respectively
