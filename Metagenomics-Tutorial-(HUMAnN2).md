@@ -31,7 +31,7 @@ cd mgs_tutorial_Oct2017
 
 ### Explore Samples  
   
-The first step in any metagenomics pipeline should be to explore your raw files. For this tutorial there should be a "mapping file", which contains information about each of the samples called **map.txt**, along with the sequence data for each sample contained within separate FASTQ files within the directory **subsampled_fastq**.
+The first step in any metagenomics pipeline should be to explore your raw files. For this tutorial there should be a "mapping file", which contains information about each of the samples called ```map.txt```, along with the sequence data for each sample contained within separate FASTQ files within the directory ```raw_data```.
 
 Lets take a look at the **map.txt** using _less_ (type q to quit out of the program when done)
 
