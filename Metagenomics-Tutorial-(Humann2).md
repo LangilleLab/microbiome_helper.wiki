@@ -10,9 +10,11 @@ We'll be using a subsampled version of the metagenomics dataset from [Schmidt et
 
 **First Created**: June 2017
 
+**Last Updated**: 5 Oct 2017
+
 ## Requirements
 * Basic unix skills (there are many tutorials online such as [this one](http://korflab.ucdavis.edu/bootcamp.html))  
-* [Tutorial data](https://www.dropbox.com/s/qjhs3g3muoxqnv4/mgs_tutorial.zip?dl=1) (commands to download are below)
+* [Tutorial data](http://kronos.pharmacology.dal.ca/public_files/tutorial_datasets/mgs_tutorial_Oct2017.zip) (commands to download are below)
 
 ## Initial Setup
 Download the tutorial data, save it to the Desktop (within Ubuntu), unzip the folder, and enter this folder. You can do this using the below commands.  
@@ -22,9 +24,9 @@ Open a terminal/console and change to the directory containing the tutorial data
 
 ```
 cd ~/Desktop/  
-wget http://kronos.pharmacology.dal.ca/public_files/tutorial_datasets/mgs_tutorial.zip
-unzip mgs_tutorial.zip   
-cd mgs_tutorial  
+wget http://kronos.pharmacology.dal.ca/public_files/tutorial_datasets/mgs_tutorial_Oct2017.zip
+unzip mgs_tutorial_Oct2017.zip   
+cd mgs_tutorial_Oct2017  
 ```
 
 ### Explore Samples  
@@ -78,9 +80,16 @@ For your own data you may identify outlier samples with low read depth at this s
 
 ## Pre-processing  
 
+Although you could run this workflow on all of the test files, we will just be running them on one sample: 
+
+Two major pre-processing steps need to be performed on shotgun metagenomics sequences: quality filtering of reads and screening out of contaminant reads.
+
+[Trimmomatic](http://www.usadellab.org/cms/?page=trimmomatic) is one popular tool for filtering and trimming next-generation sequencing data. Typically you would first explore the quality of your data to choose sensible cut-offs using FASTQC or a similar alternative. Below we will run Trimmomatic on our test file with some typical cut-offs.
+
+
 The strength of shotgun metagenomics is also its weakness: all DNA in your samples will be sequenced with similar efficiencies. This is a problem when host microbiome samples are taken since it's possible to get substantial amounts of host DNA included in your raw sequences. You should screen out these contaminant sequences before running taxonomic and functional classification. It's also a good idea to screen out PhiX sequences in your data: this virus is a common sequencing control since it has such a small genome. 
 
-Below we will screen out reads that map to the human and/or PhiX genomes. If your samples were taken from a different host you will need to map your reads to that genome instead. (We will just run one of our samples for now).
+Below we will screen out reads that map to the human and/or PhiX genomes with [Bowtie2](http://bowtie-bio.sourceforge.net/bowtie2/index.shtml). If your samples were taken from a different host you will need to map your reads to that genome instead. (We will just run one of our samples for now).
 
 ```
 echo "--very-sensitive-local" >> ./bowtie2_config.txt
@@ -93,7 +102,6 @@ The numbers and percentages of reads removed from each FASTQ are reported in the
 
 
 
-Next it's a good idea to run quality filtering of your samples. [Trimmomatic](http://www.usadellab.org/cms/?page=trimmomatic) is one popular tool for filtering and trimming next-generation sequencing data. Typically you would first explore the quality of your data to choose sensible cut-offs using FASTQC or a similar alternative. The below command will run trimmomatic on each sample (both forward and reverse reads at once) and use some typical quality cut-offs. Note that if you have overlapping reads you might want to stitch them together first using [PEAR](https://sco.h-its.org/exelixis/web/software/pear/).
 
 ```
 run_trimmomatic.pl -l 5 -t 5 -r 15 -w 4 -m 70 -j /usr/local/prg/Trimmomatic-0.36/trimmomatic-0.36.jar --thread 1 -o trimmomatic_filtered screened_reads/*fastq 
