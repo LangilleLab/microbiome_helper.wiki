@@ -110,7 +110,7 @@ sed 's/_Abundance//g' humann2_final_out/humann2_pathabundance_relab_unstratified
 ```
 mkdir metaphlan2_out
 cp humann2_out/*/*/*metaphlan_bugs_list.tsv metaphlan2_out/
-/usr/local/metaphlan2/utils/merge_metaphlan_tables.py metaphlan2_out/*metaphlan_bugs_list.tsv > metaphlan_taxonomy.txt
+/usr/local/metaphlan2/utils/merge_metaphlan_tables.py metaphlan2_out/*metaphlan_bugs_list.tsv > metaphlan2_merged.txt
 sed -i 's/_metaphlan_bugs_list//g' metaphlan2_merged.txt
 ```
 
