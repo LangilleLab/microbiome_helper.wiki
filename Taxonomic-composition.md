@@ -1,6 +1,6 @@
 [MetaPhlAn2](https://bitbucket.org/biobakery/metaphlan2) is a tool to estimate taxonomic composition within a sample based on known clade-specific marker genes. 
 
-There are several ways you can run this tool in the Microbiome Helper Virtual Box, which are described below.
+There are several ways you can run this tool in the [Microbiome Helper Virtual Box](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-Virtual-Box), which are described below.
 
 ### Use MetaPhlAn2 output produced by HUMAnN2
 
