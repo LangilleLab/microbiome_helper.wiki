@@ -316,7 +316,7 @@ Change the drop-down box that says "PCA plot" to "Box plot".
 
 A new window will show a list of all the Genera. Select just the genus of interest to plot its relative abundance.
 
-**Q9)** Save this boxplot by going to File -> Save plot...
+**Q9)** Save this boxplot by going to ```File -> Save plot...```
 
 In the next section we'll be reading in the HUMAnN2 output into STAMP - it's easier to close and reopen STAMP when reading in new files.
 
