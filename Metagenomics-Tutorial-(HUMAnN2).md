@@ -54,7 +54,7 @@ wc -l map.txt
 Before continuing let's take a look at the raw sequence files themselves. Typically it's better to keep these files in gzipped format to save disk space. However, since several commands below require the files to be uncompressed we can gunzip them now:
 
 ```
-gunzip subsampled_fastqs/*gz
+gunzip raw_data/*gz
 ```
 
 [FASTQ format](https://en.wikipedia.org/wiki/FASTQ_format) is currently the most common format for raw sequencing reads. In this format, information for each read is split over 4 lines: a header (i.e. the read name and other details), the sequence, a line containing "+", and the quality scores for each nucleotide.  
@@ -62,7 +62,7 @@ gunzip subsampled_fastqs/*gz
 To visualize this we can look at the first 8 lines of one of the FASTQs using the _head_ command:
 
 ```
-head -n 8 subsampled_fastqs/p136C_R1.fastq
+head -n 8 raw_data/p136C_R1.fastq
 
 @SRR3586062.883556
 CTTGGGGCTGCTGAGCTTCATGCTCCCCTCCTGCCTCAAGGACAATAAGGAGATCTTCGACAAGCCTGCAGCAGCTCGCATCGACGCCCTCATCGCTGAGG
