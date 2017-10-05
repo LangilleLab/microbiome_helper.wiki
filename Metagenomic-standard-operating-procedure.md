@@ -13,7 +13,7 @@ Important points to keep in mind:
 
 *This workflow starts with raw paired-end MiSeq or NextSeq data in demultiplexed FASTQ format assumed to be located within a folder called `raw_data`*     
     
-1. (Optional) Concatenate multiple lanes of sequencing together (e.g. for NextSeq data). If you do this step remember to change "raw_data" to "concat_data" below.
+1. (Optional) Concatenate multiple lanes of sequencing together (e.g. for NextSeq data). If you do this step remember to change ```raw_data``` to ```concat_data``` below.
 
 ```
 concat_lanes.pl raw_data/* -o concat_data -p 4
