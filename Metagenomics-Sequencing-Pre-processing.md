@@ -16,12 +16,11 @@ The options above are:
 * ```-db``` Path to bowtie2 database.
 * ```--trimmomatic``` Path to Trimmomatic folder containing jarfile.
 * ```-t 4``` Number of threads to use (4 in this case).
-* ```--trimmomatic-options``` Options for Trimmomatic to use, in quotations ("SLIDINGWINDOW:4:20 MINLEN:50" in this case). See [Trimmomatic website](http://www.usadellab.org/cms/?page=trimmomatic) for more options.
+* ```--trimmomatic-options``` Options for Trimmomatic to use, in quotations ("SLIDINGWINDOW:4:20 MINLEN:50" in this case). See the [Trimmomatic website](http://www.usadellab.org/cms/?page=trimmomatic) for more options.
 * ```--bowtie2-options``` Options for bowtie2 to use, in quotations. The options "--very-sensitive" and "--dovetail" in this set alignment parameters to be very sensitive and sets cases where mates extend past each other to be concordant (i.e. they will be called as contaminants and be excluded).
 * ```--remove-intermediate-output``` Intermediate files, including large FASTQs, will be removed.
 
-To run an example on all FASTQs on the Virtual Box Image you can use a command like this (it's a good idea to use the ```--dry-run``` option with ```parallel``` to double-check the correct forward and reverse FASTQs are being run together):
-
+To run an example on all FASTQs on the Virtual Box Image you can use a command like this:
 ```
 parallel -j 1 --link 'kneaddata -i {1} -i {2} -o kneaddata_out/ \
 -db /home/shared/bowtiedb/GRCh38_PhiX --trimmomatic /usr/local/prg/Trimmomatic-0.36/ \
@@ -30,7 +29,7 @@ parallel -j 1 --link 'kneaddata -i {1} -i {2} -o kneaddata_out/ \
  ::: raw_data/*_R1.fastq ::: raw_data/*_R2.fastq
 ```
 
-As always with ```parallel``` commands, there are options specific to ```parallel``` and specific to the program being run (```kneaddata``` in this case). It's a good idea to use the ```parallel``` option ```--dry-run``` when running large commands like this to double-check that the commands are being run as you'd like (e.g. the R1 and R2 FASTQs are being paired correctly).
+As always with ```parallel``` commands, there are options specific to ```parallel``` and specific to the program being run (```kneaddata``` in this case). **It's a good idea to use the ```parallel``` option ```--dry-run``` when running large commands like this** to double-check that the commands are being run as you'd like (e.g. the R1 and R2 FASTQs are being paired correctly). This option will cause the commands to be printed to screen without running them.
 
 Below is the same command as above, but with the kneaddata command being run collapsed to "KNEADDATA".
 
