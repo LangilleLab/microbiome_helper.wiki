@@ -262,13 +262,13 @@ k__Bacteria|p__Actinobacteria|c__Actinobacteria|o__Actinomycetales|f__Actinomyce
 k__Bacteria|p__Actinobacteria|c__Actinobacteria|o__Actinomycetales|f__Corynebacteriaceae        0.0     0.0     0.0     19.2664 0.0     0.0     0.0     0.0
      0.0     0.0     0.0     6.1563
 ```
-To read this table into [STAMP](http://kiwi.cs.dal.ca/Software/STAMP) we'll need to convert it to unstratified format with this command:
+To read this table into [STAMP](http://kiwi.cs.dal.ca/Software/STAMP) we'll need to convert it be a .SPF file with this command:
 
 ```
 metaphlan_to_stamp.pl metaphlan2_merged.tsv > metaphlan2_merged.spf
 ```
 
-Finally, notice that the sample names in _map.txt_ don't match the column names in _metaphlan2_merged.spf_. These need to match for STAMP to read the table. This can be fixed by removing all instances of "_metaphlan_bugs_list".
+Finally, notice that the sample names in ```map.txt``` don't match the column names in ```metaphlan2_merged.spf```. These need to match for STAMP to read the table. This can be fixed by removing all instances of "_metaphlan_bugs_list" using the ```sed``` command.
 
 ```
 sed -i 's/_metaphlan_bugs_list//g' metaphlan2_merged.spf 
