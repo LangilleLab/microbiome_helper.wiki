@@ -92,21 +92,21 @@ Run ancestral state reconstruction steps for 16S rRNA gene counts to get estimat
 ancestral_state_reconstruction.py -i format/16S/trait_table.tab -t format/16S/pruned_tree.newick -o asr/16S_asr_counts.tab -c asr/asr_ci_16S.tab
 ```
 
-You could also run this command to run ASR for the KO table. This command takes > 30 minutes so we have made the output files available in ```img_gg_starting_files/KO_asr_precalc```. **Again you do not need to run the below command.**
-
-```
-ancestral_state_reconstruction.py -i format/KO/trait_table.tab -t format/KO/pruned_tree.newick -o asr/KO_asr_counts.tab -c asr/asr_ci_KO.tab
-```
-
-Now that we have the trait predictions for all internal nodes we can extend this predictions to the tips of the tree (i.e. our study sequences of interest). Note that the ASR files for the KEGG orthologs have been pre-calculated. 
+Now that we have the trait predictions for all internal nodes we can extend these 16S counts predictions to the tips of the tree (i.e. our study sequences of interest). Note that the ASR files for the KEGG orthologs have been pre-calculated. 
 
 ```
 predict_traits.py -i format/16S/trait_table.tab -t format/16S/reference_tree.newick -r asr/16S_asr_counts.tab -o predicted/16S_precalculated.tab -a -c asr/asr_ci_16S.tab
-
-predict_traits.py -i format/KO/trait_table.tab -t format/KO/reference_tree.newick -r img_gg_starting_files/KO_asr_precalc/KO_asr_counts.tab -o predicted/KO_precalculated.tab -a -c img_gg_starting_files/KO_asr_precalc/asr_ci_KO.tab
 ```
 
-The output of these commands is the table of trait counts across study and reference variants for both 16S copy number and KOs.
+You could also run this command to run ASR for the KO table. These commands can take > 30 minutes so we have made the output files of ```predict_traits.py``` available in ```img_gg_starting_files/precalc_predict``` if you want to skip these commands.
+
+```
+ancestral_state_reconstruction.py -i format/KO/trait_table.tab -t format/KO/pruned_tree.newick -o asr/KO_asr_counts.tab -c asr/asr_ci_KO.tab
+
+predict_traits.py -i format/KO/trait_table.tab -t format/KO/reference_tree.newick -r asr/KO_asr_counts.tab -o predicted/KO_precalculated.tab -a -c asr/asr_ci_KO.tab
+```
+
+The output of these commands is the table of trait counts across study and reference variants for both 16S copy number and KOs. **Since there is variability in the alignment step it is likely your output will differ at least slightly from the results shown below. You can use our pre-calculated predictions if you want to re-generate the below plots, which are in ```img_gg_starting_files/precalc_predict```. If you want to use the previously generated predicted tables for the below commands then you should first run this command to overwrite the tables in ```predicted/```: ```cp img_gg_starting_files/precalc_predict/* predicted/```.
 
 ### Add metadata to KO table
 
@@ -153,9 +153,9 @@ To visualize these contributions you can plot stacked barcharts of abundances co
 plot_metagenome_contributions.R --input metagenome_contributions.txt --output K03699_contrib.pdf --function_id K03699 --rank Genus 
 ```
 
-Your plot will look similar to this:
+Your plot will look like this:
 
-[[images/dada2_16S_tutorial/picrust_contrib_stacked_barchart.png]]
+[[images/dada2_16S_tutorial/picrust_contrib_stacked_barchart_new.png]]
 
 ## Testing for Statistical Differences with STAMP
 
@@ -167,10 +167,10 @@ biom_to_stamp.py -m "KEGG_Description" seqtab_tax_rarified_norm_ko.biom > seqtab
 biom_to_stamp.py -m "KEGG_Pathways" seqtab_tax_rarified_norm_ko_l3.biom > seqtab_tax_rarified_norm_ko_l3.spf
 ```
 
-These .spf files can be read into STAMP with the metadata file (map.txt) and analyses can be run using the same approach as for taxonomic features. Change the Group field to "Source" and to a Two groups test. Add B-H FDR multiple test correction for two-sided Welch's t-test. Change plot-type to barplot and sort KOs by their correct P-values. You can make a barplot of top KO like this (yours may differ):
+These .spf files can be read into STAMP with the metadata file (map.txt) and analyses can be run using the same approach as for taxonomic features. Change the Group field to "Source" and to a Two groups test. Select the two-sided Welch's t-test. Change plot-type to barplot and sort KOs by their raw P-values. You should see a barplot of top KO like this:
 
-[[images/dada2_16S_tutorial/KO3615_barplot.png]]
+[[images/dada2_16S_tutorial/ex_ko_barplot.png]]
 
-You can also run similar tests on the KEGG pathways. You can read in the SPF for this data as well with the same settings as above except set the level to Level_3. Boxplots are another useful way to visualize the data. A boxplot of the top KEGG pathway after multiple-test correction can be viewed (yours may differ): 
+You can also run similar tests on the KEGG pathways. You can read in the SPF for this data as well with the same settings as above except set the Profile level to Level_3. Boxplots are another useful way to visualize the data. A boxplot of the top KEGG pathway after multiple-test correction should look like this: 
 
-[[images/dada2_16S_tutorial/mineral_absorb_KEGG_path.png]]
+[[images/dada2_16S_tutorial/ex_KEGG_path.png]]
