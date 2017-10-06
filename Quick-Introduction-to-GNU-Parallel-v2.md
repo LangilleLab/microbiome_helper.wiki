@@ -6,7 +6,10 @@ Last Updated: 6 Oct 2017
   
 [GNU Parallel](https://www.gnu.org/software/parallel/) is a helpful tool for processing repetitive commands. This is especially useful in bioinformatics where often we want to run exactly the same command on a large batch of files. GNU Parallel has extensive documentation and can give users sophisticated control. Below is a brief tutorial to demonstrate how a user would use the basic ```parallel``` commands to run many jobs simultaneously.  
   
-If you plan on running GNU Parallel on a server with many CPUs you should note that it will likely be more efficient to run fewer jobs if they are spending most of their time on input/output operations (i.e. I/O bound). So if you want to run many ```gzip```, ```cp```, or similar commands in parallel it will likely be better to set ```--load``` to a lower percentage then we have set below.  
+If you plan on running GNU Parallel on a server with many CPUs you should note that it will likely be more efficient to run fewer jobs if they are spending most of their time on input/output operations (i.e. I/O bound). So if you want to run many ```gzip```, ```cp```, or similar commands in parallel it will likely be better to set ```--load``` to a lower percentage then we have set below.
+
+This tutorial is based on an [earlier version](https://github.com/LangilleLab/microbiome_helper/wiki/Quick-Introduction-to-GNU-Parallel) that presented how to run ```blastp``` with ```parallel```. Here, we focus on running the tool ```cutadapt``` with ```parallel``` and demonstrate additional functionalities.
+
     
 ### Downloading the data  
   
