@@ -8,8 +8,6 @@ Last Updated: 3 April 2017
   
 If you plan on running GNU Parallel on a server with many CPUs you should note that it will likely be more efficient to run fewer jobs if they are spending most of their time on input/output operations (i.e. I/O bound). So if you want to run many gzip, cp, or similar commands in parallel it will likely be better to set "--load" to a lower percentage then we have set below.
 
-**A newer tutorial that focuses on running ```cutadapt``` in parallel and demonstrates additional functionalities is [here](https://github.com/LangilleLab/microbiome_helper/wiki/Quick-Introduction-to-GNU-Parallel-v2).**
-    
 ### Downloading the data  
   
 I downloaded example sequences from the [Protein Data Bank sequences](http://www.rcsb.org/pdb/home/home.do) and generated a blast database. You'll need to download [this database and the tutorial data](https://www.dropbox.com/s/v7twasg0fro45x0/parallel_example.tar.gz?dl=1) (45 MB) if you want to run the examples commands below. This data is just a toy example and isn't meant to demonstrate the best way to run blastp!    
