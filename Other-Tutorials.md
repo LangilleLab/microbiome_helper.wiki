@@ -2,6 +2,7 @@ This is a list of additional tutorials along with past workshop material. Note t
   
 * [CBW 2016 PICRUSt Tutorial](https://github.com/mlangill/microbiome_helper/wiki/CBW-2016-PICRUSt-tutorial)
 * [Introductory Linux Quiz](https://github.com/mlangill/microbiome_helper/wiki/Introductory-Linux-Quiz)
+* [Intro to GNU Parallel v1](https://github.com/LangilleLab/microbiome_helper/wiki/Quick-Introduction-to-GNU-Parallel)
 
 ### Metagenomics tutorials
 
