@@ -42,6 +42,10 @@ run_pear.pl -p 4 -o stitched_reads raw_data/*
   
             read_filter.pl -f GTGYCAGCMGCCGCGGTAA -r AAACTYAAAKRAATTGRCGG -c both --thread 4 -q 30 -p 90 -l 400 stitched_reads/*.assembled.*  
 		
+    * Option E: Read filtering with primer matching as above, but for Cyano-specific V3/V4 amplicons  
+  
+            read_filter.pl -f GGGGAATYTTCCGCAATGGG -r AAWGGGATTAGATACCCCWGTAGTC -c both --thread 4 -q 30 -p 90 -l 400 stitched_reads/*.assembled.*  
+		
 5. Convert FASTQ stitched files to FASTA AND remove any sequences that have an 'N' in them.
 
 ```
