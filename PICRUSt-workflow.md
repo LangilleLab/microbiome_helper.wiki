@@ -22,7 +22,7 @@ predict_metagenomes.py -i final_otu_tables/closed_otus_norm.biom -o final_otu_ta
 categorize_by_function.py -i final_otu_tables/ko.biom -l 3 -c KEGG_Pathways -o final_otu_tables/ko_L3.biom
 ```
 
-5) Convert BIOM to STAMP format. Note that if you wanted to convert the KO table rather than the KEGG pathways you would just need to change the -m option to "KEGG_Description".
+5) Convert BIOM to STAMP format. Note that if you wanted to convert the KO table (```ko.biom```, the output of ```predict_metagenomes.py``` above) rather than the KEGG pathways you would just need to change the -m option to "KEGG_Description".
 
 ```
 biom_to_stamp.py -m KEGG_Pathways final_otu_tables/ko_L3.biom > final_otu_tables/ko_L3.spf
