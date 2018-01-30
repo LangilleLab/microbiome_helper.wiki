@@ -1,5 +1,5 @@
-Below is the quick and dirty description of our recommended metagenomics pipeline. See the sidebar menu for more detailed descriptions.  
-    
+Below is the quick and dirty description of our recommended **metagenomics pipeline v1**. You can see all metagenomics SOPs listed [here](https://github.com/LangilleLab/microbiome_helper/wiki/Metagenomics-SOPs).
+
 _Note that this workflow is continually being updated. If you want to use the below commands be sure to keep track of them locally._   
     
 _Last updated: 29 March 2017 (see "revisions" above for earlier versions)_   
