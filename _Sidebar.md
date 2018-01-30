@@ -13,8 +13,8 @@
    * [18S Eukarya SOP](https://github.com/LangilleLab/microbiome_helper/wiki/18S-Eukarya-Standard-Operating-Procedure)
    * [ITS2 Fungi SOP](https://github.com/LangilleLab/microbiome_helper/wiki/ITS2-Fungi-Standard-Operating-Procedure)
 
-**Metagenomic SOP**
-   * [Metagenomic SOP](https://github.com/LangilleLab/microbiome_helper/wiki/Metagenomic-standard-operating-procedure)
+**[Metagenomic SOPs](https://github.com/LangilleLab/microbiome_helper/wiki/Metagenomics-SOPs)**
+   * [Metagenomics SOP v2](https://github.com/LangilleLab/microbiome_helper/wiki/Metagenomics-standard-operating-procedure-v2)
 
 **Tutorials**
    * [16S Tutorial](https://github.com/LangilleLab/microbiome_helper/wiki/16S-tutorial-(chemerin))
