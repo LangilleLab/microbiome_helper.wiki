@@ -1,6 +1,6 @@
 _Note that this workflow is continually being updated. If you want to use the below commands be sure to keep track of them locally._   
     
-_Last updated: 30 Jan 2018 (see "revisions" above for earlier minor versions and ```Metagenomics SOPs``` on the SOP for earlier major versionss)_   
+_Last updated: 30 Jan 2018 (see "revisions" above for earlier minor versions and ```Metagenomics SOPs``` on the SOP for earlier major versions)_   
 
 Important points to keep in mind:
 * The below options are not necessarily best for your data; it is important to explore different options, especially at the read quality filtering stage.
