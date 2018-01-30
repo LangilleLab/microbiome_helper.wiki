@@ -28,25 +28,9 @@
    * [2017 Summer School](https://github.com/LangilleLab/microbiome_helper/wiki/2017-Summer-School)
    * [Other tutorials](https://github.com/LangilleLab/microbiome_helper/wiki/other-tutorials)
 
-**16S/18S/ITS Detailed Resources**
-   * [Stitch reads](https://github.com/LangilleLab/microbiome_helper/wiki/Stitch-reads)
-   * [Sequence QC](https://github.com/LangilleLab/microbiome_helper/wiki/Sequence-QC)
-   * [Remove low quality reads](https://github.com/LangilleLab/microbiome_helper/wiki/Remove-low-quality-reads)
-   * [Remove chimeric reads](https://github.com/LangilleLab/microbiome_helper/wiki/Remove-chimeric-reads)
-   * [OTU picking](https://github.com/LangilleLab/microbiome_helper/wiki/OTU-picking)
-   * [Alpha and beta diversity](https://github.com/LangilleLab/microbiome_helper/wiki/Alpha-and-beta-diversity)
-   * [PICRUSt workflow](https://github.com/LangilleLab/microbiome_helper/wiki/PICRUSt-workflow)
-   * [Predict phenotypes](https://github.com/LangilleLab/microbiome_helper/wiki/Predict-phenotypes)
-   * [Sequence error correction](https://github.com/LangilleLab/microbiome_helper/wiki/Sequence-Error-correction)
-   * [Additional QIIME analysis](https://github.com/LangilleLab/microbiome_helper/wiki/Additional-QIIME-analysis)
+**[16S/18S/ITS Detailed Resources](https://github.com/LangilleLab/microbiome_helper/wiki/Amplicon-Detailed-Resources)**
 
-**Metagenomic Resources**
-   * [Stitch reads](https://github.com/LangilleLab/microbiome_helper/wiki/Stitch-reads)
-   * [Sequence QC](https://github.com/LangilleLab/microbiome_helper/wiki/Sequence-QC)
-   * [Metagenomics Sequencing Pre-processing](https://github.com/LangilleLab/microbiome_helper/wiki/Metagenomics-Sequencing-Pre-processing)
-   * [Taxonomic composition](https://github.com/LangilleLab/microbiome_helper/wiki/Taxonomic-composition)
-   * [Functional profiling](https://github.com/LangilleLab/microbiome_helper/wiki/Functional-profiling)
-   * [Subsample FASTQs](https://github.com/LangilleLab/microbiome_helper/wiki/Subsampling-Metagenomic-FASTQs)
+**[Metagenomics Resources](https://github.com/LangilleLab/microbiome_helper/wiki/Metagenomics-Resources)**
 
 **Datasets**
    * [mSystems paper data](https://github.com/LangilleLab/microbiome_helper/wiki/mSystems-paper-data)
