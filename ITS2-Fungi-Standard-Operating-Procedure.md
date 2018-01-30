@@ -1,4 +1,4 @@
-Below is the quick description of our recommended ITS2 pipeline.
+Below is the quick description of our recommended **ITS2 pipeline v1**.
   
 _Note that this workflow is continually being updated. If you want to use the below commands be sure to keep track of them locally._    
     
