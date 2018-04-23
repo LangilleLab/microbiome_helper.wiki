@@ -1,0 +1,99 @@
+# This page is under construction!
+
+Our **amplicon pipeline v2** is mainly **based upon [QIIME2 tutorials](https://docs.qiime2.org/2018.2/tutorials/)**. This standard operating procedure is meant for users who want to quickly run their amplicon data through the Microbiome Helper virtual box, but **there are more detailed descriptions and tutorials on the QIIME2 website**.
+
+_Be sure to keep track of them locally as this SOP is continually updated (see "revisions" above for earlier versions)._
+
+_Last updated: 23 April 2018_ 
+
+*This workflow starts with raw paired-end MiSeq data in demultiplexed FASTQ format assumed to be located within a folder called `raw_data`*. This workflow will assume that 4 CPUs are available.
+
+1. You should run this workflow in a conda environment, which makes sure the correct version of the Python packages required by QIIME2 are being used. You can activate this conda environment with this command:
+```
+source activate qiime2-2017.12
+```
+
+2. Run FastQC to allow manual inspection of the quality of sequences.
+```
+mkdir fastqc_out
+fastqc -t 4 raw_data/* -o fastqc_out/
+```
+
+3. Screen out reads that do not being with primer sequence and remove primer sequence from reads. Note this command uses [GNU parallel](https://www.gnu.org/software/parallel/), you check out our tutorial [here](https://github.com/LangilleLab/microbiome_helper/wiki/Quick-Introduction-to-GNU-Parallel).
+```
+mkdir primer_trimmed_fastqs
+
+parallel --link --jobs 4 \
+  'cutadapt \
+    --pair-filter any \
+    --no-indels \
+    --discard-untrimmed \
+    -g ACGCGHNRAACCTTACC \
+    -G ACGGGCRGTGWGTRCAA \
+    -o primer_trimmed_fastqs/{1/}.gz \
+    -p primer_trimmed_fastqs/{2/}.gz \
+    {1} {2} \
+    > primer_trimmed_fastqs/{1/}_cutadapt_log.txt' \
+  ::: fastq/*_R1_*.fastq.gz ::: fastq/*_R2_*.fastq.gz
+```
+
+4. Filter out low-quality reads with [DADA2](https://benjjneb.github.io/dada2/index.html).
+```
+dada2_filter.R \
+        -f primer_trimmed_fastqs --truncLen 270,210 --maxN 0 \
+        --maxEE 3,7 --truncQ 2 --threads 4 --f_match _R1_.*fastq.gz \
+        --r_match _R2_.*fastq.gz
+```
+
+5. Import filtered FASTQs into QIIME2 as artifact.
+```
+qiime tools import \
+--type SampleData[JoinedSequencesWithQuality] \
+--input-path filtered_fastqs \
+--output-path filtered_fastqs.qza \
+--source-format CasavaOneEightSingleLanePerSampleDirFmt
+```
+
+6. Run [deblur](https://github.com/biocore/deblur) to correct reads and get amplicon sequence variants (ASVs).
+```
+qiime deblur denoise-16S \
+--i-demultiplexed-seqs filtered_fastqs.qza \
+--p-trim-length -1 \
+--p-sample-stats \
+--p-jobs-to-start 4 \
+--output-dir deblur_output
+```
+
+7. Filter rare ASVs from table that are not found in at least 2 samples and 10 reads.
+```
+qiime feature-table filter-features \
+--i-table deblur_output/table.qza \
+--p-min-frequency 10 \
+--p-min-samples 2 \
+--o-filtered-table deblur_output/table_filt.qza
+```
+
+8. Rarify table to a set number of X reads.
+```
+qiime feature-table rarefy \
+--i-table deblur_output/table_filt.qza \
+--p-sampling-depth X \
+--o-rarefied-table deblur_output/table_filt_rare.qza
+```
+
+9. Filter seqs from sequence object that aren't found in rarified table.
+```
+qiime feature-table filter-seqs \
+--i-data deblur_output/representative_sequences.qza \
+--i-table deblur_output/table_filt_rare.qza \
+--o-filtered-data deblur_output/rep_seqs_filt_rare.qza
+```
+
+10. Export final objects as BIOM and FASTA (and rename).
+```
+qiime tools export deblur_output/table_filt_rare.qza --output-dir deblur_output_final
+qiime tools export deblur_output/rep_seqs_filt_rare.qza --output-dir deblur_output_final
+
+mv deblur_output_final/feature-table.biom deblur_output_final/hmp2_ibd_16S.biom
+mv deblur_output_final/dna-sequences.fasta deblur_output_final/hmp2_ibd_16S_rep_seqs.fasta
+```
