@@ -48,7 +48,7 @@ You can produce a logfile summarizing the kneadData output with this command:
 kneaddata_read_count_table --input kneaddata_out --output kneaddata_read_counts.txt
 ```
 
-5. Use metaSPAdes to cross-assembly all fastqs. You will have to first generate a _yaml_ file with your fastq paired file names. See more on metaSPAdes usage [here](http://spades.bioinf.spbau.ru/release3.11.1/manual.html)
+5. Use metaSPAdes to cross-assembly all FASTQ files from step 4. You will have to first generate a _yaml_ file with your fastq paired file names. See more on metaSPAdes usage [here](http://spades.bioinf.spbau.ru/release3.11.1/manual.html)
 
 ```
 python metaspades.py --dataset your_yaml_file.yaml -t THREADS -m MAX MEMORY USAGE (GB) -k 21,33,55,77,99,127 -o assembled_viral_contigs
@@ -73,7 +73,29 @@ awk '$5 <= 0.1' VirFinder_result_pval.txt > VirFinder_result_pval_qval.txt
 reformat_fasta_edit.py -f scaffolds.fasta --ids2keep VirFinder_result_pval_qval.txt > VirFinder_scaffolds.fasta
 ```
 
-8. Use [VirSorter](https://github.com/simroux/VirSorter) to identify further viral contigs from your cross-assembled samples. We found that the [CyVerse](https://de.cyverse.org/de/) iteration of VirSorter worked best. 
+8. Use [VirSorter](https://github.com/simroux/VirSorter) to identify further viral contigs from your cross-assembled samples. We found that the [CyVerse](https://de.cyverse.org/de/) iteration of VirSorter worked best compared to the command line (Miniconda or docker) versions.  
+
+9. Concatenate VirFinder and VirSorter (found in Predicted_viral_sequences in VirSorter folder) contigs. 
+```
+cat VirFinder_scaffolds.fasta VirSorter_scaffolds.fasta > VirFinder_VirSorter_scaffolds.fasta
+```
+
+10. Use [Metabat2](https://bitbucket.org/berkeleylab/metabat/) to bin viral contigs.
+
+First, create BAM files by aligning the reads of each sample separately to the assembled metagenome (in this case, VirFinder_VirSorter_scaffolds.fasta)
+
+```
+bowtie2-build -f --threads 40 VirFinder_VirSorter_scaffolds.fasta VF_VS_contigs_ref
+
+parallel -j 40 --link 'bowtie2 -q --sensitive-local -x VF_VS_contigs_ref -1 {1} -2 {2} -S {1.}.sam' ::: /home/casey/local/SPAdes-3.11.1/MRN-1-4-7-10-14-17-fastqs/*_1.fastq ::: /home/casey/local/SPAdes-3.11.1/MRN-1-4-7-10-14-17-fastqs/*_2.fastq
+```
+Convert SAM to BAM then sort BAMs [(Tutorial here).](http://quinlanlab.org/tutorials/samtools/samtools.html#converting-sam-to-bam-with-samtools-view)
+
+```
+parallel -j 40 'samtools view -S -b {} > {.}.bam' ::: *sam
+
+parallel -j 40 'samtools sort {} -o {.}.sorted.bam' ::: *bam
+```
 
 5. (Optional) Rarify Filtered MGS FASTQs - this can be helpful if you are concerned about differences in read depth among your samples influencing your results. See [this page](https://github.com/LangilleLab/microbiome_helper/wiki/Subsampling-Metagenomic-FASTQs) for details.
 
