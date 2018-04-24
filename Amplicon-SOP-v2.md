@@ -54,7 +54,14 @@ qiime tools import \
 --source-format CasavaOneEightSingleLanePerSampleDirFmt
 ```
 
-6. Run [deblur](https://github.com/biocore/deblur) to correct reads and get amplicon sequence variants (ASVs).
+6. Stitch reads with [VSEARCH](https://github.com/torognes/vsearch):
+```
+qiime vsearch join-pairs \
+  --i-demultiplexed-seqs filtered_fastqs_renamed.qza \
+  --o-joined-sequences filtered_fastqs_renamed_joined.qza
+```
+
+7. Run [deblur](https://github.com/biocore/deblur) to correct reads and get amplicon sequence variants (ASVs).
 ```
 qiime deblur denoise-16S \
 --i-demultiplexed-seqs filtered_fastqs.qza \
@@ -64,32 +71,28 @@ qiime deblur denoise-16S \
 --output-dir deblur_output
 ```
 
-7. Filter rare ASVs from table that are not found in at least 2 samples and 10 reads.
+8. Filter rare ASVs from table that are not called by at least 10 reads (this choice will change depending on your own data).
 ```
 qiime feature-table filter-features \
 --i-table deblur_output/table.qza \
 --p-min-frequency 10 \
---p-min-samples 2 \
+--p-min-samples 1 \
 --o-filtered-table deblur_output/table_filt.qza
 ```
 
-8. Rarify table to a set number of X reads.
-```
-qiime feature-table rarefy \
---i-table deblur_output/table_filt.qza \
---p-sampling-depth X \
---o-rarefied-table deblur_output/table_filt_rare.qza
-```
-
-9. Filter seqs from sequence object that aren't found in rarified table.
+9. Filter seqs from sequence object that aren't found in filtered table.
 ```
 qiime feature-table filter-seqs \
 --i-data deblur_output/representative_sequences.qza \
---i-table deblur_output/table_filt_rare.qza \
---o-filtered-data deblur_output/rep_seqs_filt_rare.qza
+--i-table deblur_output/table_filt.qza \
+--o-filtered-data deblur_output/rep_seqs_filt.qza
 ```
 
-10. Export final objects as BIOM and FASTA (and rename).
+The above filtered count and sequence objects can be used with additional QIIME2 tools to generate [diversity metrics](https://docs.qiime2.org/2018.2/tutorials/moving-pictures/#generate-a-tree-for-phylogenetic-diversity-analyses) or [determine the taxonomic composition of your samples](https://docs.qiime2.org/2018.2/tutorials/moving-pictures/#taxonomic-analysis).
+
+QIIME2 also provides two tools for testing for differential abundance between your samples: [gneiss](https://docs.qiime2.org/2018.2/tutorials/gneiss/) and [ANCOM](https://docs.qiime2.org/2018.2/tutorials/moving-pictures/#differential-abundance-testing-with-ancom)
+
+To use these files with other tools you can export the final objects as BIOM and FASTA (and rename them).
 ```
 qiime tools export deblur_output/table_filt_rare.qza --output-dir deblur_output_final
 qiime tools export deblur_output/rep_seqs_filt_rare.qza --output-dir deblur_output_final
