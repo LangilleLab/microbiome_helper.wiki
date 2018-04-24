@@ -19,7 +19,7 @@ mkdir fastqc_out
 fastqc -t 4 raw_data/* -o fastqc_out/
 ```
 
-3. Screen out reads that do not being with primer sequence and remove primer sequence from reads. Note this command uses [GNU parallel](https://www.gnu.org/software/parallel/), you check out our tutorial [here](https://github.com/LangilleLab/microbiome_helper/wiki/Quick-Introduction-to-GNU-Parallel).
+3. Screen out reads that do not being with primer sequence and remove primer sequence from reads. Note this command uses [GNU parallel](https://www.gnu.org/software/parallel/), you check out our tutorial [here](https://github.com/LangilleLab/microbiome_helper/wiki/Quick-Introduction-to-GNU-Parallel). The below primers correspond to the V6-V8 region.
 ```
 mkdir primer_trimmed_fastqs
 
@@ -37,11 +37,11 @@ parallel --link --jobs 4 \
   ::: fastq/*_R1_*.fastq.gz ::: fastq/*_R2_*.fastq.gz
 ```
 
-4. Filter out low-quality reads with [DADA2](https://benjjneb.github.io/dada2/index.html).
+4. Filter out low-quality reads with [DADA2](https://benjjneb.github.io/dada2/index.html). You can see all the options for this Rscript by typing ```dada2_filter.R -h```. You will likely need to change the ```--truncLen``` (lengths to truncate forward and reverse reads), ```--maxEE``` (max number of expected errors permitted in forward and reverse), ```--f_match``` (regex that matches forward FASTQs only), and ```--r_match``` (regex that matches reverse FASTQs only) options.
 ```
 dada2_filter.R \
         -f primer_trimmed_fastqs --truncLen 270,210 --maxN 0 \
-        --maxEE 3,7 --truncQ 2 --threads 4 --f_match _R1_.*fastq.gz \
+        --maxEE 1,2 --truncQ 2 --threads 4 --f_match _R1_.*fastq.gz \
         --r_match _R2_.*fastq.gz
 ```
 
