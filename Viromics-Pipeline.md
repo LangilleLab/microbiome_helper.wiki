@@ -97,6 +97,18 @@ parallel -j 40 'samtools view -S -b {} > {.}.bam' ::: *sam
 parallel -j 40 'samtools sort {} -o {.}.sorted.bam' ::: *bam
 ```
 
+Generate a depth file from BAM files for input into Metabat
+```
+./jgi_summarize_bam_contig_depths --outputDepth depth.txt *.bam
+```
+
+Run metabat for binning. See (here)[https://bitbucket.org/berkeleylab/metabat/] for metabat usage and options. Parameters used as described in (Anderson et al., 2017, Microbiome)[https://microbiomejournal.biomedcentral.com/articles/10.1186/s40168-017-0374-3]
+```
+metabat --inFile VF_VS_contigs.fna --outFile bins/VFVS_contigs --abdFile depth.txt --minContig=1500 --minClsSize=10000 -t 40 --unbinned
+```
+
+##### OLD MGS PAGE 
+
 5. (Optional) Rarify Filtered MGS FASTQs - this can be helpful if you are concerned about differences in read depth among your samples influencing your results. See [this page](https://github.com/LangilleLab/microbiome_helper/wiki/Subsampling-Metagenomic-FASTQs) for details.
 
 6. (Optional) If you did not stitch your paired-end reads together with ```pear```, then you can concatenate the forward and reverse FASTQs together now. Note this is done after quality filtering so that both reads in a pair are either discarded or retained. It's important to only specify the "paired" FASTQs outputted by ```kneaddata``` in the below command. **You will need to move the sequences called as contaminants to a separate folder first (first two commands below).**
