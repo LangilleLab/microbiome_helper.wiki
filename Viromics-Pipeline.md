@@ -48,15 +48,16 @@ You can produce a logfile summarizing the kneadData output with this command:
 kneaddata_read_count_table --input kneaddata_out --output kneaddata_read_counts.txt
 ```
 
-5. Use metaSPAdes to cross-assembly all FASTQ files from step 4. You will have to first generate a _yaml_ file with your fastq paired file names. See more on metaSPAdes usage [here](http://spades.bioinf.spbau.ru/release3.11.1/manual.html)
+5. Use metaSPAdes to cross-assemble all FASTQ files from step 4. You will have to first generate a _yaml_ file with your fastq paired file names. See more on metaSPAdes usage [here.](http://spades.bioinf.spbau.ru/release3.11.1/manual.html)
 
 ```
 python metaspades.py --dataset your_yaml_file.yaml -t THREADS -m MAX MEMORY USAGE (GB) -k 21,33,55,77,99,127 -o assembled_viral_contigs
 ```
 
-6. Use VirFinder to predict viral contigs. This is an R package that can be downloaded [here](https://github.com/jessieren/VirFinder)
+6. Use VirFinder to predict viral contigs. This is an R package that can be downloaded [here.](https://github.com/jessieren/VirFinder)
 
 ```
+## In R-Studio / R command line
 VirFinder_result <- VF.pred("scaffolds.fasta")
 VirFinder_result$qvalue <- VF.qvalue(VirFinder_result$pvalue)
 write.table(VLP_MRN_april_17_VF_result, 
@@ -82,7 +83,7 @@ cat VirFinder_scaffolds.fasta VirSorter_scaffolds.fasta > VirFinder_VirSorter_sc
 
 10. Use [Metabat2](https://bitbucket.org/berkeleylab/metabat/) to bin viral contigs.
 
-First, create BAM files by aligning the reads of each sample separately to the assembled metagenome (in this case, VirFinder_VirSorter_scaffolds.fasta)
+First, create BAM files by aligning the reads of each sample separately to the assembled metagenome (in this case, VirFinder_VirSorter_scaffolds.fasta).
 
 ```
 bowtie2-build -f --threads 40 VirFinder_VirSorter_scaffolds.fasta VF_VS_contigs_ref
@@ -102,12 +103,101 @@ Generate a depth file from BAM files for input into Metabat
 ./jgi_summarize_bam_contig_depths --outputDepth depth.txt *.bam
 ```
 
-Run metabat for binning. See (here)[https://bitbucket.org/berkeleylab/metabat/] for metabat usage and options. Parameters used as described in (Anderson et al., 2017, Microbiome)[https://microbiomejournal.biomedcentral.com/articles/10.1186/s40168-017-0374-3]
+Run metabat for binning. See [here](https://bitbucket.org/berkeleylab/metabat/) for metabat usage and options. Parameters used as described in [Anderson et al., 2017, Microbiome.](https://microbiomejournal.biomedcentral.com/articles/10.1186/s40168-017-0374-3)
 ```
 metabat --inFile VF_VS_contigs.fna --outFile bins/VFVS_contigs --abdFile depth.txt --minContig=1500 --minClsSize=10000 -t 40 --unbinned
 ```
 
-##### OLD MGS PAGE 
+[CheckM](https://github.com/Ecogenomics/CheckM/wiki) can be used to assess bin quality. 
+
+
+11. Determine abundances of viral populations (bins) by mapping sample reads to bins, using Bowtie2. Adapted from tutorial written by [Jin Choi for EDAMAME2016](https://github.com/edamame-course/Metagenome/blob/master/2016-07-15-counting-abundance-with-mapped-reads.md).
+
+Build bowtie database with bins
+```
+bowtie2-build -f --threads 40 <Comma separated list of bins from metabat> <reference-db-name>
+```
+
+Run Bowtie2. Use paired fastq files as input against database created in last step with bins. 
+```
+parallel -j <THREADS> --link 'bowtie2 -q --sensitive-local -x <reference-db?> -1 {1} -2 {2} -S {1.}.sam' ::: path/to/QCed/fastq/*_1.fastq ::: path/to/QCed/fastq/*_2.fastq
+```
+
+Index reference contigs with samtools (in this case, the concatenated VirSorter and VirFinder contigs file <VF_VS_contigs.fna>).
+
+```
+samtools faidx VF_VS_contigs.fna
+```
+
+Convert SAM files to BAM, sort, then index BAM files for quicker downstream processsing, . See [here for more on SAM/BAM](https://samtools.github.io/hts-specs/SAMv1.pdf).
+```
+parallel -j 40 'samtools import VF_VS_contigs.fna.fai {} {.}.bam' ::: *sam 
+
+parallel -j 40 'samtools sort {} -o {.}.sorted.bam' ::: *bam
+
+parallel -j 40 'samtools index {}' ::: *sorted.bam
+```
+
+Make summary of mapped read counts 
+```
+parallel -j 40 'samtools idxstats {} > {.}.idxstats.txt' ::: *sorted.bam
+```
+
+Use scripts from [Jin Choi](https://github.com/metajinomics/) to process these files into one table. Note that python2.7 must be used to run the below script. You can create a miniconda environment for python2.7 using the instructions [here](https://conda.io/miniconda.html). 
+```
+git clone https://github.com/metajinomics/mapping_tools.git
+python mapping_tools/get_count_table.py *.idxstats.txt > counts.txt
+less counts.txt
+```
+
+Create a mapping file that will map contig names to bins. 
+
+To get a file that links contig names to each bin, add header to this file:
+```
+echo “bin contig” > bins2contigs.txt
+```
+
+Parse out all the headerlines (lines starting with “>”) from each bin fasta, assuming they end in “fa”
+```
+grep -H “>” *fa >> bins2contigs.txt
+```
+
+Replace all instances of “.fa:>” in this file with spaces
+```
+sed -i ‘s/.fa:>/ /g’ bins2contigs.txt
+```
+
+In R, collapse contigs to bin names. counts.txt should be a file with contig names in the first column, and sample names in the following columns with read mapping abundances as rows. bins2contigs.txt should be a two-column file with bins in the first column and contigs in the next. 
+```
+#Change to dataframe
+counts <- as.data.frame(counts)
+bins2contigs <- as.data.frame(bins2contigs)
+
+#Set rownames as contigs in both dataframes
+rownames(counts) <- counts$contig
+rownames(bins2contigs) <- bins2contigs$contig
+counts$bins <- bins2contigs[rownames(counts), "bins"]
+
+# Remove first column
+counts <- counts[, -1]
+bin_abundances <- aggregate(. ~ bins, counts, sum)
+
+#Export bin_abundances as text file. This resulting file can be analyzed like an OTU table. 
+write.table(bin_abundances_new, "/home/casey/local/SPAdes-3.11.1/MRN-1-4-7-10-14-17-fastqs/sam_readmapping_VFVS/R/bin_abundances.txt", 
+            quote=FALSE, row.names=FALSE, col.names=TRUE, sep="\t")
+```
+
+
+
+
+
+
+
+
+
+
+
+# OLD MGS PAGE 
 
 5. (Optional) Rarify Filtered MGS FASTQs - this can be helpful if you are concerned about differences in read depth among your samples influencing your results. See [this page](https://github.com/LangilleLab/microbiome_helper/wiki/Subsampling-Metagenomic-FASTQs) for details.
 
