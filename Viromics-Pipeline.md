@@ -1,6 +1,6 @@
 _Note that this workflow is continually being updated. If you want to use the below commands be sure to keep track of them locally._ 
     
-_Last updated: 23 April 2018_
+_Last updated: 25 April 2018_
 
 Important points to keep in mind:
 * The below options are not necessarily best for your data; it is important to explore different options, especially at the read quality filtering stage.
@@ -24,10 +24,10 @@ mkdir fastqc_out
 fastqc -t 4 raw_data/* -o fastqc_out/
 ```
 
-3. (Optional) Stitch paired-end reads together (summary of stitching results are written to "pear_summary_log.txt"). Note: it is important to check the % of reads assembled. It may be better to concatenate the forward and reverse reads together if the assembly % is too low (see step 6).
+3. (Optional) Stitch paired-end reads together (summary of stitching results are written to "pear_summary_log.txt"). Note: it is important to check the % of reads assembled. It may be better to concatenate the forward and reverse reads together if the assembly % is too low [(see step 6 of our MGS SOP for more information)](https://github.com/LangilleLab/microbiome_helper/wiki/Metagenomics-standard-operating-procedure-v2)
 
 ```
-run_pear.pl -p 4 -o stitched_reads raw_data/*
+run_pear.pl -p 4 -o stitched_reads concat_data/*
 ```
 
  _If you don't stitch your reads together at this step you will need to unzip your FASTQ files before running the below command._
