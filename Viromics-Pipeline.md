@@ -82,6 +82,10 @@ reformat_fasta_edit.py -f scaffolds.fasta --ids2keep VirFinder_result_pval_qval.
 ```
 cat VirFinder_scaffolds.fasta VirSorter_scaffolds.fasta > VirFinder_VirSorter_scaffolds.fasta
 ```
+9b. Filter the resulting concatenated file for redundancy with cd-hit
+```
+cd-hit -i VF_VS_contigs.fna -o VF_VS_contigs_cd_hit.fna -c 1.0 -T threads -M memory (in MB)
+```
 
 10. Use [Metabat2](https://bitbucket.org/berkeleylab/metabat/) to bin viral contigs.
 
@@ -188,3 +192,9 @@ bin_abundances <- aggregate(. ~ bins, counts, sum)
 write.table(bin_abundances_new, "/home/casey/local/SPAdes-3.11.1/MRN-1-4-7-10-14-17-fastqs/sam_readmapping_VFVS/R/bin_abundances.txt", 
             quote=FALSE, row.names=FALSE, col.names=TRUE, sep="\t")
 ```
+
+12. Normalize bin abundances based on length of bin and total number of reads in a given sample. 
+
+First, get length (in BP) of bins
+```
+ls
