@@ -197,4 +197,21 @@ write.table(bin_abundances_new, "/home/casey/local/SPAdes-3.11.1/MRN-1-4-7-10-14
 
 First, get length (in BP) of bins
 ```
-ls
+parallel -j 40 'grep "^[ACGTN]" {} | tr -d "\n" | wc -m > {.}_length.txt' ::: *fa
+cat *.txt > cat_text.txt
+ls *txt > bin_names
+```
+In Excel or R, combine bin_names and cat_text to generate a 2-column table of bins and their respective length. 
+
+In R, divide rows of bin abundance table (bin_abundances) by bin length (using bin_lengths as a mapping file) and columns by column sums. 
+```
+bin_abundances_rownamed <- bin_abundances
+rownames(bin_abundances_rownamed) <- bin_abundances$bin
+rownames(bin_lengths) <- bin_lengths$bin
+
+bin_abundances_rownames <- bin_abundances_rownamed[as.character(bin_lengths$bin),]
+bin_abundances_rownames <- bin_abundances_rownames[,-1]
+
+bin_abundances_norm <- (bin_abundances_rownames/bin_lengths$Length)
+bin_abundances_norm_colsum <- data.frame(sweep(bin_abundances_norm, 2, colSums(bin_abundances_norm), '/'))
+```
