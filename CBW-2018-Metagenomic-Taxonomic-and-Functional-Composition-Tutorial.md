@@ -17,7 +17,7 @@ This tutorial is for Module 4 of the Canadian Bioinformatics Workshop running fr
 ## Introduction
 The main goal of this tutorial is to introduce students to a maker-based approach to taxonomic profiling (MetaPhlAn2) and to an approach for functional profiling (HUMAnN2). Throughout this tutorial we will emphasize that there is not a one-size-fits-all pipeline for analyzing MGS data. In particular, alternative approaches focusing on assembly and binning will be described in Module 5 of this workshop.
 
-Throughout this tutorial there will be questions that are meant to aid understanding. [The answers are on this page](https://github.com/LangilleLab/microbiome_helper/wiki/Metagenomic-Taxonomic-and-Functional-Composition-Tutorial-Answers).
+Throughout this tutorial there will be questions that are meant to aid understanding. [The answers are on this page](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2018-Metagenomic-Taxonomic-and-Functional-Composition-Tutorial-Answers).
 
 ### Tutorial objectives:
 1. Become familiar with raw shotgun metagenomics (MGS) data
