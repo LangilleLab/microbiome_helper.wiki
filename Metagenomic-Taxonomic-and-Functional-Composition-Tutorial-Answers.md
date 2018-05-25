@@ -1,0 +1,1 @@
+These are the answers for the "Metagenomic Taxonomic and Functional Composition Tutorial" created for the 2018 microbiome data analysis Canadian Bioinformatics Workshop. 
