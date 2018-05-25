@@ -4,7 +4,7 @@ This tutorial is for Module 4 of the Canadian Bioinformatics Workshop running fr
 
 **Authors**: Gavin Douglas and Morgan Langille
 
-### Table of Contents:
+### Table of Contents
 * [Introduction]()
   * [Tutorial objectives]()
   * [Citations]()
