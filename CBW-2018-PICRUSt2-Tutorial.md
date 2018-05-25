@@ -16,3 +16,4 @@ This tutorial is for Module 3 of the Canadian Bioinformatics Workshop running fr
 * [**Ordination example in R**]()
 
 ## Introduction
+Throughout this tutorial there will be questions that are meant to aid understanding. [The answers are on this page]().
