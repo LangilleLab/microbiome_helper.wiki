@@ -46,11 +46,12 @@ Properly citing bioinformatic tools is important to ensure that developers are g
 * kneaddata
 * MetaPhlAn2 ([website](https://bitbucket.org/biobakery/metaphlan2), [paper](https://www.nature.com/articles/nmeth.3589.pdf))
 * MinPath
-* Rstudio (*?*)
+* RStudio (*?*)
 * StrainPhlAn
 * Trimmomatic
 
 ### Introducing GNU Parallel
+Often in bioinformatics research we need to run files corresponding to different samples through the same pipeline. You might be thinking that you can easily copy and paste commands and change the filenames by hand, but this is problematic for two reasons. Firstly, if you have a large sample size this approach will simply be unfeasible. Secondly, sooner or later you will make a typo! Fortunately, [GNU Parallel](https://www.gnu.org/software/parallel/) provides a straight-forward way to loop over multiple files. This tool provides an enormous number of options: some of the key features will be highlighted below.
 
 ### Exploring raw data
 
@@ -61,5 +62,3 @@ Properly citing bioinformatic tools is important to ensure that developers are g
 ### Filtering out low-quality reads
 
 ## Generating stratified functional profiles
-
-## 
