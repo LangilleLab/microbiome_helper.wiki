@@ -16,4 +16,4 @@ This tutorial is for Module 3 of the Canadian Bioinformatics Workshop running fr
 * [**Ordination example in R**]()
 
 ## Introduction
-Throughout this tutorial there will be questions that are meant to aid understanding. [The answers are on this page]().
+Throughout this tutorial there will be questions that are meant to aid understanding. [The answers are on this page](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2018-PICRUSt2-Tutorial-Answers).
