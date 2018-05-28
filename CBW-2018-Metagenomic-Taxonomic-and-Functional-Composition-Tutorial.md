@@ -194,12 +194,36 @@ humann2_barplot --sort sum --input X --focal-feature X --focal-metadatum X --las
 
 ## Generating taxonomic profiles with contrasting approaches
 
-
 ### Determining marker-based taxonomy with MetaPhlAn2
 
+**Have students look at database file - how many genes are in there?**
+
+HUMAnN2 runs MetaPhlAn2 as one of the first step in the pipeline. Since we retained temporary files we can simply parse out the MetaPhlAn2 output from the HUMAnN2 output folders!
+
+```
+mkdir metaphlan2_out
+cp humann2_out/*/*/*metaphlan_bugs_list.tsv metaphlan2_out/
+```
+
+```
+merge_metaphlan_tables.py metaphlan2_out/*metaphlan_bugs_list.tsv > metaphlan2_merged.txt
+```
+
+```
+sed -i 's/_metaphlan_bugs_list//g' metaphlan2_merged.txt
+```
+
+**Example output format - have students identify abundance of particular microbes!**
+
+**Demonstrate how marker genes can be output**
+
+**QUESTION:** Similar to HUMAnN2, you can pass options to MetaPhlAn2 that will be used by Bowtie2. Why would you expect more false positives if Bowtie2 was run with the ```--local``` option?
 
 ### Binning approach teaser: centrifuge
 
 
 ### Strain-level profiling based on MetaPhlAn2 output
 
+```
+metaphlan2.py 13530241_SF05.fasta.gz 13530241_SF05_profile.txt --bowtie2out 13530241_SF05_bowtie2.txt --samout 13530241_SF05.sam.bz2 --input_type multifasta
+```
