@@ -180,6 +180,8 @@ humann2_join_tables -s --input humann2_out/ --file_name genefamilies --output hu
 
 **QUESTION:** Why isn't the the per-sample pathway abundance the sum of the stratified abundances?
 
+**Take a look at percent reads assigned at each step and other relevant log info!**
+
 ### Basic visualizations of HUMAnN2 output
 
 **Might want to regroup to a different functional category first**
