@@ -42,15 +42,16 @@ hsp.py -i 16S -n -t tutorial.tre -o 16S_predicted -m mp --seed 163
 hsp.py -i EC -t tutorial.tre -o EC_predicted -p 4 -m mp --seed 163
 ```
 
-**Plot NSTI values in R**
+**Plot NSTI values in R and choose cut-off (which will be added to below command).**
 
 ## Metagenome pipeline
 
 ```
-metagenome_pipeline.py
+metagenome_pipeline.py -i input_files/ASV_abun.tsv -f EC_predicted.tsv -m 16S_predicted.tsv -p 4
 ```
 
 ## Pathway inference
 
-
-
+```
+run_minpath.py -i metagenome_out/pred_metagenome_strat.tsv -m /home/gavin/github_repos/picrust_repos/picrust2/MinPath/ec2metacyc_picrust_prokaryotic.txt -p 4 --intermediate minpath_out -o minpath_out
+```
