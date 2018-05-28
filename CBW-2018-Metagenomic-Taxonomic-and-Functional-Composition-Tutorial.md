@@ -20,8 +20,8 @@ This tutorial is for Module 4 of the Canadian Bioinformatics Workshop running fr
   * [Basic visualizations of HUMAnN2 output]()
 * [**Generating taxonomic profiles with contrasting approaches**]()
   * [Determining marker-based taxonomy with MetaPhlAn2]()
-  * [Binning approach teaser: centrifuge]()
   * [Strain-level profiling based on MetaPhlAn2 output]()
+  * [Binning approach teaser: centrifuge]()
 
 ## Introduction
 The main goal of this tutorial is to introduce students to a maker-based approach to taxonomic profiling (MetaPhlAn2) and to an approach for functional profiling (HUMAnN2). Throughout this tutorial we will emphasize that there is not a one-size-fits-all pipeline for analyzing MGS data. In particular, alternative approaches focusing on assembly and binning will be described in Module 5 of this workshop.
@@ -219,12 +219,6 @@ sed -i 's/_metaphlan_bugs_list//g' metaphlan2_merged.txt
 
 **QUESTION:** Similar to HUMAnN2, you can pass options to MetaPhlAn2 that will be used by Bowtie2. Why would you expect more false positives if Bowtie2 was run with the ```--local``` option?
 
-### Binning approach teaser: centrifuge
-
-```
-centrifuge -p 20 --mm -x /home/gavin/local/prg/centrifuge/indices/p_compressed+h+v -1 kneaddata_out/CSM79HR8_R1_kneaddata_paired_1.fastq.gz -2 kneaddata_out/CSM79HR8_R1_kneaddata_paired_2.fastq.gz -S centrifuge_out/CSM79HR8_out.txt --report-file centrifuge_out/CSM79HR8_report.txt
-```
-
 ### Strain-level profiling based on MetaPhlAn2 output
 
 ```
@@ -253,3 +247,11 @@ strainphlan.py --ifn_samples *.markers --ifn_markers s__Eubacterium_siraeum.mark
 ```
 
 **Visualize with ggtree in R**
+
+### Binning approach teaser: centrifuge
+
+```
+centrifuge -p 20 --mm -x /home/gavin/local/prg/centrifuge/indices/p_compressed+h+v -1 kneaddata_out/CSM79HR8_R1_kneaddata_paired_1.fastq.gz -2 kneaddata_out/CSM79HR8_R1_kneaddata_paired_2.fastq.gz -S centrifuge_out/CSM79HR8_out.txt --report-file centrifuge_out/CSM79HR8_report.txt
+```
+
+## Next steps
