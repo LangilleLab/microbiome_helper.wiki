@@ -42,3 +42,15 @@ hsp.py -i 16S -n -t tutorial.tre -o 16S_predicted -m mp --seed 163
 hsp.py -i EC -t tutorial.tre -o EC_predicted -p 4 -m mp --seed 163
 ```
 
+**Plot NSTI values in R**
+
+## Metagenome pipeline
+
+```
+metagenome_pipeline.py
+```
+
+## Pathway inference
+
+
+
