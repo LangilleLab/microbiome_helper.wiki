@@ -114,6 +114,12 @@ parallel --eta -j 1 --link 'kneaddata -i {1} -i {2} -o kneaddata_out/ \
 kneaddata_read_count_table --input kneaddata_out --output kneaddata_read_counts.txt
 ```
 
+**QUESTION:** Take a look at ```kneaddata_read_counts.txt```: how many reads in sample CSM79HR8 were dropped?
+
+You should have found that only a small number of reads were discarded at this step, which is **not** typical. It happens that the developers of [IBDMDB](https://www.ibdmdb.org/) have provided the pre-processed data to researchers so it would have been strange to find many low-quality reads. 
+
+**QUESTION:** It's reasonable that the processed data was provided by IBDMDB since their goal is to provide standardized data that can be used for many projects. However, why is it important that all raw data normally be uploaded to public repositories?
+
 **Importance of saving disk space**
 **Removed all output FASTQs except for those ending in "_paired_x.fastq"**
 
