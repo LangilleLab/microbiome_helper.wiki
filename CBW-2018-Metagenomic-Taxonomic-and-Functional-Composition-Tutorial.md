@@ -107,9 +107,47 @@ zcat raw_data/*_R2.fastq.gz | fastqc -t 4 stdin -o fastqc_out_combined_R2
 ```
 parallel --eta -j 1 --link 'kneaddata -i {1} -i {2} -o kneaddata_out/ \
 -db /home/shared/bowtiedb/GRCh38_PhiX --trimmomatic /usr/local/prg/Trimmomatic-0.36/ \
--t 4 --trimmomatic-options "SLIDINGWINDOW:4:20 MINLEN:50" \
---bowtie2-options "--very-sensitive"' \
- ::: raw_download/*_R1.fastq.gz ::: raw_download/*_R2.fastq.gz
+-t 4 --trimmomatic-options "SLIDINGWINDOW:4:20 MINLEN:50"' ::: raw_data/*_R1.fastq.gz ::: raw_data/*_R2.fastq.gz
 ```
 
+```
+kneaddata_read_count_table --input kneaddata_out --output kneaddata_read_counts.txt
+```
+
+**Importance of saving disk space**
+**Removed all output FASTQs except for those ending in "_paired_x.fastq"**
+
 ## Generating stratified functional profiles
+
+### Selecting a functional database
+
+```
+humann2_databases
+```
+
+```
+humann2_databases --help
+```
+
+**QUESTION:** Database to use...
+
+### Evaluating HUMAnN2 output
+
+**Note the contaminated FASTQs must be removed before running this command.**
+```
+concat_paired_end.pl -p 4 --no_R_match -o cat_reads kneaddata_out/*_paired_*.fastq 
+```
+
+```
+mkdir humann2_out
+```
+
+```
+parallel --eta -j 1 'humann2 --threads 4 --input {} --output humann2_out/{/.}' ::: cat_reads/*fastq.gz
+```
+
+### Basic visualizations of HUMAnN2 output
+## Generating taxonomic profiles with contrasting approaches
+### Determining marker-based taxonomy with MetaPhlAn2
+### Binning approach teaser: centrifuge
+### Strain-level profiling based on MetaPhlAn2 output
