@@ -220,6 +220,14 @@ sed -i 's/_metaphlan_bugs_list//g' metaphlan2_merged.txt
 
 **QUESTION:** Similar to HUMAnN2, you can pass options to MetaPhlAn2 that will be used by Bowtie2. Why would you expect more false positives if Bowtie2 was run with the ```--local``` option?
 
+### Binning approach teaser: centrifuge
+
+```
+centrifuge -p 20 --mm -x /home/gavin/local/prg/centrifuge/indices/p_compressed+h+v -1 kneaddata_out/CSM79HR8_R1_kneaddata_paired_1.fastq.gz -2 kneaddata_out/CSM79HR8_R1_kneaddata_paired_2.fastq.gz -S centrifuge_out/CSM79HR8_out.txt --report-file centrifuge_out/CSM79HR8_report.txt
+```
+
+**Compare individual clades and file sizes between MetaPhlAn2 and centrifuge outputs!**
+
 ### Strain-level profiling based on MetaPhlAn2 output
 
 ```
@@ -248,11 +256,5 @@ strainphlan.py --ifn_samples *.markers --ifn_markers s__Eubacterium_siraeum.mark
 ```
 
 **Visualize with ggtree in R**
-
-### Binning approach teaser: centrifuge
-
-```
-centrifuge -p 20 --mm -x /home/gavin/local/prg/centrifuge/indices/p_compressed+h+v -1 kneaddata_out/CSM79HR8_R1_kneaddata_paired_1.fastq.gz -2 kneaddata_out/CSM79HR8_R1_kneaddata_paired_2.fastq.gz -S centrifuge_out/CSM79HR8_out.txt --report-file centrifuge_out/CSM79HR8_report.txt
-```
 
 ## Closing thoughts and next steps
