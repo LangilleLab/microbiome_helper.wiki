@@ -230,3 +230,26 @@ centrifuge -p 20 --mm -x /home/gavin/local/prg/centrifuge/indices/p_compressed+h
 ```
 metaphlan2.py 13530241_SF05.fasta.gz 13530241_SF05_profile.txt --bowtie2out 13530241_SF05_bowtie2.txt --samout 13530241_SF05.sam.bz2 --input_type multifasta
 ```
+
+```
+sample2markers.py --ifn_samples 13530241_SF05.sam.bz2 --input_type sam --output_dir . --nproc 4
+```
+
+**Choose clade to focus on**
+
+```
+mkdir -p db_markers
+bowtie2-inspect ../databases/mpa_v20_m200 > db_markers/all_markers.fasta
+python ../strainphlan_src/extract_markers.py --mpa_pkl ../databases/mpa_v20_m200.pkl --ifn_markers db_markers/all_markers.fasta --clade s__Bacteroides_caccae --ofn_markers db_markers/s__Bacteroides_caccae.markers.fasta
+```
+
+```
+python ../strainphlan.py --mpa_pkl ../databases/mpa_v20_m200.pkl --ifn_samples consensus_markers/*.markers --output_dir output --nprocs_main 10 --print_clades_only > output/clades.txt
+```
+
+
+```
+strainphlan.py --ifn_samples *.markers --ifn_markers s__Eubacterium_siraeum.markers.fasta --ifn_ref_genomes GCF_000154325.fna.bz2 --output_dir . --clades s__Eubacterium_siraeum --marker_in_clade 0.2
+```
+
+**Visualize with ggtree in R**
