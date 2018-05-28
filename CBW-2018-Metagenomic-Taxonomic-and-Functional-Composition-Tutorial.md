@@ -53,12 +53,62 @@ Properly citing bioinformatic tools is important to ensure that developers are g
 ### Introducing GNU Parallel
 Often in bioinformatics research we need to run files corresponding to different samples through the same pipeline. You might be thinking that you can easily copy and paste commands and change the filenames by hand, but this is problematic for two reasons. Firstly, if you have a large sample size this approach will simply be unfeasible. Secondly, sooner or later you will make a typo! Fortunately, [GNU Parallel](https://www.gnu.org/software/parallel/) provides a straight-forward way to loop over multiple files. This tool provides an enormous number of options: some of the key features will be highlighted below.
 
+```
+cd gnu_parallel_examples
+```
+
+```
+parallel '''gzip {}''' ::: example_files/fastqs/*fastq
+```
+
+```
+ls example_files/paired_fastqs/*fastq
+```
+
+**Cat paired-end samples and go over "--link" syntax.**
+
 ### Exploring raw data
+
+**Look through raw input files and metadata file.**
+**Difference between forward and reverse fastqs.**
+
+```
+zcat CSM79HR8_R1.fastq.gz | wc -l
+zcat HSM7J4QT_R1.fastq.gz | wc -l
+```
+
+**QUESTION** Based on the above line counts can you tell how many reads should be in the reverse FASTQs?
 
 ## Pre-processing
 
+
 ### Visualizing read quality
 
+```
+mkdir fastqc_out
+fastqc -t 4 raw_data/*fastq.gz -o fastqc_out
+```
+
+```
+mkdir fastqc_out_combined_R1
+zcat raw_data/*_R1.fastq.gz | fastqc -t 4 stdin -o fastqc_out_combined_R1
+```
+
+```
+mkdir fastqc_out_combined_R2
+zcat raw_data/*_R2.fastq.gz | fastqc -t 4 stdin -o fastqc_out_combined_R2
+```
+
 ### Filtering out low-quality reads
+
+**example kneaddata command on 1 file**
+
+```
+parallel --eta -j 1 --link 'kneaddata -i {1} -i {2} -o kneaddata_out/ \
+-db /home/shared/bowtiedb/GRCh38_PhiX --trimmomatic /usr/local/prg/Trimmomatic-0.36/ \
+-t 4 --trimmomatic-options "SLIDINGWINDOW:4:20 MINLEN:50" \
+--bowtie2-options "--very-sensitive"' \
+ ::: raw_download/*_R1.fastq.gz ::: raw_download/*_R2.fastq.gz
+```
 
 ## Generating stratified functional profiles
