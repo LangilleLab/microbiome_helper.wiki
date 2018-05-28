@@ -221,6 +221,9 @@ sed -i 's/_metaphlan_bugs_list//g' metaphlan2_merged.txt
 
 ### Binning approach teaser: centrifuge
 
+```
+centrifuge -p 20 --mm -x /home/gavin/local/prg/centrifuge/indices/p_compressed+h+v -1 kneaddata_out/CSM79HR8_R1_kneaddata_paired_1.fastq.gz -2 kneaddata_out/CSM79HR8_R1_kneaddata_paired_2.fastq.gz -S centrifuge_out/CSM79HR8_out.txt --report-file centrifuge_out/CSM79HR8_report.txt
+```
 
 ### Strain-level profiling based on MetaPhlAn2 output
 
