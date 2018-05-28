@@ -156,7 +156,7 @@ mkdir humann2_out
 ```
 
 ```
-parallel --eta -j 1 'humann2 --threads 4 --input {} --output humann2_out/{/.}' ::: cat_reads/*fastq.gz
+parallel --eta -j 1 'humann2 --threads 4 --input {} --output humann2_out/{/.}' ::: cat_reads/*fastq
 ```
 
 ```
