@@ -15,6 +15,7 @@ This tutorial is for Module 4 of the Canadian Bioinformatics Workshop running fr
   * [Filtering out low-quality reads]()
 * [**Generating stratified functional profiles with HUMAnN2**]()
   * [Selecting a functional database]()
+  * [Running HUMAnN2]()
   * [Evaluating HUMAnN2 output]()
   * [Basic visualizations of HUMAnN2 output]()
 * [**Generating taxonomic profiles with contrasting approaches**]()
@@ -120,8 +121,14 @@ You should have found that only a small number of reads were discarded at this s
 
 **QUESTION:** It's reasonable that the processed data was provided by IBDMDB since their goal is to provide standardized data that can be used for many projects. However, why is it important that _normally_ all raw data be uploaded to public repositories?
 
-**Importance of saving disk space**
-**Removed all output FASTQs except for those ending in "_paired_x.fastq"**
+```
+cd kneaddata_out
+ls -lh *fastq
+mkdir intermediate_fastqs
+mv *_contam*fastq intermediate_fastqs
+mv *unmatched*fastq intermediate_fastqs
+```
+**Importance of saving disk space - often you might want to remove these intermediate fastqs if they are taking up much space. You can also gzip the filtered FASTQs!**
 
 ## Generating stratified functional profiles
 
@@ -137,9 +144,9 @@ humann2_databases --help
 
 **QUESTION:** Database to use...
 
-### Evaluating HUMAnN2 output
+### Running HUMAnN2
 
-**Note the contaminated FASTQs must be removed before running this command.**
+**Note the contaminated FASTQs must be removed before running this command. You should double-check that the cat commands being printed to screen are correct!**
 ```
 concat_paired_end.pl -p 4 --no_R_match -o cat_reads kneaddata_out/*_paired_*.fastq 
 ```
@@ -152,8 +159,41 @@ mkdir humann2_out
 parallel --eta -j 1 'humann2 --threads 4 --input {} --output humann2_out/{/.}' ::: cat_reads/*fastq.gz
 ```
 
+```
+mkdir humann2_final_out
+
+humann2_join_tables -s --input humann2_out/ --file_name pathabundance --output humann2_final_out/humann2_pathabundance.tsv
+humann2_join_tables -s --input humann2_out/ --file_name pathcoverage --output humann2_final_out/humann2_pathcoverage.tsv
+humann2_join_tables -s --input humann2_out/ --file_name genefamilies --output humann2_final_out/humann2_genefamilies.tsv
+```
+
+### Evaluating HUMAnN2 output
+
+**take a look at pathway coverage file - why are some pathways that are reasonably abundant called as having low coverage?**
+
+**QUESTION:** Why isn't the the per-sample pathway abundance the sum of the stratified abundances?
+
 ### Basic visualizations of HUMAnN2 output
+
+**Might want to regroup to a different functional category first**
+
+
+```test_pathabund.pcl```: test pathway abundance file.
+
+```
+humann2_barplot --sort sum --input X --focal-feature X --focal-metadatum X --last-metadatum X --output OUT.png
+```
+
+**Can make similar plot with ```--sort sum metadata``` as well**
+
 ## Generating taxonomic profiles with contrasting approaches
+
+
 ### Determining marker-based taxonomy with MetaPhlAn2
+
+
 ### Binning approach teaser: centrifuge
+
+
 ### Strain-level profiling based on MetaPhlAn2 output
+
