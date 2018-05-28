@@ -71,6 +71,7 @@ ls example_files/paired_fastqs/*fastq
 
 **Look through raw input files and metadata file.**
 **Difference between forward and reverse fastqs.**
+**Describe what the pipe is and zcat**
 
 ```
 zcat CSM79HR8_R1.fastq.gz | wc -l
