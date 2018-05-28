@@ -108,7 +108,7 @@ zcat raw_data/*_R2.fastq.gz | fastqc -t 4 stdin -o fastqc_out_combined_R2
 ```
 parallel --eta -j 1 --link 'kneaddata -i {1} -i {2} -o kneaddata_out/ \
 -db /home/shared/bowtiedb/GRCh38_PhiX --trimmomatic /usr/local/prg/Trimmomatic-0.36/ \
--t 4 --trimmomatic-options "SLIDINGWINDOW:4:20 MINLEN:50"' ::: raw_data/*_R1.fastq.gz ::: raw_data/*_R2.fastq.gz
+-t 4 --trimmomatic-options "SLIDINGWINDOW:4:20 MINLEN:50"' ::: raw_data/*_R1_subsampled.fastq.gz ::: raw_data/*_R2_subsampled.fastq.gz
 ```
 
 ```
