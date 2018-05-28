@@ -131,6 +131,7 @@ mkdir intermediate_fastqs
 mv *_contam*fastq intermediate_fastqs
 mv *unmatched*fastq intermediate_fastqs
 mv *trimmed*fastq intermediate_fastqs
+cd ..
 ```
 
 **Importance of saving disk space - often you might want to remove these intermediate fastqs if they are taking up much space. You can also gzip the filtered FASTQs!**
