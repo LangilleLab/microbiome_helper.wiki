@@ -18,6 +18,8 @@ This tutorial is for Module 3 of the Canadian Bioinformatics Workshop running fr
 ## Introduction
 Throughout this tutorial there will be questions that are meant to aid understanding. [The answers are on this page](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2018-PICRUSt2-Tutorial-Answers).
 
+**version of PICRUSt2 used and where input files can be downloaded**
+
 ### Teaching objectives
 
 1. Run and understand major steps of PICRUSt2 workflow.
@@ -94,16 +96,20 @@ hsp_16S_nsti[which(hsp_16S_nsti$metadata_NSTI == max(hsp_16S_nsti$metadata_NSTI)
 ```
 
 ## Metagenome pipeline
-Now that we have the predicted _genomes_ for each study sequence we can predict the _metagenomes_ for each sample. The basic approach here is to multiply the predicted number of genes by the abundance of each corresponding "genome" (i.e. the abundance of the study sequence).
+Now that we have the predicted _genomes_ for each study sequence we can predict the _metagenomes_ for each sample. The basic approach here is to multiply the predicted number of genes by the abundance of each corresponding "genome" (i.e. the abundance of the study sequence). However, before predicting the metagenomes the sequence abundances are normalized by the number of marker gene copies in each predicted genome (i.e. how many 16S copies they have).
 
 ```
 metagenome_pipeline.py -i input_files/ASV_abun.tsv -f EC_predicted.tsv -m 16S_predicted.tsv -p 4
 ```
 
+This command outputs the predicted metagenomes in both stratified and unstratified format to the folder ```metagenome_out``` by default.
+
+**List options**
+
 ## Pathway inference
 
 ```
-run_minpath.py -i metagenome_out/pred_metagenome_strat.tsv -m /home/gavin/github_repos/picrust_repos/picrust2/MinPath/ec2metacyc_picrust_prokaryotic.txt -p 4 --intermediate minpath_out -o minpath_out
+run_minpath.py -i metagenome_out/pred_metagenome_strat.tsv -m /home/gavin/github_repos/picrust_repos/picrust2/MinPath/ec2metacyc_picrust_prokaryotic.txt -p 4 --intermediate minpath_intermediate -o minpath_out
 ```
 
 ## Ordination example
