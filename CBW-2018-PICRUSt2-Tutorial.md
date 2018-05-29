@@ -120,9 +120,7 @@ The input arguments/options are:
 * ```--max_nsti INT``` - Max NSTI values per study sequence (sequences with values above this cut-off will be removed). Default: 2.
 * ```-o OUTPUT_DIR``` - Output directory.
 
-**Explore weighted NSTI values in R, similar to above!**
-
-**Compare NSTI values between biopsy locations**
+**Explore normalized output file**
 
 ## Pathway inference
 
@@ -143,3 +141,10 @@ run_minpath.py -i metagenome_out/pred_metagenome_strat.tsv -m /home/gavin/github
 If there is time remaining you can try reading in the PICRUSt2 output into R.
 
 **Perform bray-curtis ordination of input ASVs, E.C. numbers, and MetaCyc pathways with vegan**
+
+
+## Explore weighted NSTI values (optional)
+
+**Explore weighted NSTI values in R, similar to above!**
+
+**Compare NSTI values between biopsy locations**
