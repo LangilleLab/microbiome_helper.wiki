@@ -27,6 +27,13 @@ Throughout this tutorial there will be questions that are meant to aid understan
 3. Understand what files PICRUSt2 outputs and what the abundances in each one refer to.
 
 ### Citations
+* castor
+* EPA-NG
+* gappa
+* MinPath
+* PaPaRa
+* PICRUSt2
+* vegan
 
 ### Exploring input files
 
@@ -106,12 +113,24 @@ This command outputs the predicted metagenomes in both stratified and unstratifi
 
 **List options**
 
+**Explore weighted NSTI values in R, similar to above!**
+
 ## Pathway inference
 
 ```
 run_minpath.py -i metagenome_out/pred_metagenome_strat.tsv -m /home/gavin/github_repos/picrust_repos/picrust2/MinPath/ec2metacyc_picrust_prokaryotic.txt -p 4 --intermediate minpath_intermediate -o minpath_out
 ```
 
-## Ordination example
+**Point out that intermediate MinPath files can be parsed manually in ```minpath_intermediate```.**
 
+**Also again stratified and unstratified predictions are output**
 
+**Clarify how the unstratified abundances differ from how HUMAnN2 does it**
+
+**List options**
+
+## Ordination example (optional)
+
+If there is time remaining you can try reading in the PICRUSt2 output into R.
+
+**Perform bray-curtis ordination of input ASVs, E.C. numbers, and MetaCyc pathways with vegan**
