@@ -115,6 +115,8 @@ This command outputs the predicted metagenomes in both stratified and unstratifi
 
 **Explore weighted NSTI values in R, similar to above!**
 
+**Compare NSTI values between biopsy locations**
+
 ## Pathway inference
 
 ```
