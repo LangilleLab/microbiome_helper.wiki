@@ -94,12 +94,12 @@ fastqc -t 4 raw_data/*fastq.gz -o fastqc_out
 
 ```
 mkdir fastqc_out_combined_R1
-zcat raw_data/*_R1.fastq.gz | fastqc -t 4 stdin -o fastqc_out_combined_R1
+zcat raw_data/*_R1_subsampled.fastq.gz | fastqc -t 4 stdin -o fastqc_out_combined_R1
 ```
 
 ```
 mkdir fastqc_out_combined_R2
-zcat raw_data/*_R2.fastq.gz | fastqc -t 4 stdin -o fastqc_out_combined_R2
+zcat raw_data/*_R2_subsampled.fastq.gz | fastqc -t 4 stdin -o fastqc_out_combined_R2
 ```
 
 ### Filtering out low-quality reads
