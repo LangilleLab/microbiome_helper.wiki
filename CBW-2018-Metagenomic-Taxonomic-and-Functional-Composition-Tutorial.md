@@ -49,7 +49,7 @@ Properly citing bioinformatic tools is important to ensure that developers are g
 * MetaPhlAn2 ([website](https://bitbucket.org/biobakery/metaphlan2), [paper](https://www.nature.com/articles/nmeth.3589.pdf))
 * MinPath
 * RStudio (*?*)
-* StrainPhlAn
+* StrainPhlAn (Has a number of dependencies list [here](https://bitbucket.org/biobakery/biobakery/wiki/strainphlan))
 * Trimmomatic
 
 ### Introducing GNU Parallel
@@ -230,24 +230,28 @@ centrifuge -p 20 --mm -x /home/gavin/local/prg/centrifuge/indices/p_compressed+h
 
 ### Strain-level profiling based on MetaPhlAn2 output
 
-There is growing interest in profiling how exact strains are distributed across samples. StrainPhlAn is a tool which will identify strains based on shared variants in the sequences match marker genes. This tool requires MetaPhlAn2 output files. Although MetaPhlAn2 was run above, StrainPhlAn requires two non-default outputs besides the taxonomic profile: (1) the bowtie2 output file and (2) the SAM-formatted file of read mappings.
+There is growing interest in profiling how exact strains are distributed across samples. StrainPhlAn is a tool which will identify strains based on shared variants in the sequences match marker genes. This tool requires MetaPhlAn2 output files. Although MetaPhlAn2 was run above, StrainPhlAn requires the SAM-formatted file of read mappings output by MetaPhlAn2 along with the default taxonomic profile.
 
 These files can be output by running this command (for example on one file):
 ```
-mkdir example_metaphlan2_out
+mkdir example_strainphlan2_out
 ```
 
 ```
 /home/gavin/local/prg/anaconda2/envs/spa/bin/metaphlan2.py cat_reads/CSM79HR8.fastq example_metaphlan2_out/CSM79HR8_profile.txt \
-              --bowtie2out example_metaphlan2_out/CSM79HR8_bowtie2.txt \
-              --samout example_metaphlan2_out/CSM79HR8.sam.bz2 \
+              --bowtie2out example_strainphlan2_out/CSM79HR8_bowtie2.txt \
+              --samout example_strainphlan2_out/CSM79HR8.sam.bz2 \
               --input_type fastq
 ```
 
-**QUESTION:** The above command ran MetaPhlAn2 on a single sample's FASTQ file. How would this command look if you re-wrote it to be run over all FASTQs in ```cat_reads``` with ```parallel```?
+**Take a look at the samfile**
+
+**QUESTION:** The above command ran MetaPhlAn2 on a single sample's FASTQ file. How would this command look if you re-wrote it to be run over all FASTQs in ```cat_reads/``` with ```parallel```?
+
+Now that we have the SAM file which links individual reads mapped to marker genes we can run ```sample2markers.py```, which will determine the consensus of unique marker genes for each species in the sample. At later steps these consensus sequences will be used for identifying single-nucleotide polymorphisms (i.e. mutations) that can differential strains. 
 
 ```
-sample2markers.py --ifn_samples 13530241_SF05.sam.bz2 --input_type sam --output_dir . --nproc 4
+sample2markers.py --ifn_samples example_strainphlan2_out/CSM79HR8.sam.bz2 --input_type sam --output_dir example_strainphlan2_out/ --nproc 4
 ```
 
 **Choose clade to focus on**
