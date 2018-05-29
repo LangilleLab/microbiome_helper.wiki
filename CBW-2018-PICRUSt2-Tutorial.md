@@ -50,19 +50,31 @@ The first step of the workflow involves taking the study sequences and putting t
 place_seqs.py -s input_files/ASVs.fna -o tutorial.tre --threads 4 --intermediate place_seqs_working
 ```
 
+**list options**
+
 **Look at JPLACE file - point out that each sequence can be placed in multiple places and has an associated likelihood.**
 
 ## Hidden-state prediction
 
-Now that we have the study sequences placed in the reference tree we can proceed to the heart of the PICRUSt2 pipeline: hidden-state prediction. 
+Now that we have the study sequences placed in the reference tree we can proceed to the heart of the PICRUSt2 pipeline: hidden-state prediction (HSP). For each placed study sequence the predicted abundances of gene families of interest will be predicted, which below will be Enzyme Classification (E.C.) numbers.
+
+We will also predict how many 16S copies are expected to be in the genome corresponding to each study sequence. Predicting how many 16S copies there are is important since this will be used in the next step to normalize the abundance of each sequence. We will also calculate the nearest-sequenced taxon index (NSTI), which is the measure of how distant each study sequence from the nearest reference sequence in the tree.
+
+This command will run HSP using maximum parsimony to predict the number 16S genes per predicted genome and will calculate NSTI values for each study sequence:
 
 ```
 hsp.py -i 16S -n -t tutorial.tre -o 16S_predicted -m mp -n --seed 163
 ```
 
+Similarly, this command will generate predictions how many copies of each gene family are found in each predicted genome. We wont bother calculating NSTI values again since it would be the same as above.
+
 ```
 hsp.py -i EC -t tutorial.tre -o EC_predicted -p 4 -m mp --seed 163
 ```
+
+**list options**
+
+**Note that random seeds were used for each of the above command, why is this important?**
 
 **Plot NSTI values in R and choose cut-off (which will be added to below command).**
 
