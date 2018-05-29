@@ -94,6 +94,7 @@ hsp_16S_nsti[which(hsp_16S_nsti$metadata_NSTI == max(hsp_16S_nsti$metadata_NSTI)
 ```
 
 ## Metagenome pipeline
+Now that we have the predicted _genomes_ for each study sequence we can predict the _metagenomes_ for each sample. The basic approach here is to multiply the predicted number of genes by the abundance of each corresponding "genome" (i.e. the abundance of the study sequence).
 
 ```
 metagenome_pipeline.py -i input_files/ASV_abun.tsv -f EC_predicted.tsv -m 16S_predicted.tsv -p 4
