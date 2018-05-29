@@ -20,9 +20,25 @@ Throughout this tutorial there will be questions that are meant to aid understan
 
 ### Teaching objectives
 
+1. Run and understand major steps of PICRUSt2 workflow.
+2. Understand how to assess the prediction quality based on NSTI values.
+3. Understand what files PICRUSt2 outputs and what the abundances in each one refer to.
+
 ### Citations
 
 ### Exploring input files
+
+Two input files are required to run PICRUSt2: (1) a FASTA file of each study sequence and (2) the abundance of each study sequence in each sample. The workflow will work with _any_ sequences that can be reliably placed in the reference tree (which is based on 16S rRNA genes by default), but typically users will input either the representative sequences of OTUs or amplicon sequence variants (ASVs).
+
+These two files are in the ```input_files``` folder. You can take a peak at each file with the ```less``` command. You can also see how many lines there in the sequence table with this command:
+
+```
+wc -l input_files/ASV_abun.tsv
+```
+
+There are 100 sequences in this table (the first line is the header!)
+
+**QUESTION:** How could you check how many sequences are in the FASTA file (```input_files/ASVs.fna```)?
 
 ## Read placement
 
