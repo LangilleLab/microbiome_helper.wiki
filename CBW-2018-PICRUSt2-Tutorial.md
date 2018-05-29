@@ -28,7 +28,7 @@ Throughout this tutorial there will be questions that are meant to aid understan
 
 ### Exploring input files
 
-Two input files are required to run PICRUSt2: (1) a FASTA file of each study sequence and (2) the abundance of each study sequence in each sample. The workflow will work with _any_ sequences that can be reliably placed in the reference tree (which is based on 16S rRNA genes by default), but typically users will input either the representative sequences of OTUs or amplicon sequence variants (ASVs).
+Two input files are required to run PICRUSt2: (1) a FASTA file of each study sequence and (2) the abundance of each study sequence in each sample. The workflow will work with _any_ sequences that can be reliably placed in the reference tree (which is based on 16S rRNA genes [16S] by default), but typically users will input either the representative sequences of OTUs or amplicon sequence variants (ASVs).
 
 These two files are in the ```input_files``` folder. You can take a peak at each file with the ```less``` command. You can also see how many lines there in the sequence table with this command:
 
@@ -38,20 +38,26 @@ wc -l input_files/ASV_abun.tsv
 
 There are 100 sequences in this table (the first line is the header!)
 
-**QUESTION:** How could you check how many sequences are in the FASTA file (```input_files/ASVs.fna```)?
+**QUESTION:** How could you check how many sequences are in the FASTA file ```input_files/ASVs.fna```?
 
 ## Read placement
 
+The first step of the workflow involves taking the study sequences and putting them into the pre-existing phylogenetic tree based on the 16S sequences from the reference genomes with the script ```place_seqs.py```. As with all of the scripts in this workflow you can see the arguments and options for this tool by typing ```place_seqs.py --help```. The default reference tree is based on full-length 16S sequences parsed from genomes in the [Integrated Microbial Genomes database](https://img.jgi.doe.gov/). The multiple-sequence alignment (MSA) of these reference 16S sequences is also required as input since it is required for the first placement step (done by _PaPaRa_).
+
+**QUESTION:** Based on the output of ```place_seqs.py --help``` where are the default reference files and how many sequences are in the reference MSA?
+
 ```
-place_seqs.py -s input_files/ASVs.fna -o tutorial.tre --threads 4 --out_dir place_seqs_tmp
+place_seqs.py -s input_files/ASVs.fna -o tutorial.tre --threads 4 --intermediate place_seqs_working
 ```
 
 **Look at JPLACE file - point out that each sequence can be placed in multiple places and has an associated likelihood.**
 
 ## Hidden-state prediction
 
+Now that we have the study sequences placed in the reference tree we can proceed to the heart of the PICRUSt2 pipeline: hidden-state prediction. 
+
 ```
-hsp.py -i 16S -n -t tutorial.tre -o 16S_predicted -m mp --seed 163
+hsp.py -i 16S -n -t tutorial.tre -o 16S_predicted -m mp -n --seed 163
 ```
 
 ```
