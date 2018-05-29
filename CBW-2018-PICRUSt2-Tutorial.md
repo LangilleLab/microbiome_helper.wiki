@@ -111,7 +111,13 @@ metagenome_pipeline.py -i input_files/ASV_abun.tsv -f EC_predicted.tsv -m 16S_pr
 
 This command outputs the predicted metagenomes in both stratified and unstratified format to the folder ```metagenome_out``` by default.
 
-**List options**
+The input arguments/options are:
+* ```-i STUDY.biom``` - BIOM file abundances of study variants across all samples.
+* ```-m MARKER_PREDICTED.txt``` - Output predicted 16S copy numbers (or other marker) for all study sequences.
+* ```-f FUNC_PREDICTED.txt``` - Output predicted functional abundances for all study sequences.
+* ```-p INT``` - Number of processes to run in parallel to speed up execution.
+* ```--max_nsti INT``` - Max NSTI values per study sequence (sequences with values above this cut-off will be removed). Default: 2.
+* ```-o OUTPUT_DIR``` - Output directory.
 
 **Explore weighted NSTI values in R, similar to above!**
 
