@@ -66,7 +66,7 @@ This command will run HSP using maximum parsimony to predict the number 16S gene
 hsp.py -i 16S -n -t tutorial.tre -o 16S_predicted -m mp -n --seed 163
 ```
 
-Similarly, this command will generate predictions how many copies of each gene family are found in each predicted genome. We wont bother calculating NSTI values again since it would be the same as above. Note that this command will take a lot longer since predictions are being made for 1000s of 
+Similarly, this command will generate predictions how many copies of each gene family are found in each predicted genome. We wont bother calculating NSTI values again since it would be the same as above. Note that this command will take a lot longer (~3 minutes) since predictions are being made for 1000s of gene families instead of just 1 as above.
 
 ```
 hsp.py -i EC -t tutorial.tre -o EC_predicted -p 4 -m mp --seed 163
@@ -78,7 +78,7 @@ hsp.py -i EC -t tutorial.tre -o EC_predicted -p 4 -m mp --seed 163
 
 **Trade-off between speed and memory usage... discuss how chunk size and # processes should be chosen based on how much RAM you have!**
 
-**Plot NSTI values in R and choose cut-off (which will be added to below command).**
+**Plot NSTI values in R and check for outliers.**
 
 ## Metagenome pipeline
 
