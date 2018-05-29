@@ -230,8 +230,15 @@ centrifuge -p 20 --mm -x /home/gavin/local/prg/centrifuge/indices/p_compressed+h
 
 ### Strain-level profiling based on MetaPhlAn2 output
 
+There is growing interest in profiling how exact strains are distributed across samples. StrainPhlAn is a tool which will identify strains based on shared variants in the sequences match marker genes. This tool requires MetaPhlAn2 output files. Although MetaPhlAn2 was run above, StrainPhlAn requires two non-default outputs besides the taxonomic profile: (1) the bowtie2 output file and (2) the SAM-formatted file of read mappings.
+
+These files can be output by running this command (for example on one file):
 ```
-metaphlan2.py 13530241_SF05.fasta.gz 13530241_SF05_profile.txt --bowtie2out 13530241_SF05_bowtie2.txt --samout 13530241_SF05.sam.bz2 --input_type multifasta
+mkdir example_metaphlan2_out
+```
+
+```
+metaphlan2.py cat_reads/CSM79HR8.fastq example_metaphlan2_out/CSM79HR8_profile.txt --bowtie2out example_metaphlan2_out/bowtie2.txt --samout example_metaphlan2_out/CSM79HR8.sam.bz2 --input_type fastq --bowtie2db 
 ```
 
 ```
