@@ -33,6 +33,7 @@ Throughout this tutorial there will be questions that are meant to aid understan
 * MinPath
 * PaPaRa
 * PICRUSt2
+* RStudio
 * vegan
 
 ### Exploring input files
