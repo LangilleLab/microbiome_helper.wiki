@@ -79,6 +79,19 @@ hsp.py -i EC -t tutorial.tre -o EC_predicted -p 4 -m mp --seed 163
 **Trade-off between speed and memory usage... discuss how chunk size and # processes should be chosen based on how much RAM you have!**
 
 **Plot NSTI values in R and check for outliers.**
+```
+hsp_16S_nsti <- read.table("/path/to/16S_predicted.tsv", header=T, sep="\t", row.names=1)
+
+hist(hsp_16S_nsti$metadata_NSTI, breaks=100, col="grey", main="", xlab="Nearest-sequenced taxon index", ylim=c(0,40))
+
+length(which(hsp_16S_nsti$metadata_NSTI == min(hsp_16S_nsti$metadata_NSTI)))
+
+max(hsp_16S_nsti$metadata_NSTI)
+
+hsp_16S_nsti[which(hsp_16S_nsti$metadata_NSTI == max(hsp_16S_nsti$metadata_NSTI)), ]
+# X16S_rRNA_Count metadata_NSTI
+#70334369bb15777be95200a4edaa90be               1      0.338791
+```
 
 ## Metagenome pipeline
 
