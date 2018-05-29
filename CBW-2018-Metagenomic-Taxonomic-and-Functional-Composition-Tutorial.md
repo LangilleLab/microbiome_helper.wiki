@@ -238,8 +238,13 @@ mkdir example_metaphlan2_out
 ```
 
 ```
-metaphlan2.py cat_reads/CSM79HR8.fastq example_metaphlan2_out/CSM79HR8_profile.txt --bowtie2out example_metaphlan2_out/bowtie2.txt --samout example_metaphlan2_out/CSM79HR8.sam.bz2 --input_type fastq --bowtie2db 
+/home/gavin/local/prg/anaconda2/envs/spa/bin/metaphlan2.py cat_reads/CSM79HR8.fastq example_metaphlan2_out/CSM79HR8_profile.txt \
+              --bowtie2out example_metaphlan2_out/CSM79HR8_bowtie2.txt \
+              --samout example_metaphlan2_out/CSM79HR8.sam.bz2 \
+              --input_type fastq
 ```
+
+**QUESTION:** The above command ran MetaPhlAn2 on a single sample's FASTQ file. How would this command look if you re-wrote it to be run over all FASTQs in ```cat_reads``` with ```parallel```?
 
 ```
 sample2markers.py --ifn_samples 13530241_SF05.sam.bz2 --input_type sam --output_dir . --nproc 4
