@@ -108,8 +108,15 @@ zcat raw_data/*_R2_subsampled.fastq.gz | fastqc -t 4 stdin -o fastqc_out_combine
 
 ```
 parallel --eta -j 1 --link 'kneaddata -i {1} -i {2} -o kneaddata_out/ \
--db /home/shared/bowtiedb/GRCh38_PhiX --trimmomatic /usr/local/prg/Trimmomatic-0.36/ \
+-db database_files/human_PhiX_bowtie2/GRCh38_PhiX --trimmomatic /usr/local/prg/Trimmomatic-0.36/ \
 -t 4 --trimmomatic-options "SLIDINGWINDOW:4:20 MINLEN:50"' ::: raw_data/*_R1_subsampled.fastq.gz ::: raw_data/*_R2_subsampled.fastq.gz
+```
+
+**Or if trimming step needs to be skipped:**
+```
+parallel --eta -j 1 --link 'kneaddata -i {1} -i {2} -o kneaddata_out/ \
+-db database_files/human_PhiX_bowtie2/GRCh38_PhiX \
+-t 4 --bypass-trim' ::: raw_data/*_R1_subsampled.fastq.gz ::: raw_data/*_R2_subsampled.fastq.gz
 ```
 
 ```
