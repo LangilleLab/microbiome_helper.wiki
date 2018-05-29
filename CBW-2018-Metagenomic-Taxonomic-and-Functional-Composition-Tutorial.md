@@ -145,11 +145,9 @@ cd ..
 humann2_databases
 ```
 
-```
-humann2_databases --help
-```
+**QUESTION:** You can tell which database HUMAnN2 is configured to use by looking at the default values for ```nucleotide-database``` and ```--protein-database``` when running ```humann2 --help```. What are the default databases?
 
-**QUESTION:** Database to use...
+**QUESTION:** If you were only interested in the abundances of higher-level functions would you expect different answers if you used the FULL UniRef90 database compared to the database limited to UniRef90 genes linked to E.C. numbers?
 
 ### Running HUMAnN2
 
