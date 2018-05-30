@@ -6,3 +6,5 @@ Answers for the PICRUSt2 tutorial presented as part of the 2018 Canadian Bioinfo
     ```
     grep -c ">" input_files/ASVs.fna
     ```
+
+3. The default input MSA and tree are ```/usr/local/picrust2/default_files/prokaryotic/img_centroid_16S_aligned.fna``` and ```/usr/local/picrust2/default_files/prokaryotic/img_centroid_16S_aligned.tree```, respectively. There are 16444 sequences in the MSA.
