@@ -105,14 +105,8 @@ zcat raw_data/*_R2_subsampled.fastq.gz | fastqc -t 4 stdin -o fastqc_out_combine
 ### Filtering out low-quality reads
 
 **example kneaddata command on 1 file**
+**you would typically trim the raw reads with Trimmomatic, but it isn't necessary with this dataset so we'll skip that step!**
 
-```
-parallel --eta -j 1 --link 'kneaddata -i {1} -i {2} -o kneaddata_out/ \
--db database_files/human_PhiX_bowtie2/GRCh38_PhiX --trimmomatic /usr/local/prg/Trimmomatic-0.36/ \
--t 4 --trimmomatic-options "SLIDINGWINDOW:4:20 MINLEN:50"' ::: raw_data/*_R1_subsampled.fastq.gz ::: raw_data/*_R2_subsampled.fastq.gz
-```
-
-**Or if trimming step needs to be skipped:**
 ```
 parallel --eta -j 1 --link 'kneaddata -i {1} -i {2} -o kneaddata_out/ \
 -db database_files/human_PhiX_bowtie2/GRCh38_PhiX \
