@@ -10,3 +10,6 @@ Answers for the PICRUSt2 tutorial presented as part of the 2018 Canadian Bioinfo
 3. The default input MSA and tree are ```/usr/local/picrust2/default_files/prokaryotic/img_centroid_16S_aligned.fna``` and ```/usr/local/picrust2/default_files/prokaryotic/img_centroid_16S_aligned.tree```, respectively. There are 16444 sequences in the MSA.
 
 4. 6
+
+5. Setting a random seed will make a command that has some randomness to be reproducible each time you run it on the same input data. This is important to set in bioinformatic pipelines so that your work can be reproducible by someone else and your future self!
+
