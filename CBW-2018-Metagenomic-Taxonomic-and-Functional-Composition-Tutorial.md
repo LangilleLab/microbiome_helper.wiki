@@ -145,7 +145,7 @@ cd ..
 humann2_databases
 ```
 
-**QUESTION:** You can tell which database HUMAnN2 is configured to use by looking at the default values for ```nucleotide-database``` and ```--protein-database``` when running ```humann2 --help```. What are the default databases?
+**QUESTION:** You can tell which database HUMAnN2 is configured to use by looking at the default values for ```--nucleotide-database``` and ```--protein-database``` when running ```humann2 --help```. What are the default databases?
 
 **QUESTION:** If you were only interested in the abundances of higher-level functions would you expect different answers if you used the FULL UniRef90 database compared to the database limited to UniRef90 genes linked to E.C. numbers?
 
@@ -160,9 +160,25 @@ concat_paired_end.pl -p 4 --no_R_match -o cat_reads kneaddata_out/*_paired_*.fas
 mkdir humann2_out
 ```
 
+Running the full HUMAnN2 pipeline can take many hours on your personal computer with typical numbers of reads and samples. We'll just run the sample HSM7J4QT through the pipeline which will take ~5-7 minutes since it has been sub-sampled and we're using the DEMO protein database. Note that a different nucleotide database is specified below to make the output more interesting.
+
 ```
-parallel --eta -j 2 'humann2 --threads 2 --input {} --output humann2_out/{/.} --nucleotide-database database_files/humann2_databases/chocophlan/ --metaphlan /usr/local/metaphlan2' ::: cat_reads/*fastq
+humann2 --threads 4 --input cat_reads/HSM7J4QT.fastq --output humann2_out/HSM7J4QT \
+        --nucleotide-database database_files/humann2_databases/chocophlan/
+        --metaphlan /usr/local/metaphlan2
 ```
+
+If you take a look in ```humann2_out``` you'll see that a folder has been created that contains all the output files. We'll take a closer look at some of these intermediate files in a moment. For now the key output files are (1) the abundance of gene families in a sample, (2) the abundance of pathways in a sample, (3) the _coverage_ of pathways in a sample. We'll take a look at these files one-by-one.
+
+First take a look at the gene families abundance output file for sample HSM7J4QT:
+
+```
+less humann2_out/HSM7J4QT/HSM7J4QT_genefamilies.tsv
+```
+
+The numbers in this file are the number of reads mapped to each gene family divided by the length of each gene family (in kilo-bases). The first line contains the number of _UNMAPPED_ reads, which is the count of unaligned reads after both the nucleotide and protein alignment steps.
+
+**QUESTION:** 
 
 ```
 mkdir humann2_final_out
