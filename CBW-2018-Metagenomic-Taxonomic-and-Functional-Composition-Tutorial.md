@@ -180,6 +180,19 @@ The numbers in this file are the number of reads mapped to each gene family divi
 
 **QUESTION:** What's the difference between the UNMAPPED and UniRef90_unknown categories?
 
+Note that the abundance of each gene family is output in both stratified and unstratified output, which allows you to compare how different taxa are contributing functions in the community. Note: usually there will be many "unclassified" taxa that contribute functions. These correspond to cases where the gene was identified at the protein alignment stage only. These may be missing in the basic example considered here, but will be present in the files we'll be using below.
+
+**QUESTION:** Compare the abundance of UniRef90_D4JIP9 and UniRef90_A7UZW3 - can you tell whether more reads mapped to one of these gene families from this information alone?
+
+Now take a look at the pathway abundance file:
+```
+less humann2_out/HSM7J4QT/HSM7J4QT_pathabundance.tsv
+```
+
+The format is very similar to the gene abundance file we looked at above, but now there is the additional UNINTEGRATED category. This category corresponds to 
+
+**QUESTION:** Take a look at the gene families UniRef90_D4JIP9
+
 ```
 mkdir humann2_final_out
 
