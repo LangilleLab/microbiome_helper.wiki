@@ -1,4 +1,8 @@
 Answers for the PICRUSt2 tutorial presented as part of the 2018 Canadian Bioinformatics Workshop on microbiome data analysis.
 
-* R version 3.4.1 is installed in the ```picrust2-dev``` conda environment and the ```R``` script is located at ```/home/ubuntu/.conda/envs/picrust2-dev/bin/R```
+1. R version 3.4.1 is installed in the ```picrust2-dev``` conda environment and the ```R``` script is located at ```/home/ubuntu/.conda/envs/picrust2-dev/bin/R```
 
+2. You can count how many sequences there are in a FASTA file by counting how many header-lines (i.e. lines that begin with ">") there are:
+```
+grep -c ">" input_files/ASVs.fna
+```
