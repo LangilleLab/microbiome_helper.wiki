@@ -2,6 +2,8 @@ These are the answers for the "Metagenomic Taxonomic and Functional Composition 
 
 * The UniRef90_unknown category corresponds to reads mapped at the nucleotide alignment step that mapped to reads without UniRef90 ids. In contrast, reads in the UNMAPPED category didn't map to anything!
 
+* No you can't since the reported values are reads per kilo-base (RPK); you would need to know the size of each gene family to figure out the number of mapped reads from this table.
+
 ```
 parallel --eta -j 4 'metaphlan2.py {} example_strainphlan2_out/{/.}_profile.txt \
               --bowtie2out example_strainphlan2_out/{/.}_bowtie2.txt \
