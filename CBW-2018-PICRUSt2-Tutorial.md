@@ -7,7 +7,7 @@ This tutorial is for Module 3 of the Canadian Bioinformatics Workshop running fr
 ### Table of Contents
 * [**Introduction**]()
   * [Teaching objectives]()
-  * [Citations]()
+  * [Bioinformatic tool citations]()
   * [Activating conda environment]()
   * [Exploring input files]()
 * [**Read placement**]()
@@ -18,7 +18,7 @@ This tutorial is for Module 3 of the Canadian Bioinformatics Workshop running fr
 * [**Explore weighted NSTI values in R (optional)**]()
 
 ## Introduction
-Throughout this tutorial there will be questions that are meant to aid understanding. [The answers are on this page](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2018-PICRUSt2-Tutorial-Answers).
+PICRUSt2 is a tool that predicts the abundance of gene families and higher-level pathways present in a microbial community based on amplicon sequencing data. This tutorial will demonstrate each major step in the PICRUSt2 pipeline. Throughout the tutorial there will be questions that are meant to aid understanding. [The answers are on this page](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2018-PICRUSt2-Tutorial-Answers).
 
 This tutorial was meant for PICRUSt v2.0.0-b.2. The input files which are described below can be downloaded **here**.
 
@@ -28,7 +28,7 @@ This tutorial was meant for PICRUSt v2.0.0-b.2. The input files which are descri
 2. Understand how to assess the prediction quality based on NSTI values.
 3. Understand what files PICRUSt2 outputs and what the abundances in each one refer to.
 
-### Citations
+### Bioinformatic tool citations
 * castor
 * EPA-NG
 * gappa
@@ -84,7 +84,7 @@ wc -l input_files/ASV_abun.tsv
 
 There are 100 sequences in this table (the first line is the header!)
 
-**QUESTION:** How could you check how many sequences are in the FASTA file ```input_files/ASVs.fna```?
+**QUESTION:** As a sanity check, how could you check how many sequences are in the FASTA file ```input_files/ASVs.fna```?
 
 ## Read placement
 
