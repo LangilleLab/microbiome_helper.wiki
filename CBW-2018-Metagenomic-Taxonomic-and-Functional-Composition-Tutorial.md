@@ -178,7 +178,7 @@ less humann2_out/HSM7J4QT/HSM7J4QT_genefamilies.tsv
 
 The numbers in this file are the number of reads mapped to each gene family divided by the length of each gene family (in kilo-bases). The first line contains the number of _UNMAPPED_ reads, which is the count of unaligned reads after both the nucleotide and protein alignment steps.
 
-**QUESTION:** 
+**QUESTION:** What's the difference between the UNMAPPED and UniRef90_unknown categories?
 
 ```
 mkdir humann2_final_out
