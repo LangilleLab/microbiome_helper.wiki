@@ -11,5 +11,5 @@ Answers for the PICRUSt2 tutorial presented as part of the 2018 Canadian Bioinfo
 
 4. 6 (one way to figure this out is to open the file with ```less``` and search for the sequence id by typing: ```/d3d5bc15a5f947217d626ad4a99c5757``` and hitting return).
 
-5. Setting a random seed will make a command that has some randomness to be reproducible each time you run it on the same input data. This is important to set in bioinformatic pipelines so that your work can be reproducible by someone else and your future self!
+5. Setting a random seed will make a command that has some randomness to be reproducible each time you run it on the same input data. This is important to set in bioinformatic pipelines so that your work can be reproducible by someone else and/or your future self!
 
