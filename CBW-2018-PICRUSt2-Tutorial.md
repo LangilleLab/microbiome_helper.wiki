@@ -107,7 +107,7 @@ The output of this tool is the tree ```tutorial.tre```. Take a look at this file
 
 Note that we set the option ```--intermediate place_seqs_working``` above. In this folder you can find the intermediate output files from the placement pipeline. One particularly useful file is the JPLACE file (```place_seqs_working/epa_out/epa_result.jplace```). This file contains information on where each sequence was placed in the reference tree: often there will be multiple placement positions. The JPLACE file is in JSON format and contains the reference tree followed by each placed sequence. The name of each placed sequence is in the field starting with ```"n:"``` and the placement locations is in the preceeding ```"p":``` field. 
 
-**QUESTION:** How many locations was the sequence d3d5bc15a5f947217d626ad4a99c5757 placed?
+**QUESTION:** How many locations was the sequence ```d3d5bc15a5f947217d626ad4a99c5757``` placed?
 
 ## Hidden-state prediction
 
