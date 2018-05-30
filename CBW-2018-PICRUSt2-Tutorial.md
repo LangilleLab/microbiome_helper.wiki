@@ -32,11 +32,11 @@ This tutorial was meant for PICRUSt v2.0.0-b.2. The input files which are descri
 * castor
 * EPA-NG
 * gappa
+* iTOL ([website](https://itol.embl.de/), [paper]())
 * MinPath
 * PaPaRa
 * PICRUSt2
 * RStudio
-* vegan
 
 ### Activating conda environment
 
@@ -202,11 +202,10 @@ run_minpath.py -i metagenome_out/pred_metagenome_strat.tsv -m /home/gavin/github
 
 **List options**
 
-## Ordination example (optional)
+## Explore JPLACE file with iTOL (optional)
 
-If there is time remaining you can try reading in the PICRUSt2 output into R.
+If there is time remaining you can try reading in the file containing placed reads into iTOL.
 
-**Perform bray-curtis ordination of input ASVs, E.C. numbers, and MetaCyc pathways with vegan**
 
 
 ## Explore weighted NSTI values (optional)
