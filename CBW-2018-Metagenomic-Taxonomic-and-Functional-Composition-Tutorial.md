@@ -189,9 +189,10 @@ Now take a look at the pathway abundance file:
 less humann2_out/HSM7J4QT/HSM7J4QT_pathabundance.tsv
 ```
 
-The format is very similar to the gene abundance file we looked at above, but now there is the additional UNINTEGRATED category. This category corresponds to 
+The format is very similar to the gene abundance file we looked at above, but now there is the additional UNINTEGRATED category. This category corresponds to gene families that aren't linked to particular pathways in the database. Again the output is in both stratified and unstratified output.
 
-**QUESTION:** Take a look at the gene families UniRef90_D4JIP9
+**QUESTION:** The stratified counts summed to be equal to the unstratified counts in the gene families abundance file. Is that the case for the pathway abundance file? If not, why is that?
+
 
 ```
 mkdir humann2_final_out
