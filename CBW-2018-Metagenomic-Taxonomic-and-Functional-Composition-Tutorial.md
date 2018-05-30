@@ -132,7 +132,6 @@ ls -lh *fastq
 mkdir intermediate_fastqs
 mv *_contam*fastq intermediate_fastqs
 mv *unmatched*fastq intermediate_fastqs
-mv *trimmed*fastq intermediate_fastqs
 cd ..
 ```
 
