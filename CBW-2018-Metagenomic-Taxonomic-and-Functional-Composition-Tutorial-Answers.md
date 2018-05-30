@@ -1,5 +1,7 @@
 These are the answers for the "Metagenomic Taxonomic and Functional Composition Tutorial" created for the 2018 microbiome data analysis Canadian Bioinformatics Workshop.
 
+* The UniRef90_unknown category corresponds to reads mapped at the nucleotide alignment step that mapped to reads without UniRef90 ids. In contrast, reads in the UNMAPPED category didn't map to anything!
+
 ```
 parallel --eta -j 4 'metaphlan2.py {} example_strainphlan2_out/{/.}_profile.txt \
               --bowtie2out example_strainphlan2_out/{/.}_bowtie2.txt \
