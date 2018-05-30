@@ -156,6 +156,8 @@ humann2_databases
 concat_paired_end.pl -p 4 --no_R_match -o cat_reads kneaddata_out/*_paired_*.fastq 
 ```
 
+**QUESTION:** What's a potential bias that could arise due to the forward and reverse reads being concatenated?
+
 ```
 mkdir humann2_out
 ```
@@ -192,7 +194,6 @@ less humann2_out/HSM7J4QT/HSM7J4QT_pathabundance.tsv
 The format is very similar to the gene abundance file we looked at above, but now there is the additional UNINTEGRATED category. This category corresponds to gene families that aren't linked to particular pathways in the database. Again the output is in both stratified and unstratified output.
 
 **QUESTION:** The stratified counts summed to be equal to the unstratified counts in the gene families abundance file. Is that the case for the pathway abundance file? If not, why is that?
-
 
 ```
 mkdir humann2_final_out
@@ -253,7 +254,7 @@ sed -i 's/_metaphlan_bugs_list//g' metaphlan2_merged.txt
 ### Binning approach teaser: centrifuge
 
 ```
-centrifuge -p 20 --mm -x /home/gavin/local/prg/centrifuge/indices/p_compressed+h+v -1 kneaddata_out/CSM79HR8_R1_kneaddata_paired_1.fastq.gz -2 kneaddata_out/CSM79HR8_R1_kneaddata_paired_2.fastq.gz -S centrifuge_out/CSM79HR8_out.txt --report-file centrifuge_out/CSM79HR8_report.txt
+centrifuge -p 4 --mm -x database_files/centrifuge_index/p_compressed+h+v -1 kneaddata_out/CSM79HR8_R1_subsampled_kneaddata_paired_1.fastq -2 kneaddata_out/CSM79HR8_R1_subsampled_kneaddata_paired_2.fastq -S centrifuge_out/CSM79HR8_out.txt --report-file centrifuge_out/CSM79HR8_report.txt
 ```
 
 **Compare individual clades and file sizes between MetaPhlAn2 and centrifuge outputs!**
@@ -268,10 +269,7 @@ mkdir example_strainphlan2_out
 ```
 
 ```
-/home/gavin/local/prg/anaconda2/envs/spa/bin/metaphlan2.py cat_reads/CSM79HR8.fastq example_metaphlan2_out/CSM79HR8_profile.txt \
-              --bowtie2out example_strainphlan2_out/CSM79HR8_bowtie2.txt \
-              --samout example_strainphlan2_out/CSM79HR8.sam.bz2 \
-              --input_type fastq
+metaphlan2.py cat_reads/CSM79HR8.fastq example_strainphlan2_out/CSM79HR8_profile.txt --bowtie2out example_strainphlan2_out/CSM79HR8_bowtie2.txt --samout example_strainphlan2_out/CSM79HR8.sam.bz2 --input_type fastq --bowtie2db /usr/local/metaphlan2/db_v20/mpa_v20_m200 --nproc 4
 ```
 
 **Take a look at the samfile**
@@ -281,7 +279,7 @@ mkdir example_strainphlan2_out
 Now that we have the SAM file which links individual reads mapped to marker genes we can run ```sample2markers.py```, which will determine the consensus of unique marker genes for each species in the sample. At later steps these consensus sequences will be used for identifying single-nucleotide polymorphisms (i.e. mutations) that can differential strains. 
 
 ```
-sample2markers.py --ifn_samples example_strainphlan2_out/CSM79HR8.sam.bz2 --input_type sam --output_dir example_strainphlan2_out/ --nproc 4
+strainphlan.py --ifn_samples full_dataset/strainphlan2_out/*.markers --output_dir . --print_clades_only > clades.txt
 ```
 
 **Choose clade to focus on**
