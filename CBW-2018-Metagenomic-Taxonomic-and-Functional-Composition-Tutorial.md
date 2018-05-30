@@ -161,7 +161,7 @@ mkdir humann2_out
 ```
 
 ```
-parallel --eta -j 2 'humann2 --threads 2 --input {} --output humann2_out/{/.}' ::: cat_reads/*fastq
+parallel --eta -j 2 'humann2 --threads 2 --input {} --output humann2_out/{/.} --nucleotide-database database_files/humann2_databases/chocophlan/ --metaphlan /usr/local/metaphlan2' ::: cat_reads/*fastq
 ```
 
 ```
