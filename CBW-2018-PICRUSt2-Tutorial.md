@@ -76,7 +76,11 @@ source /usr/local/miniconda3/bin/deactivate
 
 Two input files are required to run PICRUSt2: (1) a FASTA file of each study sequence and (2) the abundance of each study sequence in each sample. The workflow will work with _any_ sequences that can be reliably placed in the reference tree (which is based on 16S rRNA genes [16S] by default), but typically users will input either the representative sequences of OTUs or amplicon sequence variants (ASVs).
 
-These two files are in the ```input_files``` folder. You can take a peak at each file with the ```less``` command. You can also see how many lines there in the sequence table with this command:
+These two files are in the ```input_files``` folder:
+* _ASV_abun.tsv_
+* _ASVs.fna_
+
+ You can take a peak at each file with the ```less``` command. You can also see how many lines there in the sequence table with this command:
 
 ```
 wc -l input_files/ASV_abun.tsv
