@@ -19,7 +19,38 @@ This tutorial is for Module 3 of the Canadian Bioinformatics Workshop running fr
 ## Introduction
 Throughout this tutorial there will be questions that are meant to aid understanding. [The answers are on this page](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2018-PICRUSt2-Tutorial-Answers).
 
-**version of PICRUSt2 used and where input files can be downloaded**
+This tutorial was meant for PICRUSt v2.0.0-b.2. The input files which are described below can be downloaded **here**.
+
+PICRUSt2 is installed on the student server in a [conda](https://conda.io/docs/user-guide/getting-started.html) environment, which is a tool for managing environments. This is helpful since sometimes different tools require different versions of packages as dependencies. It also allows users to easily install software with a simple command. The environment we'll be using for this tutorial is called ```picrust2-dev```.
+
+A different version of Python is installed in this environment. Before activating this environment you can check where the global version of Python is installed and its version.
+
+This command will identify where the Python is installed.
+```
+which python
+```
+
+And this command will let you know its version:
+```
+python --version
+```
+
+You can activate this tutorial with this command:
+```
+source /usr/local/miniconda3/bin/activate picrust2-dev
+```
+
+Compare the location and version of Python in this environment to what was outputted above.
+
+Note that although ```conda``` is often used for managing Python versions it can be used to manage _any_ environment. For example, PICRUSt2 is dependent on certain ```R``` packages and a different version of R is installed in this environment.
+
+**QUESTION:** What version of R is installed in the ```picrust2-dev``` environment and where is the ```R``` script located?
+
+When you're **finished** this tutorial you can deactivate the environment with this command:
+
+```
+source /usr/local/miniconda3/bin/deactivate
+```
 
 ### Teaching objectives
 
