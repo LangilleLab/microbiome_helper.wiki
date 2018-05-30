@@ -138,7 +138,7 @@ The input arguments and options are:
 * ```-n```: Indicates that Nearest-sequenced taxon index (NSTI) values should be calculated. This metric can be used to identify study sequences that are highly distant from all reference sequences (the predictions for these sequences are less reliable!). There is no clear cut-off for a high NSTI values, but a good rule of thumb is that sequences placed with NSTI > 0.15 will be less reliable.
 * ```-c```: Specifies that pseudo-confidence intervals will be output.
 
-**Note that random seeds were used for each of the above command, why is this important?**
+**QUESTION:** Note that a random seed (```--seed 163```) was specified for each above command. Why is this important to set?
 
 **Trade-off between speed and memory usage... discuss how chunk size and # processes should be chosen based on how much RAM you have!**
 
