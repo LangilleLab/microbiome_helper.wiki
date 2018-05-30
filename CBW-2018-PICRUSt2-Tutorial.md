@@ -96,9 +96,18 @@ The first step of the workflow involves taking the study sequences and putting t
 place_seqs.py -s input_files/ASVs.fna -o tutorial.tre --threads 4 --intermediate place_seqs_working
 ```
 
-**list options**
+These are the inputs to this tool (besides changing the default reference files):
+* ```-s FASTA```: your study sequences (i.e. FASTA of amplicon sequence variants or operational taxonomic units)
+* ```-o TREEFILE```: Output tree with placed study sequences.
+* ```--threads INT```: Number of threads to use.
+* ```--intermediate```: Option to specify a folder where intermediate files will be written (otherwise they will not be kept).
+* ```--print_cmds```: Option to specify that wrapped commands will be printed to screen (useful for troubleshooting!).
 
-**Look at JPLACE file - point out that each sequence can be placed in multiple places and has an associated likelihood.**
+The output of this tool is the tree ```tutorial.tre```. Take a look at this file with ```less```. The tree is in [newick format](http://evolution.genetics.washington.edu/phylip/newicktree.html), which captures how individual tips on the tree are related topologically and also the branch-length distances between them. Importantly, ```place_seqs.py``` takes the **most likely** placement for each input sequence, but that doesn't mean it's correct!
+
+Note that we set the option ```--intermediate place_seqs_working``` above. In this folder you can find the intermediate output files from the placement pipeline. One particularly useful file is the JPLACE file (```place_seqs_working/epa_out/epa_result.jplace```). This file contains information on where each sequence was placed in the reference tree: often there will be multiple placement positions. The JPLACE file is in JSON format and contains the reference tree followed by each placed sequence. The name of each placed sequence is in the field starting with ```"n:"``` and the placement locations is in the preceeding ```"p":``` field. 
+
+**QUESTION:** How many locations was the sequence d3d5bc15a5f947217d626ad4a99c5757 placed?
 
 ## Hidden-state prediction
 
