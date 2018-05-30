@@ -285,7 +285,7 @@ sample2markers.py --ifn_samples example_strainphlan2_out/CSM79HR8.sam.bz2 --inpu
 Next we can choose what clades to focus on.
 
 ```
-time strainphlan.py --ifn_samples full_dataset/strainphlan2_out/*.markers --output_dir . --print_clades_only > clades.txt
+strainphlan.py --ifn_samples full_dataset/strainphlan2_out/*.markers --output_dir . --print_clades_only > clades.txt
 ```
 
 ```
