@@ -289,15 +289,8 @@ strainphlan.py --ifn_samples full_dataset/strainphlan2_out/*.markers --output_di
 ```
 
 ```
-mkdir -p db_markers
-bowtie2-inspect ../databases/mpa_v20_m200 > db_markers/all_markers.fasta
-python ../strainphlan_src/extract_markers.py --mpa_pkl ../databases/mpa_v20_m200.pkl --ifn_markers db_markers/all_markers.fasta --clade s__Bacteroides_caccae --ofn_markers db_markers/s__Bacteroides_caccae.markers.fasta
+extract_markers.py --mpa_pkl database_files/db_v20/mpa_v20_m200.pkl --ifn_markers database_files/db_v20/mpa_v20_m200.fna --clade s__Bacteroides_caccae --ofn_markers out.fasta
 ```
-
-```
-python ../strainphlan.py --mpa_pkl ../databases/mpa_v20_m200.pkl --ifn_samples consensus_markers/*.markers --output_dir output --nprocs_main 10 --print_clades_only > output/clades.txt
-```
-
 
 ```
 strainphlan.py --ifn_samples *.markers --ifn_markers s__Eubacterium_siraeum.markers.fasta --ifn_ref_genomes GCF_000154325.fna.bz2 --output_dir . --clades s__Eubacterium_siraeum --marker_in_clade 0.2
