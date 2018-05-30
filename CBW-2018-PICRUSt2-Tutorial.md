@@ -20,7 +20,7 @@ This tutorial is for Module 3 of the Canadian Bioinformatics Workshop running fr
 ## Introduction
 PICRUSt2 is a tool that predicts the abundance of gene families and higher-level pathways present in a microbial community based on amplicon sequencing data. This tutorial will demonstrate each major step in the PICRUSt2 pipeline. Throughout the tutorial there will be questions that are meant to aid understanding. [The answers are on this page](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2018-PICRUSt2-Tutorial-Answers).
 
-This tutorial was meant for PICRUSt v2.0.0-b.2. The input files which are described below can be downloaded **here**.
+This tutorial was meant for PICRUSt v2.0.0-b.2. The input files which are described below can be downloaded [here](https://www.dropbox.com/s/5wg3nrud291a0t2/picrust2_input_files.tar.gz?dl=1), but **these are already present on the student server!**.
 
 ### Teaching objectives
 
