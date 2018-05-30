@@ -80,7 +80,7 @@ These two files are in the ```input_files``` folder:
 * ```ASV_abun.tsv```
 * ```ASVs.fna```
 
-The ```ASV_abun.tsv``` represents each sample as a column, each ASV as a row, and the numbers in the table as counts of ASVs per sample.
+The ```ASV_abun.tsv``` represents each sample as a column (sample ids are in first row), each ASV as a row (ASV ids are in first column), and the numbers in the table as counts of ASVs per sample.
 
 View the ```ASV_abun.tsv``` file with the ```less``` command and the option ```-S``` which turns off line wrapping (use the left and right arrow keys to scroll to see the entire file):
 
