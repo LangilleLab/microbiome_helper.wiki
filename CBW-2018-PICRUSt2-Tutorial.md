@@ -8,6 +8,7 @@ This tutorial is for Module 3 of the Canadian Bioinformatics Workshop running fr
 * [**Introduction**]()
   * [Teaching objectives]()
   * [Citations]()
+  * [Activating conda environment]()
   * [Exploring input files]()
 * [**Read placement**]()
 * [**Hidden-state prediction**]()
@@ -20,6 +21,24 @@ This tutorial is for Module 3 of the Canadian Bioinformatics Workshop running fr
 Throughout this tutorial there will be questions that are meant to aid understanding. [The answers are on this page](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2018-PICRUSt2-Tutorial-Answers).
 
 This tutorial was meant for PICRUSt v2.0.0-b.2. The input files which are described below can be downloaded **here**.
+
+### Teaching objectives
+
+1. Run and understand major steps of PICRUSt2 workflow.
+2. Understand how to assess the prediction quality based on NSTI values.
+3. Understand what files PICRUSt2 outputs and what the abundances in each one refer to.
+
+### Citations
+* castor
+* EPA-NG
+* gappa
+* MinPath
+* PaPaRa
+* PICRUSt2
+* RStudio
+* vegan
+
+### Activating conda environment
 
 PICRUSt2 is installed on the student server in a [conda](https://conda.io/docs/user-guide/getting-started.html) environment, which is a tool for managing environments. This is helpful since sometimes different tools require different versions of packages as dependencies. It also allows users to easily install software with a simple command. The environment we'll be using for this tutorial is called ```picrust2-dev```.
 
@@ -52,21 +71,6 @@ When you're **finished** this tutorial you can deactivate the environment with t
 source /usr/local/miniconda3/bin/deactivate
 ```
 
-### Teaching objectives
-
-1. Run and understand major steps of PICRUSt2 workflow.
-2. Understand how to assess the prediction quality based on NSTI values.
-3. Understand what files PICRUSt2 outputs and what the abundances in each one refer to.
-
-### Citations
-* castor
-* EPA-NG
-* gappa
-* MinPath
-* PaPaRa
-* PICRUSt2
-* RStudio
-* vegan
 
 ### Exploring input files
 
