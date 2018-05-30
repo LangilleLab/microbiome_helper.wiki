@@ -44,7 +44,7 @@ PICRUSt2 is installed on the student server in a [conda](https://conda.io/docs/u
 
 A different version of Python is installed in this environment. Before activating this environment you can check where the global version of Python is installed and its version.
 
-This command will identify where the Python is installed.
+This command will identify where Python is installed.
 ```
 which python
 ```
@@ -63,7 +63,7 @@ Compare the location and version of Python in this environment to what was outpu
 
 Note that although ```conda``` is often used for managing Python versions it can be used to manage _any_ environment. For example, PICRUSt2 is dependent on certain ```R``` packages and a different version of R is installed in this environment.
 
-**QUESTION:** What version of R is installed in the ```picrust2-dev``` environment and where is the ```R``` script located?
+**QUESTION:** What version of R is installed in the ```picrust2-dev``` environment and where is the ```R``` script located (note that it's capitalized unlike ```python```)?
 
 When you're **finished** this tutorial you can deactivate the environment with this command:
 
