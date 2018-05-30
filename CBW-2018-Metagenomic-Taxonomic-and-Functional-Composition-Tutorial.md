@@ -285,16 +285,26 @@ sample2markers.py --ifn_samples example_strainphlan2_out/CSM79HR8.sam.bz2 --inpu
 Next we can choose what clades to focus on.
 
 ```
-strainphlan.py --ifn_samples full_dataset/strainphlan2_out/*.markers --output_dir . --print_clades_only > clades.txt
+time strainphlan.py --ifn_samples full_dataset/strainphlan2_out/*.markers --output_dir . --print_clades_only > clades.txt
 ```
 
 ```
-extract_markers.py --mpa_pkl database_files/db_v20/mpa_v20_m200.pkl --ifn_markers database_files/db_v20/mpa_v20_m200.fna --clade s__Bacteroides_caccae --ofn_markers out.fasta
+extract_markers.py --mpa_pkl database_files/db_v20/mpa_v20_m200.pkl --ifn_markers database_files/db_v20/mpa_v20_m200.fna --clade s__Alistipes_putredinis --ofn_markers s__Alistipes_putredinis.fasta
 ```
 
 ```
-strainphlan.py --ifn_samples *.markers --ifn_markers s__Eubacterium_siraeum.markers.fasta --ifn_ref_genomes GCF_000154325.fna.bz2 --output_dir . --clades s__Eubacterium_siraeum --marker_in_clade 0.2
+extract_markers.py --mpa_pkl database_files/db_v20/mpa_v20_m200.pkl --ifn_markers database_files/db_v20/mpa_v20_m200.fna --clade s__Bifidobacterium_longum --ofn_markers s__Bifidobacterium_longum.fasta
 ```
+
+
+```
+strainphlan.py --ifn_samples full_dataset/strainphlan2_out/*.markers --ifn_markers s__Alistipes_putredinis.fasta --output_dir . --clades s__Alistipes_putredinis --marker_in_clade 0.2
+```
+
+```
+strainphlan.py --ifn_samples full_dataset/strainphlan2_out/*.markers --ifn_markers s__Bifidobacterium_longum.fasta --output_dir . --clades s__Bifidobacterium_longum --marker_in_clade 0.2
+```
+
 
 **Visualize with ggtree in R**
 
