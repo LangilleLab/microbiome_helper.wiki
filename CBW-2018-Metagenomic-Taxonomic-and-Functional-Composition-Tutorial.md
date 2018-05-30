@@ -279,10 +279,14 @@ metaphlan2.py cat_reads/CSM79HR8.fastq example_strainphlan2_out/CSM79HR8_profile
 Now that we have the SAM file which links individual reads mapped to marker genes we can run ```sample2markers.py```, which will determine the consensus of unique marker genes for each species in the sample. At later steps these consensus sequences will be used for identifying single-nucleotide polymorphisms (i.e. mutations) that can differential strains. 
 
 ```
-strainphlan.py --ifn_samples full_dataset/strainphlan2_out/*.markers --output_dir . --print_clades_only > clades.txt
+sample2markers.py --ifn_samples example_strainphlan2_out/CSM79HR8.sam.bz2 --input_type sam --output_dir example_strainphlan2_out/ --nproc 4
 ```
 
-**Choose clade to focus on**
+Next we can choose what clades to focus on.
+
+```
+strainphlan.py --ifn_samples full_dataset/strainphlan2_out/*.markers --output_dir . --print_clades_only > clades.txt
+```
 
 ```
 mkdir -p db_markers
