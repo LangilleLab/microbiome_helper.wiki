@@ -216,7 +216,9 @@ Take a look at the normalized sequence abundance table with ```less```. The abun
 
 The output weighted NSTI values are also useful to explore. You can check out the option section at the bottom of this page if you have time!
 
-The key output files are the stratified and unstratified metagenome predictions. The key difference in the stratified table (```metagenome_out/pred_metagenome_strat.tsv```) is that it contains a column called "sequence", which breaks down the number of genes contributed by individual ASVs. Both of these predicted metagenome files contain the numbers of gene families in each sample. Note that these values are derived from the input read depth the magnitude of the values will depend on how the sequencing depth. Also, note that the sum of gene family abundances per sample (i.e. column sums) will not be equal.
+The key output files are the stratified and unstratified metagenome predictions. The key difference in the stratified table (```metagenome_out/pred_metagenome_strat.tsv```) is that it contains a column called "sequence", which breaks down the number of genes contributed by individual ASVs. Both of these predicted metagenome files contain the numbers of gene families in each sample. 
+
+Note that these values are derived from the input read depth; therefore, the magnitude of the values will depend on the sequencing depth per sample. Also, note that the sum of gene family abundances per sample (i.e. column sums) will not be equal.
 
 **QUESTION:** Why would the column sums not be equal even if the input sequence abundance table was rarified so that all samples had the same depth?
 
