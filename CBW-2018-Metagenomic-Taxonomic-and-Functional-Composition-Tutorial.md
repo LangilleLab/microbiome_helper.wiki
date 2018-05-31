@@ -181,12 +181,6 @@ humann2 --threads 4 --input cat_reads/HSM7J4QT.fastq --output humann2_out/HSM7J4
 
 ### Evaluating HUMAnN2 output
 
-**take a look at pathway coverage file - why are some pathways that are reasonably abundant called as having low coverage?**
-
-**QUESTION:** Why isn't the the per-sample pathway abundance the sum of the stratified abundances?
-
-**Take a look at percent reads assigned at each step and other relevant log info!**
-
 If you take a look in ```humann2_out``` you'll see that a folder has been created that contains all the output files. We'll take a closer look at some of these intermediate files in a moment. For now the key output files are (1) the abundance of gene families in a sample, (2) the abundance of pathways in a sample, (3) the _coverage_ of pathways in a sample. We'll take a look at these files one-by-one.
 
 First take a look at the gene families abundance output file:
@@ -221,6 +215,8 @@ less humann2_out/HSM7J4QT/HSM7J4QT_pathcoverage.tsv
 The values in this file are similar to probabilities of where the pathway is present or not. In other words, if a pathway has coverage of 1 there is very high confidence that the pathway is present. This value is based on the proportion of enzymes that are required for a pathway that are present.
 
 **QUESTION:** Is it possible for a pathway to have high coverage even if it isn't detected in any individual species?
+
+Now that we've taken a peek at the main output files let's check out the intermediate files that were created. There are a number of these files which are found in ```humann2_out/HSM7J4QT/HSM7J4QT_humann2_temp/```.
 
 ### Basic visualizations of HUMAnN2 output
 
