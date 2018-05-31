@@ -19,7 +19,7 @@ Answers for the PICRUSt2 tutorial presented as part of the 2018 Canadian Bioinfo
 
 1. The genome represented by sequence `3bc9d66614c8c98d398ace7483422449` is predicted to have 6 copies of the 16S rRNA gene.
  
-* The normalized abundance is 3.67, which means that there must have been 11/3.67 = 3 predicted marker genes.
+* The normalized abundance is 3.67, which means that there must have been 3 predicted marker genes. (11/3 = 3.67)
 
 * The column sums wouldn't typically be equal since there are different numbers of gene families for each predicted genome. Remember that each predicted genome is based on each input ASV, which be at variable relative abundances across your samples!
 
