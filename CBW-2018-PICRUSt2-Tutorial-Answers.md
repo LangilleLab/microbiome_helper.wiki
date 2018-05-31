@@ -13,6 +13,12 @@ Answers for the PICRUSt2 tutorial presented as part of the 2018 Canadian Bioinfo
 
 3. The default input MSA and tree are ```/usr/local/picrust2/default_files/prokaryotic/img_centroid_16S_aligned.fna``` and ```/usr/local/picrust2/default_files/prokaryotic/img_centroid_16S_aligned.tree```, respectively. There are 16444 sequences in the MSA.
 
+* The lowest NSTI value is 0.00010 and there are 15 sequences with this value. You could use a command like this to figure out how many sequences have the minimum value:
+  
+    ```{r }
+    length(which(hsp_16S_nsti$metadata_NSTI == min(hsp_16S_nsti$metadata_NSTI)))
+    ```
+
 4. 6 (one way to figure this out is to open the file with ```less``` and search for the sequence id by typing: ```/d3d5bc15a5f947217d626ad4a99c5757``` and hitting return).
 
 5. Setting a random seed will make a command that has some randomness to be reproducible each time you run it on the same input data. This is important to set in bioinformatic pipelines so that your work can be reproducible by someone else and/or your future self!
