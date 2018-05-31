@@ -14,11 +14,13 @@ This tutorial is for Module 3 of the Canadian Bioinformatics Workshop running fr
 * [**Hidden-state prediction**]()
 * [**Metagenome prediction**]()
 * [**Pathway-level inference**]()
-* [*Explore JPLACE file with iTOL (optional)**](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2018-PICRUSt2-Tutorial#explore-jplace-file-with-itol-optional)
+* [**Explore JPLACE file with iTOL (optional)**](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2018-PICRUSt2-Tutorial#explore-jplace-file-with-itol-optional)
 * [**Explore weighted NSTI values in R (optional)**]()
 
 ## Introduction
 PICRUSt2 is a tool that predicts the abundance of gene families and higher-level pathways present in a microbial community based on amplicon sequencing data. This tutorial will demonstrate each major step in the PICRUSt2 pipeline. Throughout the tutorial there will be questions that are meant to aid understanding. [The answers are on this page](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2018-PICRUSt2-Tutorial-Answers).
+
+For this lab we will be processing 16S sequencing of biopsy samples from the [Inflammatory Bowel Disease Multi'omics Database](https://ibdmdb.org/). Although shotgun metagenomics is becoming cheaper it typically isn't done with biopsy samples since it requires an enormous amount of sequencing (due to the large amount of host DNA!). 16S sequencing doesn't suffer from this issue since only the 16S is amplified - there typically is no host contamination.
 
 This tutorial was meant for PICRUSt v2.0.0-b.2. The input files which are described below can be downloaded [here](https://www.dropbox.com/s/5wg3nrud291a0t2/picrust2_input_files.tar.gz?dl=1), but **these are already present on the student server!**
 
