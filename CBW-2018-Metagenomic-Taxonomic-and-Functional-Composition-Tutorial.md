@@ -341,7 +341,7 @@ The best tree outputted by RAxML was written to ```RAxML_bestTree.s__Bacteroides
 
 Visualizing this tree is the best way to evaluate the StrainPhlAn output, which we'll do in RStudio.
 
-Once you have RStudio open you can load the two required libraries with these commands, **which again need to be run in R**:
+Once you have RStudio open you can load the two required libraries with these commands, **which need to be run in R**:
 ```{r }
 library(ggplot2)
 library(ggtree)
