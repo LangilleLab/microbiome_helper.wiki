@@ -14,7 +14,7 @@ This tutorial is for Module 3 of the Canadian Bioinformatics Workshop running fr
 * [**Hidden-state prediction**]()
 * [**Metagenome prediction**]()
 * [**Pathway-level inference**]()
-* [**Ordination example in R (optional)**]()
+* [*Explore JPLACE file with iTOL (optional)**](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2018-PICRUSt2-Tutorial#explore-jplace-file-with-itol-optional)
 * [**Explore weighted NSTI values in R (optional)**]()
 
 ## Introduction
