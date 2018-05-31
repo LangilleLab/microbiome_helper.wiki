@@ -156,11 +156,17 @@ The input arguments and options are:
 
 **QUESTION:** Note that a random seed (```--seed 163```) was specified for each above command. Why is this important to set?
 
-**Plot NSTI values in R and check for outliers.**
-```
-hsp_16S_nsti <- read.table("/path/to/16S_predicted.tsv", header=T, sep="\t", row.names=1)
+It's a good idea to check whether any of your input sequences have very high NSTI values. It's possible that sequences with high NSTI values (e.g. > 1) could be uncharacterized taxa, but often they are simply garbage sequences.
 
+To take a look at the NSTI values open RStudio in your browser and **run these commands in R**:
+```{r }
+hsp_16S_nsti <- read.table("/path/to/16S_predicted.tsv", header=T, sep="\t", row.names=1)
 hist(hsp_16S_nsti$metadata_NSTI, breaks=100, col="grey", main="", xlab="Nearest-sequenced taxon index", ylim=c(0,40))
+```
+
+You should get a histogram that looks like this:
+
+[[images/picrust2_tutorial_NSTI_hist.png]]
 
 length(which(hsp_16S_nsti$metadata_NSTI == min(hsp_16S_nsti$metadata_NSTI)))
 
