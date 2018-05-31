@@ -306,17 +306,31 @@ There is growing interest in profiling how exact strains are distributed across 
 
 This tool requires MetaPhlAn2 output files. Although MetaPhlAn2 was run above, StrainPhlAn requires the SAM-formatted file of read mappings output by MetaPhlAn2 along with the default taxonomic profile. Running these commands on all 20 samples would be time-consuming, but you should run the below commands on a single sample to know how they work.
 
-First create a folder for the example output file.
+One common issue when trying to run StrainPhlAn is that it's difficult to install! This is mainly due to a large list of dependencies and that it only works with an older version of [samtools](http://samtools.sourceforge.net/). Fortunately, these dependencies have already been installed in a conda environment (which was introduced in module 3).
+
+You will need to activate this environment with this command:
+
+```
+source /usr/local/miniconda3/bin/activate spa
+```
+
+At the **end** of this tutorial you can exit the environment with this command:
+
+```
+source /usr/local/miniconda3/bin/deactivate
+```
+
+Now create a folder for the example output file:
 ```
 mkdir example_strainphlan2_out
 ```
 
 Now re-run MetaPhlAn2 and output the SAM file containing the exact read mappings.
 ```
-metaphlan2.py cat_reads/CSM79HR8.fastq example_strainphlan2_out/CSM79HR8_profile.txt --bowtie2out example_strainphlan2_out/CSM79HR8_bowtie2.txt --samout example_strainphlan2_out/CSM79HR8.sam.bz2 --input_type fastq --bowtie2db /usr/local/metaphlan2/db_v20/mpa_v20_m200 --nproc 4
+metaphlan2.py cat_reads/CSM79HR8.fastq example_strainphlan2_out/CSM79HR8_profile.txt --bowtie2out example_strainphlan2_out/CSM79HR8_bowtie2.txt --samout example_strainphlan2_out/CSM79HR8.sam.bz2 --input_type fastq --bowtie2db /usr/local/metaphlan2/db_v20/ --nproc 4
 ```
 
-The SAM file was written out in compressed format to ```example_strainphlan2_out/CSM79HR8.sam.bz2```. The bulk of this file contains information on where each read aligned, at what orientation, and how well.
+The SAM file was written out in compressed format to ```example_strainphlan2_out/CSM79HR8.sam.bz2```. The bulk of this file contains information on where each read aligned, at what orientation, and how well the reads mapped.
 
 **QUESTION:** The above command ran MetaPhlAn2 on a single sample's FASTQ file. How would this command look if you re-wrote it to be run over all FASTQs in ```cat_reads/``` with ```parallel```?
 
