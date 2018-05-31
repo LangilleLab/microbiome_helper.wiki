@@ -194,8 +194,6 @@ Now that we have the predicted _genomes_ for each study sequence we can predict 
 metagenome_pipeline.py -i input_files/ASV_abun.tsv -f EC_predicted.tsv -m 16S_predicted.tsv -p 4
 ```
 
-This command outputs the predicted metagenomes in both stratified and unstratified format to the folder ```metagenome_out``` by default.
-
 The input arguments/options are:
 * ```-i STUDY.biom``` - BIOM file abundances of study variants across all samples.
 * ```-m MARKER_PREDICTED.txt``` - Output predicted 16S copy numbers (or other marker) for all study sequences.
@@ -204,13 +202,38 @@ The input arguments/options are:
 * ```--max_nsti INT``` - Max NSTI values per study sequence (sequences with values above this cut-off will be removed). Default: 2.
 * ```-o OUTPUT_DIR``` - Output directory.
 
-**Explore normalized output file**
+The above command output the predicted metagenomes to the folder ```metagenome_out``` by default. There are 4 output files in this directory:
+* ```pred_metagenome_strat.tsv```: predicted metagenomes stratified by which sequence is contributing each function.
+* ```pred_metagenome_unstrat.tsv```: predicted metagenomes over all sequences.
+* ```seqtab_norm.tsv```: sequence table normalized by predicted number of marker genes.
+* ```weighted_nsti.tsv```: weighted NSTI values per sample (over all sequences weighted by the abundance in that sample).
+
+Take a look at the normalized sequence abundance table with ```less```. The abundances in this file are the number of reads divided by the predicted number of marker genes.
+
+**QUESTION:** What is the abundance of sequence ```132b62bcbd3f280208e314eeab566a4d``` in sample ```HMP.2.206659``` in this normalized table? Given that the unnormalized abundance was 11 how many predicted 16S sequences must there have been?
+
+The output weighted NSTI values are also useful to explore. You can check out the option section at the bottom of this page if you have time!
+
+The key output files are the stratified and unstratified metagenome predictions. The key difference in the stratified table (```metagenome_out/pred_metagenome_strat.tsv```) is that it contains a column called "sequence", which breaks down the number of genes contributed by individual ASVs. Both of these predicted metagenome files contain the numbers of gene families in each sample. Note that these values are derived from the input read depth the magnitude of the values will depend on how the sequencing depth. Also, note that the sum of gene family abundances per sample (i.e. column sums) will not be equal.
+
+**QUESTION:** Why would the column sums not be equal even if the input sequence abundance table was rarified so that all samples had the same depth?
 
 ## Pathway inference
 
+The final step in the PICRUSt2 pipeline is to infer pathway abundances based on the presence of gene families. This step is done by wrapping [MinPath](http://omics.informatics.indiana.edu/MinPath/), which determines the minimum number of pathways that can be explained given the presence of gene families.
+
+You can run MinPath over all samples with this command:
+
 ```
-run_minpath.py -i metagenome_out/pred_metagenome_strat.tsv -m /home/gavin/github_repos/picrust_repos/picrust2/MinPath/ec2metacyc_picrust_prokaryotic.txt -p 4 --intermediate minpath_intermediate -o minpath_out
+run_minpath.py -i metagenome_out/pred_metagenome_strat.tsv -m /usr/local/picrust2/MinPath/ec2metacyc_picrust_prokaryotic.txt -p 4 --intermediate minpath_intermediate -o minpath_out
 ```
+
+The inputs to this tool are:
+* ```-i metagenome_out/pred_metagenome_strat.tsv``` - Stratified output of ```metagenome_pipeline.py``` step.
+* ```-m MINPATH_MAPFILE``` - path to mapfile of gene families to pathways of interest.
+* ```-o OUT_PREFIX``` - Prefix for the two output files.
+* ```--intermediate``` - Optional folder where intermediate files will be written..
+* ```-p INT``` - Number of processes to run simultaneously.
 
 **Point out that intermediate MinPath files can be parsed manually in ```minpath_intermediate```.**
 
@@ -223,7 +246,6 @@ run_minpath.py -i metagenome_out/pred_metagenome_strat.tsv -m /home/gavin/github
 ## Explore JPLACE file with iTOL (optional)
 
 If there is time remaining you can try reading in the file containing placed reads into iTOL.
-
 
 
 ## Explore weighted NSTI values (optional)
