@@ -185,7 +185,7 @@ The above commands should have returned:
 
 Which identifies sequence ```70334369bb15777be95200a4edaa90be``` as having the highest NSTI value of 0.338791.
 
-**QUESTION:** Using a similar approach as above how could you figure out what the lowest NSTI value is and _how many_ sequences have this value?
+**QUESTION:** Using a similar approach as above how could you figure out what the lowest NSTI value is?
 
 **QUESTION:** Either within RStudio or by simply `less`ing the `16S_predicted.tsv` file, which sequence is predicted to have the most copies of the 16S gene? How many copies does it have? 
 
