@@ -151,18 +151,27 @@ humann2_databases
 
 ### Running HUMAnN2
 
-**Note the contaminated FASTQs must be removed before running this command. You should double-check that the cat commands being printed to screen are correct!**
+Now that we understand what databases HUMAnN2 _can_ use, let's run it! HUMAnN2 (and MetaPhlAn2) don't use paired-end read information; the forward and reverse reads are mapped independently. To make the files easier to work with we can just concatenate the forward and reverse reads together since they'll be treated independently anyway.
+
+Note the contaminated FASTQs must be removed before running the below command. **You should check over the commands printed to screen to make sure the correct files are concatenated.**
+
 ```
 concat_paired_end.pl -p 4 --no_R_match -o cat_reads kneaddata_out/*_paired_*.fastq 
 ```
 
-**QUESTION:** What's a potential bias that could arise due to the forward and reverse reads being concatenated?
+The forward and reverse reads will be concatenated into a single file per sample now in ```cat_reads/```.
 
+
+**QUESTION:** What's a potential bias that could arise due to the forward and reverse reads being concatenated into the same file?
+
+Running the full HUMAnN2 pipeline can take many hours on your personal computer with typical numbers of reads and samples. We'll just run the sample HSM7J4QT through the pipeline which will take ~5-7 minutes since it has been sub-sampled and we're using the DEMO protein database.
+
+First we'll make a new folder to contain the HUMAnN2 output:
 ```
 mkdir humann2_out
 ```
 
-Running the full HUMAnN2 pipeline can take many hours on your personal computer with typical numbers of reads and samples. We'll just run the sample HSM7J4QT through the pipeline which will take ~5-7 minutes since it has been sub-sampled and we're using the DEMO protein database. Note that a different nucleotide database is specified below to make the output more interesting.
+Now we'll run HUMAnN2 on sample HSM7J4QT. Note that a different nucleotide database is specified below to make the output more interesting. Also, we need to specify where the MetaPhlAn2 folder is so that the marker database can be located.
 
 ```
 humann2 --threads 4 --input cat_reads/HSM7J4QT.fastq --output humann2_out/HSM7J4QT \
@@ -170,9 +179,17 @@ humann2 --threads 4 --input cat_reads/HSM7J4QT.fastq --output humann2_out/HSM7J4
         --metaphlan /usr/local/metaphlan2
 ```
 
+### Evaluating HUMAnN2 output
+
+**take a look at pathway coverage file - why are some pathways that are reasonably abundant called as having low coverage?**
+
+**QUESTION:** Why isn't the the per-sample pathway abundance the sum of the stratified abundances?
+
+**Take a look at percent reads assigned at each step and other relevant log info!**
+
 If you take a look in ```humann2_out``` you'll see that a folder has been created that contains all the output files. We'll take a closer look at some of these intermediate files in a moment. For now the key output files are (1) the abundance of gene families in a sample, (2) the abundance of pathways in a sample, (3) the _coverage_ of pathways in a sample. We'll take a look at these files one-by-one.
 
-First take a look at the gene families abundance output file for sample HSM7J4QT:
+First take a look at the gene families abundance output file:
 
 ```
 less humann2_out/HSM7J4QT/HSM7J4QT_genefamilies.tsv
@@ -195,6 +212,22 @@ The format is very similar to the gene abundance file we looked at above, but no
 
 **QUESTION:** The stratified counts summed to be equal to the unstratified counts in the gene families abundance file. Is that the case for the pathway abundance file? If not, why is that?
 
+Now let's look at the pathway coverage output file:
+
+```
+less humann2_out/HSM7J4QT/HSM7J4QT_pathcoverage.tsv
+```
+
+The values in this file are similar to probabilities of where the pathway is present or not. In other words, if a pathway has coverage of 1 there is very high confidence that the pathway is present. This value is based on the proportion of enzymes that are required for a pathway that are present.
+
+**QUESTION:** Is it possible for a pathway to have high coverage even if it isn't detected in any individual species?
+
+### Basic visualizations of HUMAnN2 output
+
+We have already run HUMAnN2 on 19 other samples (10 controls and 10 Crohn's disease) from the Inflammatory Bowel Disease Multi'omics Database rather than having you run them all! These output folders are in ```/full_dataset/humann2_out/```
+
+To combine the final output files for each sample into a single table for the dataset you can run these commands (output to the ```humann2_final_out``` folder):
+
 ```
 mkdir humann2_final_out
 
@@ -203,15 +236,6 @@ humann2_join_tables -s --input humann2_out/ --file_name pathcoverage --output hu
 humann2_join_tables -s --input humann2_out/ --file_name genefamilies --output humann2_final_out/humann2_genefamilies.tsv
 ```
 
-### Evaluating HUMAnN2 output
-
-**take a look at pathway coverage file - why are some pathways that are reasonably abundant called as having low coverage?**
-
-**QUESTION:** Why isn't the the per-sample pathway abundance the sum of the stratified abundances?
-
-**Take a look at percent reads assigned at each step and other relevant log info!**
-
-### Basic visualizations of HUMAnN2 output
 
 **Might want to regroup to a different functional category first**
 
