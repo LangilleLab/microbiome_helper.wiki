@@ -2,26 +2,27 @@ Answers for the PICRUSt2 tutorial presented as part of the 2018 Canadian Bioinfo
 
 1. R version 3.4.1 is installed in the ```picrust2-dev``` conda environment and the ```R``` script is located at ```/home/ubuntu/.conda/envs/picrust2-dev/bin/R```
 
-2. There are 36 samples. You could either count the columns by eye or use this command to figure it out (which will print the number of fields delimited by whitespace on the first line):
+1. There are 36 samples. You could either count the columns by eye or use this command to figure it out (which will print the number of fields delimited by whitespace on the first line):
   
     ```awk '{print NF}' input_files/ASV_abun.tsv | head -n 1```
 
-2. You can count how many sequences there are in a FASTA file by counting how many header-lines (i.e. lines that begin with ">") there are:
+1. You can count how many sequences there are in a FASTA file by counting how many header-lines (i.e. lines that begin with ">") there are:
     ```
     grep -c ">" input_files/ASVs.fna
     ```
 
-3. The default input MSA and tree are ```/usr/local/picrust2/default_files/prokaryotic/img_centroid_16S_aligned.fna``` and ```/usr/local/picrust2/default_files/prokaryotic/img_centroid_16S_aligned.tree```, respectively. There are 16444 sequences in the MSA.
+1. The default input MSA and tree are ```/usr/local/picrust2/default_files/prokaryotic/img_centroid_16S_aligned.fna``` and ```/usr/local/picrust2/default_files/prokaryotic/img_centroid_16S_aligned.tree```, respectively. There are 16444 sequences in the MSA.
 
-4. Setting a random seed will make a command that has some randomness to be reproducible each time you run it on the same input data. This is important to set in bioinformatic pipelines so that your work can be reproducible by someone else and/or your future self!
+1. Setting a random seed will make a command that has some randomness to be reproducible each time you run it on the same input data. This is important to set in bioinformatic pipelines so that your work can be reproducible by someone else and/or your future self!
 
-
-* The lowest NSTI value is 0.00010 and there are 15 sequences with this value. You could use a command like this to figure out how many sequences have the minimum value:
+1. The lowest NSTI value is 0.00010 and there are 15 sequences with this value. You could use a command like this to figure out how many sequences have the minimum value:
   
     ```{r }
     length(which(hsp_16S_nsti$metadata_NSTI == min(hsp_16S_nsti$metadata_NSTI)))
     ```
 
+1. The genome represented by sequence `3bc9d66614c8c98d398ace7483422449` is predicted to have 6 copies of the 16S rRNA gene.
+ 
 * The normalized abundance is 3.67, which means that there must have been 11/3.67 = 3 predicted marker genes.
 
 * The column sums wouldn't typically be equal since there are different numbers of gene families for each predicted genome. Remember that each predicted genome is based on each input ASV, which be at variable relative abundances across your samples!
