@@ -245,7 +245,12 @@ The abundance of pathways in these files is based on the mean abundance of the r
 
 The mapping between pathways and the underlying gene families was given as an input file to the above command (```/usr/local/picrust2/MinPath/ec2metacyc_picrust_prokaryotic.txt```). The intermediate MinPath output files were saved in ```minpath_intermediate```. There is a lot of information in this folder and it wont be used by most users, but it's useful to have these raw files in case you want to more information on how MinPath predicted the presence of a pathway in a sample.
 
-**Clarify how the unstratified abundances differ from how HUMAnN2 does it**
+Note that the stratified abundances sum to be equal to the unstratified abundances, which are the overall abundance of that pathway in the sample (**NOTE:** this is a different approach then what is outputted by HUMAnN2 which will be discussed in a future module!).
+
+**QUESTION:** Given the above, which of the two following statements is correct?  
+  
+    (1) The stratified pathway abundances represent the abundances expressed by predicted genomes independently
+    (2) The stratified pathway abundances represent the abundances of the community-wide pathway levels contributed by an individual predicted genome. 
 
 ## Explore JPLACE file with iTOL (optional)
 
