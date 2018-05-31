@@ -237,13 +237,13 @@ The inputs to this tool are:
 * ```--intermediate``` - Optional folder where intermediate files will be written..
 * ```-p INT``` - Number of processes to run simultaneously.
 
-**Point out that intermediate MinPath files can be parsed manually in ```minpath_intermediate```.**
+Once again both stratified and unstratified output files are created: ```minpath_out_strat_path.tsv``` and ```minpath_out_unstrat_path.tsv``` respectively.
 
-**Also again stratified and unstratified predictions are output**
+The abundance of pathways in these files is based on the mean abundance of the required gene families.
+
+The mapping between pathways and the underlying gene families was given as an input file to the above command (```/usr/local/picrust2/MinPath/ec2metacyc_picrust_prokaryotic.txt```). The intermediate MinPath output files were saved in ```minpath_intermediate```. There is a lot of information in this folder and it wont be used by most users, but it's useful to have these raw files in case you want to more information on how MinPath predicted the presence of a pathway in a sample.
 
 **Clarify how the unstratified abundances differ from how HUMAnN2 does it**
-
-**List options**
 
 ## Explore JPLACE file with iTOL (optional)
 
