@@ -366,7 +366,8 @@ library(ggtree)
 Next we'll read in the output newick treefile and the metadata that links each sample id to whether they have Crohn's disease or are control subjects. Note that you may need to change the paths to the files below (you can get your current working directory on the command-line by typing ```pwd```).
 
 ```{r }
-in_meta <- read.table("/home/ubuntu/CourseData/metagenomics/Module4/module4_metadata.txt", header=T, sep=" ", stringsAsFactors = FALSE)
+in_meta <- read.table("/home/ubuntu/CourseData/metagenomics/Module4/module4_metadata.txt",
+                      header=T, sep=" ", stringsAsFactors = FALSE)
 
 bovatus_tree <- read.tree("/home/ubuntu/CourseData/metagenomics/Module4/RAxML_bestTree.s__Bacteroides_ovatus.tree")
 ```
