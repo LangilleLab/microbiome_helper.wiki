@@ -164,18 +164,28 @@ hsp_16S_nsti <- read.table("/path/to/16S_predicted.tsv", header=T, sep="\t", row
 hist(hsp_16S_nsti$metadata_NSTI, breaks=100, col="grey", main="", xlab="Nearest-sequenced taxon index", ylim=c(0,40))
 ```
 
-You should get a histogram that looks like this:
+You should get a histogram that looks like this: 
 
 [[images/picrust2_tutorial_NSTI_hist.png]]
 
-length(which(hsp_16S_nsti$metadata_NSTI == min(hsp_16S_nsti$metadata_NSTI)))
+The majority of sequences have reasonably low NSTI values (< 0.3). There is one outlier with a value >0.3. We could identify which sequence this is with these commands:
 
-max(hsp_16S_nsti$metadata_NSTI)
+```{r }
+max_nsti_val <- max(hsp_16S_nsti$metadata_NSTI)
 
-hsp_16S_nsti[which(hsp_16S_nsti$metadata_NSTI == max(hsp_16S_nsti$metadata_NSTI)), ]
+hsp_16S_nsti[which(hsp_16S_nsti$metadata_NSTI == max_nsti_val), ]
+```
+
+The above commands should have returned:
+
+```
 # X16S_rRNA_Count metadata_NSTI
 #70334369bb15777be95200a4edaa90be               1      0.338791
 ```
+
+Which identifies sequence ```70334369bb15777be95200a4edaa90be``` as having the highest NSTI value of 0.338791.
+
+**QUESTION:** Using a similar approach as above how could you figure out what the lowest NSTI value is and _how many_ sequences have this value?
 
 ## Metagenome pipeline
 Now that we have the predicted _genomes_ for each study sequence we can predict the _metagenomes_ for each sample. The basic approach here is to multiply the predicted number of genes by the abundance of each corresponding "genome" (i.e. the abundance of the study sequence). However, before predicting the metagenomes the sequence abundances are normalized by the number of marker gene copies in each predicted genome (i.e. how many 16S copies they have).
