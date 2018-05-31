@@ -197,7 +197,7 @@ metagenome_pipeline.py -i input_files/ASV_abun.tsv -f EC_predicted.tsv -m 16S_pr
 ```
 
 The input arguments/options are:
-* ```-i STUDY.biom``` - BIOM file abundances of study variants across all samples.
+* ```-i STUDY.tsv``` - Table of ASV abundances across all samples (either TSV or BIOM format).
 * ```-m MARKER_PREDICTED.txt``` - Output predicted 16S copy numbers (or other marker) for all study sequences.
 * ```-f FUNC_PREDICTED.txt``` - Output predicted functional abundances for all study sequences.
 * ```-p INT``` - Number of processes to run in parallel to speed up execution.
