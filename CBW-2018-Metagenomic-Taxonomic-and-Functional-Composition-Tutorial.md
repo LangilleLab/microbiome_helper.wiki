@@ -218,6 +218,27 @@ The values in this file are similar to probabilities of where the pathway is pre
 
 Now that we've taken a peek at the main output files let's check out the intermediate files that were created. There are a number of these files which are found in ```humann2_out/HSM7J4QT/HSM7J4QT_humann2_temp/```.
 
+There is a lot of information in this folder including how reads mapped to the custom Bowtie2 database and the MetaPhlAn2 output! There is also a logfile, which you should take a peek at:
+
+```less humann2_out/HSM7J4QT/HSM7J4QT_humann2_temp/HSM7J4QT.log```
+
+It's important to check what percent of reads were aligned at the nucleotide and protein alignment steps.
+
+The Bowtie2 report of the overall alignment rate will look like this:
+```
+  50198 (100.00%) were unpaired; of these:
+    28871 (57.51%) aligned 0 times
+    17843 (35.55%) aligned exactly 1 time
+    3484 (6.94%) aligned >1 times
+42.49% overall alignment rate
+```
+
+You could quickly find this by searching for the string "overall alignment rate".
+
+Similarly you can find the percent of unaligned reads at the protein alignment stage by searching for this string: "Unaligned reads after translated alignment".
+
+**QUESTION:** What percent of reads were unaligned at the protein alignment stage?
+
 ### Basic visualizations of HUMAnN2 output
 
 We have already run HUMAnN2 on 19 other samples (10 controls and 10 Crohn's disease) from the Inflammatory Bowel Disease Multi'omics Database rather than having you run them all! These output folders are in ```/full_dataset/humann2_out/```
@@ -281,87 +302,78 @@ centrifuge -p 4 --mm -x database_files/centrifuge_index/p_compressed+h+v -1 knea
 
 ### Strain-level profiling based on MetaPhlAn2 output
 
-There is growing interest in profiling how exact strains are distributed across samples. StrainPhlAn is a tool which will identify strains based on shared variants in the sequences match marker genes. This tool requires MetaPhlAn2 output files. Although MetaPhlAn2 was run above, StrainPhlAn requires the SAM-formatted file of read mappings output by MetaPhlAn2 along with the default taxonomic profile.
+There is growing interest in profiling how exact strains are distributed across samples. StrainPhlAn is a tool which will identify strains based on shared variants in the sequences match marker genes. There are mainly possible applications of MetaPhlAn2 and StrainPhlAn, but here we'll focus on profiling _Bacteroides ovatus_ strains. _Bacteroides ovatus_ is a gut commensal that has in at least one paper been reported to cause antibody responses in IBD patients ([Saitoh et al. 2002](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC119885/)). It turns out that this species is present in almost all of the samples based on the MetaPhlan2 output. It's possible that particular strains of _Bacteroides ovatus_ elicit immune responses between Crohn's disease and control subjects; below we'll use StrainPhlAn to test this hypothesis!
 
-These files can be output by running this command (for example on one file):
+This tool requires MetaPhlAn2 output files. Although MetaPhlAn2 was run above, StrainPhlAn requires the SAM-formatted file of read mappings output by MetaPhlAn2 along with the default taxonomic profile. Running these commands on all 20 samples would be time-consuming, but you should run the below commands on a single sample to know how they work.
+
+First create a folder for the example output file.
 ```
 mkdir example_strainphlan2_out
 ```
 
+Now re-run MetaPhlAn2 and output the SAM file containing the exact read mappings.
 ```
 metaphlan2.py cat_reads/CSM79HR8.fastq example_strainphlan2_out/CSM79HR8_profile.txt --bowtie2out example_strainphlan2_out/CSM79HR8_bowtie2.txt --samout example_strainphlan2_out/CSM79HR8.sam.bz2 --input_type fastq --bowtie2db /usr/local/metaphlan2/db_v20/mpa_v20_m200 --nproc 4
 ```
 
-**Take a look at the samfile**
+The SAM file was written out in compressed format to ```example_strainphlan2_out/CSM79HR8.sam.bz2```. The bulk of this file contains information on where each read aligned, at what orientation, and how well.
 
 **QUESTION:** The above command ran MetaPhlAn2 on a single sample's FASTQ file. How would this command look if you re-wrote it to be run over all FASTQs in ```cat_reads/``` with ```parallel```?
 
-Now that we have the SAM file which links individual reads mapped to marker genes we can run ```sample2markers.py```, which will determine the consensus of unique marker genes for each species in the sample. At later steps these consensus sequences will be used for identifying single-nucleotide polymorphisms (i.e. mutations) that can differential strains. 
+Now that we have the SAM file which links individual reads mapped to marker genes we can run ```sample2markers.py```, which will determine the consensus of unique marker genes for each species in the sample. At later steps these consensus sequences will be used for identifying single-nucleotide polymorphisms (i.e. mutations) that can differentiate strains. 
 
 ```
 sample2markers.py --ifn_samples example_strainphlan2_out/CSM79HR8.sam.bz2 --input_type sam --output_dir example_strainphlan2_out/ --nproc 4
 ```
 
-Next we can choose what clades to focus on.
-
+Since in this example we're interested in specifically comparing strains of _Bacteroides ovatus_ we can extract the markers specifically for this species with the below command, which will be written to ```s__Bacteroides_ovatus.fasta```.
 ```
-strainphlan.py --ifn_samples full_dataset/strainphlan2_out/*.markers --output_dir . --print_clades_only > clades.txt
-```
-
-```
-extract_markers.py --mpa_pkl database_files/db_v20/mpa_v20_m200.pkl --ifn_markers database_files/db_v20/mpa_v20_m200.fna --clade s__Alistipes_putredinis --ofn_markers s__Alistipes_putredinis.fasta
+extract_markers.py --mpa_pkl database_files/db_v20/mpa_v20_m200.pkl --ifn_markers database_files/db_v20/mpa_v20_m200.fna --clade s__Bacteroides_ovatus --ofn_markers s__Bacteroides_ovatus.fasta
 ```
 
-```
-extract_markers.py --mpa_pkl database_files/db_v20/mpa_v20_m200.pkl --ifn_markers database_files/db_v20/mpa_v20_m200.fna --clade s__Bifidobacterium_longum --ofn_markers s__Bifidobacterium_longum.fasta
-```
-
+Finally we can run the main StrainPhlAn function which will output a number of files including the phylogenetic tree with the distances between strains of ```Bacteroides ovatus```.
 
 ```
-strainphlan.py --ifn_samples full_dataset/strainphlan2_out/*.markers --ifn_markers s__Alistipes_putredinis.fasta --output_dir . --clades s__Alistipes_putredinis --marker_in_clade 0.2
+strainphlan.py --ifn_samples full_dataset/strainphlan2_out/*.markers --ifn_markers s__Bacteroides_ovatus.fasta --output_dir . --clades s__Bacteroides_ovatus --marker_in_clade 0.2
 ```
 
-```
-strainphlan.py --ifn_samples full_dataset/strainphlan2_out/*.markers --ifn_markers s__Bifidobacterium_longum.fasta --output_dir . --clades s__Bifidobacterium_longum --marker_in_clade 0.2
-```
+The best tree outputted by RAxML was written to ```RAxML_bestTree.s__Bacteroides_ovatus.tree```, which is written in [newick format](http://evolution.genetics.washington.edu/phylip/newicktree.html).
 
+Visualizing this tree is the best way to evaluate the StrainPhlAn output, which we'll do in RStudio.
 
-**Visualize with ggtree in R**
-
-```
+Once you have RStudio open you can load the two required libraries with these commands, **which again need to be run in R**:
+```{r }
 library(ggplot2)
 library(ggtree)
-library(RColorBrewer)
+```
 
-# read newick tree
-e.sir.tre <- read.tree( args_list$args[1] )
-# create ggtree object
-e.sir.gg <- ggtree( e.sir.tre )
-# read in metadata file
-e.sir.meta <- read.delim( args_list$args[2], header = T, sep = "\t" )
-# add metadata to dendrogram plot
-e.sir.gg <- e.sir.gg %<+% e.sir.meta
+```ggtree``` is a useful package for annotating and visualizing trees. ```ggplot2``` is a general purpose visualization package which is widely used when analyzing data with R.
 
-# plot with color terminal edges and sample names with SubjectID and add tiplabels
-png( args_list$args[4], width = 750, height = 300, res = 120 )
-# strainphlan_tree_1.pdf
-e.sir.gg +  
-  geom_tippoint( size = 3, aes( color = SubjectID ) ) + 
+Next we'll read in the output newick treefile and the metadata that links each sample id to whether they have Crohn's disease or are control subjects. Note that you will need to change the paths to the files below.
+
+```{r }
+in_meta <- read.table("/home/gavin/projects/CBW_labs/mgs_lab/module4_metadata.txt", header=T, sep=" ", stringsAsFactors = FALSE)
+
+bovatus_tree <- read.tree("/path/to/workshop/RAxML_bestTree.s__Bacteroides_ovatus.tree")
+```
+
+To use the ```ggtree``` package you need to convert the tree object to a special object with this command. We'll do that below and add the metadata that we read in to this tree as well.
+
+```{r }
+bovatus_gg <- ggtree(bovatus_tree)
+bovatus_gg <- bovatus_gg %<+% in_meta
+```
+
+**QUESTION:** The ```class``` function in R is useful for knowing what types of objects you're using. What classes of object are ```bovatus_tree``` and ```bovatus_gg```? Note: you can see the descriptions of R functions by typing a question mark before the function name, for example: ```?class```.
+
+Finally let's plot the tree with this command:
+```{r }
+bovatus_gg +  
+  geom_tippoint( size = 3, aes( color = disease_state ) ) + 
   aes( branch.length = 'length' ) +
   theme_tree2() + theme(legend.position="right")
-temp <- dev.off()
-# visualize tree with multiple sequence alignment (MSA)
-
-# path to alignment file
-e.sir.fasta <- (args_list$args[3])
-# plot tree with slice of MSA
-png( args_list$args[5], width = 750, height = 300, res = 120 )
-# strainphlan_tree_2.pdf
-msaplot( e.sir.gg + geom_tippoint( size = 3, aes( color = SubjectID ) ), 
-         e.sir.fasta, window = c( 490,540 ), 
-         color = brewer.pal(4, "Set3") ) + 
-  theme( legend.position = 'right' )
-temp <- dev.off()
 ```
+
+**QUESTION:** Does this tree support the hypothesis that different strains of _B. ovatus_ are found in Crohn's disease and control subjects?
 
 ## Closing thoughts and next steps
