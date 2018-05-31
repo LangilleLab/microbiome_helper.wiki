@@ -19,8 +19,10 @@ Answers for the PICRUSt2 tutorial presented as part of the 2018 Canadian Bioinfo
 
 1. The genome represented by sequence `3bc9d66614c8c98d398ace7483422449` is predicted to have 6 copies of the 16S rRNA gene.
  
-* The normalized abundance is 3.67, which means that there must have been 3 predicted marker genes. (11/3 = 3.67)
+1. The normalized abundance is 3.67, which means that there must have been 3 predicted marker genes. (11/3 = 3.67)
 
-* The column sums wouldn't typically be equal since there are different numbers of gene families for each predicted genome. Remember that each predicted genome is based on each input ASV, which be at variable relative abundances across your samples!
+1. The column sums wouldn't typically be equal since there are different numbers of gene families for each predicted genome. Remember that each predicted genome is based on each input ASV, which be at variable relative abundances across your samples!
+
+1. Statement #2 is correct: "The stratified pathway abundances represent the abundances of the community-wide pathway levels contributed by an individual predicted genome." This is important to remember - due to how PICRUSt2 outputs the stratified pathway abundances you can't know whether all the genes necessary for expressing a pathway are present in an individual predicted genome. **The pathway inference is done at the community level**.
 
 * 6 (one way to figure this out is to open the file with ```less``` and search for the sequence id by typing: ```/d3d5bc15a5f947217d626ad4a99c5757``` and hitting return).
