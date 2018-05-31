@@ -249,8 +249,8 @@ Note that the stratified abundances sum to be equal to the unstratified abundanc
 
 **QUESTION:** Given the above, which of the two following statements is correct?  
   
-    (1) The stratified pathway abundances represent the abundances expressed by predicted genomes independently
-    (2) The stratified pathway abundances represent the abundances of the community-wide pathway levels contributed by an individual predicted genome. 
+1. The stratified pathway abundances represent the abundances expressed by predicted genomes independently
+2. The stratified pathway abundances represent the abundances of the community-wide pathway levels contributed by an individual predicted genome. 
 
 ## Explore JPLACE file with iTOL (optional)
 
