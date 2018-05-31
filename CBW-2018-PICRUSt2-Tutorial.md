@@ -166,7 +166,7 @@ hist(hsp_16S_nsti$metadata_NSTI, breaks=100, col="grey", main="", xlab="Nearest-
 
 You should get a histogram that looks like this:
 
-[[images/picrust2_tutorial_NSTI_hist.pdf]]
+[[images/picrust2_tutorial_NSTI_hist.png]]
 
 length(which(hsp_16S_nsti$metadata_NSTI == min(hsp_16S_nsti$metadata_NSTI)))
 
