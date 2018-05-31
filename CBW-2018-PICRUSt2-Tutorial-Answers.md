@@ -2,7 +2,8 @@ Answers for the PICRUSt2 tutorial presented as part of the 2018 Canadian Bioinfo
 
 1. R version 3.4.1 is installed in the ```picrust2-dev``` conda environment and the ```R``` script is located at ```/home/ubuntu/.conda/envs/picrust2-dev/bin/R```
 
-2. There are 36 samples (you need to count the number of columns....carefully).
+2. There are 36 samples. You could either count the columns by eye or use this command to figure it out (which will print the number of fields delimited by space on the first line):
+    ```awk '{print NF}' input_files/ASV_abun.tsv | head -n 1```
 
 2. You can count how many sequences there are in a FASTA file by counting how many header-lines (i.e. lines that begin with ">") there are:
     ```
