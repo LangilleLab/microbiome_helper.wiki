@@ -4,6 +4,8 @@ These are the answers for the "Metagenomic Taxonomic and Functional Composition 
 
 * No you can't since the reported values are reads per kilo-base (RPK); you would need to know the size of each gene family to figure out the number of mapped reads from this table.
 
+* Yes, for instance: ```PWY-7220: adenosine deoxyribonucleotides de novo biosynthesis II```. We have no evidence based on this output file that this pathway is within an individual species - the required genes might just be present across multiple taxa! However, it's also possible that species containing all the requisite enzymes for this pathway simply aren't in the ChocoPhlAn database.
+
 ```
 parallel --eta -j 4 'metaphlan2.py {} example_strainphlan2_out/{/.}_profile.txt \
               --bowtie2out example_strainphlan2_out/{/.}_bowtie2.txt \
