@@ -8,6 +8,8 @@ These are the answers for the "Metagenomic Taxonomic and Functional Composition 
 
 * 58%
 
+* You need to run ```class(bovatus_tree)``` and ```class(bovatus_gg)``` to answer this question. ```bovatus_tree``` is a "phylo" object which is widely used tree class used by several R packages. In contrast, ```bovatus_gg``` is a more specialized object that returns these 3 classes: "ggtree" "gg"     "ggplot".
+
 ```
 parallel --eta -j 4 'metaphlan2.py {} example_strainphlan2_out/{/.}_profile.txt \
               --bowtie2out example_strainphlan2_out/{/.}_bowtie2.txt \
