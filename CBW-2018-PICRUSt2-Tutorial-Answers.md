@@ -15,7 +15,7 @@ Answers for the [PICRUSt2 tutorial](https://github.com/LangilleLab/microbiome_he
 
 1. Setting a random seed will make a command that has some randomness to be reproducible each time you run it on the same input data. This is important to set in bioinformatic pipelines so that your work can be reproducible by someone else and/or your future self!
 
-1. The lowest NSTI value is 0.00010, which you can figure out with this command: ```min(hsp_16S_nsti$metadata_NSTI)```.
+1. The lowest NSTI value is 0.00010, which you can figure out with this R command: ```min(hsp_16S_nsti$metadata_NSTI)```.
 
 1. The genome represented by sequence `3bc9d66614c8c98d398ace7483422449` is predicted to have 6 copies of the 16S rRNA gene.
  
