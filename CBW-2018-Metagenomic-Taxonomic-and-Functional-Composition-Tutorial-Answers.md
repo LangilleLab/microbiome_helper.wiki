@@ -14,7 +14,7 @@ These are the answers for the [Metagenomic Taxonomic and Functional Composition 
 
 * There are 232 species across all samples.
 
-* 9 ```Bacteroides``` species were identified by ```centrifuge``` and 2 by MetaPhlAn2.
+* 9 _Bacteroides_ species were identified by ```centrifuge``` and 2 by MetaPhlAn2.
 
 * _Dialister invisus_ has an abundance of 10.26% based on MetaPhlAn2, but wasn't found at all by ```centrifuge```!
 
