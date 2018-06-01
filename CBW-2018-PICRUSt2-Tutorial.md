@@ -76,9 +76,14 @@ source /usr/local/miniconda3/bin/deactivate
 
 Two input files are required to run PICRUSt2: (1) a FASTA file of each study sequence and (2) the abundance of each study sequence in each sample. The workflow will work with _any_ sequences that can be reliably placed in the reference tree (which is based on 16S rRNA genes [16S] by default), but typically users will input either the representative sequences of OTUs or amplicon sequence variants (ASVs).
 
-These two files are in the ```input_files``` folder:
+These two files are in the ```/home/ubuntu/CourseData/metagenomics/Module3/input_files``` folder:
 * ```ASV_abun.tsv```
 * ```ASVs.fna```
+
+You can copy this directory to your current working directory with this command:
+```
+cp -r /home/ubuntu/CourseData/metagenomics/Module3/input_files ./
+```
 
 The ```ASV_abun.tsv``` represents each sample as a column (sample ids are in first row), each ASV as a row (ASV ids are in first column), and the numbers in the table as counts of ASVs per sample.
 
@@ -88,7 +93,7 @@ View the ```ASV_abun.tsv``` file with the ```less``` command and the option ```-
 less -S input_files/ASV_abun.tsv
 ```
 
-**Question 2: How many samples are in this dataset?**
+There is also a table of sample metadata in this folder named ```picrust2_lab_metadata.tsv```, which you can take a peek at, but we wont use unless you're plotting the weighted NSTI values.
 
 You can also see how many lines there in the sequence table with this command:
 
@@ -97,6 +102,8 @@ wc -l input_files/ASV_abun.tsv
 ```
 
 There are 100 sequences in this table (the first line is the header!)
+
+**Question 2: How many samples are in this dataset?**
 
 **Question 3: As a sanity check, how could you check how many sequences are in the FASTA file ```input_files/ASVs.fna```?**
 
