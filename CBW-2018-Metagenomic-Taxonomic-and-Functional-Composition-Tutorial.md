@@ -297,7 +297,7 @@ You could quickly find this by searching for the string "overall alignment rate"
 
 Similarly you can find the percent of unaligned reads at the protein alignment stage by searching for this string: "Unaligned reads after translated alignment".
 
-**QUESTION:** What percent of reads were unaligned at the protein alignment stage?
+**Question 11: What percent of reads were unaligned at the protein alignment stage?**
 
 ### Basic visualizations of HUMAnN2 output
 
@@ -365,11 +365,7 @@ Now that we've taken a look at the basic out of functional profiling with HUMAnN
 
 ### Determining marker-based taxonomy with MetaPhlAn2
 
-MetaPhlAn2 is a highly specific approach that identifies taxa based on known clade-specific marker genes. 
-
-**QUESTION:** How could you run MetaPhlAn2 with ```parallel``` across all FASTQs in ``cat_reads```? _You don't need to run this command!_
-
-Fortunately, HUMAnN2 runs MetaPhlAn2 as one of the first step in the pipeline. Since we retained temporary files we can use this output without needing to re-run the tool over all samples.
+MetaPhlAn2 is a highly specific approach that identifies taxa based on known clade-specific marker genes. Fortunately, HUMAnN2 runs MetaPhlAn2 as one of the first step in the pipeline. Since we retained temporary files we can use this output without needing to re-run the tool over all samples.
 
 Take a peak at the MetaPhlAn2 output produced for sample HSM7J4QT:
 
@@ -387,7 +383,7 @@ grep "t__" humann2_out/HSM7J4QT/HSM7J4QT_humann2_temp/HSM7J4QT_metaphlan_bugs_li
 
 Adding the option ```-c``` to ```grep``` will return the number of lines that match that query.
 
-**QUESTION:** How many independent species (marked by ```s__```) were identified by MetaPhlAn2?
+**Question 12: How many independent species (marked by ```s__```) were identified by MetaPhlAn2?**
 
 Typically you would want to combine the output for all your samples. To merge the output from all the pre-calculated samples together you can use these commands. First, make a new output folder for each output command of HUMAnN2:
 
@@ -407,11 +403,11 @@ Finally, run the Linux tool ```sed``` to remove "_metaphlan_bugs_list" from the 
 sed -i 's/_metaphlan_bugs_list//g' metaphlan2_merged.txt
 ```
 
-**QUESTION:** How many independent species are there in this file?
+**Question 13: How many independent species are there in this file?**
 
 You now have a table of MetaPhlAn2 taxa abundances for all the samples with taxa as rows and samples as columns.
 
-**QUESTION:** Similar to HUMAnN2, you can pass options to MetaPhlAn2 that will be used by Bowtie2. Why would you expect more false positives if Bowtie2 was run with the ```--local``` option?
+**Question 14: Similar to HUMAnN2, you can pass options to MetaPhlAn2 that will be used by Bowtie2. Why would you expect more false positives if Bowtie2 was run with the ```--local``` option?**
 
 ### Binning approach teaser: centrifuge
 
@@ -431,9 +427,9 @@ less centrifuge_out/HSM7J4QT_report.txt
 
 This file is the summary of the centrifuge output. The first line of this file describes what each column contains. One thing that will jump out right away is that the taxa tend to be called by very few reads. The ```centrifuge``` authors rely on the user to process the output; for instance taxa called by a single read are not reliable! There are further filtering suggestions on the ```centrifuge``` website.
 
-**QUESTION:** How many species of _Bacteroides_ were identified in the subsampled HSM7J4QT sample by ```centrifuge```? By MetaPhlAn2?
+**Question 15: How many species of _Bacteroides_ were identified in the subsampled HSM7J4QT sample by ```centrifuge```? By MetaPhlAn2?**
 
-**QUESTION:** What is the abundance of _Dialister invistus_ in the MetaPhlAn2 and centrifuge outputs for sample HSM7J4QT?
+**Question 16: What is the abundance of _Dialister invistus_ in the MetaPhlAn2 and centrifuge outputs for sample HSM7J4QT?**
 
 Neither of these questions are meant to suggest that either tool is better than the other. In fact, in these cases we can't be sure which tool's output was more correct anyway. Instead you should think about what tool would be best for your data while acknowledging that the output wont be perfect!
 
@@ -469,7 +465,7 @@ metaphlan2.py cat_reads/CSM79HR8.fastq example_strainphlan2_out/CSM79HR8_profile
 
 The SAM file was written out in compressed format to ```example_strainphlan2_out/CSM79HR8.sam.bz2```. The bulk of this file contains information on where each read aligned, at what orientation, and how well the reads mapped.
 
-**QUESTION:** The above command ran MetaPhlAn2 on a single sample's FASTQ file. How would this command look if you re-wrote it to be run over all FASTQs in ```cat_reads/``` with ```parallel```?
+**Question 17: The above command ran MetaPhlAn2 on a single sample's FASTQ file. How would this command look if you re-wrote it to be run over all FASTQs in ```cat_reads/``` with ```parallel```?**
 
 Now that we have the SAM file which links individual reads mapped to marker genes we can run ```sample2markers.py```, which will determine the consensus of unique marker genes for each species in the sample. At later steps these consensus sequences will be used for identifying single-nucleotide polymorphisms (i.e. mutations) that can differentiate strains. 
 
@@ -516,7 +512,7 @@ bovatus_gg <- ggtree(bovatus_tree)
 bovatus_gg <- bovatus_gg %<+% in_meta
 ```
 
-**QUESTION:** The ```class``` function in R is useful for knowing what types of objects you're using. What classes of object are ```bovatus_tree``` and ```bovatus_gg```? Note: you can see the descriptions of R functions by typing a question mark before the function name, for example: ```?class```.
+**Question 18: The ```class``` function in R is useful for knowing what types of objects you're using. What classes of object are ```bovatus_tree``` and ```bovatus_gg```?** Note: you can see the descriptions of R functions by typing a question mark before the function name, for example: ```?class```.
 
 Finally let's plot the tree with this command:
 ```{r }
@@ -526,7 +522,7 @@ bovatus_gg +
   theme_tree2() + theme(legend.position="right")
 ```
 
-**QUESTION:** Does this tree support the hypothesis that different strains of _B. ovatus_ are found in Crohn's disease and control subjects?
+**Question 19: Does this tree support the hypothesis that different strains of _B. ovatus_ are found in Crohn's disease and control subjects?**
 
 ## Next steps
 
