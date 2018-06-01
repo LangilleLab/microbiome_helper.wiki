@@ -131,19 +131,27 @@ mkdir fastqc_out
 fastqc -t 4 /home/ubuntu/CourseData/metagenomics/Module4/raw_data/*fastq.gz -o fastqc_out
 ```
 
-If you open one of output HTML files in your browser, you should see something like this:
+If you open one of output HTML files in your browser, you should see something like this under the per-base quality section:
 
+[[images/CSM79HR8_R1_fastqc_qual.png]]
+
+These base qualities are **not** typical! Usually you would see the quality scores drop off near the end of the reads (and this tends to be even worse for reverse reads). However, it turns out that these reads have already been pre-filtered! This wouldn't have been obvious without visualizing the quality scores.
 
 ### Filtering out low-quality reads
 
-**example kneaddata command on 1 file**
-**you would typically trim the raw reads with Trimmomatic, but it isn't necessary with this dataset so we'll skip that step!**
+Even though these reads have already been through one round of quality filtering, we'll check them for contaminant sequences. Since these are human stool samples it's possible that there could be some human DNA that was sequenced (and could be high quality!). Also, sometimes PhiX sequences (a common sequencing control) aren't properly removed from output files. We'll want to remove both these types of sequences before proceeding.
+
+We'll use ```kneaddata```, which is a wrapper script for multiple pre-processing tools, to check for contaminant sequences. Contaminant sequences are identified by this tool by mapping reads to the human and PhiX reference genomes with Bowtie2. You would also typically trim trailing low-quality bases from the reads at this step with Trimmomatic, which kneaddata will do automatically if you didn't use ```skip-trim``` option below.
+
+The below command will pass the read pairs to the same command, similar to how we ran them above. Note that in this case we're running 1 job at a time (```-j 1```) and each job is being run over 4 threads (```-t 4```). The Bowtie2 index files have already been made and are passed to the tool with this option: ```-db /home/ubuntu/CourseData/metagenomics/Module4/database_files/human_PhiX_bowtie2/GRCh38_PhiX```.
 
 ```
 parallel --eta -j 1 --link 'kneaddata -i {1} -i {2} -o kneaddata_out/ \
--db database_files/human_PhiX_bowtie2/GRCh38_PhiX \
--t 4 --bypass-trim' ::: raw_data/*_R1_subsampled.fastq.gz ::: raw_data/*_R2_subsampled.fastq.gz
+-db /home/ubuntu/CourseData/metagenomics/Module4/database_files/human_PhiX_bowtie2/GRCh38_PhiX \
+-t 4 --bypass-trim' ::: /home/ubuntu/CourseData/metagenomics/Module4/raw_data/*_R1_subsampled.fastq.gz ::: /home/ubuntu/CourseData/metagenomics/Module4/raw_data/*_R2_subsampled.fastq.gz
 ```
+
+If you take a peek in ```kneaddata_out``` you'll see that a number of output files have been created! The key information we want to know is how many reads were removed. This command will generate a simple count table:
 
 ```
 kneaddata_read_count_table --input kneaddata_out --output kneaddata_read_counts.txt
@@ -155,10 +163,14 @@ You should have found that only a small number of reads were discarded at this s
 
 **QUESTION:** It's reasonable that the processed data was provided by IBDMDB since their goal is to provide standardized data that can be used for many projects. However, why is it important that _normally_ all raw data be uploaded to public repositories?
 
+Let's enter the kneaddata output folder now and see how large the output files are:
+
 ```
 cd kneaddata_out
 ls -lh *fastq
 ```
+
+In this example case the output files are quite small, but for typical datasets these files can be extremely large so you may want to delete the intermediate FASTQs if you're running your own data through this pipeline. Also, note that the output FASTQs are not gzipped - you could gzip these files if you planed on saving them long-term. In the meantime you can move the intermediate FASTQs to their own directory with these commands:
 
 ```
 mkdir intermediate_fastqs
@@ -166,8 +178,6 @@ mv *_contam*fastq intermediate_fastqs
 mv *unmatched*fastq intermediate_fastqs
 cd ..
 ```
-
-**Importance of saving disk space - often you might want to remove these intermediate fastqs if they are taking up much space. You can also gzip the filtered FASTQs!**
 
 ## Generating stratified functional profiles
 
