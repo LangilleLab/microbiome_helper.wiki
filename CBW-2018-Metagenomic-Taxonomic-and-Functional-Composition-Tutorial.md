@@ -20,10 +20,9 @@ This tutorial is for Module 4 of the Canadian Bioinformatics Workshop running fr
   * [Determining marker-based taxonomy with MetaPhlAn2]()
   * [Strain-level profiling based on MetaPhlAn2 output]()
   * [Binning approach teaser: centrifuge]()
-* [**Closing thoughts and next steps**]()
 
 ## Introduction
-The main goal of this tutorial is to introduce students to a maker-based approach to taxonomic profiling (MetaPhlAn2) and to an approach for functional profiling (HUMAnN2). Throughout this tutorial we will emphasize that there is not a one-size-fits-all pipeline for analyzing MGS data. In particular, alternative approaches focusing on assembly and binning will be described in Module 5 of this workshop. We'll be processing shotgun metagenomics data from the [Inflammatory Bowel Disease Multi'omics database](https://ibdmdb.org/) - at some points only 1 or 2 samples will be run through commands to save time.
+The main goal of this tutorial is to introduce students to a maker-based approach to taxonomic profiling (MetaPhlAn2) and to an approach for functional profiling (HUMAnN2). Throughout this tutorial we will emphasize that there is not a one-size-fits-all pipeline for analyzing MGS data. In particular, alternative approaches focusing on assembly and binning will be described in Module 5 of this workshop. Also, this tutorial doesn't give recommendations for how to run statistical tests on the data, which will be covered more in future modules. We'll be processing shotgun metagenomics data from the [Inflammatory Bowel Disease Multi'omics database](https://ibdmdb.org/) - at some points only 1 or 2 samples will be run through commands to save time.
 
 Throughout this tutorial there will be questions that are meant to aid understanding. [The answers are on this page](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2018-Metagenomic-Taxonomic-and-Functional-Composition-Tutorial-Answers).
 
@@ -430,5 +429,3 @@ bovatus_gg +
 ```
 
 **QUESTION:** Does this tree support the hypothesis that different strains of _B. ovatus_ are found in Crohn's disease and control subjects?
-
-## Closing thoughts and next steps
