@@ -262,7 +262,7 @@ Choose the JPLACE file output to the intermediate output folder produced at the 
 
 After a minute or so you should see a circular tree! Any long branches you see are outlier reference 16S sequences that will likely be pruned out in a later release of PICRUSt2.
 
-**Question 11: Search for the ASV ```d3d5bc15a5f947217d626ad4a99c5757``` - how many possible placements are there for this sequence?
+**Question 11: Search for the ASV ```d3d5bc15a5f947217d626ad4a99c5757``` - how many possible placements are there for this sequence?**
 
 ## Explore weighted NSTI values (optional)
 
