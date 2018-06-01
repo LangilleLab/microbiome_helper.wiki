@@ -20,6 +20,6 @@ These are the answers for the [Metagenomic Taxonomic and Functional Composition 
 
 * Your plotted tree should look like this:
 
-[[images/b_ovatus_ggtree.png]]  
+[[images/CBW_2018/b_ovatus_ggtree.png]]  
 
 Since the Crohn's disease and control patients are not clustering separately we do not have support for our hypothesis!
