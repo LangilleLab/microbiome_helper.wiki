@@ -29,14 +29,14 @@ This tutorial was meant for PICRUSt v2.0.0-b.2. The input files which are descri
 3. Understand what files PICRUSt2 outputs and what the abundances in each one refer to.
 
 ### Bioinformatic tool citations
-* castor
-* EPA-NG
-* gappa
-* iTOL ([website](https://itol.embl.de/), [paper]())
-* MinPath
-* PaPaRa
-* PICRUSt2
-* RStudio
+* **castor** ([website](https://cran.r-project.org/web/packages/castor/index.html), [paper](https://academic.oup.com/bioinformatics/article-abstract/34/6/1053/4582279?redirectedFrom=fulltext), 
+* **EPA-NG** ([website](https://github.com/Pbdas/epa-ng), [pre-print](https://www.biorxiv.org/content/early/2018/03/29/291658))
+* **gappa** ([website](https://github.com/lczech/gappa)) - wrapper for the [genesis library](https://github.com/lczech/genesis).
+* **iTOL** ([website](https://itol.embl.de/))
+ * **MinPath** ([website](http://omics.informatics.indiana.edu/MinPath/), [paper](http://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1000465))
+* **PaPaRa** ([website](https://github.com/sim82/papara_nt), [paper](https://academic.oup.com/bioinformatics/article/27/15/2068/400617))
+* **PICRUSt2** ([website](https://github.com/picrust/picrust2/wiki), [PICRUSt1 paper](https://www.nature.com/articles/nbt.2676))
+* **RStudio** ([website](https://www.rstudio.com/))
 
 ### Activating conda environment
 
