@@ -164,7 +164,7 @@ hist(hsp_16S_nsti$metadata_NSTI, breaks=100, col="grey", main="", xlab="Nearest-
 
 You should get a histogram that looks like this: 
 
-[[images/picrust2_tutorial_NSTI_hist.png]]
+[[images/CBW_2018/picrust2_tutorial_NSTI_hist.png]]
 
 The majority of sequences have reasonably low NSTI values (< 0.3). There is one outlier with a value >0.3. We could identify which sequence this is with these commands:
 
