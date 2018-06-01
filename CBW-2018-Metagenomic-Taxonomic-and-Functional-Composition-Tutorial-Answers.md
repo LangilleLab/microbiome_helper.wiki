@@ -14,6 +14,11 @@ These are the answers for the [Metagenomic Taxonomic and Functional Composition 
 
 * There are 232 species across all samples.
 
+* 777 unfiltered species were identified by ```centrifuge```:  
+    ```grep -c "species" centrifuge_out/HSM7J4QT_report.txt```
+
+* _Dialister invisus_ has an abundance of 10.26% based on MetaPhlAn2, but wasn't found at all by ```centrifuge```!
+
 * This command would run MetaPhlAn2 on all samples in that directory with ```parallel```:
     ```
     parallel --eta -j 4 'metaphlan2.py {} example_strainphlan2_out/{/.}_profile.txt \
