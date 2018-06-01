@@ -5,7 +5,7 @@ This tutorial is for Module 4 of the Canadian Bioinformatics Workshop running fr
 ### Table of Contents
 * [**Introduction**]()
   * [Teaching objectives]()
-  * [Citations]()
+  * [Bioinformatic tool citations]()
   * [Introducing GNU Parallel]()
   * [Exploring the raw data]()
 * [**Pre-processing**]()
