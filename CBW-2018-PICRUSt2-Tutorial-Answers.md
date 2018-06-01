@@ -21,7 +21,7 @@ Answers for the [PICRUSt2 tutorial](https://github.com/LangilleLab/microbiome_he
  
 1. The normalized abundance is 3.67, which means that there must have been 3 predicted marker genes. (11/3 = 3.67)
 
-1. The column sums wouldn't typically be equal since there are different numbers of gene families for each predicted genome. Remember that each predicted genome is based on each input ASV, which be at variable relative abundances across your samples!
+1. The column sums wouldn't typically be equal since there are different numbers of gene families for each predicted genome. Remember that each predicted genome is based on each input ASV, which will be at variable relative abundances across your samples!
 
 1. Statement #2 is correct: "The stratified pathway abundances represent the abundances of the community-wide pathway levels contributed by an individual predicted genome." This is important to remember - due to how PICRUSt2 outputs the stratified pathway abundances you can't know whether all the genes necessary for expressing a pathway are present in an individual predicted genome. **The pathway inference is done at the community level**.
 
