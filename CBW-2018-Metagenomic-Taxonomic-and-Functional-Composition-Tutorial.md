@@ -35,7 +35,7 @@ Throughout this tutorial there will be questions that are meant to aid understan
 5. Learn how to determine MGS taxonomic profiles using two contrasting approaches: (1) [MetaPhlAn2](https://bitbucket.org/biobakery/metaphlan2) and (2) [centrifuge](https://ccb.jhu.edu/software/centrifuge/)
 6. Learn how to generate strain-level resolution output for MetaPhlAn2 output with [StrainPhlAn](http://segatalab.cibio.unitn.it/tools/strainphlan/)
 
-### Citations
+### Bioinformatic tool citations
 Properly citing bioinformatic tools is important to ensure that developers are getting the proper recognition. If you use any of the commands in this tutorial for your own work be sure to cite the relevant tools listed below!
 
 * **Bowtie2** ([website](http://bowtie-bio.sourceforge.net/bowtie2/index.shtml), [paper](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3322381/))
