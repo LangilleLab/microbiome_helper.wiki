@@ -95,6 +95,12 @@ There are a few additions to this command:
 
 It's important to check that each samples' files are being linked correctly when the commands are printed to screen with the ```--dry-run``` option. If the commands look ok then try running them without ```--dry-run``` now!
 
+You can return to the higher directory with this command:
+
+```
+cd ..
+```
+
 Finally one thing to keep in mind when running slow command with ```parallel``` is that you can keep track of their progress (e.g. how many are left to run and the average runtime) with the ```--eta``` option.
 
 ### Exploring the raw data
