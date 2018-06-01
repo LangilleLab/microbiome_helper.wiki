@@ -3,17 +3,17 @@ This tutorial is for Module 3 of the Canadian Bioinformatics Workshop running fr
 **Authors**: Gavin Douglas and Morgan Langille
 
 ### Table of Contents
-* [**Introduction**]()
-  * [Teaching objectives]()
-  * [Bioinformatic tool citations]()
-  * [Activating conda environment]()
-  * [Exploring input files]()
-* [**Read placement**]()
-* [**Hidden-state prediction**]()
-* [**Metagenome prediction**]()
-* [**Pathway-level inference**]()
+* [**Introduction**](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2018-PICRUSt2-Tutorial#introduction)
+  * [Teaching objectives](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2018-PICRUSt2-Tutorial#teaching-objectives)
+  * [Bioinformatic tool citations](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2018-PICRUSt2-Tutorial#bioinformatic-tool-citations)
+  * [Activating conda environment](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2018-PICRUSt2-Tutorial#activating-conda-environment)
+  * [Exploring input files](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2018-PICRUSt2-Tutorial#exploring-input-files)
+* [**Read placement**](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2018-PICRUSt2-Tutorial#read-placement)
+* [**Hidden-state prediction**](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2018-PICRUSt2-Tutorial#hidden-state-prediction)
+* [**Metagenome prediction**](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2018-PICRUSt2-Tutorial#metagenome-pipeline)
+* [**Pathway-level inference**](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2018-PICRUSt2-Tutorial#pathway-inference)
 * [**Explore JPLACE file with iTOL (optional)**](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2018-PICRUSt2-Tutorial#explore-jplace-file-with-itol-optional)
-* [**Explore weighted NSTI values in R (optional)**]()
+* [**Explore weighted NSTI values in R (optional)**](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2018-PICRUSt2-Tutorial#explore-weighted-nsti-values-optional)
 
 ## Introduction
 PICRUSt2 is a tool that predicts the abundance of gene families and higher-level pathways present in a microbial community based on amplicon sequencing data. This tutorial will demonstrate each major step in the PICRUSt2 pipeline. Throughout the tutorial there will be questions that are meant to aid understanding. [The answers are on this page](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2018-PICRUSt2-Tutorial-Answers).
