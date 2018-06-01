@@ -20,19 +20,21 @@ These are the answers for the [Metagenomic Taxonomic and Functional Composition 
 
 1. Yes, for instance: ```PWY-7220: adenosine deoxyribonucleotides de novo biosynthesis II```. We have no evidence based on this output file that this pathway is within an individual species - the required genes might just be present across multiple taxa! However, it's also possible that species containing all the requisite enzymes for this pathway simply aren't in the ChocoPhlAn database.
 
-* 58%
+1. 62.75% (as long as you got a value within a couple percentage points of this it's fine)
 
-* There are 5 independent species identified. You could figure that out a number of ways, but one way would be to type this command:  
+1. There are 5 independent species identified. You could figure that out a number of ways, but one way would be to type this command:  
   
-    ```grep -v "t__" humann2_out/HSM7J4QT/HSM7J4QT_humann2_temp/HSM7J4QT_metaphlan_bugs_list.tsv | grep "s__"```
+    ```grep -v t__ humann2_out/HSM7J4QT/HSM7J4QT_humann2_temp/HSM7J4QT_metaphlan_bugs_list.tsv | grep s__```
 
-* There are 232 species across all samples.
+1. There are 232 species.
 
-* 9 _Bacteroides_ species were identified by ```centrifuge``` and 2 by MetaPhlAn2.
+1. Since MetaPhlAn2 is marker-based approach it is important that the exact clade-specific marker gene is matched to the reads. If the ```--local``` option is used then reads would be allowed to only partially align to the marker genes, which would mean that reads matching homologs in different taxa (and random matches) would increase the false positive rate.
 
-* _Dialister invisus_ has an abundance of 10.26% based on MetaPhlAn2, but wasn't found at all by ```centrifuge```!
+1. 9 _Bacteroides_ species were identified by ```centrifuge``` and 2 by MetaPhlAn2.
 
-* This command would run MetaPhlAn2 on all samples in that directory with ```parallel```:
+1.  _Dialister invisus_ has an abundance of 10.26% based on MetaPhlAn2, but wasn't found at all by ```centrifuge```!
+
+1. This command would run MetaPhlAn2 on all samples in that directory with ```parallel```:
     ```
     parallel --eta -j 4 'metaphlan2.py {} example_strainphlan2_out/{/.}_profile.txt \
                   --bowtie2out example_strainphlan2_out/{/.}_bowtie2.txt \
@@ -40,9 +42,10 @@ These are the answers for the [Metagenomic Taxonomic and Functional Composition 
                   --input_type fastq' ::: cat_reads/*fastq
     ```
 
-* You need to run ```class(bovatus_tree)``` and ```class(bovatus_gg)``` to answer this question. ```bovatus_tree``` is a "phylo" object which is widely used tree class used by several R packages. In contrast, ```bovatus_gg``` is a more specialized object that returns these 3 classes: "ggtree" "gg"     "ggplot".
 
-* Your plotted tree should look like this:
+1. You need to run ```class(bovatus_tree)``` and ```class(bovatus_gg)``` to answer this question. ```bovatus_tree``` is a "phylo" object which is widely used tree class used by several R packages. In contrast, ```bovatus_gg``` is a more specialized object that returns these 3 classes: "ggtree" "gg"     "ggplot".
+
+1. Your plotted tree should look like this:
 
 [[images/CBW_2018/b_ovatus_ggtree.png]]  
 
