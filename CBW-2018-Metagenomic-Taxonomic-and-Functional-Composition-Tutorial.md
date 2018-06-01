@@ -71,7 +71,7 @@ parallel --dry-run -j 2 'gzip {}' ::: example_files/fastqs/*fastq
 This command will run ```gzip``` (compression) on the test files that are in ```example_files/fastqs/```. There are 3 parts to this command:
 
 1. The options passed to GNU Parallel: ```--dry-run -j 2```.
-    The ```-j``` option specifies how many jobs should be run at a time, which is 2 in this case. You should normally set this to be the number of free cores (which is 4 on the CBW student server). Again, ```--dry-run``` will just print the commands to be run to the screen; this option needs to be removed when you actually want to run the commands!
+    The ```-j``` option specifies how many jobs should be run at a time, which is 2 in this case. Again, ```--dry-run``` will just print the commands to be run to the screen; this option needs to be removed when you actually want to run the commands!
 2. The commands to be run: ```'gzip {}'```. The syntax ```{}``` stands for the input filename that is the last part of the command.
 3. The files to loop over: ```::: example_files/fastqs/*fastq```. Everything after ```:::``` is interpreted as the files to read in!
 
