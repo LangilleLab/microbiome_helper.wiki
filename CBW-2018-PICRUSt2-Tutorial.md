@@ -269,6 +269,13 @@ Choose the JPLACE file output to the intermediate output folder produced at the 
 
 After a minute or so you should see a circular tree! Any long branches you see are outlier reference 16S sequences that will likely be pruned out in a later release of PICRUSt2.
 
+* Under the "Basic" tab change the "Branch lengths" option to "Ignore". 
+* Click on the switch beside "Phylogenetic Placements"
+
+You should now see red dots where the placements are located within the tree. We hope to improve this functionality in the future (e.g. add taxonomic labels on the tips, colour clades, etc.). 
+
+* To search for individual placements, click on the "show query form" button within the "Datasets" tab. A search box opens up on the left which can be used to search by ASV ids. 
+
 **Question 11: Search for the ASV ```d3d5bc15a5f947217d626ad4a99c5757``` - how many possible placements are there for this sequence?**
 
 ## Explore weighted NSTI values (optional)
