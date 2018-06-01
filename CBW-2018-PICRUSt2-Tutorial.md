@@ -63,7 +63,7 @@ Compare the location and version of Python in this environment to what was outpu
 
 Note that although ```conda``` is often used for managing Python versions it can be used to manage _any_ environment. For example, PICRUSt2 is dependent on certain ```R``` packages and a different version of R is installed in this environment.
 
-**QUESTION:** What version of R is installed in the ```picrust2-dev``` environment and where is the ```R``` script located (note that it's capitalized unlike ```python```)?
+**Question 1: What version of R is installed in the ```picrust2-dev``` environment and where is the ```R``` script located (note that it's capitalized unlike ```python```)?**
 
 When you're **finished** this tutorial you can deactivate the environment with this command:
 
@@ -88,7 +88,7 @@ View the ```ASV_abun.tsv``` file with the ```less``` command and the option ```-
 less -S input_files/ASV_abun.tsv
 ```
 
-**Question:** How many samples are in this dataset?
+**Question 2: How many samples are in this dataset?**
 
 You can also see how many lines there in the sequence table with this command:
 
@@ -98,13 +98,13 @@ wc -l input_files/ASV_abun.tsv
 
 There are 100 sequences in this table (the first line is the header!)
 
-**QUESTION:** As a sanity check, how could you check how many sequences are in the FASTA file ```input_files/ASVs.fna```?
+**Question 3: As a sanity check, how could you check how many sequences are in the FASTA file ```input_files/ASVs.fna```?**
 
 ## Read placement
 
 The first step of the workflow involves taking the study sequences and putting them into the pre-existing phylogenetic tree based on the 16S sequences from the reference genomes with the script ```place_seqs.py```. As with all of the scripts in this workflow you can see the arguments and options for this tool by typing ```place_seqs.py --help```. The default reference tree is based on full-length 16S sequences parsed from genomes in the [Integrated Microbial Genomes database](https://img.jgi.doe.gov/). The multiple-sequence alignment (MSA) of these reference 16S sequences is also required as input since it is required for the first placement step (done by _PaPaRa_).
 
-**QUESTION:** Based on the output of ```place_seqs.py --help``` where are the default reference files and how many sequences are in the reference MSA?
+**Question 4: Based on the output of ```place_seqs.py --help``` where are the default reference files and how many sequences are in the reference MSA?**
 
 ```
 place_seqs.py -s input_files/ASVs.fna -o tutorial.tre --threads 4 --intermediate place_seqs_working
@@ -152,7 +152,7 @@ The input arguments and options are:
 * ```-n```: Indicates that Nearest-sequenced taxon index (NSTI) values should be calculated.
 * ```-c```: Specifies that pseudo-confidence intervals will be output.
 
-**QUESTION:** Note that a random seed (```--seed 163```) was specified for each above command. Why is this important to set?
+**Question 5: Note that a random seed (```--seed 163```) was specified for each above command. Why is this important to set?**
 
 It's a good idea to check whether any of your input sequences have very high NSTI values. It's possible that sequences with high NSTI values (e.g. > 1) could be uncharacterized taxa, but often they are simply garbage sequences.
 
@@ -183,9 +183,9 @@ The above commands should have returned:
 
 Which identifies sequence ```70334369bb15777be95200a4edaa90be``` as having the highest NSTI value of 0.338791.
 
-**QUESTION:** Using a similar approach as above how could you figure out what the lowest NSTI value is?
+**Question 6: Using a similar approach as above how could you figure out what the lowest NSTI value is?**
 
-**QUESTION:** Either within RStudio or by simply `less`ing the `16S_predicted.tsv` file, which sequence is predicted to have the most copies of the 16S gene? How many copies does it have? 
+**Question 7: Either within RStudio or by simply `less`ing the `16S_predicted.tsv` file, which sequence is predicted to have the most copies of the 16S gene? How many copies does it have? **
 
 ## Metagenome pipeline
 Now that we have the predicted _genomes_ for each study sequence we can predict the _metagenomes_ for each sample. The basic approach here is to multiply the predicted number of genes by the abundance of each corresponding "genome" (i.e. the abundance of the study sequence). However, before predicting the metagenomes the sequence abundances are normalized by the number of marker gene copies in each predicted genome (i.e. how many 16S copies they have).
@@ -210,7 +210,7 @@ The above command output the predicted metagenomes to the folder ```metagenome_o
 
 Take a look at the normalized sequence abundance table with ```less```. The abundances in this file are the number of reads divided by the predicted number of marker genes.
 
-**QUESTION:** What is the abundance of sequence ```132b62bcbd3f280208e314eeab566a4d``` in sample ```HMP.2.206659``` in this normalized table? Given that the unnormalized abundance was 11 how many predicted 16S sequences must there have been?
+**Question 8: What is the abundance of sequence ```132b62bcbd3f280208e314eeab566a4d``` in sample ```HMP.2.206659``` in this normalized table? Given that the unnormalized abundance was 11 how many predicted 16S sequences must there have been?**
 
 The output weighted NSTI values are also useful to explore. You can check out the option section at the bottom of this page if you have time!
 
@@ -218,7 +218,7 @@ The key output files are the stratified and unstratified metagenome predictions.
 
 Note that these values are derived from the input read depth; therefore, the magnitude of the values will depend on the sequencing depth per sample. Also, note that the sum of gene family abundances per sample (i.e. column sums) will not be equal.
 
-**QUESTION:** Why would the column sums not be equal even if the input sequence abundance table was rarified so that all samples had the same depth?
+**Question 9: Why would the column sums not be equal even if the input sequence abundance table was rarified so that all samples had the same depth?**
 
 ## Pathway inference
 
@@ -245,10 +245,10 @@ The mapping between pathways and the underlying gene families was given as an in
 
 Note that the stratified abundances sum to be equal to the unstratified abundances, which are the overall abundance of that pathway in the sample (**NOTE:** this is a different approach then what is outputted by HUMAnN2 which will be discussed in a future module!).
 
-**QUESTION:** Given the above, which of the two following statements is correct?  
+**Question 10: Given the above, which of the two following statements is correct?  **
   
-1. The stratified pathway abundances represent the abundances expressed by predicted genomes independently
-2. The stratified pathway abundances represent the abundances of the community-wide pathway levels contributed by an individual predicted genome. 
+**1. The stratified pathway abundances represent the abundances expressed by predicted genomes independently**
+**2. The stratified pathway abundances represent the abundances of the community-wide pathway levels contributed by an individual predicted genome. **
 
 ## Explore JPLACE file with iTOL (optional)
 
