@@ -433,6 +433,6 @@ bovatus_gg +
 
 ## Next steps
 
-Hopefully this tutorial has introduced you to some useful tools which you can apply to your own shotgun metagenomics data! Remember that these tools were given just as examples: there are many others out there which could be more appropriate for your data and/or research question. In particular, you'll be introduced to more binning methods in module 4.
+Hopefully this tutorial has introduced you to some useful tools which you can apply to your own shotgun metagenomics data! However, keep in mind that although these tools are popular that there are many other tools available to explore (including more binning and assembly methods introduced in a later module!). **It's important to consider which approach would be best for your data and/or research question.**
 
 If you still have time you can look into a few downstream tools which you could use for analyzing the above output files. For instance [LefSe](https://bitbucket.org/biobakery/biobakery/wiki/lefse) is a tool developed to identify significant taxa or functions between groups. You might also be interested in [BURRITO](https://elbo-spice.gs.washington.edu/shiny/burrito/), which enables users to explore taxa-function relationships in stratified output files (e.g. the HUMAnN2 output files) through nice visualizations.
