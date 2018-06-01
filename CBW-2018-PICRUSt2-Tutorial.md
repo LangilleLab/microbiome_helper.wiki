@@ -6,7 +6,7 @@ This tutorial is for Module 3 of the Canadian Bioinformatics Workshop running fr
 * [**Introduction**](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2018-PICRUSt2-Tutorial#introduction)
   * [Teaching objectives](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2018-PICRUSt2-Tutorial#teaching-objectives)
   * [Bioinformatic tool citations](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2018-PICRUSt2-Tutorial#bioinformatic-tool-citations)
-  * [Activating conda environment](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2018-PICRUSt2-Tutorial#activating-conda-environment)
+  * [Activating the conda environment](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2018-PICRUSt2-Tutorial#activating-the-conda-environment)
   * [Exploring input files](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2018-PICRUSt2-Tutorial#exploring-input-files)
 * [**Read placement**](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2018-PICRUSt2-Tutorial#read-placement)
 * [**Hidden-state prediction**](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2018-PICRUSt2-Tutorial#hidden-state-prediction)
@@ -38,7 +38,7 @@ This tutorial was meant for PICRUSt v2.0.0-b.2. The input files which are descri
 * **PICRUSt2** ([website](https://github.com/picrust/picrust2/wiki), [PICRUSt1 paper](https://www.nature.com/articles/nbt.2676))
 * **RStudio** ([website](https://www.rstudio.com/))
 
-### Activating conda environment
+### Activating the conda environment
 
 PICRUSt2 is installed on the student server in a [conda](https://conda.io/docs/user-guide/getting-started.html) environment, which is a tool for managing environments. This is helpful since sometimes different tools require different versions of packages as dependencies. It also allows users to easily install software with a simple command. The environment we'll be using for this tutorial is called ```picrust2-dev```.
 
