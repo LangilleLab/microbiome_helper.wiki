@@ -235,7 +235,7 @@ Now we'll run HUMAnN2 on sample HSM7J4QT. Note that a different nucleotide datab
 
 ```
 humann2 --threads 4 --input cat_reads/HSM7J4QT.fastq --output humann2_out/HSM7J4QT \
-        --nucleotide-database database_files/humann2_databases/chocophlan/
+        --nucleotide-database /home/ubuntu/CourseData/metagenomics/Module4/database_files/humann2_databases/chocophlan/
         --metaphlan /usr/local/metaphlan2
 ```
 
