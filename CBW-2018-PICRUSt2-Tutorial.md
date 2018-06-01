@@ -314,7 +314,7 @@ combined_tab <- combined_tab[, -c(1,2)]
 
 To make quick boxplots of how weighted NSTI values differ depending on the conditions described above you can use this command:
 ```{r }
-boxplot(weighted_NSTI ~ diagnosis, data=combined_tab, ylim=c(0, 0.055), ylab="Weighted NSTI")
+boxplot(weighted_NSTI ~ ., data=combined_tab, ylim=c(0, 0.055), ylab="Weighted NSTI")
 ```
 
 Based on these plots it looks like there could be a difference in weighted NSTI values depending on disease state (this isn't significant with the tutorial dataset, but is significant with all samples)! This isn't necessarily surprising since increases in the relative abundance in Proteobacteria and other less common gut bacteria is a key signature of Crohn's disease. Based on this result, these microbes may have slightly higher NSTI values on average, which could result in the PICRUSt2 predictions being slightly less accurate. In this example the difference is quite subtle and is unlikely to have much of an effect, but hopefully this hammers home that this is an important bias to check for in your own data!
