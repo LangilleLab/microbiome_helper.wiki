@@ -1,5 +1,3 @@
-## CURRENTLY UNDER CONSTRUCTION
-
 This tutorial is for Module 3 of the Canadian Bioinformatics Workshop running from June 5-7 2018 in Toronto.
 
 **Authors**: Gavin Douglas and Morgan Langille
