@@ -353,38 +353,81 @@ If there are pathways you are especially interested in this is a great way to ex
 
 ## Generating taxonomic profiles with contrasting approaches
 
+Now that we've taken a look at the basic out of functional profiling with HUMAnN2, let's move onto to taxonomic profiling!
+
 ### Determining marker-based taxonomy with MetaPhlAn2
 
-**Have students look at database file - how many genes are in there?**
+MetaPhlAn2 is a highly specific approach that identifies taxa based on known clade-specific marker genes. 
 
-HUMAnN2 runs MetaPhlAn2 as one of the first step in the pipeline. Since we retained temporary files we can simply parse out the MetaPhlAn2 output from the HUMAnN2 output folders!
+**QUESTION:** How could you run MetaPhlAn2 with ```parallel``` across all FASTQs in ``cat_reads```? _You don't need to run this command!_
+
+Fortunately, HUMAnN2 runs MetaPhlAn2 as one of the first step in the pipeline. Since we retained temporary files we can use this output without needing to re-run the tool over all samples.
+
+Take a peak at the MetaPhlAn2 output produced for sample HSM7J4QT:
+
+```
+less -S humann2_out/HSM7J4QT/HSM7J4QT_humann2_temp/HSM7J4QT_metaphlan_bugs_list.tsv
+```
+
+You'll notice that the abundances are in relative abundances (they sum to 100 for each taxonomic level) and that all taxonomic levels from Kingdom to Strain (```t__```) are listed.
+
+You can parse out particular taxa from this table easily with ```grep```. For instance to parse out the lines for all strains you could type:
+
+```
+grep "t__" humann2_out/HSM7J4QT/HSM7J4QT_humann2_temp/HSM7J4QT_metaphlan_bugs_list.tsv
+```
+
+Adding the option ```-c``` to ```grep``` will return the number of lines that match that query.
+
+**QUESTION:** How many independent species (marked by ```s__```) were identified by MetaPhlAn2?
+
+Typically you would want to combine the output for all your samples. To merge the output from all the pre-calculated samples together you can use these commands. First, make a new output folder for each output command of HUMAnN2:
 
 ```
 mkdir metaphlan2_out
-cp humann2_out/*/*/*metaphlan_bugs_list.tsv metaphlan2_out/
+cp /home/ubuntu/CourseData/metagenomics/Module4/full_dataset/humann2_out/*/*/*metaphlan_bugs_list.tsv metaphlan2_out/
 ```
+
+Next merge these together into one file.
 
 ```
 merge_metaphlan_tables.py metaphlan2_out/*metaphlan_bugs_list.tsv > metaphlan2_merged.txt
 ```
 
+Finally, run the Linux tool ```sed``` to remove "_metaphlan_bugs_list" from the column names of this file.
 ```
 sed -i 's/_metaphlan_bugs_list//g' metaphlan2_merged.txt
 ```
 
-**Example output format - have students identify abundance of particular microbes!**
+**QUESTION:** How many independent species are there in this file?
 
-**Demonstrate how marker genes can be output**
+You now have a table of MetaPhlAn2 taxa abundances for all the samples with taxa as rows and samples as columns.
 
 **QUESTION:** Similar to HUMAnN2, you can pass options to MetaPhlAn2 that will be used by Bowtie2. Why would you expect more false positives if Bowtie2 was run with the ```--local``` option?
 
 ### Binning approach teaser: centrifuge
 
+Above we found very few species with MetaPhlAn2, which is partially due to the low sequencing depth in the example FASTQ we ran through HUMAnN2. However, it's important to realize that since MetaPhlAn2 is a marker-based approach it will often only identify relatively few species in your data. In contrast, binning approaches tend to have the opposite approach: they'll return a lot of false positives!
+
+To hammer home this point you can run one representative binning approach known as ```centrifuge``` to taxonomically profile the same sample we were inspecting above. You can run ```centrifuge``` with this command (note that it reads in forward and reverse FASTQs separately):
+
 ```
-centrifuge -p 4 --mm -x database_files/centrifuge_index/p_compressed+h+v -1 kneaddata_out/CSM79HR8_R1_subsampled_kneaddata_paired_1.fastq -2 kneaddata_out/CSM79HR8_R1_subsampled_kneaddata_paired_2.fastq -S centrifuge_out/CSM79HR8_out.txt --report-file centrifuge_out/CSM79HR8_report.txt
+centrifuge -p 4 --mm -x /home/ubuntu/CourseData/metagenomics/Module4/database_files/centrifuge_index/p_compressed+h+v -1 kneaddata_out/HSM7J4QT_R1_subsampled_kneaddata_paired_1.fastq -2 kneaddata_out/HSM7J4QT_R1_subsampled_kneaddata_paired_2.fastq -S centrifuge_out/HSM7J4QT_out.txt --report-file centrifuge_out/HSM7J4QT_report.txt
 ```
 
-**Compare individual clades and file sizes between MetaPhlAn2 and centrifuge outputs!**
+```centrifuge``` outputs 2 key files which were specified in the above command. Take a look at the report file:
+
+```
+less centrifuge_out/HSM7J4QT_report.txt
+```
+
+This file is the summary of the centrifuge output. The first line of this file describes what each column contains. One thing that will jump out right away is that the taxa tend to be called by very few reads. The ```centrifuge``` authors rely on the user to process the output; for instance taxa called by a single read are not reliable! There are further filtering suggestions on the ```centrifuge``` website.
+
+**QUESTION:** How many species of _Bacteroides_ were identified in the subsampled HSM7J4QT sample by ```centrifuge```? By MetaPhlAn2?
+
+**QUESTION:** What is the abundance of _Dialister invistus_ in the MetaPhlAn2 and centrifuge outputs for sample HSM7J4QT?
+
+Neither of these questions are meant to suggest that either tool is better than the other. In fact, in these cases we can't be sure which tool's output was more correct anyway. Instead you should think about what tool would be best for your data while acknowledging that the output wont be perfect!
 
 ### Strain-level profiling based on MetaPhlAn2 output
 
