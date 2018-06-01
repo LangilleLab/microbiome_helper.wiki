@@ -1,6 +1,6 @@
 These are the answers for the [Metagenomic Taxonomic and Functional Composition Tutorial](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2018-Metagenomic-Taxonomic-and-Functional-Composition-Tutorial) created for the 2018 microbiome data analysis Canadian Bioinformatics Workshop.
 
-1. Yes, there should be the same number of reads in the reverse FASTQ for each sample.
+1. Yes, there should be the same number of reads in the reverse FASTQ for each sample. So there should be 100000/4 = **25000** for sample CSM79HR8 and 100400/4 = **25100** for sample HSM7J4QT.
 
 * The UniRef90_unknown category corresponds to reads mapped at the nucleotide alignment step that mapped to reads without UniRef90 ids. In contrast, reads in the UNMAPPED category didn't map to anything!
 
