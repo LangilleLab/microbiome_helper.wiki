@@ -46,6 +46,7 @@ Properly citing bioinformatic tools is important to ensure that developers are g
 * **HUMAnN2** ([website](http://huttenhower.sph.harvard.edu/humann2), [HUMAnN1 paper](http://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1002358))
 * **kneaddata** ([website](https://bitbucket.org/biobakery/kneaddata/wiki/Home))
 * **MetaPhlAn2** ([website](https://bitbucket.org/biobakery/metaphlan2), [paper](https://www.nature.com/articles/nmeth.3589.pdf))
+* **Microbiome Helper** ([website](https://github.com/LangilleLab/microbiome_helper/wiki), [paper](http://msystems.asm.org/content/2/1/e00127-16))
 * **MinPath** ([website](http://omics.informatics.indiana.edu/MinPath/), [paper](http://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1000465))
 * **RStudio** ([website](https://www.rstudio.com/))
 * **StrainPhlAn** ([website](http://segatalab.cibio.unitn.it/tools/strainphlan/), [paper](https://genome.cshlp.org/content/early/2017/02/06/gr.216242.116.abstract)) - Has a number of dependencies listed [here](https://bitbucket.org/biobakery/biobakery/wiki/strainphlan)
