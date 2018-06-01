@@ -241,7 +241,7 @@ humann2 --threads 4 --input cat_reads/HSM7J4QT.fastq --output humann2_out/HSM7J4
 
 ### Evaluating HUMAnN2 output
 
-If you take a look in ```humann2_out``` you'll see that a folder has been created that contains all the output files. We'll take a closer look at some of these intermediate files in a moment. For now the key output files are (1) the abundance of gene families in a sample, (2) the abundance of pathways in a sample, (3) the _coverage_ of pathways in a sample. We'll take a look at these files one-by-one.
+If you take a look in ```humann2_out``` you'll see that a folder has been created that contains all the output files. We'll take a closer look at some of these intermediate files in a moment. For now the key output files are (1) the abundance of gene families in a sample, (2) the abundance of pathways in a sample, and (3) the _coverage_ of pathways in a sample. We'll take a look at these files one-by-one.
 
 First take a look at the gene families abundance output file:
 
@@ -284,7 +284,7 @@ There is a lot of information in this folder including how reads mapped to the c
 
 It's important to check what percent of reads were aligned at the nucleotide and protein alignment steps.
 
-The Bowtie2 report of the overall alignment rate will look like this:
+The Bowtie2 report of the overall alignment rate will look **similar** to this:
 ```
   50198 (100.00%) were unpaired; of these:
     28871 (57.51%) aligned 0 times
@@ -416,6 +416,8 @@ Above we found very few species with MetaPhlAn2, which is partially due to the l
 To hammer home this point you can run one representative binning approach known as ```centrifuge``` to taxonomically profile the same sample we were inspecting above. You can run ```centrifuge``` with this command (note that it reads in forward and reverse FASTQs separately):
 
 ```
+mkdir centrifuge_out
+
 centrifuge -p 4 --mm -x /home/ubuntu/CourseData/metagenomics/Module4/database_files/centrifuge_index/p_compressed+h+v -1 kneaddata_out/HSM7J4QT_R1_subsampled_kneaddata_paired_1.fastq -2 kneaddata_out/HSM7J4QT_R1_subsampled_kneaddata_paired_2.fastq -S centrifuge_out/HSM7J4QT_out.txt --report-file centrifuge_out/HSM7J4QT_report.txt
 ```
 
@@ -429,7 +431,7 @@ This file is the summary of the centrifuge output. The first line of this file d
 
 **Question 15: How many species of _Bacteroides_ were identified in the subsampled HSM7J4QT sample by ```centrifuge```? By MetaPhlAn2?**
 
-**Question 16: What is the abundance of _Dialister invistus_ in the MetaPhlAn2 and centrifuge outputs for sample HSM7J4QT?**
+**Question 16: What is the abundance of _Dialister invisus_ in the MetaPhlAn2 and centrifuge outputs for sample HSM7J4QT?**
 
 Neither of these questions are meant to suggest that either tool is better than the other. In fact, in these cases we can't be sure which tool's output was more correct anyway. Instead you should think about what tool would be best for your data while acknowledging that the output wont be perfect!
 
@@ -475,13 +477,13 @@ sample2markers.py --ifn_samples example_strainphlan2_out/CSM79HR8.sam.bz2 --inpu
 
 Since in this example we're interested in specifically comparing strains of _Bacteroides ovatus_ we can extract the markers specifically for this species with the below command, which will be written to ```s__Bacteroides_ovatus.fasta```.
 ```
-extract_markers.py --mpa_pkl database_files/db_v20/mpa_v20_m200.pkl --ifn_markers database_files/db_v20/mpa_v20_m200.fna --clade s__Bacteroides_ovatus --ofn_markers s__Bacteroides_ovatus.fasta
+extract_markers.py --mpa_pkl /home/ubuntu/CourseData/metagenomics/Module4/database_files/db_v20/mpa_v20_m200.pkl --ifn_markers /home/ubuntu/CourseData/metagenomics/Module4/database_files/db_v20/mpa_v20_m200.fna --clade s__Bacteroides_ovatus --ofn_markers s__Bacteroides_ovatus.fasta
 ```
 
 Finally we can run the main StrainPhlAn function which will output a number of files including the phylogenetic tree with the distances between strains of ```Bacteroides ovatus```.
 
 ```
-strainphlan.py --ifn_samples full_dataset/strainphlan2_out/*.markers --ifn_markers s__Bacteroides_ovatus.fasta --output_dir . --clades s__Bacteroides_ovatus --marker_in_clade 0.2
+strainphlan.py --ifn_samples /home/ubuntu/CourseData/metagenomics/Module4/full_dataset/strainphlan2_out/*.markers --ifn_markers s__Bacteroides_ovatus.fasta --output_dir . --clades s__Bacteroides_ovatus --marker_in_clade 0.2
 ```
 
 The best tree outputted by RAxML was written to ```RAxML_bestTree.s__Bacteroides_ovatus.tree```, which is written in [newick format](http://evolution.genetics.washington.edu/phylip/newicktree.html).
@@ -502,7 +504,7 @@ Next we'll read in the output newick treefile and the metadata that links each s
 in_meta <- read.table("/home/ubuntu/CourseData/metagenomics/Module4/module4_metadata.txt",
                       header=T, sep=" ", stringsAsFactors = FALSE)
 
-bovatus_tree <- read.tree("/home/ubuntu/CourseData/metagenomics/Module4/RAxML_bestTree.s__Bacteroides_ovatus.tree")
+bovatus_tree <- read.tree("/path/to/RAxML_bestTree.s__Bacteroides_ovatus.tree")
 ```
 
 To use the ```ggtree``` package you need to convert the tree object to a special object with this command. We'll do that below and add the metadata that we read in to this tree as well.
