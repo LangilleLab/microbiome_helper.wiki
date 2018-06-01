@@ -1,4 +1,4 @@
-These are the answers for the "Metagenomic Taxonomic and Functional Composition Tutorial" created for the 2018 microbiome data analysis Canadian Bioinformatics Workshop.
+These are the answers for the [Metagenomic Taxonomic and Functional Composition Tutorial](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2018-Metagenomic-Taxonomic-and-Functional-Composition-Tutorial) created for the 2018 microbiome data analysis Canadian Bioinformatics Workshop.
 
 * The UniRef90_unknown category corresponds to reads mapped at the nucleotide alignment step that mapped to reads without UniRef90 ids. In contrast, reads in the UNMAPPED category didn't map to anything!
 
