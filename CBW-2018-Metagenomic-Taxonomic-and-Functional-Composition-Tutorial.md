@@ -131,7 +131,7 @@ fastqc -t 4 /home/ubuntu/CourseData/metagenomics/Module4/raw_data/*fastq.gz -o f
 
 If you open one of output HTML files in your browser, you should see something like this under the per-base quality section:
 
-[[images/CSM79HR8_R1_fastqc_qual.png]]
+[[images/CBW_2018/CSM79HR8_R1_fastqc_qual.png]]
 
 These base qualities are **not** typical! Usually you would see the quality scores drop off near the end of the reads (and this tends to be even worse for reverse reads). However, it turns out that these reads have already been filtered! Importantly, this wouldn't have been obvious without visualizing the quality scores.
 
@@ -347,8 +347,9 @@ Now that we have created the correctly formatted input file we can make basic vi
 ```
 humann2_barplot --sort sum metadata --input humann2_pathabundance_relab_meta.pcl --focal-feature ARGININE-SYN4-PWY --focal-metadatum disease_state --last-metadatum disease_state --output ARGININE-SYN4-PWY_by_disease.png
 ```
-
 [[images/CBW_2018/ARGININE-SYN4-PWY_by_disease.png]]
+
+If there are pathways you are especially interested in this is a great way to explore the data! Even if there aren't particular pathways you're interested in it's a good idea to visualize a few pathways like this to make sure you understand the output and that it makes sense.
 
 ## Generating taxonomic profiles with contrasting approaches
 
