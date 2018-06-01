@@ -205,9 +205,9 @@ UniRef is a database of protein clusters at different identity levels. The numbe
 
 Either way you would need to download and configure the database that you want to use for your own use (this has already been done for this tutorial).
 
-**QUESTION:** You can tell which database HUMAnN2 is configured to use by looking at the default values for ```--nucleotide-database``` and ```--protein-database``` when running ```humann2 --help```. What are the default databases?
+**Question 4: You can tell which database HUMAnN2 is configured to use by looking at the default values for ```--nucleotide-database``` and ```--protein-database``` when running ```humann2 --help```. What are the default databases?**
 
-**QUESTION:** If you were only interested in the abundances of higher-level functions would you expect different answers if you used the FULL UniRef90 database compared to the database limited to UniRef90 genes linked to E.C. numbers?
+**Question 5: If you were only interested in the abundances of higher-level functions would you expect different answers if you used the FULL UniRef90 database compared to the database limited to UniRef90 genes linked to E.C. numbers?**
 
 ### Running HUMAnN2
 
@@ -222,7 +222,7 @@ concat_paired_end.pl -p 4 --no_R_match -o cat_reads kneaddata_out/*_paired_*.fas
 The forward and reverse reads will be concatenated into a single file per sample now in ```cat_reads/```.
 
 
-**QUESTION:** What's a potential bias that could arise due to the forward and reverse reads being concatenated into the same file?
+**Question 6: What's a potential bias that could arise due to the forward and reverse reads being concatenated into the same file?**
 
 Running the full HUMAnN2 pipeline can take many hours on your personal computer with typical numbers of reads and samples. We'll just run the sample HSM7J4QT through the pipeline which will take ~5-7 minutes since it has been sub-sampled and we're using the DEMO protein database.
 
@@ -251,11 +251,11 @@ less humann2_out/HSM7J4QT/HSM7J4QT_genefamilies.tsv
 
 The numbers in this file are the number of reads mapped to each gene family divided by the length of each gene family (in kilo-bases). The first line contains the number of _UNMAPPED_ reads, which is the count of unaligned reads after both the nucleotide and protein alignment steps.
 
-**QUESTION:** What's the difference between the UNMAPPED and UniRef90_unknown categories?
+**Question 7: What's the difference between the UNMAPPED and UniRef90_unknown categories?**
 
 Note that the abundance of each gene family is output in both stratified and unstratified output, which allows you to compare how different taxa are contributing functions in the community. Note: usually there will be many "unclassified" taxa that contribute functions. These correspond to cases where the gene was identified at the protein alignment stage only. These may be missing in the basic example considered here, but will be present in the files we'll be using below.
 
-**QUESTION:** Compare the abundance of UniRef90_D4JIP9 and UniRef90_A7UZW3 - can you tell whether more reads mapped to one of these gene families from this information alone?
+**Question 8: Compare the abundance of UniRef90_D4JIP9 and UniRef90_A7UZW3 - can you tell whether more reads mapped to one of these gene families from this information alone?**
 
 Now take a look at the pathway abundance file:
 ```
@@ -264,7 +264,7 @@ less humann2_out/HSM7J4QT/HSM7J4QT_pathabundance.tsv
 
 The format is very similar to the gene abundance file we looked at above, but now there is the additional UNINTEGRATED category. This category corresponds to gene families that aren't linked to particular pathways in the database. Again the output is in both stratified and unstratified output.
 
-**QUESTION:** The stratified counts summed to be equal to the unstratified counts in the gene families abundance file. Is that the case for the pathway abundance file? If not, why is that?
+**Question 9: The stratified counts summed to be equal to the unstratified counts in the gene families abundance file. Is that the case for the pathway abundance file? If not, why is that?**
 
 Now let's look at the pathway coverage output file:
 
@@ -274,7 +274,7 @@ less humann2_out/HSM7J4QT/HSM7J4QT_pathcoverage.tsv
 
 The values in this file are similar to probabilities of where the pathway is present or not. In other words, if a pathway has coverage of 1 there is very high confidence that the pathway is present. This value is based on the proportion of enzymes that are required for a pathway that are present.
 
-**QUESTION:** Is it possible for a pathway to have high coverage even if it isn't detected in any individual species?
+**Question 10: Is it possible for a pathway to have high coverage even if it isn't detected in any individual species?**
 
 Now that we've taken a peek at the main output files let's check out the intermediate files that were created. There are a number of these files which are found in ```humann2_out/HSM7J4QT/HSM7J4QT_humann2_temp/```.
 
