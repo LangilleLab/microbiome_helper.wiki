@@ -307,13 +307,48 @@ humann2_join_tables -s --input /home/ubuntu/CourseData/metagenomics/Module4/full
 
 The above script ```humann2_join_tables``` knows to look only for files that have the matching string passed to the ```--file_name``` option.
 
-```test_pathabund.pcl```: test pathway abundance file.
+Now let's try out visualization feature that HUMAnN2 provides out of the box! We'll focus on the pathway abundances for this analysis. Before starting we'll need to normalize each sample since they have different sequence depths.
+
+This command will normalize the pathway abundances into copies per million (in each sample):
+```
+humann2_renorm_table -i humann2_final_out/humann2_pathabundance.tsv -u cpm -o humann2_final_out/humann2_pathabundance_relab.tsv
+```
+
+Many of the Huttenhower lab tools (such as HUMAnN2 and MetaPhlAn2) take "PCL" files in as input for data analysis. This is simply a table with samples as column and metadata and features (i.e. taxa and/or functions) as rows. You could format the input PCL file in a program like excel, but see some commands you can **run in R** to prepare this file:
+
+```{r }
+# First read in the metadata file:
+in_meta <- read.table("/home/ubuntu/CourseData/metagenomics/Module4/module4_metadata.txt", header=T, sep=" ", stringsAsFactors = FALSE)
+
+# Set the rownames to be the sample labels
+rownames(in_meta) <- in_meta$sample
+
+# Transpose this table:
+in_meta_t <- data.frame(t(in_meta), stringsAsFactors = FALSE)
+
+# Now read in the pathway abundances (in copies per million):
+in_path <- read.table("/home/ubuntu/CourseData/metagenomics/Module4/test/humann2_final_out/humann2_pathabundance_relab.tsv", header=T, sep='\t', stringsAsFactors = FALSE, quote="", comment.char="", row.names=1)
+
+# Remove "_Abundance" from the column names:
+colnames(in_path) <- gsub("_Abundance", "", colnames(in_path))
+
+# Order the sample columns to be the same as in the metadata table:
+in_path <- in_path[,colnames(in_meta_t)]
+
+# Combine these two tables by matching columns:
+out_pcl <- rbind(in_meta_t, in_path)
+
+# Write out this combined table of metadata and pathway abundances (note you'll need to change the path):
+write.table(x = out_pcl, file = "/path/to/out/humann2_pathabundance_relab_meta.pcl", col.names=FALSE, row.names=TRUE, sep="\t", quote=FALSE)
+```
+
+Now that we have created the correctly formatted input file we can make basic visualizations. Below is the command to make a barplot for the ```ARGININE-SYN4-PWY: L-ornithine de novo  biosynthesis``` pathway, with samples sorted by disease state and relative abundance. How much the top taxa are contributing to this function is also showed!
 
 ```
-humann2_barplot --sort sum --input X --focal-feature X --focal-metadatum X --last-metadatum X --output OUT.png
+humann2_barplot --sort sum metadata --input humann2_pathabundance_relab_meta.pcl --focal-feature ARGININE-SYN4-PWY --focal-metadatum disease_state --last-metadatum disease_state --output ARGININE-SYN4-PWY_by_disease.png
 ```
 
-**Can make similar plot with ```--sort sum metadata``` as well**
+[[images/CBW_2018/ARGININE-SYN4-PWY_by_disease.png]]
 
 ## Generating taxonomic profiles with contrasting approaches
 
