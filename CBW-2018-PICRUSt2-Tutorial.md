@@ -282,7 +282,7 @@ You should now see red dots where the placements are located within the tree. We
 
 If you still have time you can explore the weighted NSTI values per sample in R. These metrics are useful measures of how close the ASVs in each sample are to reference 16S sequences _on average_.
 
-The weighted NSTIs are output automatically at the ```metagenome_pipeline.py``` step above to this file: ``` ```metagenome_out/weighted_nsti.tsv```.
+The weighted NSTIs are output automatically at the ```metagenome_pipeline.py``` step above to this file: ```metagenome_out/weighted_nsti.tsv```.
 
 You can read this file and the metadata for the samples into R with these **commands run in RStudio** (you will need to change the point the path to your working directory, which you can identify by typing ```pwd``` on the command-line):
 
