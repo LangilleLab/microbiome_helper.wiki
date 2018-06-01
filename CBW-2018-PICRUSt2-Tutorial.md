@@ -185,7 +185,7 @@ Which identifies sequence ```70334369bb15777be95200a4edaa90be``` as having the h
 
 **Question 6: Using a similar approach as above how could you figure out what the lowest NSTI value is?**
 
-**Question 7: Either within RStudio or by simply `less`ing the `16S_predicted.tsv` file, which sequence is predicted to have the most copies of the 16S gene? How many copies does it have? **
+**Question 7: Either within RStudio or by simply `less`ing the `16S_predicted.tsv` file, which sequence is predicted to have the most copies of the 16S gene? How many copies does it have?**
 
 ## Metagenome pipeline
 Now that we have the predicted _genomes_ for each study sequence we can predict the _metagenomes_ for each sample. The basic approach here is to multiply the predicted number of genes by the abundance of each corresponding "genome" (i.e. the abundance of the study sequence). However, before predicting the metagenomes the sequence abundances are normalized by the number of marker gene copies in each predicted genome (i.e. how many 16S copies they have).
@@ -245,10 +245,10 @@ The mapping between pathways and the underlying gene families was given as an in
 
 Note that the stratified abundances sum to be equal to the unstratified abundances, which are the overall abundance of that pathway in the sample (**NOTE:** this is a different approach then what is outputted by HUMAnN2 which will be discussed in a future module!).
 
-**Question 10: Given the above, which of the two following statements is correct?  **
+**Question 10: Given the above, which one of the two following statements is correct?**
   
-**1. The stratified pathway abundances represent the abundances expressed by predicted genomes independently**
-**2. The stratified pathway abundances represent the abundances of the community-wide pathway levels contributed by an individual predicted genome. **
+**1. The stratified pathway abundances represent the abundances expressed by predicted genomes independently**  
+**2. The stratified pathway abundances represent the abundances of the community-wide pathway levels contributed by an individual predicted genome.**
 
 ## Explore JPLACE file with iTOL (optional)
 
