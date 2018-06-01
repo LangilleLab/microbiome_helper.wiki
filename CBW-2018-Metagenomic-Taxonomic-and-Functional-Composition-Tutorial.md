@@ -40,17 +40,16 @@ Throughout this tutorial there will be questions that are meant to aid understan
 ### Citations
 Properly citing bioinformatic tools is important to ensure that developers are getting the proper recognition. If you use any of the commands in this tutorial for your own work be sure to cite the relevant tools listed below!
 
-* Bowtie2
-* centrifuge
-* DIAMOND
-* GNU Parallel
-* HUMAnN2
-* kneaddata
-* MetaPhlAn2 ([website](https://bitbucket.org/biobakery/metaphlan2), [paper](https://www.nature.com/articles/nmeth.3589.pdf))
-* MinPath
-* RStudio (*?*)
-* StrainPhlAn (Has a number of dependencies list [here](https://bitbucket.org/biobakery/biobakery/wiki/strainphlan))
-* Trimmomatic
+* **Bowtie2**
+* **centrifuge**
+* **DIAMOND**
+* **GNU Parallel**
+* **HUMAnN2**
+* **kneaddata**
+* **MetaPhlAn2 **([website](https://bitbucket.org/biobakery/metaphlan2), [paper](https://www.nature.com/articles/nmeth.3589.pdf))
+* **MinPath**
+* **RStudio** ([website](https://www.rstudio.com/))
+* **StrainPhlAn **(Has a number of dependencies list [here](https://bitbucket.org/biobakery/biobakery/wiki/strainphlan))
 
 ### Introducing GNU Parallel
 Often in bioinformatics research we need to run files corresponding to different samples through the same pipeline. You might be thinking that you can easily copy and paste commands and change the filenames by hand, but this is problematic for two reasons. Firstly, if you have a large sample size this approach will simply be unfeasible. Secondly, sooner or later you will make a typo! Fortunately, [GNU Parallel](https://www.gnu.org/software/parallel/) provides a straight-forward way to loop over multiple files. This tool provides an enormous number of options: some of the key features will be highlighted below.
