@@ -8,6 +8,9 @@ These are the answers for the [Metagenomic Taxonomic and Functional Composition 
 
 * 58%
 
+* There are 5 independent species identified. You could figure that out a number of ways, but one way would be to type this command:
+    ```grep -v "t__" humann2_out/HSM7J4QT/HSM7J4QT_humann2_temp/HSM7J4QT_metaphlan_bugs_list.tsv | grep "s__"```
+
 * This command would run MetaPhlAn2 on all samples in that directory with ```parallel```:
     ```
     parallel --eta -j 4 'metaphlan2.py {} example_strainphlan2_out/{/.}_profile.txt \
