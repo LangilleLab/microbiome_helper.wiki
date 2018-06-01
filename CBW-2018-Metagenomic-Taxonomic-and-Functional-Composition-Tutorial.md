@@ -101,7 +101,9 @@ Finally one thing to keep in mind when running slow command with ```parallel``` 
 
 Alright now let's take a look at the data we'll be using for the main tutorial! The input files are FASTQ files, which contain information on the base-pairs in sequenced reads and the quality scores of each base-pair.
 
-Two example subsampled FASTQs that are part of the [Inflammatory Bowel Disease Multi'omics database](https://ibdmdb.org/) are in this folder: ```/home/ubuntu/CourseData/metagenomics/Module4/raw_data```.
+Eventually we'll take a look at 20 samples that are part of the [Inflammatory Bowel Disease Multi'omics database](https://ibdmdb.org/). The basic metadata for these samples is in ```/home/ubuntu/CourseData/metagenomics/Module4/module4_metadata.txt```.
+
+For now we'll work with two example subsampled FASTQs, which are in this folder: ```/home/ubuntu/CourseData/metagenomics/Module4/raw_data```.
 
 Take a look with ```less``` at the forward ("R1") and reverse ("R2") reads. You'll see that there are 4 lines for each individual read. Also, note that in the forward and reverse FASTQs for each sample that the read ids (the 1st line for each read) are the same and in the same order (except for ```/1``` or ```/2``` at the end).
 
