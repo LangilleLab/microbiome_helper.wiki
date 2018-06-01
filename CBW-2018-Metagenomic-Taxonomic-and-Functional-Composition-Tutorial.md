@@ -114,7 +114,7 @@ zcat /home/ubuntu/CourseData/metagenomics/Module4/raw_data/CSM79HR8_R1_subsample
 zcat /home/ubuntu/CourseData/metagenomics/Module4/raw_data/HSM7J4QT_R1_subsampled.fastq.gz | wc -l
 ```
 
-**QUESTION** Based on the above line counts can you tell how many reads should be in the reverse FASTQs?
+**Question 1: Based on the above line counts can you tell how many reads should be in the reverse FASTQs?**
 
 ## Pre-processing
 
