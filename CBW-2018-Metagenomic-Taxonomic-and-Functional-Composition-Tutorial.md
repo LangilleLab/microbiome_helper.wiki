@@ -133,7 +133,7 @@ If you open one of output HTML files in your browser, you should see something l
 
 [[images/CSM79HR8_R1_fastqc_qual.png]]
 
-These base qualities are **not** typical! Usually you would see the quality scores drop off near the end of the reads (and this tends to be even worse for reverse reads). However, it turns out that these reads have already been pre-filtered! This wouldn't have been obvious without visualizing the quality scores.
+These base qualities are **not** typical! Usually you would see the quality scores drop off near the end of the reads (and this tends to be even worse for reverse reads). However, it turns out that these reads have already been filtered! Importantly, this wouldn't have been obvious without visualizing the quality scores.
 
 ### Filtering out low-quality reads
 
