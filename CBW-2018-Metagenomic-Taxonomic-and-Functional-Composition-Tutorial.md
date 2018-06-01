@@ -179,11 +179,23 @@ cd ..
 
 ## Generating stratified functional profiles
 
+HUMAnN2 is a popular pipeline for profiling which genes and pathways _could_ be active in a community based on shotgun metagenomics sequencing data. The two main phases of this pipeline are (1) mapping reads at the nucleotide-level to reference genomes of abundant organisms in your sample and (2) mapping the remaining reads at the protein level to a database of gene families.
+
 ### Selecting a functional database
+
+Before jumping in and using HUMAnN2 it's important to understand the differences between the possible databases you could use. You can see a list of these databases if you type this command:
 
 ```
 humann2_databases
 ```
+
+There are only two "chocoPhlAn" (nucleotide) databases, which makes it easy: a full database and a "DEMO" database only used for testing! The full database contains the reference genomes of common taxa that might be abundant in your samples. Reads are mapped to  a subset of these genomes at the nucleotide alignment step!
+
+It becomes more complicated when we consider which UniRef database should be used for the protein alignment step. Besides the DEMO database you should see these databases listed as options: ```uniref90_diamond```, ```uniref50_diamond```, ```uniref50_ec_filtered_diamond```, ```uniref90_ec_filtered_diamond```, and ```uniref50_GO_filtered_rapsearch2```.
+
+UniRef is a database of protein clusters at different identity levels. The number corresponds to at what sequence identity the sequences were clustered (e.g. UniRef90 proteins were clustered at 90%). These clusters are gene families - the idea is that the similar sequences will tend to have similar functions. However, **the majority of UniRef gene families have unknown functions!**. The "filtered" databases are limited to only those gene families that have known functions based on Enzyme Classification (E.C.) numbers or Gene ontology (GO) information. These filtered databases are a lot smaller while still capturing most of the known functional information. The catch is that if you limit yourself to these databases you might be missing a key unknown function of interest!
+
+Either way you would need to download and configure the database that you want to use for your own use (this has already been done for this tutorial).
 
 **QUESTION:** You can tell which database HUMAnN2 is configured to use by looking at the default values for ```--nucleotide-database``` and ```--protein-database``` when running ```humann2 --help```. What are the default databases?
 
@@ -281,21 +293,19 @@ Similarly you can find the percent of unaligned reads at the protein alignment s
 
 ### Basic visualizations of HUMAnN2 output
 
-We have already run HUMAnN2 on 19 other samples (10 controls and 10 Crohn's disease) from the Inflammatory Bowel Disease Multi'omics Database rather than having you run them all! These output folders are in ```/full_dataset/humann2_out/```
+By now I'm sure you can appreciate that running HUMAnN2 on many samples with millions of reads each would take a long time. However, to give you a taste of what the full output looks like we have already run HUMAnN2 on 20 full samples (10 controls and 10 Crohn's disease) from the Inflammatory Bowel Disease Multi'omics Database rather than having you run them all! These output folders are in ```/home/ubuntu/CourseData/metagenomics/Module4/full_dataset/humann2_out/```
 
 To combine the final output files for each sample into a single table for the dataset you can run these commands (output to the ```humann2_final_out``` folder):
 
 ```
 mkdir humann2_final_out
 
-humann2_join_tables -s --input humann2_out/ --file_name pathabundance --output humann2_final_out/humann2_pathabundance.tsv
-humann2_join_tables -s --input humann2_out/ --file_name pathcoverage --output humann2_final_out/humann2_pathcoverage.tsv
-humann2_join_tables -s --input humann2_out/ --file_name genefamilies --output humann2_final_out/humann2_genefamilies.tsv
+humann2_join_tables -s --input /home/ubuntu/CourseData/metagenomics/Module4/full_dataset/humann2_out/ --file_name pathabundance --output humann2_final_out/humann2_pathabundance.tsv
+humann2_join_tables -s --input /home/ubuntu/CourseData/metagenomics/Module4/full_dataset/humann2_out/ --file_name pathcoverage --output humann2_final_out/humann2_pathcoverage.tsv
+humann2_join_tables -s --input /home/ubuntu/CourseData/metagenomics/Module4/full_dataset/humann2_out/ --file_name genefamilies --output humann2_final_out/humann2_genefamilies.tsv
 ```
 
-
-**Might want to regroup to a different functional category first**
-
+The above script ```humann2_join_tables``` knows to look only for files that have the matching string passed to the ```--file_name``` option.
 
 ```test_pathabund.pcl```: test pathway abundance file.
 
