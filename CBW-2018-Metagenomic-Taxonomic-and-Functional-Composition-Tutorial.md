@@ -25,7 +25,7 @@ This tutorial is for Module 4 of the Canadian Bioinformatics Workshop running fr
 * [**Closing thoughts and next steps**]()
 
 ## Introduction
-The main goal of this tutorial is to introduce students to a maker-based approach to taxonomic profiling (MetaPhlAn2) and to an approach for functional profiling (HUMAnN2). Throughout this tutorial we will emphasize that there is not a one-size-fits-all pipeline for analyzing MGS data. In particular, alternative approaches focusing on assembly and binning will be described in Module 5 of this workshop.
+The main goal of this tutorial is to introduce students to a maker-based approach to taxonomic profiling (MetaPhlAn2) and to an approach for functional profiling (HUMAnN2). Throughout this tutorial we will emphasize that there is not a one-size-fits-all pipeline for analyzing MGS data. In particular, alternative approaches focusing on assembly and binning will be described in Module 5 of this workshop. We'll be processing shotgun metagenomics data from the [Inflammatory Bowel Disease Multi'omics database](https://ibdmdb.org/) - at some points only 1 or 2 samples will be run through commands to save time.
 
 Throughout this tutorial there will be questions that are meant to aid understanding. [The answers are on this page](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2018-Metagenomic-Taxonomic-and-Functional-Composition-Tutorial-Answers).
 
@@ -43,6 +43,7 @@ Properly citing bioinformatic tools is important to ensure that developers are g
 * **Bowtie2** ([website](http://bowtie-bio.sourceforge.net/bowtie2/index.shtml), [paper](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3322381/))
 * **centrifuge** ([website](https://ccb.jhu.edu/software/centrifuge/), [paper](https://genome.cshlp.org/content/early/2016/11/16/gr.210641.116.abstract))
 * **DIAMOND** ([website](https://github.com/bbuchfink/diamond), [paper](https://www.nature.com/articles/nmeth.3176))
+* **FASTQC** ([website](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/))
 * **GNU Parallel** ([website](https://www.gnu.org/software/parallel/), [paper](https://www.usenix.org/system/files/login/articles/105438-Tange.pdf))
 * **HUMAnN2** ([website](http://huttenhower.sph.harvard.edu/humann2), [HUMAnN1 paper](http://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1002358))
 * **kneaddata** ([website](https://bitbucket.org/biobakery/kneaddata/wiki/Home))
@@ -100,36 +101,38 @@ Finally one thing to keep in mind when running slow command with ```parallel``` 
 
 ### Exploring the raw data
 
-**Look through raw input files and metadata file.**
-**Difference between forward and reverse fastqs.**
-**Describe what the pipe is and zcat**
+Alright now let's take a look at the data we'll be using for the main tutorial! The input files are FASTQ files, which contain information on the base-pairs in sequenced reads and the quality scores of each base-pair.
+
+Two example subsampled FASTQs that are part of the [Inflammatory Bowel Disease Multi'omics database](https://ibdmdb.org/) are in this folder: ```/home/ubuntu/CourseData/metagenomics/Module4/raw_data```.
+
+Take a look with ```less``` at the forward ("R1") and reverse ("R2") reads. You'll see that there are 4 lines for each individual read. Also, note that in the forward and reverse FASTQs for each sample that the read ids (the 1st line for each read) are the same and in the same order (except for ```/1``` or ```/2``` at the end).
+
+To find out how many reads are in each forward FASTQ we can simply take the line numbers. Since the files are gzipped we'll need to use ```zcat``` to uncompress them on the fly and pipe (```|```) this as input to the ```wc -l``` command, which will return the number of lines in plaintext files.
 
 ```
-zcat CSM79HR8_R1.fastq.gz | wc -l
-zcat HSM7J4QT_R1.fastq.gz | wc -l
+zcat /home/ubuntu/CourseData/metagenomics/Module4/raw_data/CSM79HR8_R1_subsampled.fastq.gz | wc -l
+zcat /home/ubuntu/CourseData/metagenomics/Module4/raw_data/HSM7J4QT_R1_subsampled.fastq.gz | wc -l
 ```
 
 **QUESTION** Based on the above line counts can you tell how many reads should be in the reverse FASTQs?
 
 ## Pre-processing
 
+Pre-processing is an important step when analyzing sequencing data. When not performed you could be allowing contaminants and/or low-quality reads to introduce noise to downstream analyses.
 
 ### Visualizing read quality
 
+A standard first step with pre-processing sequence data is to visualize the base-qualities over the reads along with other helpful statistics. FASTQC is a simple program that will allow you to explore this information!
+
+You can FASTQC on the two test samples with this command (after making the output directory):
+
 ```
 mkdir fastqc_out
-fastqc -t 4 raw_data/*fastq.gz -o fastqc_out
+fastqc -t 4 /home/ubuntu/CourseData/metagenomics/Module4/raw_data/*fastq.gz -o fastqc_out
 ```
 
-```
-mkdir fastqc_out_combined_R1
-zcat raw_data/*_R1_subsampled.fastq.gz | fastqc -t 4 stdin -o fastqc_out_combined_R1
-```
+If you open one of output HTML files in your browser, you should see something like this:
 
-```
-mkdir fastqc_out_combined_R2
-zcat raw_data/*_R2_subsampled.fastq.gz | fastqc -t 4 stdin -o fastqc_out_combined_R2
-```
 
 ### Filtering out low-quality reads
 
