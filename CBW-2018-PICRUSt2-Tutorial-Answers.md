@@ -25,6 +25,6 @@ Answers for the [PICRUSt2 tutorial](https://github.com/LangilleLab/microbiome_he
 
 1. Statement #2 is correct: "The stratified pathway abundances represent the abundances of the community-wide pathway levels contributed by an individual predicted genome." This is important to remember - due to how PICRUSt2 outputs the stratified pathway abundances you can't know whether all the genes necessary for expressing a pathway are present in an individual predicted genome. **The pathway inference is done at the community level**.
 
-1. Since these are human-associated microbial communities they have been well characterized (the majority of reference genomes are from human-associated species).
+1. 6.
 
-* 6 (one way to figure this out is to open the file with ```less``` and search for the sequence id by typing: ```/d3d5bc15a5f947217d626ad4a99c5757``` and hitting return).
+1. Since these are human-associated microbial communities they have been well characterized (the majority of reference genomes are from human-associated species).
