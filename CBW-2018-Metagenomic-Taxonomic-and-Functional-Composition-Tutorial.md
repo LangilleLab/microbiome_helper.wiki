@@ -353,7 +353,7 @@ rownames(in_meta) <- in_meta$sample
 in_meta_t <- data.frame(t(in_meta), stringsAsFactors = FALSE)
 
 # Now read in the pathway abundances (in copies per million):
-in_path <- read.table("/home/ubuntu/CourseData/metagenomics/Module4/test/humann2_final_out/humann2_pathabundance_relab.tsv", header=T, sep='\t', stringsAsFactors = FALSE, quote="", comment.char="", row.names=1)
+in_path <- read.table("/path/to/humann2_final_out/humann2_pathabundance_relab.tsv", header=T, sep='\t', stringsAsFactors = FALSE, quote="", comment.char="", row.names=1)
 
 # Remove "_Abundance" from the column names:
 colnames(in_path) <- gsub("_Abundance", "", colnames(in_path))
