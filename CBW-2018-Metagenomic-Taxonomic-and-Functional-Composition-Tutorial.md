@@ -319,7 +319,7 @@ Similarly you can find the percent of unaligned reads at the protein alignment s
 
 ### Basic visualizations of HUMAnN2 output
 
-By now I'm sure you can appreciate that running HUMAnN2 on many samples with millions of reads each would take a long time. However, to give you a taste of what the full output looks like we have already run HUMAnN2 on 20 full samples (10 controls and 10 Crohn's disease) from the Inflammatory Bowel Disease Multi'omics Database rather than having you run them all! These output folders are in ```/home/ubuntu/CourseData/metagenomics/Module4/full_dataset/humann2_out/```
+Running HUMAnN2 on many samples with millions of reads can take many hours (depending on many CPUs you have available). However, to give you a taste of what the full output looks like we have already run HUMAnN2 on 20 full samples (10 controls and 10 Crohn's disease) from the Inflammatory Bowel Disease Multi'omics Database rather than having you run them all! These output folders are in ```/home/ubuntu/CourseData/metagenomics/Module4/full_dataset/humann2_out/```
 
 To combine the final output files for each sample into a single table for the dataset you can run these commands (output to the ```humann2_final_out``` folder):
 
