@@ -214,7 +214,7 @@ Either way you would need to download and configure the database that you want t
 
 Now that we understand what databases HUMAnN2 _can_ use, let's run it! HUMAnN2 (and MetaPhlAn2) don't use paired-end read information; the forward and reverse reads are mapped independently. To make the files easier to work with we can just concatenate the forward and reverse reads together since they'll be treated independently anyway.
 
-Note the contaminated FASTQs must be removed before running the below command. **You should check over the commands printed to screen to make sure the correct files are concatenated.**
+Note the contaminated FASTQs must be removed before running the below command. **You should check over the commands printed to screen to make sure the correct files are concatenated.** Note that the forward and reverse reads are denoted by "_1" and "2" in the filenames due to how we ran kneaddata above - you can ignore the "R1" in the filenames.
 
 ```
 concat_paired_end.pl -p 4 --no_R_match -o cat_reads kneaddata_out/*_paired_*.fastq 
