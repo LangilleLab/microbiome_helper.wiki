@@ -61,7 +61,7 @@ cp -r /home/ubuntu/CourseData/metagenomics/Module4/gnu_parallel_examples ./
 cd gnu_parallel_examples
 ```
 
-Firstly, whenever you're using ```parallel``` it's a good idea to use the ```-dry-run``` option, which will print the commands to screen, **but will not run them**.
+Firstly, whenever you're using ```parallel``` it's a good idea to use the ```--dry-run``` option, which will print the commands to screen, **but will not run them**.
 
 This command is a basic example of how to use ```parallel```:
 
