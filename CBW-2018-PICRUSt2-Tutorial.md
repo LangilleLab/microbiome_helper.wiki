@@ -259,7 +259,7 @@ Note that the stratified abundances sum to be equal to the unstratified abundanc
 
 ## Explore JPLACE file with iTOL (optional)
 
-If there is time remaining you can try reading in the JPLACE file containing placed reads into the international Tree of Life website.
+If there is time remaining you can try reading in the JPLACE file containing placed reads into the interactive Tree of Life website.
 
 First, go to this website: https://itol.embl.de/
 
