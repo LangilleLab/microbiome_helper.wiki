@@ -10,7 +10,7 @@ These are the answers for the [Metagenomic Taxonomic and Functional Composition 
 
 1. The pathway-level inferences should be the same! This is because the E.C. numbers are used to infer the pathway levels - UniRef gene families that are cannot be linked to individual reactions are not used.
 
-1. If both the forward and reverse reads match the same gene they will count as 2 independent hits! In practice, this shouldn't matter since shotgun metagenomics sequencing depths tend to be so high. However, this could be important to think about if you think the average gene sizes across your samples could differ.
+1. If both the forward and reverse reads match the same gene they will count as 2 independent hits! In practice, this shouldn't matter since shotgun metagenomics sequencing sample depths tend to be so high. However, this could be important to think about if you think the average gene sizes across your samples could differ.
 
 1. The UniRef90_unknown category corresponds to reads mapped at the nucleotide alignment step that mapped to reads without UniRef90 ids. In contrast, reads in the UNMAPPED category didn't map to anything!
 
