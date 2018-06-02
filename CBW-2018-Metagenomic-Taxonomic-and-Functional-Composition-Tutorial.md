@@ -6,6 +6,7 @@ This tutorial is for Module 4 of the Canadian Bioinformatics Workshop running fr
 * [**Introduction**](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2018-Metagenomic-Taxonomic-and-Functional-Composition-Tutorial#introduction)
   * [Teaching objectives](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2018-Metagenomic-Taxonomic-and-Functional-Composition-Tutorial#teaching-objectives)
   * [Bioinformatic tool citations](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2018-Metagenomic-Taxonomic-and-Functional-Composition-Tutorial#bioinformatic-tool-citations)
+  * [Activate conda environment](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2018-Metagenomic-Taxonomic-and-Functional-Composition-Tutorial#activate-conda-environment)
   * [Introducing GNU Parallel](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2018-Metagenomic-Taxonomic-and-Functional-Composition-Tutorial#introducing-gnu-parallel)
   * [Exploring the raw data](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2018-Metagenomic-Taxonomic-and-Functional-Composition-Tutorial#exploring-the-raw-data)
 * [**Pre-processing**](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2018-Metagenomic-Taxonomic-and-Functional-Composition-Tutorial#pre-processing)
@@ -50,6 +51,22 @@ Properly citing bioinformatic tools is important to ensure that developers are g
 * **MinPath** ([website](http://omics.informatics.indiana.edu/MinPath/), [paper](http://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1000465))
 * **RStudio** ([website](https://www.rstudio.com/))
 * **StrainPhlAn** ([website](http://segatalab.cibio.unitn.it/tools/strainphlan/), [paper](https://genome.cshlp.org/content/early/2017/02/06/gr.216242.116.abstract)) - Has a number of dependencies listed [here](https://bitbucket.org/biobakery/biobakery/wiki/strainphlan)
+
+### Activate conda environment
+
+One common issue when trying to run StrainPhlAn, which is one of the tools we'll be using below, is that it's difficult to install! This is mainly due to a large list of dependencies and that it only works with an older version of [samtools](http://samtools.sourceforge.net/). Fortunately, these dependencies have already been installed in a conda environment (which was introduced in module 3).
+
+You will need to activate this environment with this command:
+
+```
+source /usr/local/miniconda3/bin/activate spa
+```
+
+At the **end** of this tutorial you can exit the environment with this command:
+
+```
+source /usr/local/miniconda3/bin/deactivate
+```
 
 ### Introducing GNU Parallel
 Often in bioinformatics research we need to run files corresponding to different samples through the same pipeline. You might be thinking that you can easily copy and paste commands and change the filenames by hand, but this is problematic for two reasons. Firstly, if you have a large sample size this approach will simply be unfeasible. Secondly, sooner or later you will make a typo! Fortunately, [GNU Parallel](https://www.gnu.org/software/parallel/) provides a straight-forward way to loop over multiple files. This tool provides an enormous number of options: some of the key features will be highlighted below.
@@ -441,20 +458,6 @@ Neither of these questions are meant to suggest that either tool is better than 
 There is growing interest in profiling how exact strains are distributed across samples. StrainPhlAn is a tool which will identify strains based on shared variants in the sequences match marker genes. There are mainly possible applications of MetaPhlAn2 and StrainPhlAn, but here we'll focus on profiling _Bacteroides ovatus_ strains. _Bacteroides ovatus_ is a gut commensal that has in at least one paper been reported to cause antibody responses in IBD patients ([Saitoh et al. 2002](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC119885/)). It turns out that this species is present in almost all of the samples based on the MetaPhlan2 output. It's possible that particular strains of _Bacteroides ovatus_ elicit immune responses between Crohn's disease and control subjects; below we'll use StrainPhlAn to test this hypothesis!
 
 This tool requires MetaPhlAn2 output files. Although MetaPhlAn2 was run above, StrainPhlAn requires the SAM-formatted file of read mappings output by MetaPhlAn2 along with the default taxonomic profile. Running these commands on all 20 samples would be time-consuming, but you should run the below commands on a single sample to know how they work.
-
-One common issue when trying to run StrainPhlAn is that it's difficult to install! This is mainly due to a large list of dependencies and that it only works with an older version of [samtools](http://samtools.sourceforge.net/). Fortunately, these dependencies have already been installed in a conda environment (which was introduced in module 3).
-
-You will need to activate this environment with this command:
-
-```
-source /usr/local/miniconda3/bin/activate spa
-```
-
-At the **end** of this tutorial you can exit the environment with this command:
-
-```
-source /usr/local/miniconda3/bin/deactivate
-```
 
 Now create a folder for the example output file:
 ```
