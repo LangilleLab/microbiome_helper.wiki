@@ -368,11 +368,14 @@ out_pcl <- rbind(in_meta_t, in_path)
 write.table(x = out_pcl, file = "/path/to/out/humann2_pathabundance_relab_meta.pcl", col.names=FALSE, row.names=TRUE, sep="\t", quote=FALSE)
 ```
 
-Now that we have created the correctly formatted input file we can make basic visualizations. Below is the command to make a barplot for the ```ARGININE-SYN4-PWY: L-ornithine de novo  biosynthesis``` pathway, with samples sorted by disease state and relative abundance. How much the top taxa are contributing to this function is also showed!
+Now that we have created the correctly formatted input file (```humann2_pathabundance_relab_meta.pcl```) we can make basic visualizations. Below is the command to make a barplot for the ```ARGININE-SYN4-PWY: L-ornithine de novo  biosynthesis``` pathway, with samples sorted by disease state and relative abundance. How much the top taxa are contributing to this function is also showed!
 
 ```
 humann2_barplot --sort sum metadata --input humann2_pathabundance_relab_meta.pcl --focal-feature ARGININE-SYN4-PWY --focal-metadatum disease_state --last-metadatum disease_state --output ARGININE-SYN4-PWY_by_disease.png
 ```
+
+The produced PNG should look like this:
+
 [[images/CBW_2018/ARGININE-SYN4-PWY_by_disease.png]]
 
 If there are pathways you are especially interested in this is a great way to explore the data! Even if there aren't particular pathways you're interested in it's a good idea to visualize a few pathways like this to make sure you understand the output and that it makes sense.
