@@ -242,7 +242,7 @@ The forward and reverse reads will be concatenated into a single file per sample
 
 **Question 6: What's a potential bias that could arise due to the forward and reverse reads being concatenated into the same file?**
 
-Running the full HUMAnN2 pipeline can take many hours on your personal computer with typical numbers of reads and samples. We'll just run the sample HSM7J4QT through the pipeline which will take ~5-7 minutes since it has been sub-sampled and we're using the DEMO protein database.
+Running the full HUMAnN2 pipeline can take many hours on your personal computer with typical numbers of reads and samples. We'll just run the sample HSM7J4QT through the pipeline which will take ~3 minutes since it has been sub-sampled and we're using the DEMO protein database.
 
 First we'll make a new folder to contain the HUMAnN2 output:
 ```
