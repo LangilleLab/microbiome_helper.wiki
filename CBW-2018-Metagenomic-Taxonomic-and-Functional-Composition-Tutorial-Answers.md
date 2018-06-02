@@ -20,7 +20,7 @@ These are the answers for the [Metagenomic Taxonomic and Functional Composition 
 
 1. Yes, for instance: ```PWY-7220: adenosine deoxyribonucleotides de novo biosynthesis II```. We have no evidence based on this output file that this pathway is within an individual species - the required genes might just be present across multiple taxa! However, it's also possible that species containing all the requisite enzymes for this pathway simply aren't in the ChocoPhlAn database.
 
-1. 62.75% (as long as you got a value within a couple percentage points of this it's fine)
+1. 62.75%
 
 1. There are 5 independent species identified. You could figure that out a number of ways, but one way would be to type this command:  
   
