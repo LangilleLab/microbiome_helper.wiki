@@ -80,8 +80,10 @@ These two files are in the ```/home/ubuntu/CourseData/metagenomics/Module3/input
 * ```ASV_abun.tsv```
 * ```ASVs.fna```
 
-You can copy this directory to your current working directory with this command:
+We will make a new directory in our workspace for this tutorial and then copy the `input_files` to this new directory:
 ```
+mkdir ~/workspace/Module3
+cd ~/workspace/Module3
 cp -r /home/ubuntu/CourseData/metagenomics/Module3/input_files ./
 ```
 
