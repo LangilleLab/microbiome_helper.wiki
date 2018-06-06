@@ -75,6 +75,7 @@ First copy over the test folder and enter it:
 
 ```
 cp -r /home/ubuntu/CourseData/metagenomics/Module4/gnu_parallel_examples ./
+chmod -R 755 gnu_parallel_examples
 cd gnu_parallel_examples
 ```
 
