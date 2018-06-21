@@ -4,7 +4,7 @@ _Last updated: 21 June 2018_
 
 Be sure to keep track of the commands you use locally, as this SOP is continually updated (see "revisions" above for earlier versions).
 
-*This workflow starts with raw paired-end MiSeq data in demultiplexed FASTQ format assumed to be located within a folder called `raw_data`*. This workflow will assume that 4 CPUs are available.
+This workflow assumes that 4 CPUs are available. Also, it's assumed that the input is raw paired-end MiSeq data in demultiplexed FASTQ format assumed to be located within a folder called `raw_data`. The filenames are expected to look like this: `105CHE6WT_S325_L001_R1_001.fastq.gz`, where each field separated by an `_` character corresponds to: (1) the sample id, (2) the barcode id, (3) the lane number, (4) the read number (R1 = forward, R2 = reverse), and (5) the set number. The possible input formats are described in detail on the QIIME2 website.
 
 1. Format metadata file (which is in compatible format with QIIME1 mapping files). You can do this in a spreadsheet and validate the format using a google spreadsheet plugin as described [on the QIIME2 website](https://docs.qiime2.org/2018.4/tutorials/metadata/#metadata-formatting-requirements). The only required column is the sample id column, which should be first. All other columns should correspond to sample metadata.
 
@@ -21,34 +21,36 @@ Be sure to keep track of the commands you use locally, as this SOP is continuall
 
 4. Import raw FASTQs into QIIME2 as artifact.
     ```
+    mkdir reads_qza
+    
     qiime tools import --type SampleData[PairedEndSequencesWithQuality] \
                        --input-path raw_data \
-                       --output-path raw_reads.qza \
+                       --output-path reads_qza/reads.qza \
                        --source-format CasavaOneEightSingleLanePerSampleDirFmt
     ```
 
 5. Screen out reads that do not begin with primer sequence and remove primer sequence from reads using [cutadapt](http://cutadapt.readthedocs.io/en/stable/guide.html). The below primers correspond to the V6-V8 region.
     ```
-    qiime cutadapt trim-paired --i-demultiplexed-sequences raw_reads.qza \
+    qiime cutadapt trim-paired --i-demultiplexed-sequences reads_qza/reads.qza \
                                --p-cores 4 \
                                --p-front-f ^ACGCGHNRAACCTTACC \
                                --p-front-r ^ACGGGCRGTGWGTRCAA \
-                               --o-trimmed-sequences trimmed_reads.qza
+                               --o-trimmed-sequences reads_qza/reads_trimmed.qza
     ```
 
-6. Filter out low-quality reads using default options:
+6. Stitch reads with [VSEARCH](https://github.com/torognes/vsearch):
+    ```
+    qiime vsearch join-pairs --i-demultiplexed-seqs reads_qza/reads_trimmed.qza \
+                             --o-joined-sequences reads_qza/reads_trimmed_joined.qza
+    ```
+
+
+7. Filter out low-quality reads using default options:
 
     ```
-    qiime quality-filter q-score-joined --i-demux trimmed_reads.qza \
-                                        --o-filtered-sequences trimmed_filt_reads.qza
-    ```
-
-
-
-7. Stitch reads with [VSEARCH](https://github.com/torognes/vsearch):
-    ```
-    qiime vsearch join-pairs --i-demultiplexed-seqs trimmed_filt_reads.qza \
-                             --o-joined-sequences trimmed_filt_joined_reads.qza
+    qiime quality-filter q-score-joined --i-demux reads_qza/reads_trimmed_joined.qza \
+                                        --o-filter-stats filt_stats.qza \
+                                        --o-filtered-sequences reads_qza/reads_trimmed_joined_filt.qza
     ```
 
 8. Run [deblur](https://github.com/biocore/deblur) to correct reads and get amplicon sequence variants (ASVs). Note that you will need to trim all sequences to the same length with the ```--p-trim-length``` option if you get an error. Also note that the below command will retain singletons, which would have been filtered out by default.
