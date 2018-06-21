@@ -8,34 +8,33 @@ Be sure to keep track of the commands you use locally, as this SOP is continuall
 
 1. You should run this workflow in a conda environment, which makes sure the correct version of the Python packages required by QIIME2 are being used. You can activate this conda environment with this command:
     ```
-    source activate qiime2-2017.12
+    source activate qiime2-2018.4
     ```
 
-2. Run FastQC to allow manual inspection of the quality of sequences.
+2. Run FastQC to allow manual inspection of sequence quality.
     ```
     mkdir fastqc_out
     fastqc -t 4 raw_data/* -o fastqc_out/
     ```
 
-3. Screen out reads that do not being with primer sequence and remove primer sequence from reads. Note this command uses [GNU parallel](https://www.gnu.org/software/parallel/), you check out our tutorial [here](https://github.com/LangilleLab/microbiome_helper/wiki/Quick-Introduction-to-GNU-Parallel). The below primers correspond to the V6-V8 region.
+3. Import raw FASTQs into QIIME2 as artifact.
     ```
-    mkdir primer_trimmed_fastqs
-
-    parallel --link --jobs 4 \
-      'cutadapt \
-        --pair-filter any \
-        --no-indels \
-        --discard-untrimmed \
-        -g ACGCGHNRAACCTTACC \
-        -G ACGGGCRGTGWGTRCAA \
-        -o primer_trimmed_fastqs/{1/}.gz \
-        -p primer_trimmed_fastqs/{2/}.gz \
-        {1} {2} \
-        > primer_trimmed_fastqs/{1/}_cutadapt_log.txt' \
-      ::: fastq/*_R1_*.fastq.gz ::: fastq/*_R2_*.fastq.gz
+    qiime tools import --type SampleData[JoinedSequencesWithQuality] \
+                       --input-path raw_data \
+                       --output-path raw_data.qza \
+                       --source-format CasavaOneEightSingleLanePerSampleDirFmt
     ```
 
-4. Filter out low-quality reads with [DADA2](https://benjjneb.github.io/dada2/index.html). You can see all the options for this Rscript by typing ```dada2_filter.R -h```. You will likely need to change the ```--truncLen``` (lengths to truncate forward and reverse reads), ```--maxEE``` (max number of expected errors permitted in forward and reverse), ```--f_match``` (regex that matches forward FASTQs only), and ```--r_match``` (regex that matches reverse FASTQs only) options.
+4. Screen out reads that do not begin with primer sequence and remove primer sequence from reads. The below primers correspond to the V6-V8 region.
+    ```
+    qiime cutadapt trim-paired --i-demultiplexed-sequences raw_data.qza \
+                               --p-cores 4 \
+                               --p-front-f ^ACGCGHNRAACCTTACC \
+                               --p-front-r ^ACGGGCRGTGWGTRCAA \
+                               --o-trimmed-sequences trimmed_data.qza
+    ```
+
+5. Filter out low-quality reads with [DADA2](https://benjjneb.github.io/dada2/index.html). You can see all the options for this Rscript by typing ```dada2_filter.R -h```. You will likely need to change the ```--truncLen``` (lengths to truncate forward and reverse reads), ```--maxEE``` (max number of expected errors permitted in forward and reverse), ```--f_match``` (regex that matches forward FASTQs only), and ```--r_match``` (regex that matches reverse FASTQs only) options.
     ```
     dada2_filter.R \
             -f primer_trimmed_fastqs --truncLen 270,210 --maxN 0 \
@@ -43,14 +42,7 @@ Be sure to keep track of the commands you use locally, as this SOP is continuall
             --r_match _R2_.*fastq.gz
     ```
 
-5. Import filtered FASTQs into QIIME2 as artifact.
-    ```
-    qiime tools import \
-          --type SampleData[JoinedSequencesWithQuality] \
-          --input-path filtered_fastqs \
-          --output-path filtered_fastqs.qza \
-          --source-format CasavaOneEightSingleLanePerSampleDirFmt
-    ```
+
 
 6. Stitch reads with [VSEARCH](https://github.com/torognes/vsearch):
     ```
