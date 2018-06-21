@@ -21,7 +21,7 @@ Be sure to keep track of the commands you use locally, as this SOP is continuall
 
 4. Import raw FASTQs into QIIME2 as artifact.
     ```
-    qiime tools import --type SampleData[JoinedSequencesWithQuality] \
+    qiime tools import --type SampleData[PairedEndSequencesWithQuality] \
                        --input-path raw_data \
                        --output-path raw_reads.qza \
                        --source-format CasavaOneEightSingleLanePerSampleDirFmt
