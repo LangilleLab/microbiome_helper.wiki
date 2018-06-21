@@ -6,62 +6,64 @@ Be sure to keep track of the commands you use locally, as this SOP is continuall
 
 *This workflow starts with raw paired-end MiSeq data in demultiplexed FASTQ format assumed to be located within a folder called `raw_data`*. This workflow will assume that 4 CPUs are available.
 
-1. You should run this workflow in a conda environment, which makes sure the correct version of the Python packages required by QIIME2 are being used. You can activate this conda environment with this command:
+1. Format metadata file (which is in compatible format with QIIME1 mapping files). You can do this in a spreadsheet and validate the format using a google spreadsheet plugin as described [on the QIIME2 website](https://docs.qiime2.org/2018.4/tutorials/metadata/#metadata-formatting-requirements). The only required column is the sample id column, which should be first. All other columns should correspond to sample metadata.
+
+2. You should run this workflow in a conda environment, which makes sure the correct version of the Python packages required by QIIME2 are being used. You can activate this conda environment with this command:
     ```
     source activate qiime2-2018.4
     ```
 
-2. Run FastQC to allow manual inspection of sequence quality.
+3. Run FastQC to allow manual inspection of sequence quality. This is important as a sanity check that your reads are of reasonable quality and to determine how your reads should be trimmed in downstream steps.
     ```
     mkdir fastqc_out
     fastqc -t 4 raw_data/* -o fastqc_out/
     ```
 
-3. Import raw FASTQs into QIIME2 as artifact.
+4. Import raw FASTQs into QIIME2 as artifact.
     ```
     qiime tools import --type SampleData[JoinedSequencesWithQuality] \
                        --input-path raw_data \
-                       --output-path raw_data.qza \
+                       --output-path raw_reads.qza \
                        --source-format CasavaOneEightSingleLanePerSampleDirFmt
     ```
 
-4. Screen out reads that do not begin with primer sequence and remove primer sequence from reads. The below primers correspond to the V6-V8 region.
+5. Screen out reads that do not begin with primer sequence and remove primer sequence from reads using [cutadapt](http://cutadapt.readthedocs.io/en/stable/guide.html). The below primers correspond to the V6-V8 region.
     ```
-    qiime cutadapt trim-paired --i-demultiplexed-sequences raw_data.qza \
+    qiime cutadapt trim-paired --i-demultiplexed-sequences raw_reads.qza \
                                --p-cores 4 \
                                --p-front-f ^ACGCGHNRAACCTTACC \
                                --p-front-r ^ACGGGCRGTGWGTRCAA \
-                               --o-trimmed-sequences trimmed_data.qza
+                               --o-trimmed-sequences trimmed_reads.qza
     ```
 
-5. Filter out low-quality reads with [DADA2](https://benjjneb.github.io/dada2/index.html). You can see all the options for this Rscript by typing ```dada2_filter.R -h```. You will likely need to change the ```--truncLen``` (lengths to truncate forward and reverse reads), ```--maxEE``` (max number of expected errors permitted in forward and reverse), ```--f_match``` (regex that matches forward FASTQs only), and ```--r_match``` (regex that matches reverse FASTQs only) options.
+6. Filter out low-quality reads using default options:
+
     ```
-    dada2_filter.R \
-            -f primer_trimmed_fastqs --truncLen 270,210 --maxN 0 \
-            --maxEE 1,2 --truncQ 2 --threads 4 --f_match _R1_.*fastq.gz \
-            --r_match _R2_.*fastq.gz
+    qiime quality-filter q-score-joined --i-demux trimmed_reads.qza \
+                                        --o-filtered-sequences trimmed_filt_reads.qza
     ```
 
 
 
-6. Stitch reads with [VSEARCH](https://github.com/torognes/vsearch):
+7. Stitch reads with [VSEARCH](https://github.com/torognes/vsearch):
     ```
-    qiime vsearch join-pairs \
-          --i-demultiplexed-seqs filtered_fastqs_renamed.qza \
-          --o-joined-sequences filtered_fastqs_renamed_joined.qza
-    ```
-
-7. Run [deblur](https://github.com/biocore/deblur) to correct reads and get amplicon sequence variants (ASVs).
-    ```
-    qiime deblur denoise-16S \
-          --i-demultiplexed-seqs filtered_fastqs.qza \
-          --p-trim-length -1 \
-          --p-sample-stats \
-          --p-jobs-to-start 4 \
-          --output-dir deblur_output
+    qiime vsearch join-pairs --i-demultiplexed-seqs trimmed_filt_reads.qza \
+                             --o-joined-sequences trimmed_filt_joined_reads.qza
     ```
 
-8. Filter rare ASVs from table that are not called by at least 10 reads (this choice will change depending on your own data).
+8. Run [deblur](https://github.com/biocore/deblur) to correct reads and get amplicon sequence variants (ASVs). Note that you will need to trim all sequences to the same length with the ```--p-trim-length``` option if you get an error. Also note that the below command will retain singletons, which would have been filtered out by default.
+
+    ```
+    qiime deblur denoise-16S --i-demultiplexed-seqs trimmed_filt_joined_reads.qza \
+                             --p-trim-length -1 \
+                             --p-sample-stats \
+                             --p-jobs-to-start 4 \
+                             --p-min-reads 1 \
+                             --p-min-reads 1 \
+                             --output-dir deblur_output
+    ```
+
+9. Filter rare ASVs from table that are not called by at least 10 reads (this choice will change depending on your own data).
     ```
     qiime feature-table filter-features \
           --i-table deblur_output/table.qza \
@@ -70,7 +72,7 @@ Be sure to keep track of the commands you use locally, as this SOP is continuall
           --o-filtered-table deblur_output/table_filt.qza
     ```
 
-9. Filter seqs from sequence object that aren't found in filtered table.
+10. Filter seqs from sequence object that aren't found in filtered table.
 ```
 qiime feature-table filter-seqs \
 --i-data deblur_output/representative_sequences.qza \
