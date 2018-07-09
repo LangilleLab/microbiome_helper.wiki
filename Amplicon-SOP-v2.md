@@ -38,7 +38,8 @@ qiime tools import --type SampleData[PairedEndSequencesWithQuality] \
                    --source-format CasavaOneEightSingleLanePerSampleDirFmt
 ```
 
-5. Screen out reads that do not begin with primer sequence and remove primer sequence from reads using [cutadapt](http://cutadapt.readthedocs.io/en/stable/guide.html). The below primers correspond to the V6-V8 region.
+### Trim primers with cutadapt
+Screen out reads that do not begin with primer sequence and remove primer sequence from reads using [cutadapt](http://cutadapt.readthedocs.io/en/stable/guide.html). The below primers correspond to the V6-V8 region.
 
 ```
 qiime cutadapt trim-paired --i-demultiplexed-sequences reads_qza/reads.qza \
