@@ -1,12 +1,12 @@
 ### Currently under construction!
 
-_Last updated: 21 June 2018_ 
+_Last updated: 9 July 2018_ 
 
 **This workflow is based on the [QIIME2 tutorials](https://docs.qiime2.org/2018.2/tutorials/)** and is meant for users who want to quickly run their amplicon data through the Microbiome Helper virtual box and for internal use. **There are more detailed descriptions and tutorials on the QIIME2 website, which we recommend you check out!**
 
-Be sure to keep track of the commands you use locally, as this SOP is continually updated (see "revisions" above for earlier versions).
+If you use this workflow make sure to keep track of the commands you use locally as this page will be updated over time (see "revisions" above for earlier versions).
 
-This workflow assumes that 4 CPUs are available. Also, it's assumed that the input is raw paired-end MiSeq data in demultiplexed FASTQ format assumed to be located within a folder called `raw_data`. The filenames are expected to look like this: `105CHE6WT_S325_L001_R1_001.fastq.gz`, where each field separated by an `_` character corresponds to: (1) the sample id, (2) the barcode id, (3) the lane number, (4) the read number (R1 = forward, R2 = reverse), and (5) the set number. The possible input formats are described in detail on the QIIME2 website.
+This workflow assumes that 4 CPUs are available. Also, it's assumed that the input is raw paired-end MiSeq data in demultiplexed FASTQ format located within a folder called `raw_data`. The filenames are expected to look like this: `105CHE6WT_S325_L001_R1_001.fastq.gz`, where each field separated by an `_` character corresponds to: (1) the sample id, (2) the barcode id, (3) the lane number, (4) the read number (R1 = forward, R2 = reverse), and (5) the set number. You may need to re-name your files to match this format; however, QIIME2 accepts many different input formats so the format and naming scheme you're using may also be supported.
 
 ### Format metadata file
 You can format the metadata file (which is in a compatible format to the QIIME1 mapping files) in a spreadsheet and validate the format using a google spreadsheet plugin as described [on the QIIME2 website](https://docs.qiime2.org/2018.4/tutorials/metadata/#metadata-formatting-requirements). The only required column is the sample id column, which should be first. All other columns should correspond to sample metadata.
@@ -26,7 +26,7 @@ mkdir fastqc_out
 fastqc -t 4 raw_data/* -o fastqc_out/
 ```
 
-### Import raw FASTQs into QIIME2 as an artifact
+### Import raw FASTQs as QIIME2 artifact
 To keep the directory clean you can put the artifact files in a new directory 
 
 ```
@@ -39,42 +39,49 @@ qiime tools import --type SampleData[PairedEndSequencesWithQuality] \
 ```
 
 5. Screen out reads that do not begin with primer sequence and remove primer sequence from reads using [cutadapt](http://cutadapt.readthedocs.io/en/stable/guide.html). The below primers correspond to the V6-V8 region.
-    ```
-    qiime cutadapt trim-paired --i-demultiplexed-sequences reads_qza/reads.qza \
-                               --p-cores 4 \
-                               --p-front-f ^ACGCGHNRAACCTTACC \
-                               --p-front-r ^ACGGGCRGTGWGTRCAA \
-                               --o-trimmed-sequences reads_qza/reads_trimmed.qza
-    ```
 
-At this stage the main 2 pipelines you can use are based on either [DADA2](https://benjjneb.github.io/dada2/tutorial.html) or [deblur](https://github.com/biocore/deblur). 
+```
+qiime cutadapt trim-paired --i-demultiplexed-sequences reads_qza/reads.qza \
+                           --p-cores 4 \
+                           --p-front-f ^ACGCGHNRAACCTTACC \
+                           --p-front-r ^ACGGGCRGTGWGTRCAA \
+                           --o-trimmed-sequences reads_qza/reads_trimmed.qza
+```
 
-6. Stitch reads with [VSEARCH](https://github.com/torognes/vsearch):
-    ```
-    qiime vsearch join-pairs --i-demultiplexed-seqs reads_qza/reads_trimmed.qza \
-                             --o-joined-sequences reads_qza/reads_trimmed_joined.qza
-    ```
+At this stage the main 2 pipelines you can use are based on either [DADA2](https://benjjneb.github.io/dada2/tutorial.html) or [deblur](https://github.com/biocore/deblur).
 
+## Running deblur (Option 1):
 
-7. Filter out low-quality reads using default options:
+### Join paired-end reads
+Currently deblur doesn't support unjoined paired-end reads. Forward and reverse reads can be joined with [VSEARCH](https://github.com/torognes/vsearch):
 
-    ```
-    qiime quality-filter q-score-joined --i-demux reads_qza/reads_trimmed_joined.qza \
-                                        --o-filter-stats filt_stats.qza \
-                                        --o-filtered-sequences reads_qza/reads_trimmed_joined_filt.qza
-    ```
+```
+qiime vsearch join-pairs --i-demultiplexed-seqs reads_qza/reads_trimmed.qza \
+                         --o-joined-sequences reads_qza/reads_trimmed_joined.qza
+```
 
-8. Run [deblur](https://github.com/biocore/deblur) to correct reads and get amplicon sequence variants (ASVs). Note that you will need to trim all sequences to the same length with the ```--p-trim-length``` option if you get an error. Also note that the below command will retain singletons, which would have been filtered out by default.
+### Filter out low-quality reads.
 
-    ```
-    qiime deblur denoise-16S --i-demultiplexed-seqs trimmed_filt_joined_reads.qza \
-                             --p-trim-length -1 \
-                             --p-sample-stats \
-                             --p-jobs-to-start 4 \
-                             --p-min-reads 1 \
-                             --p-min-reads 1 \
-                             --output-dir deblur_output
-    ```
+This command will filter out low-quality reads based on the default options.
+
+```
+qiime quality-filter q-score-joined --i-demux reads_qza/reads_trimmed_joined.qza \
+                                    --o-filter-stats filt_stats.qza \
+                                    --o-filtered-sequences reads_qza/reads_trimmed_joined_filt.qza
+```
+
+### Running deblur
+
+Run [deblur](https://github.com/biocore/deblur) to correct reads and get amplicon sequence variants (ASVs). Note that you will need to trim all sequences to the same length with the ```--p-trim-length``` option if you get an error. Also note that the below command will retain singletons, which would have been filtered out unless we set ```--p-min-reads 1```.
+
+```
+qiime deblur denoise-16S --i-demultiplexed-seqs trimmed_filt_joined_reads.qza \
+                         --p-trim-length -1 \
+                         --p-sample-stats \
+                         --p-jobs-to-start 4 \
+                         --p-min-reads 1 \
+                         --output-dir deblur_output
+```
 
 9. Filter rare ASVs from table that are not called by at least 10 reads (this choice will change depending on your own data).
     ```
