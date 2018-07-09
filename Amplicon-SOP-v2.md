@@ -8,6 +8,8 @@ If you use this workflow make sure to keep track of the commands you use locally
 
 This workflow assumes that 4 CPUs are available. Also, it's assumed that the input is raw paired-end MiSeq data in demultiplexed FASTQ format located within a folder called `raw_data`. The filenames are expected to look like this: `105CHE6WT_S325_L001_R1_001.fastq.gz`, where each field separated by an `_` character corresponds to: (1) the sample id, (2) the barcode id, (3) the lane number, (4) the read number (R1 = forward, R2 = reverse), and (5) the set number. You may need to re-name your files to match this format; however, QIIME2 accepts many different input formats so the format and naming scheme you're using may also be supported.
 
+## First steps
+
 ### Format metadata file
 You can format the metadata file (which is in a compatible format to the QIIME1 mapping files) in a spreadsheet and validate the format using a google spreadsheet plugin as described [on the QIIME2 website](https://docs.qiime2.org/2018.4/tutorials/metadata/#metadata-formatting-requirements). The only required column is the sample id column, which should be first. All other columns should correspond to sample metadata.
 
@@ -49,9 +51,9 @@ qiime cutadapt trim-paired --i-demultiplexed-sequences reads_qza/reads.qza \
                            --o-trimmed-sequences reads_qza/reads_trimmed.qza
 ```
 
-At this stage the main 2 pipelines you can use are based on either [DADA2](https://benjjneb.github.io/dada2/tutorial.html) or [deblur](https://github.com/biocore/deblur).
+At this stage the main 2 pipelines you can use are based on either [deblur](https://github.com/biocore/deblur) or [DADA2](https://benjjneb.github.io/dada2/tutorial.html).
 
-## Running deblur (Option 1):
+## Prepping and running deblur workflow (Option 1):
 
 ### Join paired-end reads
 Currently deblur doesn't support unjoined paired-end reads. Forward and reverse reads can be joined with [VSEARCH](https://github.com/torognes/vsearch):
@@ -73,7 +75,7 @@ qiime quality-filter q-score-joined --i-demux reads_qza/reads_trimmed_joined.qza
 
 ### Running deblur
 
-Run [deblur](https://github.com/biocore/deblur) to correct reads and get amplicon sequence variants (ASVs). Note that you will need to trim all sequences to the same length with the ```--p-trim-length``` option if you get an error. Also note that the below command will retain singletons, which would have been filtered out unless we set ```--p-min-reads 1```.
+Run the [deblur](https://github.com/biocore/deblur) workflow to correct reads and get amplicon sequence variants (ASVs). Note that you will need to trim all sequences to the same length with the ```--p-trim-length``` option if you get an error. Also note that the below command will retain singletons, which would have been filtered out unless we set ```--p-min-reads 1```.
 
 ```
 qiime deblur denoise-16S --i-demultiplexed-seqs trimmed_filt_joined_reads.qza \
@@ -82,6 +84,17 @@ qiime deblur denoise-16S --i-demultiplexed-seqs trimmed_filt_joined_reads.qza \
                          --p-jobs-to-start 4 \
                          --p-min-reads 1 \
                          --output-dir deblur_output
+```
+
+## Running DADA2 workflow (Option 2):
+
+```
+qiime dada2 denoise-paired --i-demultiplexed-seqs reads_qza/reads_trimmed.qza \
+                           --p-trunc-len-f 270 \
+                           --p-trunc-len-r 210 \
+                           --p-max-ee 2 \
+                           --p-n-threads 4 \
+                           --output-dir dada2_output
 ```
 
 9. Filter rare ASVs from table that are not called by at least 10 reads (this choice will change depending on your own data).
