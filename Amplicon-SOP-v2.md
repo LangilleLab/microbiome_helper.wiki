@@ -2,34 +2,41 @@
 
 _Last updated: 21 June 2018_ 
 
-**This workflow is based on the [QIIME2 tutorials](https://docs.qiime2.org/2018.2/tutorials/)** and is meant for users who want to quickly run their amplicon data through the Microbiome Helper virtual box and for internal use. **There are more detailed descriptions and tutorials on the QIIME2 website**, which we recommend you check out!
+**This workflow is based on the [QIIME2 tutorials](https://docs.qiime2.org/2018.2/tutorials/)** and is meant for users who want to quickly run their amplicon data through the Microbiome Helper virtual box and for internal use. **There are more detailed descriptions and tutorials on the QIIME2 website, which we recommend you check out!**
 
 Be sure to keep track of the commands you use locally, as this SOP is continually updated (see "revisions" above for earlier versions).
 
 This workflow assumes that 4 CPUs are available. Also, it's assumed that the input is raw paired-end MiSeq data in demultiplexed FASTQ format assumed to be located within a folder called `raw_data`. The filenames are expected to look like this: `105CHE6WT_S325_L001_R1_001.fastq.gz`, where each field separated by an `_` character corresponds to: (1) the sample id, (2) the barcode id, (3) the lane number, (4) the read number (R1 = forward, R2 = reverse), and (5) the set number. The possible input formats are described in detail on the QIIME2 website.
 
-1. Format metadata file (which is in compatible format with QIIME1 mapping files). You can do this in a spreadsheet and validate the format using a google spreadsheet plugin as described [on the QIIME2 website](https://docs.qiime2.org/2018.4/tutorials/metadata/#metadata-formatting-requirements). The only required column is the sample id column, which should be first. All other columns should correspond to sample metadata.
+### Format metadata file
+You can format the metadata file (which is in a compatible format to the QIIME1 mapping files) in a spreadsheet and validate the format using a google spreadsheet plugin as described [on the QIIME2 website](https://docs.qiime2.org/2018.4/tutorials/metadata/#metadata-formatting-requirements). The only required column is the sample id column, which should be first. All other columns should correspond to sample metadata.
 
-2. You should run this workflow in a conda environment, which makes sure the correct version of the Python packages required by QIIME2 are being used. You can activate this conda environment with this command:
-    ```
-    source activate qiime2-2018.4
-    ```
+### Activate conda environment
+You should run this workflow in a conda environment, which makes sure the correct version of the Python packages required by QIIME2 are being used. You can activate this conda environment with this command:
+  
+```
+source activate qiime2-2018.4
+```
 
-3. Run FastQC to allow manual inspection of sequence quality. This is important as a sanity check that your reads are of reasonable quality and to determine how your reads should be trimmed in downstream steps.
-    ```
-    mkdir fastqc_out
-    fastqc -t 4 raw_data/* -o fastqc_out/
-    ```
+### Inspect read quality
+Run FastQC to allow manual inspection of sequence quality. This is important as a sanity check that your reads are of reasonable quality and to determine how your reads should be trimmed in downstream steps. In particular, you'll want to determine at what length the reads can be trimmed so that low quality bases near the end of the reads are discarded while sufficient reads remain overlapping between the forward and reverse reads. You can run FastQC with this command:
 
-4. Import raw FASTQs into QIIME2 as artifact.
-    ```
-    mkdir reads_qza
+```
+mkdir fastqc_out
+fastqc -t 4 raw_data/* -o fastqc_out/
+```
+
+### Import raw FASTQs into QIIME2 as an artifact
+To keep the directory clean you can put the artifact files in a new directory 
+
+```
+mkdir reads_qza
     
-    qiime tools import --type SampleData[PairedEndSequencesWithQuality] \
-                       --input-path raw_data \
-                       --output-path reads_qza/reads.qza \
-                       --source-format CasavaOneEightSingleLanePerSampleDirFmt
-    ```
+qiime tools import --type SampleData[PairedEndSequencesWithQuality] \
+                   --input-path raw_data \
+                   --output-path reads_qza/reads.qza \
+                   --source-format CasavaOneEightSingleLanePerSampleDirFmt
+```
 
 5. Screen out reads that do not begin with primer sequence and remove primer sequence from reads using [cutadapt](http://cutadapt.readthedocs.io/en/stable/guide.html). The below primers correspond to the V6-V8 region.
     ```
@@ -39,6 +46,8 @@ This workflow assumes that 4 CPUs are available. Also, it's assumed that the inp
                                --p-front-r ^ACGGGCRGTGWGTRCAA \
                                --o-trimmed-sequences reads_qza/reads_trimmed.qza
     ```
+
+At this stage the main 2 pipelines you can use are based on either [DADA2](https://benjjneb.github.io/dada2/tutorial.html) or [deblur](https://github.com/biocore/deblur). 
 
 6. Stitch reads with [VSEARCH](https://github.com/torognes/vsearch):
     ```
