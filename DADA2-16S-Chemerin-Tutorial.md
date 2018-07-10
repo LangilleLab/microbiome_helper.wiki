@@ -197,7 +197,13 @@ To begin we first need to convert the sequence count table into a BIOM and FASTA
 
 ```
 convert_dada2_out.R -i \
-         seqtab_final.rds -b seqtab.biom -f seqtab.fasta --taxa_in tax_final.rds
+         seqtab_final.rds -b seqtab.biom.tsv -f seqtab.fasta --taxa_in tax_final.rds
+```
+
+The above command outputs the BIOM file in legacy TSV format (older versions output it as HDF5). You can convert from TSV to HDF5 format with this command:
+
+```
+biom convert -i seqtab.biom.tsv -o seqtab.biom --to-hdf5
 ```
 
 The taxonomy labels can be added as metadata to the BIOM file using the below command.
