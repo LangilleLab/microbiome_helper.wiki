@@ -34,7 +34,9 @@
 
 * ```parse_cutadapt_logs.py```: Script to parse ```cutadapt``` logfiles and output 1 table of read counts.
 
-* ```plot_metagenome_contributions.R```: Rscript that can make useful plots for interpreting the output of PICRUSt's metagenome_contributions.py script.    
+* ```plot_metagenome_contributions.R```: Rscript that can make useful plots for interpreting the output of PICRUSt's metagenome_contributions.py script.
+
+* ```qiime2_fastq_lengths.py```: Creates summary table of number of reads in FASTQ files within QIIME2 QZA files.
 
 * ```read_filter.pl```: Wraps several read filtering commands together (using FASTX Toolkit and BBMap) to run on a directory of fastq files.   
 
