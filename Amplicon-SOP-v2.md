@@ -113,10 +113,10 @@ qiime tools export dada2_output/denoising_stats.qza --output-dir dada2_output
 
 ### Summarize output table
 
-Once a denoising pipeline has been run you can summarize the output table with the below command, which will create a visualization artifact for your to view. You should use this visualization to decide how to filter your table and also if you want to perform rarefaction on your data (which simplifies your analyses, but throws out data!) you can choose a cut-off based on this file.
+Once a denoising pipeline has been run you can summarize the output table with the below command, which will create a visualization artifact for your to view. You should use this visualization to decide how to filter your table and also if you want to rarefy your data (which simplifies your analyses, but throws out data!) you can choose a cut-off based on this file.
 
 ```
-qiime feature-table summarize --i-table deblur_output/table.qza --output-dir deblur_output/table_summary
+qiime feature-table summarize --i-table deblur_output/table.qza --o-visualization deblur_output/table_summary.qzv
 ```
 
 ### Filter out rare ASVs
@@ -138,6 +138,12 @@ Since the ASVs will be in a separate FASTA file you can exclude the low frequenc
 qiime feature-table filter-seqs --i-data deblur_output/representative_sequences.qza \
                                 --i-table deblur_output/table_filt.qza \
                                 --o-filtered-data deblur_output/rep_seqs_filt.qza
+```
+
+Finally, you can make a new summary of the filtered abundance table:
+
+```
+qiime feature-table summarize --i-table deblur_output/table_filt.qza --o-visualization deblur_output/table_filt_summary.qzv
 ```
 
 ## Build quick phylogeny with [FastTree](http://www.microbesonline.org/fasttree/)
@@ -174,20 +180,34 @@ Finally FastTree can be run on this masked multiple-sequence alignment:
 ```
 qiime phylogeny fasttree --i-alignment tree_out/rep_seqs_filt_aligned_masked.qza \
                          --p-n-threads 4 \
-                         --o-tree tree_out/rep_seqs_filt_aligned_masked.tre
+                         --o-tree tree_out/rep_seqs_filt_aligned_masked_tree
+```
+
+### Add root to tree
+
+FastTree returns an unrooted tree. One basic way to add a root to a tree is to add it add it at the midpoint of the largest tip-to-tip distance in the tree, which is done with this command:
+
+```
+qiime phylogeny midpoint-root --i-tree tree_out/rep_seqs_filt_aligned_masked_tree.qza \
+                              --o-rooted-tree tree_out/rep_seqs_filt_aligned_masked_tree_rooted.qza
 ```
 
 ## Generate rarefaction curves
 
-A key quality control step is to plot rarefaction curves for all of your samples to determine if you performed sufficient sequencing. 
+A key quality control step is to plot rarefaction curves for all of your samples to determine if you performed sufficient sequencing. The below command will generate these plots (X is a placeholder for the maximum depth in your dataset, which you can determine by running the summarize command above).
 
 ```
-qiime diversity alpha-rarefaction --i-table
+qiime diversity alpha-rarefaction --i-table dada2_output/table_filt.qza \
+                                  --p-max-depth X \
+                                  --p-steps 20 \
+                                  --i-phylogeny tree_out/rep_seqs_filt_aligned_masked_tree_rooted.qza \                              
+                                  --m-metadata-file METADATA_FILE \
+                                  --o-visualization rarefaction_curves.qzv
 ```
 
 ## Assign taxonomy
 
-You can assign taxonomy to your ASVs using a Naive-Bayes approach implemented in the [scikit learn](http://scikit-learn.org/stable/) Python library and the [SILVA](https://www.arb-silva.de/) database. Note that we have trained classifiers for a few different amplicon regions already, but you will need to generate your own if your region of interest isn't there.
+You can assign taxonomy to your ASVs using a Naive-Bayes approach implemented in the [scikit learn](http://scikit-learn.org/stable/) Python library and the [SILVA](https://www.arb-silva.de/) database. Note that we have trained classifiers for a few different amplicon regions already (which are available in the ```/home/shared/taxa_classifiers``` folder), but you will need to generate your own if your region of interest isn't there.
 
 ```
 qiime feature-classifier classify-sklearn --i-reads deblur_output/rep_seqs_filt.qza \
@@ -203,6 +223,7 @@ qiime tools export taxa/classification.qza --output-dir taxa
 ```
 
 A more useful output is the interactive stacked bar-charts of the taxonomic abundances across samples, which can be output with this command:
+
 ```
 qiime taxa barplot --i-table deblur_output/table_filt.qza \
                    --i-taxonomy taxa/classification.qza \
@@ -210,18 +231,43 @@ qiime taxa barplot --i-table deblur_output/table_filt.qza \
                    --o-visualization taxa/taxa_barplot.qzv
 ```
 
+## Calculating diversity metrics and generating ordination plots
 
+Common alpha and beta-diversity metrics can be calculated with a single command in QIIME2. In addition, ordination plots (such as PCoA plots for weighted UniFrac distances) will be generated automatically as well. This command will also rarefy all samples to the sample sequencing depth before calculating these metrics (X is a placeholder for the lowest _reasonable_ sample depth; samples with depth below this cut-off will be excluded).
 
-The above filtered count and sequence objects can be used with additional QIIME2 tools to generate [diversity metrics](https://docs.qiime2.org/2018.2/tutorials/moving-pictures/#generate-a-tree-for-phylogenetic-diversity-analyses) or determine the [taxonomic composition](https://docs.qiime2.org/2018.2/tutorials/moving-pictures/#taxonomic-analysis) of your samples.
+```
+qiime diversity core-metrics-phylogenetic --i-table deblur_output/table_filt.qza \
+                                          --i-phylogeny tree_out/rep_seqs_filt_aligned_masked_tree_rooted.qza \
+                                          --p-sampling-depth X \
+                                          --m-metadata-file METADATA_FILE \
+                                          --p-n-jobs 4 \
+                                          --output-dir diversity
+```
 
-QIIME2 also provides two tools for testing for differential abundance between your samples: [gneiss](https://docs.qiime2.org/2018.2/tutorials/gneiss/) and [ANCOM](https://docs.qiime2.org/2018.2/tutorials/moving-pictures/#differential-abundance-testing-with-ancom)
+## Identifying differentially abundant features with ANCOM
 
-To use these files with other tools you can export the final objects as BIOM and FASTA (and rename them).
+[ANCOM](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4450248/) is one method to test for difference in the relative abundance of features between sample groupings. It is a compositional approach that makes no assumptions about feature distributions. However, it requires that all features have non-zero abundances so a pseudocount of 1 first needs to be added:
 
-`
-qiime tools export deblur_output/table_filt_rare.qza --output-dir deblur_output_final
-qiime tools export deblur_output/rep_seqs_filt_rare.qza --output-dir deblur_output_final
+```
+qiime composition add-pseudocount --i-table deblur_output/table_filt.qza \
+                                  --o-composition-table deblur_output/table_filt_pseudocount.qza
+```
 
-mv deblur_output_final/feature-table.biom deblur_output_final/hmp2_ibd_16S.biom
-mv deblur_output_final/dna-sequences.fasta deblur_output_final/hmp2_ibd_16S_rep_seqs.fasta
-`
+Then ANCOM can be run with this command:
+
+```
+qiime composition ancom --i-table deblur_output/table_filt_pseudocount.qza \
+                        --m-metadata-file METADATA_FILE \
+                        --m-metadata-column COLUMN \
+                        --output-dir ancom_output
+```
+
+## Exporting the final abundance and sequence files
+
+Lastly, to get the BIOM file and FASTA file for your dataset to plug into other programs you can use these commands:
+
+```
+qiime tools export deblur_output/table_filt.qza --output-dir deblur_output_exported
+qiime tools export deblur_output/rep_seqs_filt.qza --output-dir deblur_output_exported
+
+```
