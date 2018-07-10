@@ -1,6 +1,6 @@
 ### Currently under construction!
 
-_Last updated: 9 July 2018_ 
+_Last updated: 10 July 2018_ 
 
 **This workflow is based on the [QIIME2 tutorials](https://docs.qiime2.org/2018.2/tutorials/)** and is meant for users who want to quickly run their amplicon data through the Microbiome Helper virtual box and for internal use. **There are more detailed descriptions and tutorials on the QIIME2 website, which we recommend you check out!**
 
@@ -88,30 +88,54 @@ qiime deblur denoise-16S --i-demultiplexed-seqs trimmed_filt_joined_reads.qza \
 
 ## Running DADA2 workflow (Option 2):
 
+Running the DADA2 pipeline is more straight-forward than the above, but is slower.
+
+### Running DADA2
+
 ```
 qiime dada2 denoise-paired --i-demultiplexed-seqs reads_qza/reads_trimmed.qza \
                            --p-trunc-len-f 270 \
                            --p-trunc-len-r 210 \
-                           --p-max-ee 2 \
+                           --p-max-ee 3 \
                            --p-n-threads 4 \
                            --output-dir dada2_output
 ```
 
-9. Filter rare ASVs from table that are not called by at least 10 reads (this choice will change depending on your own data).
-    ```
-    qiime feature-table filter-features \
-          --i-table deblur_output/table.qza \
-          --p-min-frequency 10 \
-          --p-min-samples 1 \
-          --o-filtered-table deblur_output/table_filt.qza
-    ```
+### Convert stats QSA to TSV
 
-10. Filter seqs from sequence object that aren't found in filtered table.
 ```
-qiime feature-table filter-seqs \
---i-data deblur_output/representative_sequences.qza \
---i-table deblur_output/table_filt.qza \
---o-filtered-data deblur_output/rep_seqs_filt.qza
+qiime tools export dada2_output/denoising_stats.qza --output-dir dada2_output
+``` 
+
+## Filtering resultant table
+
+### Summarize output table
+
+Once a denoising pipeline has been run you can summarize the output table with the below command, which will create a visualization artifact for your to view. You should use this visualization to decide how to filter your table and also if you want to perform rarefaction on your data (which simplifies your analyses, but throws out data!) you can choose a cut-off based on this file.
+
+```
+qiime feature-table summarize --i-table deblur_output/table.qza --output-dir deblur_output/table_summary
+```
+
+### Filter out rare ASVs
+
+Based on the above summary visualization you can choose a cut-off for how frequent a variant needs to be (and optionally how many samples need to have the variant) for it to be retained. One possible choice would be to remove all ASVs that have a frequency of less than 0.1% of the mean sample depth. This cut-off excludes ASVs that are likely due to MiSeq bleed-through between runs (reported by Illumina to be 0.1% of reads). To calculate this cut-off you would identify the mean sample depth in the above visualization, multiply it by 0.001, and round to the nearest integer.
+
+Once you've determined how you would like to filter your table you can do so with this command (X is a placeholder for your choice):
+
+```
+qiime feature-table filter-features --i-table deblur_output/table.qza \
+                                    --p-min-frequency X \
+                                    --p-min-samples 1 \
+                                    --o-filtered-table deblur_output/table_filt.qza
+```
+
+Since the ASVs will be in a separate FASTA file you can exclude the low frequency ASVs from the sequence file with this command:
+
+```
+qiime feature-table filter-seqs --i-data deblur_output/representative_sequences.qza \
+                                --i-table deblur_output/table_filt.qza \
+                                --o-filtered-data deblur_output/rep_seqs_filt.qza
 ```
 
 The above filtered count and sequence objects can be used with additional QIIME2 tools to generate [diversity metrics](https://docs.qiime2.org/2018.2/tutorials/moving-pictures/#generate-a-tree-for-phylogenetic-diversity-analyses) or determine the [taxonomic composition](https://docs.qiime2.org/2018.2/tutorials/moving-pictures/#taxonomic-analysis) of your samples.
@@ -120,10 +144,10 @@ QIIME2 also provides two tools for testing for differential abundance between yo
 
 To use these files with other tools you can export the final objects as BIOM and FASTA (and rename them).
 
-```
+`
 qiime tools export deblur_output/table_filt_rare.qza --output-dir deblur_output_final
 qiime tools export deblur_output/rep_seqs_filt_rare.qza --output-dir deblur_output_final
 
 mv deblur_output_final/feature-table.biom deblur_output_final/hmp2_ibd_16S.biom
 mv deblur_output_final/dna-sequences.fasta deblur_output_final/hmp2_ibd_16S_rep_seqs.fasta
-```
+`
