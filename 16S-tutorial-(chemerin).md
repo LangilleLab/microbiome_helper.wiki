@@ -1,3 +1,5 @@
+_**Please note that this tutorial is based on QIIME1, which is no longer supported. There are a number of tutorials on the [QIIME2](https://qiime2.org/) website that we recommend you check out instead!**_
+
 * [Introduction](#introduction)
     * [Requirements](#requirements)
     * [Background](#background)
