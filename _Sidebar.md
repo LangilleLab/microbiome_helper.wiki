@@ -27,6 +27,5 @@
 
 **[Metagenomics Resources](https://github.com/LangilleLab/microbiome_helper/wiki/Metagenomics-Resources)**
 
-**Datasets**
-   * [mSystems paper data](https://github.com/LangilleLab/microbiome_helper/wiki/mSystems-paper-data)
+**[mSystems paper data](https://github.com/LangilleLab/microbiome_helper/wiki/mSystems-paper-data)**
 
