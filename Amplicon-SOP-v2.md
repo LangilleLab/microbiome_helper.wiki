@@ -1,5 +1,3 @@
-### Currently under construction!
-
 _Last updated: 10 July 2018_ 
 
 **This workflow is based on the [QIIME2 tutorials](https://docs.qiime2.org/2018.2/tutorials/)** and is meant for users who want to quickly run their amplicon data through the Microbiome Helper virtual box and for internal use. **There are more detailed descriptions and tutorials on the QIIME2 website, which we recommend you check out!**
@@ -49,6 +47,16 @@ qiime cutadapt trim-paired --i-demultiplexed-sequences reads_qza/reads.qza \
                            --p-front-f ^ACGCGHNRAACCTTACC \
                            --p-front-r ^ACGGGCRGTGWGTRCAA \
                            --o-trimmed-sequences reads_qza/reads_trimmed.qza
+```
+
+### Generating table of sample depths at each step
+
+The script ```qiime2_fastq_lengths.py```, which is part of the Microbiome Helper repo, will output a table of the number of reads in each FASTQ found within a set of QZA files. In other words, it's a way to summarize how read depths change at multiple stages along the workflow.
+
+This command will run the script on the raw reads and the cutadapt trimmed reads, but you might also want to run it on the intermediate files of the deblur pipeline as well.
+
+```
+python qiime2_fastq_lengths.py reads_qza/reads.qza reads_qza/reads_trimmed.qza --proc 4 -o read_counts.tsv 
 ```
 
 At this stage the main 2 pipelines you can use are based on either [deblur](https://github.com/biocore/deblur) or [DADA2](https://benjjneb.github.io/dada2/tutorial.html).
