@@ -138,6 +138,17 @@ qiime feature-table filter-seqs --i-data deblur_output/representative_sequences.
                                 --o-filtered-data deblur_output/rep_seqs_filt.qza
 ```
 
+## Assign taxonomy
+
+You can assign taxonomy to your ASVs using a Naive-Bayes approach implemented in the [scikit learn](http://scikit-learn.org/stable/) Python library and the [SILVA](https://www.arb-silva.de/) database. Note that we have trained classifiers for a few different amplicon regions already, but you will need to generate your own if your region of interest isn't there.
+
+```
+qiime feature-classifier classify-sklearn --i-reads deblur_output/rep_seqs_filt.qza \
+                                          --i-classifier /home/shared/taxa_classifiers/classifier_silva_132_99_16S_V6.V8_B969F_BA1406R.qza \
+                                          --p-n-jobs 4 \
+                                          --output-dir taxa  
+```
+
 The above filtered count and sequence objects can be used with additional QIIME2 tools to generate [diversity metrics](https://docs.qiime2.org/2018.2/tutorials/moving-pictures/#generate-a-tree-for-phylogenetic-diversity-analyses) or determine the [taxonomic composition](https://docs.qiime2.org/2018.2/tutorials/moving-pictures/#taxonomic-analysis) of your samples.
 
 QIIME2 also provides two tools for testing for differential abundance between your samples: [gneiss](https://docs.qiime2.org/2018.2/tutorials/gneiss/) and [ANCOM](https://docs.qiime2.org/2018.2/tutorials/moving-pictures/#differential-abundance-testing-with-ancom)
