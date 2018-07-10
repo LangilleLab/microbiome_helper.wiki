@@ -101,7 +101,9 @@ qiime dada2 denoise-paired --i-demultiplexed-seqs reads_qza/reads_trimmed.qza \
                            --output-dir dada2_output
 ```
 
-### Convert stats QSA to TSV
+### Convert stats QZA to TSV
+
+You should take a look at the read count table to see how many reads were retained at each step of the DADA2 pipeline:
 
 ```
 qiime tools export dada2_output/denoising_stats.qza --output-dir dada2_output
