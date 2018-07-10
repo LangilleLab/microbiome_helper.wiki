@@ -17,15 +17,11 @@
    * [Metagenomics SOP v2](https://github.com/LangilleLab/microbiome_helper/wiki/Metagenomics-standard-operating-procedure-v2)
 
 **Tutorials**
-   * [16S Tutorial](https://github.com/LangilleLab/microbiome_helper/wiki/16S-tutorial-(chemerin))
-   * [DADA2 16S Tutorial](https://github.com/LangilleLab/microbiome_helper/wiki/DADA2-16S-Chemerin-Tutorial)
    * [Metagenomics Tutorial](https://github.com/LangilleLab/microbiome_helper/wiki/Metagenomics-Tutorial-(Humann2))
-   * [PICRUSt Tutorial](https://github.com/LangilleLab/microbiome_helper/wiki/PICRUSt-tutorial)
-   * [PICRUSt Tutorial with de novo Variants](https://github.com/LangilleLab/microbiome_helper/wiki/PICRUSt-Tutorial-with-de-novo-Variants)
+   * [PICRUSt1 Tutorial](https://github.com/LangilleLab/microbiome_helper/wiki/PICRUSt-tutorial)
    * [Intro to GNU Parallel](https://github.com/LangilleLab/microbiome_helper/wiki/Quick-Introduction-to-GNU-Parallel) 
    * [Download From SRA](https://github.com/LangilleLab/microbiome_helper/wiki/Download_From_SRA)
    * [Random Forest Tutorial in R](https://github.com/LangilleLab/microbiome_helper/wiki/Random-Forest-Tutorial)  
-   * [2017 Summer School](https://github.com/LangilleLab/microbiome_helper/wiki/2017-Summer-School)
    * [Other tutorials](https://github.com/LangilleLab/microbiome_helper/wiki/other-tutorials)
 
 **[16S/18S/ITS Detailed Resources](https://github.com/LangilleLab/microbiome_helper/wiki/Amplicon-Detailed-Resources)**
