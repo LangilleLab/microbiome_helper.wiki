@@ -22,7 +22,7 @@
    * [Intro to GNU Parallel](https://github.com/LangilleLab/microbiome_helper/wiki/Quick-Introduction-to-GNU-Parallel) 
    * [Download From SRA](https://github.com/LangilleLab/microbiome_helper/wiki/Download_From_SRA)
    * [Random Forest Tutorial in R](https://github.com/LangilleLab/microbiome_helper/wiki/Random-Forest-Tutorial)  
-   * [Other tutorials](https://github.com/LangilleLab/microbiome_helper/wiki/other-tutorials)
+   * [Other Tutorials](https://github.com/LangilleLab/microbiome_helper/wiki/other-tutorials)
 
 **[16S/18S/ITS Detailed Resources](https://github.com/LangilleLab/microbiome_helper/wiki/Amplicon-Detailed-Resources)**
 
