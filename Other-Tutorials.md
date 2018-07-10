@@ -9,6 +9,7 @@ This is a list of additional tutorials along with past workshop material. Note t
 
 ### Old PICRUSt tutorials
 * [CBW 2016 PICRUSt Tutorial](https://github.com/mlangill/microbiome_helper/wiki/CBW-2016-PICRUSt-tutorial)
+* [PICRUSt Tutorial](https://github.com/LangilleLab/microbiome_helper/wiki/PICRUSt-tutorial)
 * [PICRUSt Tutorial with de novo Variants](https://github.com/LangilleLab/microbiome_helper/wiki/PICRUSt-Tutorial-with-de-novo-Variants)
 
 ### Metagenomics tutorials
