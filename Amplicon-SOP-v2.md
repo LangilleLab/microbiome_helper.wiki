@@ -140,6 +140,51 @@ qiime feature-table filter-seqs --i-data deblur_output/representative_sequences.
                                 --o-filtered-data deblur_output/rep_seqs_filt.qza
 ```
 
+## Build quick phylogeny with [FastTree](http://www.microbesonline.org/fasttree/)
+
+### Making multiple-sequence alignment
+
+We'll need to make a multiple-sequence alignment of the ASVs before running FastTree. First, we'll make a folder for the output files.
+
+```
+mkdir tree_out
+```
+
+We'll use [MAFFT](https://mafft.cbrc.jp/alignment/software/) to make a _de novo_ multiple-sequence alignment of the ASVs.
+
+```
+qiime alignment mafft --i-sequences deblur_output/rep_seqs_filt.qza \
+                      --p-n-threads 4 \
+                      --o-alignment tree_out/rep_seqs_filt_aligned.qza
+```
+
+### Filtering multiple-sequence alignment
+
+Variable positions in the alignment need to be masked before FastTree is run, which can be done with this command:
+
+```
+qiime alignment mask --i-alignment tree_out/rep_seqs_filt_aligned.qza \
+  --o-masked-alignment tree_out/rep_seqs_filt_aligned_masked.qza
+```
+
+### Running FastTree
+
+Finally FastTree can be run on this masked multiple-sequence alignment:
+
+```
+qiime phylogeny fasttree --i-alignment tree_out/rep_seqs_filt_aligned_masked.qza \
+                         --p-n-threads 4 \
+                         --o-tree tree_out/rep_seqs_filt_aligned_masked.tre
+```
+
+## Generate rarefaction curves
+
+A key quality control step is to plot rarefaction curves for all of your samples to determine if you performed sufficient sequencing. 
+
+```
+qiime diversity alpha-rarefaction --i-table
+```
+
 ## Assign taxonomy
 
 You can assign taxonomy to your ASVs using a Naive-Bayes approach implemented in the [scikit learn](http://scikit-learn.org/stable/) Python library and the [SILVA](https://www.arb-silva.de/) database. Note that we have trained classifiers for a few different amplicon regions already, but you will need to generate your own if your region of interest isn't there.
@@ -150,6 +195,22 @@ qiime feature-classifier classify-sklearn --i-reads deblur_output/rep_seqs_filt.
                                           --p-n-jobs 4 \
                                           --output-dir taxa  
 ```
+
+As with all QZA files, you can export the output file to take a look at the classifications and confidence scores:
+
+```
+qiime tools export taxa/classification.qza --output-dir taxa
+```
+
+A more useful output is the interactive stacked bar-charts of the taxonomic abundances across samples, which can be output with this command:
+```
+qiime taxa barplot --i-table deblur_output/table_filt.qza \
+                   --i-taxonomy taxa/classification.qza \
+                   --m-metadata-file METADATA_FILE \
+                   --o-visualization taxa/taxa_barplot.qzv
+```
+
+
 
 The above filtered count and sequence objects can be used with additional QIIME2 tools to generate [diversity metrics](https://docs.qiime2.org/2018.2/tutorials/moving-pictures/#generate-a-tree-for-phylogenetic-diversity-analyses) or determine the [taxonomic composition](https://docs.qiime2.org/2018.2/tutorials/moving-pictures/#taxonomic-analysis) of your samples.
 
