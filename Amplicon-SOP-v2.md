@@ -86,7 +86,7 @@ qiime quality-filter q-score-joined --i-demux reads_qza/reads_trimmed_joined.qza
 Run the [deblur](https://github.com/biocore/deblur) workflow to correct reads and get amplicon sequence variants (ASVs). Note that you will need to trim all sequences to the same length with the ```--p-trim-length``` option if you get an error. Also note that the below command will retain singletons, which would have been filtered out unless we set ```--p-min-reads 1```.
 
 ```
-qiime deblur denoise-16S --i-demultiplexed-seqs reads_qza/trimmed_filt_joined_reads.qza \
+qiime deblur denoise-16S --i-demultiplexed-seqs reads_qza/reads_trimmed_joined_filt.qza \
                          --p-trim-length -1 \
                          --p-sample-stats \
                          --p-jobs-to-start 4 \
