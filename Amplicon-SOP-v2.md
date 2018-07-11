@@ -56,7 +56,7 @@ The script ```qiime2_fastq_lengths.py```, which is part of the Microbiome Helper
 This command will run the script on the raw reads and the cutadapt trimmed reads, but you might also want to run it on the intermediate files of the deblur pipeline as well.
 
 ```
-python qiime2_fastq_lengths.py reads_qza/reads.qza reads_qza/reads_trimmed.qza --proc 4 -o read_counts.tsv 
+qiime2_fastq_lengths.py reads_qza/reads.qza reads_qza/reads_trimmed.qza --proc 4 -o read_counts.tsv 
 ```
 
 At this stage the main 2 pipelines you can use are based on either [deblur](https://github.com/biocore/deblur) or [DADA2](https://benjjneb.github.io/dada2/tutorial.html).
