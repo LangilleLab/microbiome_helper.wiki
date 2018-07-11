@@ -12,10 +12,10 @@ This workflow assumes that 4 CPUs are available. Also, it's assumed that the inp
 You can format the metadata file (which is in a compatible format to the QIIME1 mapping files) in a spreadsheet and validate the format using a google spreadsheet plugin as described [on the QIIME2 website](https://docs.qiime2.org/2018.4/tutorials/metadata/#metadata-formatting-requirements). The only required column is the sample id column, which should be first. All other columns should correspond to sample metadata.
 
 ### Activate conda environment
-You should run this workflow in a conda environment, which makes sure the correct version of the Python packages required by QIIME2 are being used. You can activate this conda environment with this command:
+You should run this workflow in a conda environment, which makes sure the correct version of the Python packages required by QIIME2 are being used. You can activate this conda environment with this command (this is the qiime2 version on our virtual box image, but it should work with other versions as well):
   
 ```
-source activate qiime2-2018.4
+source activate qiime2-2018.6
 ```
 
 ### Inspect read quality
