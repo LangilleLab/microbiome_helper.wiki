@@ -215,7 +215,7 @@ qiime diversity alpha-rarefaction --i-table dada2_output/table_filt.qza \
 
 ## Assign taxonomy
 
-You can assign taxonomy to your ASVs using a Naive-Bayes approach implemented in the [scikit learn](http://scikit-learn.org/stable/) Python library and the [SILVA](https://www.arb-silva.de/) database. Note that we have trained classifiers for a few different amplicon regions already (which are available in the ```/home/shared/taxa_classifiers``` folder), but you will need to generate your own if your region of interest isn't there.
+You can assign taxonomy to your ASVs using a Naive-Bayes approach implemented in the [scikit learn](http://scikit-learn.org/stable/) Python library and the [SILVA](https://www.arb-silva.de/) database. Note that we have trained classifiers for a few different amplicon regions already (which are available in the ```/home/shared/taxa_classifiers``` folder), but you will need to generate your own if your region of interest isn't there. The classifier filename below is for the V6-V8 B969F-BA1406R region.
 
 ```
 qiime feature-classifier classify-sklearn --i-reads deblur_output/rep_seqs_filt.qza \
