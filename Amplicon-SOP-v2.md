@@ -83,7 +83,7 @@ qiime quality-filter q-score-joined --i-demux reads_qza/reads_trimmed_joined.qza
 
 ### Running deblur
 
-Run the [deblur](https://github.com/biocore/deblur) workflow to correct reads and get amplicon sequence variants (ASVs). Note that you will need to trim all sequences to the same length with the ```--p-trim-length``` option if you get an error. Also note that the below command will retain singletons, which would have been filtered out unless we set ```--p-min-reads 1```.
+Run the [deblur](https://github.com/biocore/deblur) workflow to correct reads and get amplicon sequence variants (ASVs). Note that you will need to trim all sequences to the same length with the ```--p-trim-length``` option if you get an error. Also note that the below command will retain singletons, which would have been filtered out unless we set ```--p-min-reads 1```. This command will denoise 16S sequences only. For other amplicon regions you can either use the ```denoise-other``` command and specify a reference database of sequences to use for positive filtering or use DADA2 as described below.
 
 ```
 qiime deblur denoise-16S --i-demultiplexed-seqs reads_qza/reads_trimmed_joined_filt.qza \
@@ -215,7 +215,14 @@ qiime diversity alpha-rarefaction --i-table deblur_output/table_filt.qza \
 
 ## Assign taxonomy
 
-You can assign taxonomy to your ASVs using a Naive-Bayes approach implemented in the [scikit learn](http://scikit-learn.org/stable/) Python library and the [SILVA](https://www.arb-silva.de/) database. Note that we have trained classifiers for a few different amplicon regions already (which are available in the ```/home/shared/taxa_classifiers``` folder), but you will need to generate your own if your region of interest isn't there. The classifier filename below is for the V6-V8 B969F-BA1406R region.
+You can assign taxonomy to your ASVs using a Naive-Bayes approach implemented in the [scikit learn](http://scikit-learn.org/stable/) Python library and the [SILVA](https://www.arb-silva.de/) database. Note that we have trained classifiers for a few different amplicon regions already (which are available in the ```/home/shared/taxa_classifiers``` folder), but you will need to generate your own if your region of interest isn't there. The classifier filename below is for the V6/V8 B969F-BA1406R region. The regions that we have trained classifiers for are:
+
+* 16S V4/V5 region (```classifier_silva_132_99_16S_V4.V5_515F_926R.qza```)
+* 16S V6/V8 region (```classifier_silva_132_99_16S_V6.V8_B969F_BA1406R.qza```)
+* 16S V6/V8 region targeting archaea (```classifier_silva_132_99_16S_V6.V8_A956F_A1401R.qza```)
+* 16S V3/V4 region targeting cyanobacteria (```classifier_silva_132_99_16S_V3.V4_CYA359F_CYA781R.qza```)
+* 18S V4 region (```classifier_silva_132_99_18S_V4_E572F_E1009R.qza```)
+* Full ITS (```classifier_sh_refs_qiime_ver7_99_s_01.12.2017_ITS.qza```)
 
 ```
 qiime feature-classifier classify-sklearn --i-reads deblur_output/rep_seqs_filt.qza \
