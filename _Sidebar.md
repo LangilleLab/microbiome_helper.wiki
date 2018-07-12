@@ -25,8 +25,6 @@
    * [Random Forest Tutorial in R](https://github.com/LangilleLab/microbiome_helper/wiki/Random-Forest-Tutorial)  
    * [Other Tutorials](https://github.com/LangilleLab/microbiome_helper/wiki/other-tutorials)
 
-**[16S/18S/ITS Detailed Resources](https://github.com/LangilleLab/microbiome_helper/wiki/Amplicon-Detailed-Resources)**
-
 **[Metagenomics Resources](https://github.com/LangilleLab/microbiome_helper/wiki/Metagenomics-Resources)**
 
 **[mSystems paper data](https://github.com/LangilleLab/microbiome_helper/wiki/mSystems-paper-data)**
