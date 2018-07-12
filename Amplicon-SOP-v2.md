@@ -205,7 +205,7 @@ qiime phylogeny midpoint-root --i-tree tree_out/rep_seqs_filt_aligned_masked_tre
 A key quality control step is to plot rarefaction curves for all of your samples to determine if you performed sufficient sequencing. The below command will generate these plots (X is a placeholder for the maximum depth in your dataset, which you can determine by running the summarize command above).
 
 ```
-qiime diversity alpha-rarefaction --i-table dada2_output/table_filt.qza \
+qiime diversity alpha-rarefaction --i-table deblur_output/table_filt.qza \
                                   --p-max-depth X \
                                   --p-steps 20 \
                                   --i-phylogeny tree_out/rep_seqs_filt_aligned_masked_tree_rooted.qza \                              
