@@ -16,6 +16,8 @@
 **[Metagenomic SOPs](https://github.com/LangilleLab/microbiome_helper/wiki/Metagenomics-SOPs)**
    * [Metagenomics SOP v2](https://github.com/LangilleLab/microbiome_helper/wiki/Metagenomics-standard-operating-procedure-v2)
 
+**[Old SOPs]()**
+
 **Tutorials**
    * [Metagenomics Tutorial](https://github.com/LangilleLab/microbiome_helper/wiki/Metagenomics-Tutorial-(Humann2))
    * [Intro to GNU Parallel](https://github.com/LangilleLab/microbiome_helper/wiki/Quick-Introduction-to-GNU-Parallel) 
