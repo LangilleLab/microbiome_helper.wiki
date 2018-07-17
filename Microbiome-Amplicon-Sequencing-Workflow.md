@@ -4,7 +4,7 @@ _Note that this workflow is continually being updated. If you want a specific ve
 
 Link to **Version 1** PDF (as originally published) - coming soon!
     
-_Last updated: 06 Dec 2016 (see "revisions" above for earlier versions)_
+_Last updated: 07 Jul 2018 (see "revisions" above for earlier versions)_
 
 ***
 
@@ -39,7 +39,7 @@ _Last updated: 06 Dec 2016 (see "revisions" above for earlier versions)_
 * PCR-grade water
 * _Invitrogen E-Gels 96 2% with SYBR Safe_ (#G7208-02)
 * _Invitrogen E-Gel Low Range Ladder_ (#12373-031; diluted 1:1 with PCR-grade water)
-* _Invitrogen SequalPrep Normalization Kit_ (#A10510-01)
+* _Invitrogen SequalPrep Normalization Kit_ (#A10510-01) - cheaper alternative: _Charm Just-a-Plate_
 * _Invitrogen Qubit dsDNA HS_ reagent and assay tubes (clear 0.2 mL)
 * 2 N NaOH
 * 200 mM Tris-HCl, pH 7
@@ -177,9 +177,9 @@ _Note: We have found that the anticipated 1-2 ng/µL output from the SequalPrep 
 
 5. For the samples that were in **DNA Plate 2**, repeat **step 4** except change to _Nextera XT v2 (Set B)_ and append a “**B**” to the filename.
 
-6. For the samples that were in **DNA Plate 3**, repeat **step 4** except change to _Nextera XT v2 (Set B)_ and append a “**C**” to the filename.
+6. For the samples that were in **DNA Plate 3**, repeat **step 4** except change to _Nextera XT v2 (Set C)_ and append a “**C**” to the filename.
 
-7. For the samples that were in **DNA Plate 4**, repeat **step 4** except change to _Nextera XT v2 (Set B)_ and append a “**D**” to the filename.
+7. For the samples that were in **DNA Plate 4**, repeat **step 4** except change to _Nextera XT v2 (Set D)_ and append a “**D**” to the filename.
 
 8. Now create the _Sample Sheet_ by bringing in the 4 _Sample Plates_ that belong to it:
     * Select _MiSeq_ in the _iEM_ wizard, then _Other --­> FASTQ Only_.
