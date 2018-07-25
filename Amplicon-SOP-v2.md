@@ -23,38 +23,52 @@ Run FastQC to allow manual inspection of sequence quality. This is important as 
 mkdir fastqc_out
 fastqc -t 4 raw_data/* -o fastqc_out/
 ```
+### Trim primers with cutadapt
+Screen out reads that do not begin with primer sequence and remove primer sequence from reads using [cutadapt](http://cutadapt.readthedocs.io/en/stable/guide.html). The below primers correspond to the V6-V8 region.
 
-### Import raw FASTQs as QIIME2 artifact
+```
+mkdir primer_trimmed_fastqs
+
+parallel --link --jobs 4 \
+  'cutadapt \
+    --pair-filter any \
+    --no-indels \
+    --discard-untrimmed \
+    -g ACGCGHNRAACCTTACC \
+    -G ACGGGCRGTGWGTRCAA \
+    -o primer_trimmed_fastqs/{1} \
+    -p primer_trimmed_fastqs/{2} \
+    {1} {2} \
+    > primer_trimmed_fastqs/{1/}_cutadapt_log.txt' \
+  ::: fastq/*_R1_*.fastq.gz ::: fastq/*_R2_*.fastq.gz
+```
+
+Each sample's logfile created above can be parsed to put the counts of passing reads into a single table (```cutadapt_log.txt``` by default).
+
+```
+parse_cutadapt_logs.py -i primer_trimmed_fastqs/*log.txt
+```
+
+### Import primer trimmed FASTQs as QIIME2 artifact
 To keep the directory clean you can put the artifact files in a new directory 
 
 ```
 mkdir reads_qza
     
 qiime tools import --type SampleData[PairedEndSequencesWithQuality] \
-                   --input-path raw_data \
-                   --output-path reads_qza/reads.qza \
+                   --input-path primer_trimmed_fastqs \
+                   --output-path reads_qza/reads_trimmed.qza \
                    --source-format CasavaOneEightSingleLanePerSampleDirFmt
-```
-
-### Trim primers with cutadapt
-Screen out reads that do not begin with primer sequence and remove primer sequence from reads using [cutadapt](http://cutadapt.readthedocs.io/en/stable/guide.html). The below primers correspond to the V6-V8 region.
-
-```
-qiime cutadapt trim-paired --i-demultiplexed-sequences reads_qza/reads.qza \
-                           --p-cores 4 \
-                           --p-front-f ^ACGCGHNRAACCTTACC \
-                           --p-front-r ^ACGGGCRGTGWGTRCAA \
-                           --o-trimmed-sequences reads_qza/reads_trimmed.qza
 ```
 
 ### Generating table of sample depths at each step
 
 The script ```qiime2_fastq_lengths.py```, which is part of the Microbiome Helper repo, will output a table of the number of reads in each FASTQ found within a set of QZA files. In other words, it's a way to summarize how read depths change at multiple stages along the workflow.
 
-This command will run the script on the raw reads and the cutadapt trimmed reads, but you might also want to run it on the intermediate files of the deblur pipeline as well.
+The command takes on this structure (where at least one QZA file containing FASTQ files needs to be specified):
 
 ```
-qiime2_fastq_lengths.py reads_qza/reads.qza reads_qza/reads_trimmed.qza --proc 4 -o read_counts.tsv 
+qiime2_fastq_lengths.py [QZA1] [QZA2] ... [QZAN] --proc 4 -o read_counts.tsv 
 ```
 
 At this stage the main 2 pipelines you can use are based on either [deblur](https://github.com/biocore/deblur) or [DADA2](https://benjjneb.github.io/dada2/tutorial.html).
