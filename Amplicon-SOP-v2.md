@@ -49,6 +49,11 @@ Each sample's logfile created above can be parsed to put the counts of passing r
 parse_cutadapt_logs.py -i primer_trimmed_fastqs/*log.txt
 ```
 
+Lastly, remove the intermediate cutadapt logfiles:
+```
+rm primer_trimmed_fastqs/*log.txt
+```
+
 ### Import primer trimmed FASTQs as QIIME2 artifact
 To keep the directory clean you can put the artifact files in a new directory 
 
