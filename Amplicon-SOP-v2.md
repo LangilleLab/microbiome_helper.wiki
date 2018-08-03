@@ -9,21 +9,21 @@ This workflow assumes that 4 CPUs are available. Also, it's assumed that the inp
 ### 1.1 Format metadata file
 You can format the metadata file (which is in a compatible format to the QIIME1 mapping files) in a spreadsheet and validate the format using a google spreadsheet plugin as described [on the QIIME2 website](https://docs.qiime2.org/2018.4/tutorials/metadata/#metadata-formatting-requirements). The only required column is the sample id column, which should be first. All other columns should correspond to sample metadata. Below, we use the default filename of metadata.txt.
 
-### Activate conda environment
+### 1.2 Activate conda environment
 You should run this workflow in a conda environment, which makes sure the correct version of the Python packages required by QIIME2 are being used. You can activate this conda environment with this command (this is the qiime2 version on our virtual box images, but it should work with other versions as well):
   
 ```
 source activate qiime2-2018.6
 ```
 
-### Inspect read quality
+### 1.3 Inspect read quality
 Run FastQC to allow manual inspection of sequence quality. This is important as a sanity check that your reads are of reasonable quality and to determine how your reads should be trimmed in downstream steps. In particular, you'll want to determine at what length the reads can be trimmed so that low quality bases near the end of the reads are discarded while sufficient reads remain overlapping between the forward and reverse reads. You can run FastQC with this command:
 
 ```
 mkdir fastqc_out
 fastqc -t 4 raw_data/* -o fastqc_out/
 ```
-### Trim primers with cutadapt
+### 1.4 Trim primers with cutadapt
 Screen out reads that do not begin with primer sequence and remove primer sequence from reads using [cutadapt](http://cutadapt.readthedocs.io/en/stable/guide.html). The below primers correspond to the V6-V8 region.
 
 ```
@@ -54,7 +54,7 @@ Lastly, remove the intermediate cutadapt logfiles:
 rm primer_trimmed_fastqs/*log.txt
 ```
 
-### Import primer trimmed FASTQs as QIIME2 artifact
+### 1.5 Import primer trimmed FASTQs as QIIME2 artifact
 To keep the directory clean you can put the artifact files in a new directory 
 
 ```
@@ -66,7 +66,7 @@ qiime tools import --type SampleData[PairedEndSequencesWithQuality] \
                    --source-format CasavaOneEightSingleLanePerSampleDirFmt
 ```
 
-### Generating table of sample depths at each step
+### 1.6 Generating table of sample depths at each step
 
 The script ```qiime2_fastq_lengths.py```, which is part of the Microbiome Helper repo, will output a table of the number of reads in each FASTQ found within a set of QZA files. In other words, it's a way to summarize how read depths change at multiple stages along the workflow.
 
@@ -78,9 +78,9 @@ qiime2_fastq_lengths.py [QZA1] [QZA2] ... [QZAN] --proc 4 -o read_counts.tsv
 
 At this stage the main 2 pipelines you can use are based on either [deblur](https://github.com/biocore/deblur) or [DADA2](https://benjjneb.github.io/dada2/tutorial.html).
 
-## Prepping and running deblur workflow (Option 1):
+## 2A. Prepping and running deblur workflow (Option 1):
 
-### Join paired-end reads
+### 2A.1 Join paired-end reads
 Currently deblur doesn't support unjoined paired-end reads. Forward and reverse reads can be joined with [VSEARCH](https://github.com/torognes/vsearch):
 
 ```
@@ -88,7 +88,7 @@ qiime vsearch join-pairs --i-demultiplexed-seqs reads_qza/reads_trimmed.qza \
                          --o-joined-sequences reads_qza/reads_trimmed_joined.qza
 ```
 
-### Filter out low-quality reads.
+### 2A.2 Filter out low-quality reads.
 
 This command will filter out low-quality reads based on the default options.
 
@@ -98,7 +98,7 @@ qiime quality-filter q-score-joined --i-demux reads_qza/reads_trimmed_joined.qza
                                     --o-filtered-sequences reads_qza/reads_trimmed_joined_filt.qza
 ```
 
-### Running deblur
+### 2A.3 Running deblur
 
 Run the [deblur](https://github.com/biocore/deblur) workflow to correct reads and get amplicon sequence variants (ASVs). Note that you will need to trim all sequences to the same length with the ```--p-trim-length``` option if you get an error. Also note that the below command will retain singletons, which would have been filtered out unless we set ```--p-min-reads 1```. This command will denoise 16S sequences only. For other amplicon regions you can either use the ```denoise-other``` command and specify a reference database of sequences to use for positive filtering or use DADA2 as described below.
 
@@ -111,11 +111,11 @@ qiime deblur denoise-16S --i-demultiplexed-seqs reads_qza/reads_trimmed_joined_f
                          --output-dir deblur_output
 ```
 
-## Running DADA2 workflow (Option 2):
+## 2B. Running DADA2 workflow (Option 2):
 
 Running the DADA2 pipeline is more straight-forward than the above, but is slower.
 
-### Running DADA2
+### 2B.1 Running DADA2
 
 ```
 qiime dada2 denoise-paired --i-demultiplexed-seqs reads_qza/reads_trimmed.qza \
@@ -126,7 +126,7 @@ qiime dada2 denoise-paired --i-demultiplexed-seqs reads_qza/reads_trimmed.qza \
                            --output-dir dada2_output
 ```
 
-### Convert stats QZA to TSV
+### 2B.2 Convert stats QZA to TSV
 
 You should take a look at the read count table to see how many reads were retained at each step of the DADA2 pipeline:
 
@@ -134,9 +134,9 @@ You should take a look at the read count table to see how many reads were retain
 qiime tools export dada2_output/denoising_stats.qza --output-dir dada2_output
 ``` 
 
-## Filtering resultant table
+## 3. Filtering resultant table
 
-### Summarize output table
+### 3.1 Summarize output table
 
 Once a denoising pipeline has been run you can summarize the output table with the below command, which will create a visualization artifact for your to view. You should use this visualization to decide how to filter your table and also if you want to rarefy your data (which simplifies your analyses, but throws out data!) you can choose a cut-off based on this file.
 
@@ -144,7 +144,7 @@ Once a denoising pipeline has been run you can summarize the output table with t
 qiime feature-table summarize --i-table deblur_output/table.qza --o-visualization deblur_output/table_summary.qzv
 ```
 
-### Filter out rare ASVs
+### 3.2 Filter out rare ASVs
 
 Based on the above summary visualization you can choose a cut-off for how frequent a variant needs to be (and optionally how many samples need to have the variant) for it to be retained. One possible choice would be to remove all ASVs that have a frequency of less than 0.1% of the mean sample depth. This cut-off excludes ASVs that are likely due to MiSeq bleed-through between runs (reported by Illumina to be 0.1% of reads). To calculate this cut-off you would identify the mean sample depth in the above visualization, multiply it by 0.001, and round to the nearest integer.
 
@@ -171,9 +171,9 @@ Finally, you can make a new summary of the filtered abundance table:
 qiime feature-table summarize --i-table deblur_output/table_filt.qza --o-visualization deblur_output/table_filt_summary.qzv
 ```
 
-## Build quick phylogeny with [FastTree](http://www.microbesonline.org/fasttree/)
+## 4. Build quick phylogeny with [FastTree](http://www.microbesonline.org/fasttree/)
 
-### Making multiple-sequence alignment
+### 4.1 Making multiple-sequence alignment
 
 We'll need to make a multiple-sequence alignment of the ASVs before running FastTree. First, we'll make a folder for the output files.
 
@@ -189,7 +189,7 @@ qiime alignment mafft --i-sequences deblur_output/rep_seqs_filt.qza \
                       --o-alignment tree_out/rep_seqs_filt_aligned.qza
 ```
 
-### Filtering multiple-sequence alignment
+### 4.2 Filtering multiple-sequence alignment
 
 Variable positions in the alignment need to be masked before FastTree is run, which can be done with this command:
 
@@ -198,7 +198,7 @@ qiime alignment mask --i-alignment tree_out/rep_seqs_filt_aligned.qza \
   --o-masked-alignment tree_out/rep_seqs_filt_aligned_masked.qza
 ```
 
-### Running FastTree
+### 4.3 Running FastTree
 
 Finally FastTree can be run on this masked multiple-sequence alignment:
 
@@ -208,7 +208,7 @@ qiime phylogeny fasttree --i-alignment tree_out/rep_seqs_filt_aligned_masked.qza
                          --o-tree tree_out/rep_seqs_filt_aligned_masked_tree
 ```
 
-### Add root to tree
+### 4.4 Add root to tree
 
 FastTree returns an unrooted tree. One basic way to add a root to a tree is to add it add it at the midpoint of the largest tip-to-tip distance in the tree, which is done with this command:
 
@@ -217,7 +217,7 @@ qiime phylogeny midpoint-root --i-tree tree_out/rep_seqs_filt_aligned_masked_tre
                               --o-rooted-tree tree_out/rep_seqs_filt_aligned_masked_tree_rooted.qza
 ```
 
-## Generate rarefaction curves
+## 5. Generate rarefaction curves
 
 A key quality control step is to plot rarefaction curves for all of your samples to determine if you performed sufficient sequencing. The below command will generate these plots (X is a placeholder for the maximum depth in your dataset, which you can determine by running the summarize command above).
 
@@ -240,7 +240,7 @@ qiime diversity alpha-rarefaction --i-table deblur_output/table_filt.qza \
                                   --o-visualization rarefaction_curves_eachsample.qzv
 ```
 
-## Assign taxonomy
+## 6. Assign taxonomy
 
 You can assign taxonomy to your ASVs using a Naive-Bayes approach implemented in the [scikit learn](http://scikit-learn.org/stable/) Python library and the [SILVA](https://www.arb-silva.de/) database. Note that we have trained classifiers for a few different amplicon regions already (which are available in the ```/home/shared/taxa_classifiers``` folder), but you will need to generate your own if your region of interest isn't there. The classifier filename below is for the V6/V8 B969F-BA1406R region. The regions that we have trained classifiers for are:
 
@@ -289,7 +289,7 @@ qiime taxa barplot --i-table deblur_output/table_filt_CATEGORY.qza \
                    --o-visualization taxa/taxa_barplot_CATEGORY.qzv
 ```
 
-## Calculating diversity metrics and generating ordination plots
+## 7. Calculating diversity metrics and generating ordination plots
 
 Common alpha and beta-diversity metrics can be calculated with a single command in QIIME2. In addition, ordination plots (such as PCoA plots for weighted UniFrac distances) will be generated automatically as well. This command will also rarefy all samples to the sample sequencing depth before calculating these metrics (X is a placeholder for the lowest _reasonable_ sample depth; samples with depth below this cut-off will be excluded).
 
@@ -302,7 +302,7 @@ qiime diversity core-metrics-phylogenetic --i-table deblur_output/table_filt.qza
                                           --output-dir diversity
 ```
 
-## Identifying differentially abundant features with ANCOM
+## 8. Identifying deferentially abundant features with ANCOM
 
 [ANCOM](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4450248/) is one method to test for difference in the relative abundance of features between sample groupings. It is a compositional approach that makes no assumptions about feature distributions. However, it requires that all features have non-zero abundances so a pseudocount of 1 first needs to be added:
 
@@ -320,7 +320,7 @@ qiime composition ancom --i-table deblur_output/table_filt_pseudocount.qza \
                         --output-dir ancom_output
 ```
 
-## Exporting the final abundance and sequence files
+## 9. Exporting the final abundance and sequence files
 
 Lastly, to get the BIOM file and FASTA file for your dataset to plug into other programs you can use these commands:
 
