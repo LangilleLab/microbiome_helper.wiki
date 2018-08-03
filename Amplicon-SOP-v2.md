@@ -273,6 +273,22 @@ qiime taxa barplot --i-table deblur_output/table_filt.qza \
                    --o-visualization taxa/taxa_barplot.qzv
 ```
 
+Now the QIIME2 default in the above barplots is to plot each sample individually (opposite of what it was for the rarefaction curves!). However, in the visualizer you can label the samples according to their metadata types, but the plots are not summed together according to their metadata (as we could do in QIIME1 using the summarize_taxa_through_plots.py script), so we have to rerun the above command after running a new command first to group the samples by metadata - this creates a new feature table (you have to do this for each metadata category) which becomes the new input for the above same taxa barplot command (again, run each time for each metadata category). Note that CATEGORY here below is a placeholder for the text label of your category of interest from the metadata file.
+
+```
+qiime feature-table group --i-table deblur_output/table_filt.qza \
+                          --p-axis sample \
+                          --p-mode sum \
+                          --m-metadata-file METADATA_FILE \
+                          --m-metadata-column CATEGORY \
+                          --o-grouped-table deblur_output/table_filt_CATEGORY.qza
+
+qiime taxa barplot --i-table deblur_output/table_filt_CATEGORY.qza \
+                   --i-taxonomy taxa/classification.qza \
+                   --m-metadata-file METADATA_FILE \
+                   --o-visualization taxa/taxa_barplot_CATEGORY.qzv
+```
+
 ## Calculating diversity metrics and generating ordination plots
 
 Common alpha and beta-diversity metrics can be calculated with a single command in QIIME2. In addition, ordination plots (such as PCoA plots for weighted UniFrac distances) will be generated automatically as well. This command will also rarefy all samples to the sample sequencing depth before calculating these metrics (X is a placeholder for the lowest _reasonable_ sample depth; samples with depth below this cut-off will be excluded).
