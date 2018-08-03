@@ -7,7 +7,7 @@ This workflow assumes that 4 CPUs are available. Also, it's assumed that the inp
 ## First steps
 
 ### Format metadata file
-You can format the metadata file (which is in a compatible format to the QIIME1 mapping files) in a spreadsheet and validate the format using a google spreadsheet plugin as described [on the QIIME2 website](https://docs.qiime2.org/2018.4/tutorials/metadata/#metadata-formatting-requirements). The only required column is the sample id column, which should be first. All other columns should correspond to sample metadata.
+You can format the metadata file (which is in a compatible format to the QIIME1 mapping files) in a spreadsheet and validate the format using a google spreadsheet plugin as described [on the QIIME2 website](https://docs.qiime2.org/2018.4/tutorials/metadata/#metadata-formatting-requirements). The only required column is the sample id column, which should be first. All other columns should correspond to sample metadata. Below, we use the default filename of metadata.txt.
 
 ### Activate conda environment
 You should run this workflow in a conda environment, which makes sure the correct version of the Python packages required by QIIME2 are being used. You can activate this conda environment with this command (this is the qiime2 version on our virtual box images, but it should work with other versions as well):
@@ -226,7 +226,7 @@ qiime diversity alpha-rarefaction --i-table deblur_output/table_filt.qza \
                                   --p-max-depth X \
                                   --p-steps 20 \
                                   --i-phylogeny tree_out/rep_seqs_filt_aligned_masked_tree_rooted.qza \
-                                  --m-metadata-file METADATA_FILE \
+                                  --m-metadata-file metadata.txt \
                                   --o-visualization rarefaction_curves.qzv
 ```
 
@@ -269,7 +269,7 @@ A more useful output is the interactive stacked bar-charts of the taxonomic abun
 ```
 qiime taxa barplot --i-table deblur_output/table_filt.qza \
                    --i-taxonomy taxa/classification.qza \
-                   --m-metadata-file METADATA_FILE \
+                   --m-metadata-file metadata.txt \
                    --o-visualization taxa/taxa_barplot.qzv
 ```
 
@@ -279,13 +279,13 @@ Now the QIIME2 default in the above barplots is to plot each sample individually
 qiime feature-table group --i-table deblur_output/table_filt.qza \
                           --p-axis sample \
                           --p-mode sum \
-                          --m-metadata-file METADATA_FILE \
+                          --m-metadata-file metadata.txt \
                           --m-metadata-column CATEGORY \
                           --o-grouped-table deblur_output/table_filt_CATEGORY.qza
 
 qiime taxa barplot --i-table deblur_output/table_filt_CATEGORY.qza \
                    --i-taxonomy taxa/classification.qza \
-                   --m-metadata-file METADATA_FILE \
+                   --m-metadata-file metadata.txt \
                    --o-visualization taxa/taxa_barplot_CATEGORY.qzv
 ```
 
@@ -297,7 +297,7 @@ Common alpha and beta-diversity metrics can be calculated with a single command 
 qiime diversity core-metrics-phylogenetic --i-table deblur_output/table_filt.qza \
                                           --i-phylogeny tree_out/rep_seqs_filt_aligned_masked_tree_rooted.qza \
                                           --p-sampling-depth X \
-                                          --m-metadata-file METADATA_FILE \
+                                          --m-metadata-file metadata.txt \
                                           --p-n-jobs 4 \
                                           --output-dir diversity
 ```
@@ -311,12 +311,12 @@ qiime composition add-pseudocount --i-table deblur_output/table_filt.qza \
                                   --o-composition-table deblur_output/table_filt_pseudocount.qza
 ```
 
-Then ANCOM can be run with this command:
+Then ANCOM can be run with this command; note that CATEGORY is a placeholder for the text label of your category of interest from the metadata file:
 
 ```
 qiime composition ancom --i-table deblur_output/table_filt_pseudocount.qza \
-                        --m-metadata-file METADATA_FILE \
-                        --m-metadata-column COLUMN \
+                        --m-metadata-file metadata.txt \
+                        --m-metadata-column CATEGORY \
                         --output-dir ancom_output
 ```
 
