@@ -1,7 +1,9 @@
 This is a list of additional tutorials along with past workshop material. Note that some of these tutorials are outdated (especially the 16S tutorials based on QIIME1).
 
-* [Introductory Linux Quiz](https://github.com/mlangill/microbiome_helper/wiki/Introductory-Linux-Quiz)
+* [2018 CBW Metagenomics Tutorial](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2018-Metagenomic-Taxonomic-and-Functional-Composition-Tutorial)
+* [2018 CBW PICRUSt2 Tutorial](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2018-PICRUSt2-Tutorial)
 * [2017 Summer School Materials](https://github.com/LangilleLab/microbiome_helper/wiki/2017-Summer-School)
+* [Introductory Linux Quiz](https://github.com/mlangill/microbiome_helper/wiki/Introductory-Linux-Quiz)
 
 ### Old 16S tutorials
 * [QIIME1 16S Tutorial](https://github.com/LangilleLab/microbiome_helper/wiki/16S-tutorial-(chemerin))
