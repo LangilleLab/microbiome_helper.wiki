@@ -230,6 +230,16 @@ qiime diversity alpha-rarefaction --i-table deblur_output/table_filt.qza \
                                   --o-visualization rarefaction_curves.qzv
 ```
 
+For some reason, the QIIME2 default in the above curves with the metadata file (which you can see in the visualization) is to not give you the option of seeing each sample's rarefaction curve individually (even though this is the default later on in the PCoA plots!), only the "grouped" curves by each metadata type. As it can be quite important in data QC to see if you have inconsistent samples, we need to rerun the above command, but this time omitting the metadata file (use the same X for the maximum depth, as above).
+
+```
+qiime diversity alpha-rarefaction --i-table deblur_output/table_filt.qza \
+                                  --p-max-depth X \
+                                  --p-steps 20 \
+                                  --i-phylogeny tree_out/rep_seqs_filt_aligned_masked_tree_rooted.qza \
+                                  --o-visualization rarefaction_curves_eachsample.qzv
+```
+
 ## Assign taxonomy
 
 You can assign taxonomy to your ASVs using a Naive-Bayes approach implemented in the [scikit learn](http://scikit-learn.org/stable/) Python library and the [SILVA](https://www.arb-silva.de/) database. Note that we have trained classifiers for a few different amplicon regions already (which are available in the ```/home/shared/taxa_classifiers``` folder), but you will need to generate your own if your region of interest isn't there. The classifier filename below is for the V6/V8 B969F-BA1406R region. The regions that we have trained classifiers for are:
