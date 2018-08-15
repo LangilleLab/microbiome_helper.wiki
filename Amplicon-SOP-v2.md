@@ -100,7 +100,7 @@ qiime quality-filter q-score-joined --i-demux reads_qza/reads_trimmed_joined.qza
 
 ### 2A.3 Running deblur
 
-Run the [deblur](https://github.com/biocore/deblur) workflow to correct reads and get amplicon sequence variants (ASVs). Note that you will need to trim all sequences to the same length with the ```--p-trim-length``` option if you get an error. Also note that the below command will retain singletons, which would have been filtered out unless we set ```--p-min-reads 1```. This command will denoise 16S sequences only. For other amplicon regions you can either use the ```denoise-other``` command and specify a reference database of sequences to use for positive filtering or use DADA2 as described below.
+Run the [deblur](https://github.com/biocore/deblur) workflow to correct reads and get amplicon sequence variants (ASVs). Note that the below command will retain singletons, which would have been filtered out unless we set ```--p-min-reads 1```. This command will denoise 16S sequences only. For other amplicon regions you can either use the ```denoise-other``` command and specify a reference database of sequences to use for positive filtering or use DADA2 as described below.
 
 ```
 qiime deblur denoise-16S --i-demultiplexed-seqs reads_qza/reads_trimmed_joined_filt.qza \
@@ -110,6 +110,14 @@ qiime deblur denoise-16S --i-demultiplexed-seqs reads_qza/reads_trimmed_joined_f
                          --p-min-reads 1 \
                          --output-dir deblur_output
 ```
+
+Note that you will need to trim all sequences to the same length with the ```--p-trim-length``` option if you get an error. In order to determine the correct length to trim down to, run the following QC summary on the joined reads:
+
+```
+qiime demux summarize --i-data reads_qza/reads_trimmed_joined_filt.qza --o-visualization joined_reads_summary.qzv
+``` 
+
+You would then use the generated visualization (Interactive Quality Plot tab) in order to select a length to trim back to that maintains the largest/acceptable quantity of reads. Finally, input that length in the deblur option above and rerun the command.
 
 ## 2B. Running DADA2 workflow (Option 2):
 
