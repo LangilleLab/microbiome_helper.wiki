@@ -5,7 +5,7 @@
 
 **[Microbiome Amplicon Sequencing Prep Workflow](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Amplicon-Sequencing-Workflow)**
 
-**[Amplicon SOP v2 (virtual box workflow)](https://github.com/LangilleLab/microbiome_helper/wiki/Amplicon-SOP-v2)**
+**[Amplicon SOP v2 (virtual box workflow)](https://github.com/LangilleLab/microbiome_helper/wiki/Amplicon-SOP-v2-(qiime2-2018.6))**
 
 **[Amplicon SOP v2 (for latest QIIME2 version)](https://github.com/LangilleLab/microbiome_helper/wiki/Amplicon-SOP-v2-(qiime2-2018.8))**
 
