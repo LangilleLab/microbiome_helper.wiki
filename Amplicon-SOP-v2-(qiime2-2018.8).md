@@ -1,4 +1,4 @@
-**This workflow is based on the [QIIME2 tutorials](https://docs.qiime2.org/2018.2/tutorials/)** and is meant for users who want to quickly run their amplicon data through the Microbiome Helper virtual box and for internal use. **There are more detailed descriptions and tutorials on the QIIME2 website, which we recommend you check out!**
+**This workflow is based on the [QIIME2 tutorials](https://docs.qiime2.org/2018.8/tutorials/)** and is meant for users who want to quickly run their amplicon data through the Microbiome Helper virtual box and for internal use. **There are more detailed descriptions and tutorials on the QIIME2 website, which we recommend you check out!**
 
 If you use this workflow make sure to keep track of the commands you use locally as this page will be updated over time (see "revisions" above for earlier versions).
 
@@ -10,10 +10,10 @@ This workflow assumes that 4 CPUs are available. Also, it's assumed that the inp
 You can format the metadata file (which is in a compatible format to the QIIME1 mapping files) in a spreadsheet and validate the format using a google spreadsheet plugin as described [on the QIIME2 website](https://docs.qiime2.org/2018.4/tutorials/metadata/#metadata-formatting-requirements). The only required column is the sample id column, which should be first. All other columns should correspond to sample metadata. Below, we use the default filename of metadata.txt.
 
 ### 1.2 Activate conda environment
-You should run this workflow in a conda environment, which makes sure the correct version of the Python packages required by QIIME2 are being used. You can activate this conda environment with this command (this is the qiime2 version on our virtual box images, but it should work with other versions as well):
+You should run this workflow in a conda environment, which makes sure the correct version of the Python packages required by QIIME2 are being used. You can activate this conda environment with this command:
   
 ```
-source activate qiime2-2018.6
+source activate qiime2-2018.8
 ```
 
 ### 1.3 Inspect read quality
@@ -63,7 +63,7 @@ mkdir reads_qza
 qiime tools import --type SampleData[PairedEndSequencesWithQuality] \
                    --input-path primer_trimmed_fastqs \
                    --output-path reads_qza/reads_trimmed.qza \
-                   --source-format CasavaOneEightSingleLanePerSampleDirFmt
+                   --input-format CasavaOneEightSingleLanePerSampleDirFmt
 ```
 
 ### 1.6 Generating table of sample depths at each step
@@ -139,7 +139,7 @@ qiime dada2 denoise-paired --i-demultiplexed-seqs reads_qza/reads_trimmed.qza \
 You should take a look at the read count table to see how many reads were retained at each step of the DADA2 pipeline:
 
 ```
-qiime tools export dada2_output/denoising_stats.qza --output-dir dada2_output
+qiime tools export --input-path dada2_output/denoising_stats.qza --output-path dada2_output
 ``` 
 
 ## 3. Filtering resultant table
@@ -269,7 +269,7 @@ qiime feature-classifier classify-sklearn --i-reads deblur_output/rep_seqs_filt.
 As with all QZA files, you can export the output file to take a look at the classifications and confidence scores:
 
 ```
-qiime tools export taxa/classification.qza --output-dir taxa
+qiime tools export --input-path taxa/classification.qza --output-path taxa
 ```
 
 A more useful output is the interactive stacked bar-charts of the taxonomic abundances across samples, which can be output with this command:
@@ -333,7 +333,6 @@ qiime composition ancom --i-table deblur_output/table_filt_pseudocount.qza \
 Lastly, to get the BIOM file and FASTA file for your dataset to plug into other programs you can use these commands:
 
 ```
-qiime tools export deblur_output/table_filt.qza --output-dir deblur_output_exported
-qiime tools export deblur_output/rep_seqs_filt.qza --output-dir deblur_output_exported
-
+qiime tools export --input-path deblur_output/table_filt.qza --output-path deblur_output_exported
+qiime tools export --input-path deblur_output/rep_seqs_filt.qza --output-path deblur_output_exported
 ```
