@@ -1,6 +1,6 @@
 _Note that this workflow is continually being updated. If you want to use the below commands be sure to keep track of them locally._   
     
-_Last updated: 23 Aug 2018 (see ```revisions``` above for earlier minor versions and ```Metagenomics SOPs``` on the SOP for earlier major versions)_   
+_Last updated: 9 Oct 2018 (see ```revisions``` above for earlier minor versions and ```Metagenomics SOPs``` on the SOP for earlier major versions)_   
 
 Important points to keep in mind:
 * The below options are not necessarily best for your data; it is important to explore different options, especially at the read quality filtering stage.
@@ -60,7 +60,7 @@ concat_paired_end.pl -p 4 --no_R_match -o cat_reads kneaddata_out/*_paired_*.fas
 
 You should check over the commands that are printed to screen to make sure the correct FASTQs are being concatenated together.
 
-6. Run ```humann2``` with ```parallel``` to calculate abundance of UniRef90 gene families and MetaCyc pathways.
+6. Run ```humann2``` with ```parallel``` to calculate abundance of UniRef90 gene families and MetaCyc pathways. If you are processing environment data (e.g. soil samples) the vast majority of the reads may not map using this approach. Instead, you can try mapping against the UniRef50 database (which you can point to with the ```--protein-database``` option).
 
 ```
 mkdir humann2_out
@@ -101,7 +101,7 @@ sed 's/_Abundance-RPKs//g' humann2_final_out/humann2_genefamilies_relab_unstrati
 sed 's/_Abundance//g' humann2_final_out/humann2_pathabundance_relab_unstratified.tsv | sed 's/# Pathway/Pathway/' > humann2_final_out/humann2_pathabundance_relab_unstratified.spf
 ```
 
-11. Since HUMAnN2 also runs MetaPhlAn2 as an initial step, we can use the output tables already created to get the taxonomic composition of our samples. First we need to gather all the output MetaPhlAn2 results per sample into a single directory and then merge them into a single table using MetaPhlAn2's ```merge_metaphlan_tables.py``` command. After this file is created we can fix the header so that each column corresponds to a sample name without the trailing "_metaphlan_bugs_list" description.
+11. Since HUMAnN2 also runs MetaPhlAn2 as an initial step, we can use the output tables already created to get the taxonomic composition of our samples. First we need to gather all the output MetaPhlAn2 results per sample into a single directory and then merge them into a single table using MetaPhlAn2's ```merge_metaphlan_tables.py``` command. After this file is created we can fix the header so that each column corresponds to a sample name without the trailing "_metaphlan_bugs_list" description. Note that MetaPhlAn2 works best for well-characterized environments, like the human gut, and has low sensitivity in other environments.
 
 ```
 mkdir metaphlan2_out
