@@ -43,6 +43,12 @@ parallel --link --jobs 4 \
   ::: raw_data/*_R1_*.fastq.gz ::: raw_data/*_R2_*.fastq.gz
 ```
 
+If using V4/V5 primers, use these options in the above command: 
+```
+    -g GTGYCAGCMGCCGCGGTAA \
+    -G CCGYCAATTYMTTTRAGTTT \
+```
+
 Each sample's logfile created above can be parsed to put the counts of passing reads into a single table (```cutadapt_log.txt``` by default).
 
 ```
