@@ -153,7 +153,7 @@ qiime tools export --input-path dada2_output/denoising_stats.qza --output-path d
 
 ### 3.1 Summarize output table
 
-Once a denoising pipeline has been run you can summarize the output table with the below command, which will create a visualization artifact for your to view. You should use this visualization to decide how to filter your table and also if you want to rarefy your data (which simplifies your analyses, but throws out data!) you can choose a cut-off based on this file.
+Once a denoising pipeline has been run you can summarize the output table with the below command, which will create a visualization artifact for you to view. You should use this visualization to decide how to filter your table and also if you want to rarefy your data (which simplifies your analyses, but throws out data!) you can choose a cut-off based on this file.
 
 ```
 qiime feature-table summarize --i-table deblur_output/table.qza --o-visualization deblur_output/table_summary.qzv
