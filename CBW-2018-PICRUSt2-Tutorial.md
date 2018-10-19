@@ -1,3 +1,5 @@
+_**PLEASE NOTE THAT THIS TUTORIAL IS NOT FOR THE LATEST VERSION OF PICRUST2**. You can find links to the latest workflow here: https://github.com/picrust/picrust2/wiki_
+
 This tutorial is for Module 3 of the Canadian Bioinformatics Workshop running from June 5-7 2018 in Toronto.
 
 **Authors**: Gavin Douglas and Morgan Langille
