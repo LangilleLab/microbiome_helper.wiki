@@ -310,6 +310,14 @@ qiime diversity core-metrics-phylogenetic --i-table deblur_output/table_filt.qza
                                           --output-dir diversity
 ```
 
+You can then produce an alpha-diversity Shannon metric boxplot comparing the different categories in your metadata file using the following command (note that all the individual Shannon values for each sample are inside the shannon_vector.qza input file, if you wish to see them, and QIIME2 has many different metrics if you wish to use them).
+
+```
+qiime diversity alpha-group-significance --i-alpha-diversity diversity/shannon_vector.qza \
+                                         --m-metadata-file metadata.txt \
+                                         --o-visualization diversity/shannon_compare_groups.qzv
+```
+
 ## 8. Identifying deferentially abundant features with ANCOM
 
 [ANCOM](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4450248/) is one method to test for difference in the relative abundance of features between sample groupings. It is a compositional approach that makes no assumptions about feature distributions. However, it requires that all features have non-zero abundances so a pseudocount of 1 first needs to be added:
