@@ -114,7 +114,7 @@ qiime deblur denoise-16S --i-demultiplexed-seqs reads_qza/reads_trimmed_joined_f
 Note that you will need to trim all sequences to the same length with the ```--p-trim-length``` option if you get an error. In order to determine the correct length to trim down to, run the following QC summary on the joined reads:
 
 ```
-qiime demux summarize --i-data reads_qza/reads_trimmed_joined_filt.qza --o-visualization joined_reads_summary.qzv
+qiime demux summarize --i-data reads_qza/reads_trimmed_joined_filt.qza --o-visualization reads_trimmed_joined_filt.qzv
 ``` 
 
 You would then use the generated visualization (Interactive Quality Plot tab) in order to select a length to trim back to that maintains the largest/acceptable quantity of reads. Finally, input that length in the deblur option above and rerun the command.
