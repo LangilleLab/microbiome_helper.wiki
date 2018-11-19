@@ -24,7 +24,7 @@ mkdir fastqc_out
 fastqc -t 4 raw_data/* -o fastqc_out/
 ```
 ### 1.4 Trim primers with cutadapt
-Screen out reads that do not begin with primer sequence and remove primer sequence from reads using [cutadapt](http://cutadapt.readthedocs.io/en/stable/guide.html). The below primers correspond to the V6-V8 region.
+Screen out reads that do not begin with primer sequence and remove primer sequence from reads using [cutadapt](http://cutadapt.readthedocs.io/en/stable/guide.html). The below primers correspond to the 16S V6-V8 region (Bacteria-specific primer set).
 
 ```
 mkdir primer_trimmed_fastqs
@@ -41,6 +41,30 @@ parallel --link --jobs 4 \
     {1} {2} \
     > primer_trimmed_fastqs/{1/}_cutadapt_log.txt' \
   ::: raw_data/*_R1_*.fastq.gz ::: raw_data/*_R2_*.fastq.gz
+```
+
+If using 16S V4/V5 primers, use these options in the above command: 
+```
+    -g GTGYCAGCMGCCGCGGTAA \
+    -G CCGYCAATTYMTTTRAGTTT \
+```
+
+If using 16S V6/V8 Archaeal primers, use these options in the above command: 
+```
+    -g TYAATYGGANTCAACRCC \
+    -G CRGTGWGTRCAAGGRGCA \
+```
+
+If using 18S V4 primers, use these options in the above command: 
+```
+    -g CYGCGGTAATTCCAGCTC \
+    -G AYGGTATCTRATCRTCTTYG \
+```
+
+If using Fungal ITS2 primers, use these options in the above command: 
+```
+    -g GTGAATCATCGAATCTTTGAA \
+    -G TCCTCCGCTTATTGATATGC \
 ```
 
 Each sample's logfile created above can be parsed to put the counts of passing reads into a single table (```cutadapt_log.txt``` by default).
