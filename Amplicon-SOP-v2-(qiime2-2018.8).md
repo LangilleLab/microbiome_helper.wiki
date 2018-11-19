@@ -156,7 +156,7 @@ qiime tools export --input-path dada2_output/denoising_stats.qza --output-path d
 Once a denoising pipeline has been run you can summarize the output table with the below command, which will create a visualization artifact for you to view. You should use this visualization to decide how to filter your table and also if you want to rarefy your data (which simplifies your analyses, but throws out data!) you can choose a cut-off based on this file.
 
 ```
-qiime feature-table summarize --i-table deblur_output/table.qza --o-visualization deblur_output/table_summary.qzv
+qiime feature-table summarize --i-table deblur_output/table.qza --o-visualization deblur_output/deblur_table_summary.qzv
 ```
 
 ### 3.2 Filter out rare ASVs
@@ -169,21 +169,21 @@ Once you've determined how you would like to filter your table you can do so wit
 qiime feature-table filter-features --i-table deblur_output/table.qza \
                                     --p-min-frequency X \
                                     --p-min-samples 1 \
-                                    --o-filtered-table deblur_output/table_filt.qza
+                                    --o-filtered-table deblur_output/deblur_table_filt.qza
 ```
 
 Since the ASVs will be in a separate FASTA file you can exclude the low frequency ASVs from the sequence file with this command:
 
 ```
 qiime feature-table filter-seqs --i-data deblur_output/representative_sequences.qza \
-                                --i-table deblur_output/table_filt.qza \
+                                --i-table deblur_output/deblur_table_filt.qza \
                                 --o-filtered-data deblur_output/rep_seqs_filt.qza
 ```
 
 Finally, you can make a new summary of the filtered abundance table:
 
 ```
-qiime feature-table summarize --i-table deblur_output/table_filt.qza --o-visualization deblur_output/table_filt_summary.qzv
+qiime feature-table summarize --i-table deblur_output/deblur_table_filt.qza --o-visualization deblur_output/deblur_table_filt_summary.qzv
 ```
 
 ## 4. Build quick phylogeny with [FastTree](http://www.microbesonline.org/fasttree/)
@@ -237,7 +237,7 @@ qiime phylogeny midpoint-root --i-tree tree_out/rep_seqs_filt_aligned_masked_tre
 A key quality control step is to plot rarefaction curves for all of your samples to determine if you performed sufficient sequencing. The below command will generate these plots (X is a placeholder for the maximum depth in your dataset, which you can determine by running the summarize command above).
 
 ```
-qiime diversity alpha-rarefaction --i-table deblur_output/table_filt.qza \
+qiime diversity alpha-rarefaction --i-table deblur_output/deblur_table_filt.qza \
                                   --p-max-depth X \
                                   --p-steps 20 \
                                   --i-phylogeny tree_out/rep_seqs_filt_aligned_masked_tree_rooted.qza \
@@ -248,7 +248,7 @@ qiime diversity alpha-rarefaction --i-table deblur_output/table_filt.qza \
 For some reason, the QIIME2 default in the above curves with the metadata file (which you can see in the visualization) is to not give you the option of seeing each sample's rarefaction curve individually (even though this is the default later on in stacked barplots!), only the "grouped" curves by each metadata type. As it can be quite important in data QC to see if you have inconsistent samples, we need to rerun the above command, but this time omitting the metadata file (use the same X for the maximum depth, as above).
 
 ```
-qiime diversity alpha-rarefaction --i-table deblur_output/table_filt.qza \
+qiime diversity alpha-rarefaction --i-table deblur_output/deblur_table_filt.qza \
                                   --p-max-depth X \
                                   --p-steps 20 \
                                   --i-phylogeny tree_out/rep_seqs_filt_aligned_masked_tree_rooted.qza \
@@ -282,7 +282,7 @@ qiime tools export --input-path taxa/classification.qza --output-path taxa
 A more useful output is the interactive stacked bar-charts of the taxonomic abundances across samples, which can be output with this command:
 
 ```
-qiime taxa barplot --i-table deblur_output/table_filt.qza \
+qiime taxa barplot --i-table deblur_output/deblur_table_filt.qza \
                    --i-taxonomy taxa/classification.qza \
                    --m-metadata-file metadata.txt \
                    --o-visualization taxa/taxa_barplot.qzv
@@ -291,14 +291,14 @@ qiime taxa barplot --i-table deblur_output/table_filt.qza \
 Now the QIIME2 default in the above barplots is to plot each sample individually (opposite of what it was for the rarefaction curves!). However, in the visualizer you can label the samples according to their metadata types, but the plots are not summed together according to their metadata (as we could do in QIIME1 using the summarize_taxa_through_plots.py script), so we have to rerun the above command after running a new command first to group the samples by metadata - this creates a new feature table (you have to do this for each metadata category) which becomes the new input for the above same taxa barplot command (again, run each time for each metadata category). Note that CATEGORY here below is a placeholder for the text label of your category of interest from the metadata file.
 
 ```
-qiime feature-table group --i-table deblur_output/table_filt.qza \
+qiime feature-table group --i-table deblur_output/deblur_table_filt.qza \
                           --p-axis sample \
                           --p-mode sum \
                           --m-metadata-file metadata.txt \
                           --m-metadata-column CATEGORY \
-                          --o-grouped-table deblur_output/table_filt_CATEGORY.qza
+                          --o-grouped-table deblur_output/deblur_table_filt_CATEGORY.qza
 
-qiime taxa barplot --i-table deblur_output/table_filt_CATEGORY.qza \
+qiime taxa barplot --i-table deblur_output/deblur_table_filt_CATEGORY.qza \
                    --i-taxonomy taxa/classification.qza \
                    --m-metadata-file metadata.txt \
                    --o-visualization taxa/taxa_barplot_CATEGORY.qzv
@@ -309,7 +309,7 @@ qiime taxa barplot --i-table deblur_output/table_filt_CATEGORY.qza \
 Common alpha and beta-diversity metrics can be calculated with a single command in QIIME2. In addition, ordination plots (such as PCoA plots for weighted UniFrac distances) will be generated automatically as well. This command will also rarefy all samples to the sample sequencing depth before calculating these metrics (X is a placeholder for the lowest _reasonable_ sample depth; samples with depth below this cut-off will be excluded).
 
 ```
-qiime diversity core-metrics-phylogenetic --i-table deblur_output/table_filt.qza \
+qiime diversity core-metrics-phylogenetic --i-table deblur_output/deblur_table_filt.qza \
                                           --i-phylogeny tree_out/rep_seqs_filt_aligned_masked_tree_rooted.qza \
                                           --p-sampling-depth X \
                                           --m-metadata-file metadata.txt \
@@ -330,14 +330,14 @@ qiime diversity alpha-group-significance --i-alpha-diversity diversity/shannon_v
 [ANCOM](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4450248/) is one method to test for difference in the relative abundance of features between sample groupings. It is a compositional approach that makes no assumptions about feature distributions. However, it requires that all features have non-zero abundances so a pseudocount of 1 first needs to be added:
 
 ```
-qiime composition add-pseudocount --i-table deblur_output/table_filt.qza \
-                                  --o-composition-table deblur_output/table_filt_pseudocount.qza
+qiime composition add-pseudocount --i-table deblur_output/deblur_table_filt.qza \
+                                  --o-composition-table deblur_output/deblur_table_filt_pseudocount.qza
 ```
 
 Then ANCOM can be run with this command; note that CATEGORY is a placeholder for the text label of your category of interest from the metadata file:
 
 ```
-qiime composition ancom --i-table deblur_output/table_filt_pseudocount.qza \
+qiime composition ancom --i-table deblur_output/deblur_table_filt_pseudocount.qza \
                         --m-metadata-file metadata.txt \
                         --m-metadata-column CATEGORY \
                         --output-dir ancom_output
@@ -348,6 +348,6 @@ qiime composition ancom --i-table deblur_output/table_filt_pseudocount.qza \
 Lastly, to get the BIOM file and FASTA file for your dataset to plug into other programs you can use these commands:
 
 ```
-qiime tools export --input-path deblur_output/table_filt.qza --output-path deblur_output_exported
+qiime tools export --input-path deblur_output/deblur_table_filt.qza --output-path deblur_output_exported
 qiime tools export --input-path deblur_output/rep_seqs_filt.qza --output-path deblur_output_exported
 ```
