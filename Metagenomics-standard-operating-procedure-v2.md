@@ -78,7 +78,7 @@ humann2_join_tables -s --input humann2_out/ --file_name pathcoverage --output hu
 humann2_join_tables -s --input humann2_out/ --file_name genefamilies --output humann2_final_out/humann2_genefamilies.tsv
 ```
 
-8. Re-normalize gene family and pathway **abundances** (so that each sample's abundance sums to 100).
+8. Re-normalize gene family and pathway **abundances** (so that all samples are in units of copies per million).
 
 ```
 humann2_renorm_table --input humann2_final_out/humann2_pathabundance.tsv --units cpm --output humann2_final_out/humann2_pathabundance_cpm.tsv
