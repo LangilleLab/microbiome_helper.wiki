@@ -16,7 +16,7 @@ In addition, the following programs should be installed with commands accessible
 * PEAR: http://sco.h-its.org/exelixis/web/software/pear/doc.html  
 * Trimmomatic: http://www.usadellab.org/cms/?page=trimmomatic
 
-The GRCh38 and PhiX bowtie2 index files can be downloaded [here](http://kronos.pharmacology.dal.ca/public_files/GRCh38_PhiX_bowtie2_index.tar.gz).
+The human (GRCh38) and PhiX bowtie2 index files can be downloaded [here](http://kronos.pharmacology.dal.ca/public_files/GRCh38_PhiX_bowtie2_index.tar.gz).
 
 **16S**
 * [QIIME2](https://qiime2.org/) 
