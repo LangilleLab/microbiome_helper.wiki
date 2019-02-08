@@ -258,12 +258,12 @@ The resulting tab-separated table can be then imported into QIIME2 for diversity
 
 We used QIIME2 for alpha- and beta-diversity analyses. Bin abundance table and metadata file are found in the "tables" directory and the resulting QIIME2 artifact (.qza file) is found in the "artifacts" directory in the following example. 
 ```
-biom convert -i bin_abundances_100.txt -o contigs.biom --to-hdf5
+biom convert -i bin_abundances_100.txt -o bin_abundances_100.biom --to-hdf5
 
 source activate qiime2-2019.1
 
 qiime tools import \
---input-path tables/bin_abundances_100.txt \
+--input-path tables/bin_abundances_100.biom \
  --output-path artifacts/bins.qza \
  --type 'FeatureTable[Frequency]'
 
