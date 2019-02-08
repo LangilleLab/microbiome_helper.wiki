@@ -55,7 +55,8 @@ kneaddata_read_count_table --input kneaddata_out --output kneaddata_read_counts.
 5. Use metaSPAdes to cross-assemble all FASTQ files from step 4. You will have to first generate a _yaml_ file with your fastq paired file names. See more on metaSPAdes usage [here.](http://spades.bioinf.spbau.ru/release3.11.1/manual.html)
 
 ```
-python metaspades.py --dataset your_yaml_file.yaml -t THREADS -m MAX MEMORY USAGE (GB) -k 21,33,55,77,99,127 -o assembled_viral_contigs
+python metaspades.py --dataset your_yaml_file.yaml -t THREADS -m MAX MEMORY USAGE (GB) \
+-k 21,33,55,77,99,127 -o assembled_viral_contigs
 ```
 
 6. Use VirFinder to predict viral contigs. This is an R package that can be downloaded [here.](https://github.com/jessieren/VirFinder)
@@ -65,7 +66,8 @@ python metaspades.py --dataset your_yaml_file.yaml -t THREADS -m MAX MEMORY USAG
 VirFinder_result <- VF.pred("scaffolds.fasta")
 VirFinder_result$qvalue <- VF.qvalue(VirFinder_result$pvalue)
 write.table(VLP_MRN_april_17_VF_result, 
-            "/path/to/your/wdir/VirFinder_result.txt", quote=FALSE, row.names=FALSE, col.names=TRUE, sep="\t")
+            "/path/to/your/wdir/VirFinder_result.txt", quote=FALSE, 
+             row.names=FALSE, col.names=TRUE, sep="\t")
 ```
 
 7. Filter out contig names with a p-value greater than 0.05 and q-value greater than 0.1, and use ```reformat_fasta_edit.py``` to get desired contigs.
@@ -82,7 +84,7 @@ reformat_fasta_edit.py -f scaffolds.fasta --ids2keep VirFinder_result_pval_qval.
 
 9. Concatenate VirFinder and VirSorter (found in Predicted_viral_sequences in VirSorter folder) contigs. 
 ```
-cat VirFinder_scaffolds.fasta VirSorter_scaffolds.fasta > VirFinder_VirSorter_scaffolds.fasta
+cat VirFinder_scaffolds.fasta VirSorter_scaffolds.fasta > VF_VS_scaffolds.fna
 ```
 9b. Filter the resulting concatenated file for redundancy with cd-hit
 ```
@@ -96,7 +98,9 @@ First, create BAM files by aligning the reads of each sample separately to the a
 ```
 bowtie2-build -f --threads 40 VF_VS_contigs_cd_hit.fna VF_VS_contigs_ref
 
-parallel -j 40 --link 'bowtie2 -q --sensitive-local -x VF_VS_contigs_ref -1 {1} -2 {2} -S {1.}.sam' ::: /path/to/QCed/paired-end/reads/*_1.fastq ::: /path/to/QCed/paired-end/reads/SPAdes-3.11.1/MRN-1-4-7-10-14-17-fastqs/*_2.fastq
+parallel -j 40 --link 'bowtie2 -q --sensitive-local -x VF_VS_contigs_ref -1 {1} -2 {2} -S {1.}.sam' \
+::: /path/to/QCed/paired-end/reads/*_1.fastq \
+::: /path/to/QCed/paired-end/reads/*_2.fastq
 ```
 Convert SAM to BAM then sort BAMs [(Tutorial here).](http://quinlanlab.org/tutorials/samtools/samtools.html#converting-sam-to-bam-with-samtools-view)
 
@@ -113,7 +117,9 @@ Generate a depth file from BAM files for input into Metabat (script found in Met
 
 Run metabat for binning. See [here](https://bitbucket.org/berkeleylab/metabat/) for metabat usage and options. Parameters used as described in [Anderson et al., 2017, Microbiome.](https://microbiomejournal.biomedcentral.com/articles/10.1186/s40168-017-0374-3)
 ```
-metabat --inFile VF_VS_contigs_cd_hit.fna --outFile bins/VFVS_contigs --abdFile depth.txt --minContig=1500 --minClsSize=10000 -t 40 --unbinned
+metabat --inFile VF_VS_contigs_cd_hit.fna --outFile bins/VFVS_contigs \
+--abdFile depth.txt --minContig=1500 --minClsSize=10000 \
+-t <threads> --unbinned
 ```
 
 11. Run [CheckM](https://github.com/Ecogenomics/CheckM/wiki) to assess bin quality and bacterial contamination. We followed the [taxonomic-specific workflow](https://github.com/Ecogenomics/CheckM/wiki/Workflows#taxonomic-specific-workflow). 
@@ -123,7 +129,8 @@ checkm taxon_set domain Bacteria bacteria.ms
 
 checkm analyze bacteria.ms <bin folder> <output folder> -t (THREADS)
 
-checkm qa bacteria.ms (contamination output folder from last step) -o 1 --file checkm_qa.out --threads 10
+checkm qa bacteria.ms (contamination output folder from last step) \
+-o 1 --file checkm_qa.out --threads 10
 ```
 
 Manually analyze checkm_qa.out for bins containing bacterial marker genes, and remove them from downstream analyses. 
@@ -140,7 +147,9 @@ bowtie2-build -f --threads 40 *fa VFVS_ref
 
 Run Bowtie2. Use paired fastq files as input against database created in last step with bins. 
 ```
-parallel -j <THREADS> --link 'bowtie2 -q --sensitive-local -x VFVS_ref -1 {1} -2 {2} -S {1.}.sam' ::: path/to/QCed/fastq/*_1.fastq ::: path/to/QCed/fastq/*_2.fastq
+parallel -j <THREADS> --link 'bowtie2 -q --sensitive-local \
+-x VFVS_ref -1 {1} -2 {2} -S {1.}.sam' \
+::: path/to/QCed/fastq/*_1.fastq ::: path/to/QCed/fastq/*_2.fastq
 ```
 
 Concatenate all bins, then index with samtools:
@@ -227,13 +236,15 @@ rownames(bin_lengths) <- bin_lengths$bin
 bin_abundances_rownames <- bin_abundances_rownamed[as.character(bin_lengths$bin),]
 bin_abundances_rownames <- bin_abundances_rownames[,-1]
 
-#Divide row-wise by bin length, and column wise by colsums to get relative abundance. 
+# Divide row-wise by bin length, and column wise by colsums to get relative abundance. 
 bin_abundances_norm <- (bin_abundances_rownames/bin_lengths$Length)
-bin_abundances_norm_colsum <- data.frame(sweep(bin_abundances_norm, 2, colSums(bin_abundances_norm), '/'))
+bin_abundances_norm_colsum <- data.frame(sweep(bin_abundances_norm, 
+                              2, colSums(bin_abundances_norm), '/'))
 
 
-# Multiply all cells by integer so that table can be used for diversity analyses in QIIME (does not affect calculations for
-# alpha div i.e shannon diversity, observed_otus)
+# Multiply all cells by integer so that table can be used 
+for diversity analyses in QIIME.
+
 bin_abundances_norm_colsum_100 <- (bin_abundances_norm_colsum*100)
 
 # Write Table to working directory 
@@ -250,13 +261,25 @@ biom convert -i bin_abundances_100.txt -o contigs.biom --to-hdf5
 
 source activate qiime2-2019.1
 
-qiime tools import --input-path tables/bin_abundances_100.txt --output-path artifacts/bins.qza --type 'FeatureTable[Frequency]'
+qiime tools import \
+--input-path tables/bin_abundances_100.txt \
+ --output-path artifacts/bins.qza \
+ --type 'FeatureTable[Frequency]'
 
-# Run core-metrics on bin abundance table. Outputs several diversity metrics including Shannon diversity and Bray-Curtis dissimilarity plots. 
+# Run core-metrics on bin abundance table. 
+Outputs several diversity metrics including Shannon diversity 
+and Bray-Curtis dissimilarity plots. 
 
-qiime diversity core-metrics --i-table artifacts/bins.qza --p-sampling-depth 10 --m-metadata-file tables/metadata.txt --p-n-jobs 30 --output-dir diversity_metrics_bins_100
+qiime diversity core-metrics \
+--i-table artifacts/bins.qza \
+--p-sampling-depth 10 \ 
+--m-metadata-file tables/metadata.txt \
+--p-n-jobs 30 --output-dir diversity_metrics_bins_100
 
 # Get Shannon Diversity metrics from bin abundances and compare by binary metadata:
 
-qiime diversity alpha-group-significance --i-alpha-diversity diversity_metrics_bins_100/shannon_vector.qza --m-metadata-file tables/metadata.txt --o-visualization shan_div_out
+qiime diversity alpha-group-significance \
+--i-alpha-diversity diversity_metrics_bins_100/shannon_vector.qza \
+--m-metadata-file tables/metadata.txt \
+--o-visualization shan_div_out
 ```
