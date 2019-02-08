@@ -11,7 +11,20 @@ Important points to keep in mind:
 * The tool ```parallel``` comes up several times in this workflow. Be sure to check out our tutorial on this tool [here](https://github.com/LangilleLab/microbiome_helper/wiki/Quick-Introduction-to-GNU-Parallel).
 * You can always run ```parallel``` with the ```--dry-run``` option to see what commands are being run to double-check they are doing what you want!
 
-*This workflow starts with raw paired-end MiSeq or NextSeq data in demultiplexed FASTQ format assumed to be located within a folder called `raw_data`*  
+### Dependencies
+* [SPAdes 3.13](http://cab.spbu.ru/software/spades/)
+* [VirFinder R package](https://github.com/jessieren/VirFinder)
+* [VirSorter](https://github.com/simroux/VirSorter) Note: we used [CyVerse](https://de.cyverse.org/de/) iteration of VirSorter. 
+* [MetaBAT2](https://bitbucket.org/berkeleylab/metabat/src/master/)
+* [CheckM](https://github.com/Ecogenomics/CheckM)
+
+Other software and scripts needed for initial metagenomics steps can be found in the Microbiome Helper [virtual box](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-Virtual-Box). These include:
+* [GNU Parallel](https://github.com/LangilleLab/microbiome_helper/wiki/Quick-Introduction-to-GNU-Parallel)
+* [kneaddata](https://bitbucket.org/biobakery/kneaddata/wiki/Home)
+* [Bowtie2](http://bowtie-bio.sourceforge.net/bowtie2/index.shtml)
+* [Samtools](http://samtools.sourceforge.net/)
+
+*This workflow starts with raw paired-end MiSeq or NextSeq data in demultiplexed FASTQ format assumed to be located within a folder called `raw_data`* 
 
 This pipeline was adapted from [Anderson, C. L., Sullivan, M. B. & Fernando, S. C. Dietary energy drives the dynamic response of bovine rumen viral communities. Microbiome 5, 155 (2017).](https://microbiomejournal.biomedcentral.com/articles/10.1186/s40168-017-0374-3)   
     
