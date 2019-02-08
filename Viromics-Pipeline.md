@@ -2,7 +2,7 @@
 
 _Note that this workflow is continually being updated. If you want to use the below commands be sure to keep track of them locally._ 
     
-_Last updated: 25 April 2018_
+_Last updated: 8 Feb 2019_
 
 Important points to keep in mind:
 * The below options are not necessarily best for your data; it is important to explore different options, especially at the read quality filtering stage.
@@ -61,7 +61,7 @@ python metaspades.py --dataset your_yaml_file.yaml -t THREADS -m MAX MEMORY USAG
 6. Use VirFinder to predict viral contigs. This is an R package that can be downloaded [here.](https://github.com/jessieren/VirFinder)
 
 ```
-## In R-Studio / R command line
+## In R
 VirFinder_result <- VF.pred("scaffolds.fasta")
 VirFinder_result$qvalue <- VF.qvalue(VirFinder_result$pvalue)
 write.table(VLP_MRN_april_17_VF_result, 
@@ -94,9 +94,9 @@ cd-hit -i VF_VS_contigs.fna -o VF_VS_contigs_cd_hit.fna -c 1.0 -T threads -M mem
 First, create BAM files by aligning the reads of each sample separately to the assembled metagenome (in this case, VirFinder_VirSorter_scaffolds.fasta).
 
 ```
-bowtie2-build -f --threads 40 VirFinder_VirSorter_scaffolds.fasta VF_VS_contigs_ref
+bowtie2-build -f --threads 40 VF_VS_contigs_cd_hit.fna VF_VS_contigs_ref
 
-parallel -j 40 --link 'bowtie2 -q --sensitive-local -x VF_VS_contigs_ref -1 {1} -2 {2} -S {1.}.sam' ::: /home/casey/local/SPAdes-3.11.1/MRN-1-4-7-10-14-17-fastqs/*_1.fastq ::: /home/casey/local/SPAdes-3.11.1/MRN-1-4-7-10-14-17-fastqs/*_2.fastq
+parallel -j 40 --link 'bowtie2 -q --sensitive-local -x VF_VS_contigs_ref -1 {1} -2 {2} -S {1.}.sam' ::: /path/to/QCed/paired-end/reads/*_1.fastq ::: /path/to/QCed/paired-end/reads/SPAdes-3.11.1/MRN-1-4-7-10-14-17-fastqs/*_2.fastq
 ```
 Convert SAM to BAM then sort BAMs [(Tutorial here).](http://quinlanlab.org/tutorials/samtools/samtools.html#converting-sam-to-bam-with-samtools-view)
 
@@ -106,40 +106,53 @@ parallel -j 40 'samtools view -S -b {} > {.}.bam' ::: *sam
 parallel -j 40 'samtools sort {} -o {.}.sorted.bam' ::: *bam
 ```
 
-Generate a depth file from BAM files for input into Metabat
+Generate a depth file from BAM files for input into Metabat (script found in MetaBat download folder)
 ```
 ./jgi_summarize_bam_contig_depths --outputDepth depth.txt *.bam
 ```
 
 Run metabat for binning. See [here](https://bitbucket.org/berkeleylab/metabat/) for metabat usage and options. Parameters used as described in [Anderson et al., 2017, Microbiome.](https://microbiomejournal.biomedcentral.com/articles/10.1186/s40168-017-0374-3)
 ```
-metabat --inFile VF_VS_contigs.fna --outFile bins/VFVS_contigs --abdFile depth.txt --minContig=1500 --minClsSize=10000 -t 40 --unbinned
+metabat --inFile VF_VS_contigs_cd_hit.fna --outFile bins/VFVS_contigs --abdFile depth.txt --minContig=1500 --minClsSize=10000 -t 40 --unbinned
 ```
 
-[CheckM](https://github.com/Ecogenomics/CheckM/wiki) can be used to assess bin quality. 
+11. Run [CheckM](https://github.com/Ecogenomics/CheckM/wiki) to assess bin quality and bacterial contamination. We followed the [taxonomic-specific workflow](https://github.com/Ecogenomics/CheckM/wiki/Workflows#taxonomic-specific-workflow). 
 
+```
+checkm taxon_set domain Bacteria bacteria.ms
 
-11. Determine abundances of viral populations (bins) by mapping sample reads to bins, using Bowtie2. Adapted from tutorial written by [Jin Choi for EDAMAME2016](https://github.com/edamame-course/Metagenome/blob/master/2016-07-15-counting-abundance-with-mapped-reads.md).
+checkm analyze bacteria.ms <bin folder> <output folder> -t (THREADS)
+
+checkm qa bacteria.ms (contamination output folder from last step) -o 1 --file checkm_qa.out --threads 10
+```
+
+Manually analyze checkm_qa.out for bins containing bacterial marker genes, and remove them from downstream analyses. 
+
+12. Determine abundances of viral populations (bins) by mapping sample reads to bins, using Bowtie2. Adapted from tutorial written by [Jin Choi for EDAMAME2016](https://github.com/edamame-course/Metagenome/blob/master/2016-07-15-counting-abundance-with-mapped-reads.md).
 
 Build bowtie database with bins
 ```
-bowtie2-build -f --threads 40 <Comma separated list of bins from metabat> <reference-db-name>
+Usage:
+bowtie2-build -f --threads 40 <all bins> <reference_db_name>
+
+bowtie2-build -f --threads 40 *fa VFVS_ref
 ```
 
 Run Bowtie2. Use paired fastq files as input against database created in last step with bins. 
 ```
-parallel -j <THREADS> --link 'bowtie2 -q --sensitive-local -x <reference-db?> -1 {1} -2 {2} -S {1.}.sam' ::: path/to/QCed/fastq/*_1.fastq ::: path/to/QCed/fastq/*_2.fastq
+parallel -j <THREADS> --link 'bowtie2 -q --sensitive-local -x VFVS_ref -1 {1} -2 {2} -S {1.}.sam' ::: path/to/QCed/fastq/*_1.fastq ::: path/to/QCed/fastq/*_2.fastq
 ```
 
-Index reference contigs with samtools (in this case, the concatenated VirSorter and VirFinder contigs file <VF_VS_contigs.fna>).
+Concatenate all bins, then index with samtools:
 
 ```
-samtools faidx VF_VS_contigs.fna
+cat *fna > VF_VS_all_bins.fna
+samtools faidx VF_VS_all_bins.fna
 ```
 
-Convert SAM files to BAM, sort, then index BAM files for quicker downstream processsing, . See [here for more on SAM/BAM](https://samtools.github.io/hts-specs/SAMv1.pdf).
+Convert SAM files to BAM, sort, then index BAM files for quicker downstream processsing. See [here for more on SAM/BAM](https://samtools.github.io/hts-specs/SAMv1.pdf).
 ```
-parallel -j 40 'samtools import VF_VS_contigs.fna.fai {} {.}.bam' ::: *sam 
+parallel -j 40 'samtools import VF_VS_all_bins.fna.fai {} {.}.bam' ::: *sam 
 
 parallel -j 40 'samtools sort {} -o {.}.sorted.bam' ::: *bam
 
@@ -167,10 +180,10 @@ echo “bin contig” > bins2contigs.txt
 
 Parse out all the headerlines (lines starting with “>”) from each bin fasta, assuming they end in “fa”
 ```
-grep -H “>” *fa >> bins2contigs.txt
+grep -H '>' *fa >> bins2contigs.txt
 ```
 
-Replace all instances of “.fa:>” in this file with spaces
+Replace all instances of “.fa:>” in this file with spaces, or split into two columns in Excel. 
 ```
 sed -i ‘s/.fa:>/ /g’ bins2contigs.txt
 ```
@@ -188,11 +201,9 @@ counts$bins <- bins2contigs[rownames(counts), "bins"]
 
 # Remove first column
 counts <- counts[, -1]
-bin_abundances <- aggregate(. ~ bins, counts, sum)
 
-#Export bin_abundances as text file. This resulting file can be analyzed like an OTU table. 
-write.table(bin_abundances_new, "/home/casey/local/SPAdes-3.11.1/MRN-1-4-7-10-14-17-fastqs/sam_readmapping_VFVS/R/bin_abundances.txt", 
-            quote=FALSE, row.names=FALSE, col.names=TRUE, sep="\t")
+# Make new bin abundances table; adds up counts of contigs --> Bins
+bin_abundances <- aggregate(. ~ bins, counts, sum)
 ```
 
 12. Normalize bin abundances based on length of bin and total number of reads in a given sample. 
@@ -200,20 +211,52 @@ write.table(bin_abundances_new, "/home/casey/local/SPAdes-3.11.1/MRN-1-4-7-10-14
 First, get length (in BP) of bins
 ```
 parallel -j 40 'grep "^[ACGTN]" {} | tr -d "\n" | wc -m > {.}_length.txt' ::: *fa
-cat *.txt > cat_text.txt
-ls *txt > bin_names
+ls *txt > bin_names.txt
+cat *length.txt > all_bins_length.txt
 ```
-In Excel or R, combine bin_names and cat_text to generate a 2-column table of bins and their respective length. 
+In Excel or R, combine bin_names and all_bins_length to generate a 2-column table of bins and their respective length. 
 
 In R, divide rows of bin abundance table (bin_abundances) by bin length (using bin_lengths as a mapping file) and columns by column sums. 
 ```
 bin_abundances_rownamed <- bin_abundances
+
+#Ensure rownames are the same in both dataframes
 rownames(bin_abundances_rownamed) <- bin_abundances$bin
 rownames(bin_lengths) <- bin_lengths$bin
 
 bin_abundances_rownames <- bin_abundances_rownamed[as.character(bin_lengths$bin),]
 bin_abundances_rownames <- bin_abundances_rownames[,-1]
 
+#Divide row-wise by bin length, and column wise by colsums to get relative abundance. 
 bin_abundances_norm <- (bin_abundances_rownames/bin_lengths$Length)
 bin_abundances_norm_colsum <- data.frame(sweep(bin_abundances_norm, 2, colSums(bin_abundances_norm), '/'))
+
+
+# Multiply all cells by integer so that table can be used for diversity analyses in QIIME (does not affect calculations for
+# alpha div i.e shannon diversity, observed_otus)
+bin_abundances_norm_colsum_100 <- (bin_abundances_norm_colsum*100)
+
+# Write Table to working directory 
+write.table(bin_abundances_norm_colsum_100, 
+            "/working/directory/bin_abundances_100.txt", 
+            quote=FALSE, row.names=TRUE, col.names=TRUE, sep="\t")
+```
+
+The resulting tab-separated table can be then imported into QIIME2 for diversity analyses, analyzed in R using packages like vegan, or input into STAMP for relative abundance comparisons across metadata groupings. 
+
+We used QIIME2 for alpha- and beta-diversity analyses. Bin abundance table and metadata file are found in the "tables" directory and the resulting QIIME2 artifact (.qza file) is found in the "artifacts" directory in the following example. 
+```
+biom convert -i bin_abundances_100.txt -o contigs.biom --to-hdf5
+
+source activate qiime2-2019.1
+
+qiime tools import --input-path tables/bin_abundances_100.txt --output-path artifacts/bins.qza --type 'FeatureTable[Frequency]'
+
+# Run core-metrics on bin abundance table. Outputs several diversity metrics including Shannon diversity and Bray-Curtis dissimilarity plots. 
+
+qiime diversity core-metrics --i-table artifacts/bins.qza --p-sampling-depth 10 --m-metadata-file tables/metadata.txt --p-n-jobs 30 --output-dir diversity_metrics_bins_100
+
+# Get Shannon Diversity metrics from bin abundances and compare by binary metadata:
+
+qiime diversity alpha-group-significance --i-alpha-diversity diversity_metrics_bins_100/shannon_vector.qza --m-metadata-file tables/metadata.txt --o-visualization shan_div_out
 ```
