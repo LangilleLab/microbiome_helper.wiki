@@ -98,7 +98,8 @@ First, create BAM files by aligning the reads of each sample separately to the a
 ```
 bowtie2-build -f --threads 40 VF_VS_contigs_cd_hit.fna VF_VS_contigs_ref
 
-parallel -j 40 --link 'bowtie2 -q --sensitive-local -x VF_VS_contigs_ref -1 {1} -2 {2} -S {1.}.sam' \
+parallel -j 40 --link 'bowtie2 -q --sensitive-local \
+-x VF_VS_contigs_ref -1 {1} -2 {2} -S {1.}.sam' \
 ::: /path/to/QCed/paired-end/reads/*_1.fastq \
 ::: /path/to/QCed/paired-end/reads/*_2.fastq
 ```
