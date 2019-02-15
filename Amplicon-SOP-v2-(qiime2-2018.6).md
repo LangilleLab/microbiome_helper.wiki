@@ -360,12 +360,21 @@ qiime composition ancom --i-table deblur_output/deblur_table_filt_pseudocount.qz
                         --output-dir ancom_output
 ```
 
-## 9. Exporting the final abundance and sequence files
+## 9. Exporting the final abundance, profile and sequence files
 
-Lastly, to get the BIOM file and FASTA file for your dataset to plug into other programs you can use these commands:
+Lastly, to get the BIOM file (with associated taxonomy), the STAMP profile file (.spf) and FASTA file (one per ASV) for your dataset to plug into other programs you can use the commands below. Note that there are a couple of file manipulations include here since the conversion scripts expect certain slightly different headers than those produced by QIIME2 by default and certain SILVA taxonomy labeling problems need to be fixed for STAMP:
 
 ```
-qiime tools export deblur_output/deblur_table_filt.qza --output-dir deblur_output_exported
-qiime tools export deblur_output/rep_seqs_filt.qza --output-dir deblur_output_exported
+For FASTA:
+qiime tools export --input-path deblur_output/rep_seqs_filt.qza --output-path deblur_output_exported
 
+For BIOM w/taxonomy:
+sed -i -e '1 s/Feature/#Feature/' -e '1 s/Taxon/taxonomy/' taxa/taxonomy.tsv
+biom add-metadata -i deblur_output_exported/feature-table.biom -o deblur_output_exported/feature-table_w_tax.biom --observation-metadata-fp taxa/taxonomy.tsv --sc-separated taxonomy
+biom convert -i deblur_output_exported/feature-table_w_tax.biom -o deblur_output_exported/feature-table_w_tax.txt --to-tsv --header-key taxonomy
+
+For STAMP profile:
+source deactivate
+biom_to_stamp.py -m taxonomy deblur_output_exported/feature-table_w_tax.biom > deblur_output_exported/feature-table_w_tax.spf
+sed -i -e 's/[^\t]*uncultured[^\t]*/Unclassified/g' -e 's/Ambiguous_taxa/Unclassified/g' -e 's/[^\t]*unidentified[^\t]*/Unclassified/g' deblur_output_exported/feature-table_w_tax.spf
 ```
