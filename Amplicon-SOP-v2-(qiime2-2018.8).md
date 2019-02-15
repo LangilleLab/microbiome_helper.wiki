@@ -368,10 +368,12 @@ Lastly, to get the BIOM file (with associated taxonomy), the STAMP profile file 
 ```
 For FASTA:
 qiime tools export --input-path deblur_output/rep_seqs_filt.qza --output-path deblur_output_exported
+
 For BIOM w/taxonomy:
 sed -i -e '1 s/Feature/#Feature/' -e '1 s/Taxon/taxonomy/' taxa/taxonomy.tsv
 biom add-metadata -i deblur_output_exported/feature-table.biom -o deblur_output_exported/feature-table_w_tax.biom --observation-metadata-fp taxa/taxonomy.tsv --sc-separated taxonomy
 biom convert -i deblur_output_exported/feature-table_w_tax.biom -o deblur_output_exported/feature-table_w_tax.txt --to-tsv --header-key taxonomy
+
 For STAMP profile:
 source deactivate
 biom_to_stamp.py -m taxonomy deblur_output_exported/feature-table_w_tax.biom > deblur_output_exported/feature-table_w_tax.spf
