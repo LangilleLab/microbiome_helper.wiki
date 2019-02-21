@@ -124,7 +124,7 @@ qiime quality-filter q-score-joined --i-demux reads_qza/reads_trimmed_joined.qza
 
 ### 2A.3 Running deblur
 
-Run the [deblur](https://github.com/biocore/deblur) workflow to correct reads and get amplicon sequence variants (ASVs). Note that the below command will retain singletons, which would have been filtered out unless we set ```--p-min-reads 1```. This command will denoise 16S sequences only. For other amplicon regions you can either use the ```denoise-other``` command and specify a reference database of sequences to use for positive filtering or use DADA2 as described below.
+Run the [deblur](https://github.com/biocore/deblur) workflow to correct reads and get amplicon sequence variants (ASVs). Note that the below command will retain singletons, which would have been filtered out unless we set ```--p-min-reads 1```, and is for 16S sequences only. For other amplicon regions, you can either use the ```denoise-other``` option in the command and specify a reference database of sequences to use for positive filtering (as in the below versions for 18S and ITS) or use DADA2 as described below (the former still being preferred due to speed considerations).
 
 Note that you will need to trim all sequences to the same length with the ```--p-trim-length``` option if you get an error. In order to determine the correct length to trim down to, run the following QC summary on the joined reads:
 
@@ -141,6 +141,40 @@ qiime deblur denoise-16S --i-demultiplexed-seqs reads_qza/reads_trimmed_joined_f
                          --p-jobs-to-start 4 \
                          --p-min-reads 1 \
                          --output-dir deblur_output
+```
+
+For the **18S version** (note the first command imports the deblur database and only needs to be run once on your system):
+
+```
+qiime tools import \
+  --input-path /home/shared/rRNA_db/gb203_pr2_all_10_28_99p_clean.fasta \
+  --output-path gb203_pr2_all_10_28_99p_clean.qza \
+  --type 'FeatureData[Sequence]'
+
+qiime deblur denoise-other --i-demultiplexed-seqs reads_qza/reads_trimmed_joined_filt.qza \
+                           --i-reference-seqs /home/shared/rRNA_db/gb203_pr2_all_10_28_99p_clean.qza \
+                           --p-trim-length -1 \
+                           --p-sample-stats \
+                           --p-jobs-to-start 40 \
+                           --p-min-reads 1 \
+                           --output-dir deblur_output
+```
+
+For the **ITS version** (note the first command imports the deblur database and only needs to be run once on your system):
+
+```
+qiime tools import \
+  --input-path /home/shared/rRNA_db/UNITE_sh_refs_qiime_ver7_dynamic_20.11.2016.fasta \
+  --output-path UNITE_sh_refs_qiime_ver7_dynamic_20.11.2016.qza \
+  --type 'FeatureData[Sequence]'
+
+qiime deblur denoise-other --i-demultiplexed-seqs reads_qza/reads_trimmed_joined_filt.qza \
+                           --i-reference-seqs /home/shared/rRNA_db/UNITE_sh_refs_qiime_ver7_dynamic_20.11.2016.qza \
+                           --p-trim-length -1 \
+                           --p-sample-stats \
+                           --p-jobs-to-start 40 \
+                           --p-min-reads 1 \
+                           --output-dir deblur_output
 ```
 
 ## 2B. Running DADA2 workflow (Option 2):
