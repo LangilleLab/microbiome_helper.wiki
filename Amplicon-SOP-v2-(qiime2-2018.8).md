@@ -124,7 +124,7 @@ qiime quality-filter q-score-joined --i-demux reads_qza/reads_trimmed_joined.qza
 
 ### 2A.3 Running deblur
 
-Run the [deblur](https://github.com/biocore/deblur) workflow to correct reads and get amplicon sequence variants (ASVs). Note that the below command will retain singletons, which would have been filtered out unless we set ```--p-min-reads 1``` and is for 16S sequences only. For other amplicon regions, you can either use the ```denoise-other``` option in the command and specify a reference database of sequences to use for positive filtering (as in the below versions for 18S and ITS) or use DADA2 as described below.
+Run the [deblur](https://github.com/biocore/deblur) workflow to correct reads and get amplicon sequence variants (ASVs). Note that the below command will retain singletons, which would have been filtered out unless we set ```--p-min-reads 1```, and is for 16S sequences only. For other amplicon regions, you can either use the ```denoise-other``` option in the command and specify a reference database of sequences to use for positive filtering (as in the below versions for 18S and ITS) or use DADA2 as described below (the former still being preferred due to speed considerations).
 
 Note that you will need to trim all sequences to the same length with the ```--p-trim-length``` option if you get an error. In order to determine the correct length to trim down to, run the following QC summary on the joined reads:
 
@@ -143,7 +143,7 @@ qiime deblur denoise-16S --i-demultiplexed-seqs reads_qza/reads_trimmed_joined_f
                          --output-dir deblur_output
 ```
 
-For the **18S version** (note the first block of commands builds the deblur database and only needs to be run once on your system):
+For the **18S version** (note the first command imports the deblur database and only needs to be run once on your system):
 
 ```
 qiime tools import \
@@ -160,7 +160,7 @@ qiime deblur denoise-other --i-demultiplexed-seqs reads_qza/reads_trimmed_joined
                            --output-dir deblur_output
 ```
 
-For the **ITS version** (note the first block of commands builds the deblur database and only needs to be run once on your system):
+For the **ITS version** (note the first command imports the deblur database and only needs to be run once on your system):
 
 ```
 qiime tools import \
