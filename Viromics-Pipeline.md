@@ -126,7 +126,7 @@ parallel -j 40 'samtools sort {} -o {.}.sorted.bam' ::: *bam
 
 Generate a depth file from BAM files for input into Metabat (script found in MetaBat download folder)
 ```
-./jgi_summarize_bam_contig_depths --outputDepth depth.txt *.bam
+./jgi_summarize_bam_contig_depths --outputDepth depth.txt *.sorted.bam
 ```
 
 Run metabat for binning. See [here](https://bitbucket.org/berkeleylab/metabat/) for metabat usage and options. Parameters used as described in [Anderson et al., 2017, Microbiome.](https://microbiomejournal.biomedcentral.com/articles/10.1186/s40168-017-0374-3)
