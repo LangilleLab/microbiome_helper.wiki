@@ -72,25 +72,37 @@ python metaspades.py --dataset your_yaml_file.yaml -t THREADS -m MAX MEMORY USAG
 -k 21,33,55,77,99,127 -o assembled_viral_contigs
 ```
 
-6. Use VirFinder to predict viral contigs. This is an R package that can be downloaded [here.](https://github.com/jessieren/VirFinder)
+6. Use VirFinder to predict viral contigs. This is an R package that can be downloaded [here.](https://github.com/jessieren/VirFinder). 
 
 ```
 ## In R
 VirFinder_result <- VF.pred("scaffolds.fasta")
+```
+
+Add FDR-corrected p-values (q-value):
+```
 VirFinder_result$qvalue <- VF.qvalue(VirFinder_result$pvalue)
-write.table(VLP_MRN_april_17_VF_result, 
+```
+
+Keep only contigs with a q-value < 0.1:
+```
+VirFinder_result_qval <- VirFinder_result %>% filter(qvalue < 0.1)
+```
+
+Write table to server or desktop from R:
+```
+write.table(VirFinder_result_qval, 
             "/path/to/your/wdir/VirFinder_result.txt", quote=FALSE, 
              row.names=FALSE, col.names=TRUE, sep="\t")
 ```
 
-7. Filter out contig names with a p-value greater than 0.05 and q-value greater than 0.1, and use ```reformat_fasta_edit.py``` to get desired contigs.
+
+7. Now on UNIX server, capture only contig IDs and use ```reformat_fasta_edit.py``` to get desired contigs from larger scaffolds file.
 
 ```
-awk '$4 <= 0.05' VirFinder_result.txt > VirFinder_result_pval.txt
+cut -f 1 VirFinder_result.txt > VF_ids_2_keep.txt
 
-awk '$5 <= 0.1' VirFinder_result_pval.txt > VirFinder_result_pval_qval.txt
-
-reformat_fasta_edit.py -f scaffolds.fasta --ids2keep VirFinder_result_pval_qval.txt > VirFinder_scaffolds.fasta
+reformat_fasta_edit.py -f scaffolds.fasta --ids2keep VF_ids_2_keep.txt > VirFinder_scaffolds.fasta
 ```
 
 8. Use [VirSorter](https://github.com/simroux/VirSorter) to identify further viral contigs from your cross-assembled samples. We found that the [CyVerse](https://de.cyverse.org/de/) iteration of VirSorter worked best compared to the command line (Miniconda or docker) versions.  
