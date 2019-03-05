@@ -106,7 +106,7 @@ cd-hit -i VF_VS_contigs.fna -o VF_VS_contigs_cd_hit.fna -c 1.0 -T threads -M mem
 
 10. Use [Metabat2](https://bitbucket.org/berkeleylab/metabat/) to bin viral contigs.
 
-First, create BAM files by aligning the reads of each sample separately to the assembled metagenome (in this case, VirFinder_VirSorter_scaffolds.fasta).
+First, create BAM files by aligning the reads of each sample separately to the deduplicated set of contigs from VirSorter and VirFinder (in this case, VirFinder_VirSorter_scaffolds.fasta).
 
 ```
 bowtie2-build -f --threads 40 VF_VS_contigs_cd_hit.fna VF_VS_contigs_ref
