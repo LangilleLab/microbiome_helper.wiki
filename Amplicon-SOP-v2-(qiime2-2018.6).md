@@ -155,7 +155,7 @@ qiime deblur denoise-other --i-demultiplexed-seqs reads_qza/reads_trimmed_joined
                            --i-reference-seqs /home/shared/rRNA_db/gb203_pr2_all_10_28_99p_clean.qza \
                            --p-trim-length -1 \
                            --p-sample-stats \
-                           --p-jobs-to-start 40 \
+                           --p-jobs-to-start 4 \
                            --p-min-reads 1 \
                            --output-dir deblur_output
 ```
@@ -172,7 +172,7 @@ qiime deblur denoise-other --i-demultiplexed-seqs reads_qza/reads_trimmed_joined
                            --i-reference-seqs /home/shared/rRNA_db/UNITE_sh_refs_qiime_ver7_dynamic_20.11.2016.qza \
                            --p-trim-length -1 \
                            --p-sample-stats \
-                           --p-jobs-to-start 40 \
+                           --p-jobs-to-start 4 \
                            --p-min-reads 1 \
                            --output-dir deblur_output
 ```
