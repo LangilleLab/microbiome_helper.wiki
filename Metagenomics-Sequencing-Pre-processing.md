@@ -45,7 +45,7 @@ If you have **stitched reads or single-end data** you can pre-process your data 
 parallel -j 1 'kneaddata -i {} -o kneaddata_out/ \
 -db /home/shared/bowtiedb/GRCh38_PhiX --trimmomatic /usr/local/prg/Trimmomatic-0.36/ \
 -t 4 --trimmomatic-options "SLIDINGWINDOW:4:20 MINLEN:50" \
---bowtie2-options "--very-sensitive" --remove-intermediate-output' \
+--remove-intermediate-output' \
  ::: raw_data/*.fastq 
 ```
 
