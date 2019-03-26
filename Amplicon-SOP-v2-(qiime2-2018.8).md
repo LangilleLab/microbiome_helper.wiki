@@ -122,6 +122,12 @@ qiime quality-filter q-score-joined --i-demux reads_qza/reads_trimmed_joined.qza
                                     --o-filtered-sequences reads_qza/reads_trimmed_joined_filt.qza
 ```
 
+It is a good idea at this point just to verify that there haven't been any substantial losses of reads, before going through the whole ASV process, at either the joining or Q-filtering steps above (the cutadapt_log.txt above should be verified for the original read trimming):
+
+```
+qiime2_fastq_lengths.py reads_trimmed.qza reads_trimmed_joined.qza reads_trimmed_joined_filt.qza --proc 4 -o read_counts.tsv 
+```
+
 ### 2A.3 Running deblur
 
 Run the [deblur](https://github.com/biocore/deblur) workflow to correct reads and get amplicon sequence variants (ASVs). Note that the below command will retain singletons, which would have been filtered out unless we set ```--p-min-reads 1```, and is for 16S sequences only. For other amplicon regions, you can either use the ```denoise-other``` option in the command and specify a reference database of sequences to use for positive filtering (as in the below versions for 18S and ITS) or use DADA2 as described below (the former still being preferred due to speed considerations).
