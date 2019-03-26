@@ -125,7 +125,7 @@ qiime quality-filter q-score-joined --i-demux reads_qza/reads_trimmed_joined.qza
 It is a good idea at this point just to verify that there haven't been any substantial losses of reads, before going through the whole ASV process, at either the joining or Q-filtering steps above (the cutadapt_log.txt above should be verified for the original read trimming):
 
 ```
-qiime2_fastq_lengths.py reads_trimmed.qza reads_trimmed_joined.qza reads_trimmed_joined_filt.qza --proc 4 -o read_counts.tsv 
+qiime2_fastq_lengths.py reads_qza/reads_trimmed.qza reads_qza/reads_trimmed_joined.qza reads_qza/reads_trimmed_joined_filt.qza --proc 4 -o read_counts.tsv 
 ```
 
 ### 2A.3 Running deblur
