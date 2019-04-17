@@ -68,7 +68,7 @@ You can produce a logfile summarizing the kneadData output with this command:
 kneaddata_read_count_table --input kneaddata_out --output kneaddata_read_counts.txt
 ```
 
-### 2.2 (Optional) Concatenate unstitched output
+### 2.2 Concatenate unstitched output (Omit if data stitched above)
 
 If you did not stitch your paired-end reads together with ```pear```, then you can concatenate the forward and reverse FASTQs together now. Note this is done after quality filtering so that both reads in a pair are either discarded or retained. It's important to only specify the "paired" FASTQs outputted by ```kneaddata``` in the below command.
 
@@ -87,7 +87,7 @@ Run ```humann2``` with ```parallel``` to calculate abundance of UniRef90 gene fa
 ```
 mkdir humann2_out
 
-parallel -j 4 'humann2 --threads 1 --input {} --output humann2_out/{/.}' ::: kneaddata_out/*fastq
+parallel -j 4 'humann2 --threads 1 --input {} --output humann2_out/{/.}' ::: cat_reads/*fastq
 ```
 
 ### 3.2 Merge individual sample data together
