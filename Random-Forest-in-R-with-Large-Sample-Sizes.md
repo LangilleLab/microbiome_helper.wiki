@@ -7,6 +7,7 @@
 * [Introduction](#introduction)  
     * [Requirements](#requirements)  
 * [Background](#background)
+    * [The Random Forest Pipeline]
 * [Load Packages and Read in Data](#load-packages-and-read-in-data)    
 * [Pre-processing](#pre-processing)  
     * [Removing Rare Features](#removing-rare-features)  
@@ -28,8 +29,9 @@ To Run through this tutorial you will need to have the following packages instal
 * [pROC R package](https://cran.r-project.org/web/packages/pROC/index.html)
 * [doMC R package](https://cran.r-project.org/web/packages/doMC/index.html)
 * [DMwR R package](https://cran.r-project.org/web/packages/DMwR/index.html)
+* RandomForest Utility Scripts in this Repo
 
-If you would like to install and load all of the listed R packages run the following command within your R session:
+If you would like to install and load all of the listed R packages manually you can run the following command within your R session:
     
     deps = c("randomForest", "pROC", "caret", "DMwR", "doMC")
     for (dep in deps){
@@ -38,3 +40,15 @@ If you would like to install and load all of the listed R packages run the follo
       }
       library(dep, character.only = TRUE)
     }
+
+However, the RandomForest Utility Script that is contained within this Repo will automatically install any missing packages and load them into your R session.
+
+
+## Background
+Random Forest modelling is one of the many different algorithms developed within the machine learning field. For a brief description of other models that exist check out this [link](link here). Due to this random forest may not always be the optimal machine learning algorithm for your data, however, random forest has been [shown](link here) to perform fairly well on microbial DNA sequencing data, is fairly easy to interrupt and is a great place to start your machine learning adventure.
+
+Random forest models are based off of decision trees a method for classifying categorical and regressing continuous variables within a data set.Decision trees work by helping you to choose which fork in the road is best to go down to get to the optimal result. Imagine your driving down a complex road network and there is two final destinations that you can end up in depending on the turns that you choose to make. Luckily you have lots of information on similar complex road networks others have driven down so you can use the information on what turns they made and where they ended up in the end to determine which turns you should make (this can be thought of as the training dataset more on this later). Well if you have this information you can then use that to make educational guesses to determine which split in the road to take at each turn giving you the best chance at ending up at your desired destination. This is similar to how a decision tree works. 
+
+Random forest takes this algorithm further by creating multiple decision trees from different subsets of the training data that you present the algorithm. Each tree that is made then gets to have a vote on which class an object belongs to. For instance if we were to head into a complex road network and give our random forest algorithm all of the various turns we planned to make, each decision tree in the model can then vote on which destination it thinks we would end up in. Generally for classification the final result is whatever class the majority of trees vote on (more on this later). 
+
+Random forest models provide multiple advantages compared to single decision trees. They tend to be less over fit to the dataset that they are trained on (although over fitting can still be an issue). They also allow us to evaluate the model by taking subsets of data that trees within the model have never seen before and testing how well those trees perform. This is how we determine the the out-of-bag error rate. 
