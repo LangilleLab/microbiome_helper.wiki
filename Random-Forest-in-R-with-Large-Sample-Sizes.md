@@ -218,7 +218,107 @@ Now that we know what our function is doing lets look at the results. First we w
 
     boxplot(rf_results[[1]], rf_results[[2]], names=c("Cross Validation AUC", "Test AUC"))
     
+[[images/JTN_RF_Tutorial/cv_v_test.png|width=400px|height=475px]]
 
+
+We can see that our test/validation AUCs and cross validation AUCS are similar indicating that our model doesn't seem to over fit. We also see that our model's ROC AUC on data that it has never seen before (the test dataset) is rough ~0.95. We can confirm this by running the following:
+
+    mean(rf_results[[2]])
+    [1] 0.9505983
+
+This is an extremely good ROC AUC, which indicates that our model is most likely significantly better than random classification. To confirm this we can run a second pipeline that will scramble our class data and run the same random forest pipeline. We can then compare AUCS to determine whether or not or model is significantly better than random. 
+
+First we need to generate lists of scrambled data:
+
+    scrambled_classes <- list()
+    set.seed(1880)
+    for(i in 1:10){
+      scrambled_classes[[i]] <- sample(classes)
+    }
+
+We can then pass these new scrambled class lists into the get_random_rf_results(). This function takes in the exact same inputs as the get_rf_results() function except that the classes parameter is replaced by the list of scrambled classes that we just made. Not that we suggest in practice to increase the number of scrambled classes and repeats to 100+. But for time reasons we will stick to 10 for this tutorial. 
+
+    rf_random_results <- get_random_rf_results(feature_table = input_features, list_of_scrambles = 
+                                               scrambled_classes, metric="ROC", sampling=NULL,
+                                               repeats=10, path=SAVE_PATH, nmtry=4, ntree=1001, nfolds=3,
+                                               ncrossrepeats = 5, pro = 0.8, list_of_seeds = seeds)
+
+
+We can now compare our cross validation ROC AUCs between our real classes and when the classes are randomised.
+
+   boxplot(rf_results[[1]], rf_random_results[[1]], names=c("Cross Validation ROC AUC Real", "Cross Validation 
+           ROC AUC Random"))
+[[image here]]
+
+We can see that are model is much better than random and can further test for significance with:
+
+    t.test(rf_results[[1]], rf_random_results[[1]])
+	Welch Two Sample t-test
+    data:  rf_results[[1]] and rf_random_results[[1]]
+    t = 29.496, df = 9.3248, p-value = 1.59e-10
+    alternative hypothesis: true difference in means is not equal to 0
+    95 percent confidence interval:
+    0.4154063 0.4840234
+    sample estimates:
+    mean of x mean of y 
+    0.9474799 0.4977651 
+
+This tells us that our model has a significantly better cross validation AUC when compared to random permutations of the class labels. 
+
+We can also check to see how our test AUCs match up.
+
+   boxplot(rf_results[[2]], rf_random_results[[2]], names=c("Test ROC AUC Real", "Test ROC AUC Random"))
+[[image]]
+
+    t.test(rf_results[[2]], rf_random_results[[2]])
+    Welch Two Sample t-test
+    data:  rf_results[[2]] and rf_random_results[[2]]
+    t = 20.593, df = 12.649, p-value = 4.164e-11
+    alternative hypothesis: true difference in means is not equal to 0
+    95 percent confidence interval:
+    0.3674023 0.4537942
+    sample estimates:
+    mean of x mean of y 
+    0.9505983 0.5400000 
+
+Again we see that our test/validation ROC AUCs are significantly better than random indicating that our model is significantly better than random classification. 
+
+
+### Feature Importance
+
+One thing that we may be interested in when examining our data is what features are the best predictors of classification. This can be done by taking advantage of the important features data frames returned to us for each data split that we performed. We can inspect the top features from the first data split we did by running the following commands:
+   
+    split1_impt_feats <- as.data.frame(rf_results[[4]][[1]])
+    split1_impt_feats <- split1_impt_feats[order(split1_impt_feats$t1MeanDecreaseAccuracy, decreasing=T),]
+    split1_impt_feats[1:1, ]                                                                                                          
+                                             t1Case  t1Control t1MeanDecreaseAccuracy t1MeanDecreaseGini
+....f__Ruminococcaceae._.g__Clostridium_IV 0.009192336 0.09732973          0.0328612           12.87789
+  
+                                                                                                                                  
+From this we can see that the top feature for data split 1 was Clostridium_IV and when this feature is randomly permuted within the data set it results in a decrease in accuracy of roughly 3.3%. But what about the other data splits???
+
+Well what we can do is combined all the the feature information from each data split and then take the mean value of the decrease in accuracy to determine which features were the most important in all data splits. This helps to avoid identifying features that are only important in one data split due to the way the data was divided. This is fairly simple to do running the following code:
+
+    Total_impt_feats_decrease_in_accuracy <- Calc_mean_accuray_decrease(rf_results[[4]])
+    Total_impt_feats_decrease_in_accuracy[1:1, c("Mean", "SD", "Min", "Max")]                                                                                                                    
+                        Mean          SD        Min        Max
+    ......g__Cronobacter 0.02586557 0.004608841 0.01543898 0.03131443
+  
+
+This tells us that the most important feature overall from all of the data splits is actually Cronobacter! If we examine the table a bit more we will notice that Clostridium_IV is actually the third most important
+
+    Total_impt_feats_decrease_in_accuarcy[1:3, c("Mean", "SD", "Min","Max")]
+                                                                                                                                  
+                                           Mean          SD        Min        Max
+....g__Cronobacter                      0.02586557 0.004608841 0.01543898 0.03131443
+.....f__Enterobacteriaceae._.g__        0.02123790 0.006075840 0.01235502 0.03257328
+.....g__Clostridium_IV                  0.02118547 0.007857878 0.01254713 0.03643650     
+
+    
+As we can see they are all fairly close so there wasn't one feature that was a silver bullet in this case. This is the end to the classification tutorial the next section will go over using microbiome data to predict a continuous metadata using regression. 
+
+
+## Regression using Random Forest
 
 
 
