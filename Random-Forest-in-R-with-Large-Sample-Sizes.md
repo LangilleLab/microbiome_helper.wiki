@@ -8,14 +8,12 @@
     * [Requirements](#requirements)  
 * [Background](#background)
 * [General Workflow](#General-Workflow)
-* [Our Pipeline](#Our-Pipeline)
-* [Load Packages and Read in Data](#load-packages-and-read-in-data)    
-* [Pre-processing](#pre-processing)  
-    * [Removing Rare Features](#removing-rare-features)  
-    * [Transforming Your Data](#transforming-your-data)   
-* [Assessing Model Fit](#assessing-model-fit)  
-* [Identifying Important Features](#identifying-important-features)  
-
+* [Running the pipeline yourself](#Running-the-pipeline-yourself)
+    * [Pre-Processing](#Pre-Processing)
+    * [Running the Pipeline](#Running-the-pipeline)
+    * [Assessing Model fit](#assessing-model-fit) 
+    * [Identifying Important Features](#identifying-important-features)  
+* [Random Forest Regression Pipeline](#Random-Forest-Regression-Pipeline)
 
 ## Introduction
 This tutorial is aimed at individuals with a basic background in the R programming language that want to test out how well they can use microbiome sequencing data to either classify samples between different categories or predict a continuous variables outcome. In this tutorial we will go through how to set up your data to be used in training a RF model, as well as the basically principles that surround model training. By the end you will have learned how to create random forest models in R, assess how well they perform and identify the features of importance. Note that this tutorial is generally aimed at larger studies (greater than 100 samples). If you would like to see a similar tutorial on using random Forest with lower sample sizes please see [this tutorial](https://github.com/LangilleLab/microbiome_helper/wiki/Random-Forest-Tutorial). 
@@ -45,6 +43,7 @@ If you would like to install and load all of the listed R packages manually you 
 However, the RandomForest Utility Script that is contained within this Repo will automatically install any missing packages and load them into your R session.
 
 
+
 ## Background
 Random Forest modelling is one of the many different algorithms developed within the machine learning field. For a brief description of other models that exist check out this [link](link here). Due to this random forest may not always be the optimal machine learning algorithm for your data, however, random forest has been [shown](link here) to perform fairly well on microbial DNA sequencing data, is fairly easy to interrupt and is a great place to start your machine learning adventure.
 
@@ -58,7 +57,8 @@ Random forest models also allow users to determine which features within their d
 
 The next section will go over the general work flow of our random forest pipeline and will present what each function within the RF_utlity.R script is doing.accuract
 
-### General Workflow
+
+## General Workflow
 The general workflow falls into three different steps outlined below
 
 **Step 1: Splitting Data into training and test datasets**
@@ -214,6 +214,7 @@ To get an idea of what this function returns we can run the following command:
     This function will also write a csv with cv AUCS and test AUCS, to the given path as well as an RDS file 
     that contains the resulting object from this function.
 
+### Assessing Model Fit
 Now that we know what our function is doing lets look at the results. First we will compare cross validation AUCS with test AUCS to get an idea if our model is over fit or not.
 
     boxplot(rf_results[[1]], rf_results[[2]], names=c("Cross Validation AUC", "Test AUC"))
@@ -248,7 +249,7 @@ We can now compare our cross validation ROC AUCs between our real classes and wh
 
    boxplot(rf_results[[1]], rf_random_results[[1]], names=c("Cross Validation ROC AUC Real", "Cross Validation 
            ROC AUC Random"))
-[[image here]]
+[[images/JTN_RF_Tutorial/cv_auc_real_v_random.png|width=400px|height=475px]]
 
 We can see that are model is much better than random and can further test for significance with:
 
@@ -268,7 +269,7 @@ This tells us that our model has a significantly better cross validation AUC whe
 We can also check to see how our test AUCs match up.
 
    boxplot(rf_results[[2]], rf_random_results[[2]], names=c("Test ROC AUC Real", "Test ROC AUC Random"))
-[[image]]
+[[images/JTN_RF_Tutorial/Test_AUC_real_v_random.png|width=400px|height=475px]]
 
     t.test(rf_results[[2]], rf_random_results[[2]])
     Welch Two Sample t-test
