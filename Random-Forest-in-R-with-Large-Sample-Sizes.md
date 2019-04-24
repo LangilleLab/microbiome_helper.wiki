@@ -107,6 +107,9 @@ We can see that the genus table has 283 different columns and 158 rows. Each col
     indexs_to_keep <- which(metadata$total_reads >= 1000)
     length(indexs_to_keep)
     [1]  272
+
+In total we have 272 samples that have more than 1000 reads. We will use this list of indexes to subset our original table. 
+
     clean_Genus_values <- Genus_values[,indexs_to_keep]
     clean_metadata <- metadata[indexs_to_keep,]
     dim(clean_Genus_values)
@@ -133,49 +136,91 @@ Now that this is complete the next step we will want to take is to remove genera
     }
 
 
-This function will remove any rows (genera) that are non-zero in less than some cutoff proporation of samples. For this dataset we set the cutoff proportion to 10% (so we will discard Genera that are 0 in 90% or more of the samples). 
+This function will remove any rows (genera) that are non-zero in less than some cutoff proportion of samples. For this dataset we set the cutoff proportion to 20% (0.2) (so we will discard Genera that are 0 in 80% or more of the samples). 
 
-    non_rare_genera <- remove_rare(clean_Genus_values, 0.1)
+    non_rare_genera <- remove_rare(clean_Genus_values, 0.2)
     dim(non_rare_genera)
-    [1]  73 272
+    [1]  58 272
 
-Removal of rare features using these parameters left us with 73 of the original 153 genera. The next step in our data pre-processing will be to convert our count data into a different representation. Common pre-processing procedures will convert data into Relative abundance, center-log ratio or even PCA variables (given enough features). In this case we have chosen to convert our count table into center-log-ratio values with a pseudo-count addition of 1. 
+Removal of rare features using these parameters left us with 58 of the original 153 genera. The next step in our data pre-processing will be to convert our count data into a different representation. Common pre-processing procedures will convert data into Relative abundance, center-log ratio or even PCA variables (given enough features). In this case we have chosen to convert our count table into center-log-ratio values with a pseudo-count of 1. A pseudo count of 1 is required as the value of log(0) is undefined! 
 
     input_features <- data.frame(apply(non_rare_genera +1, 2, function(x) {log(x) - mean(log(x))})) 
     colSums(input_features)
 
-You will notice that all of the colSums add up to very small close to zero 0 numbers a good indication that our above function worked correctly.
+
+You will notice that all of the colSums add up to very small close to zero 0 numbers a good indication that our above function worked correctly. The RF pipeline from our script expects that samples are rows and microbes are columns so we need need to flip our input_features table.
+
+    input_features <- data.frame(t(input_features))
 
 Finally the last step is to set-up the classes of each sample that we want to predict.
 
-    classes <- factor(clean_metadata$DiseaseState, levels=c("EDD","H"))
+    classes <- factor(ifelse(clean_metadata$DiseaseState=="EDD","Case","Control"), levels=c("Case","Control"))
 
-In this case EDD will represent case samples of enteric infections and H will represent healthy individuals.
+In this case EDD will represent Case samples of enteric infections and H will represent Control samples.
 
 ### Running the pipeline
-We now have all the features ready to input into our model as well as the classes those features represent. To run our model we can use the run_rf_classifcation_pipeline() function found in the RF_utilities.R script in this repository.  
+We now have all the features ready to input into our model as well as the classes those features represent. To run our model we can use the run_rf_classifcation_pipeline() function found in the RF_utilities.R script in this repository. We can run the script with the following commands:
+
+Set the seeds so that our results are can be reproduced:
+
+    set.seed(1995)
+    seeds <- sample.int(1000000, 10)
+
+Next we can call the main RandomForest Pipeline:
+To get an explaination of each parameter for this function run the following:
+
+    get_rf_results(help=T)
+    
+    Example of function usage: get_rf_results(feature_table = input_features, classes = classes, metric='ROC')
+    Explanation of each parameter:
+    feature_table: The input feature table that you want to use to predict the input to classes. The format of 
+    this table should be that rows equal samples and columns equal features (such as abundance of each microbe).
+    classes: The classes of each sample that is found in the rows of the feature table. Make sure that the 
+    classes order matches the sample order in feature_table.
+    metric: This is the metric that you want to evaluate your model with. The default for this is 'ROC' which 
+    will evaluate model performance based on AUC of a ROC curve. Other available options are 'PR' which 
+    evaluates based on the AUC of a precision recall curve, this is useful for unbalanced class designs.
+    sampling: This is used to set the sampling strategy during model training. The default is NULL meaning no
+            special sampling will be done and should be used in balance class designs. Options include up- 
+            sampling, down-sampling, and smote-sampling.
+    repeats: the number of training and test data splits you want to be done. Default: 10
+    path: this is the path that you want to save the results of this pipeline to.
+    nmtry: is the number of mtry parameters you want to test during model optimisation. Default: 3
+    ntree: the number of trees you want you model to use. Default: 1001
+    nfolds: the number of even folds to split your data into during cross validation. Default: 3
+    ncrossrepeats: the number of times you want to repeat cross validation for each data split. Default: 10
+    pro: The proportion of data that is used as training data. The other proportion will be used as a test
+            /validation dataset. Default: 0.8
+    list_of_seeds: A list of random seeds that must be equal to or longer than the number input into repeats.
+    help: Set to TRUE in order to see these messages!
+    version: set to TRUE to print out the version of this pipeline
+    values: set to TRUE to print out the expected results from this function
+In general most of this parameters won't need much changing for most models. For robust estimates in accuracy you may want to increase the number of repeats to 100+, however starting at 10 to get a baseline estimate of accuracy is acceptable. 
+    
+    SAVE_PATH <- "path/to/save/rf/results/"
+    rf_results <- get_rf_results(feature_table = input_features, classes = classes, metric="ROC", sampling=NULL,
+                             repeats=10, path=SAVE_PATH, nmtry=4, ntree=1001, nfolds=3,
+                             nvalues: set to TRUE to print out the expected results from this functioncrossrepeats = 5, pro = 0.8, list_of_seeds = seeds)
+
+To get an idea of what this function returns we can run the following command:
+    
+    get_rf_results(values=T)
+    This function returns an object with the follow characteristics:
+    Object[[1]] contains all the median cross validation AUCS from each data split using the best mtry value
+    Object[[2]] contains all the test AUC values from each data split
+    Object[[3]] contains all the tested mtry values and the median ROC for each from each data split
+    Object[[4]] contains the list of important features from the best model selected from each data split
+    Object[[5]] contains each caret random forest model from each data split
+    This function will also write a csv with cv AUCS and test AUCS, to the given path as well as an RDS file 
+    that contains the resulting object from this function.
+
+Now that we know what our function is doing lets look at the results. First we will compare cross validation AUCS with test AUCS to get an idea if our model is over fit or not.
+
+    boxplot(rf_results[[1]], rf_results[[2]], names=c("Cross Validation AUC", "Test AUC"))
+    
 
 
 
 
-### script specifics
-We will start by examining the input parameters of the R function
-
-   rf_pipeline <- function(feature_table, classes, metric, sampling, SEED)
-
-There are a total of 5 different parameters that are included in the random forest classifcation pipeline:
-* feature_table is the table of features used for prediction in our case this will be the abundance of each microbial sequence
-* classes is the classes that each sample belongs to in the feature table. Note that classes expects that the first level is Case, and the second is Control... (this become important for using metrics other than ROC). 
-* metric currently there are two metrics that this pipeline will expect:
-    * PR which evaluates our model based on precision recall curves (this is best suited for datasets with high class imbalances or data sets where you are not interested in true negative results)
-    * ROC which evaluates our model based on ROC curves. This is the most basic way to evaluate your model and takes into account the trade off between sensitivity and specificity. 
-We did not include accuracy as an evaluation metric in our pipeline as pure accuracy can give [misimpressions of model performance.](link to why accuracy is bad)
-* sampling allows you to determine how model training data is sampled. This can help improve your model in situations where class imbalance is a problem. There are currently four different sampling methods supported:
-    * NULL : tells the pipeline to not change its sampling strategy. This will mean that the model will be trained on data that is in the same class ratio as originally presented to it.
-    * up : tells the pipeline to up sample the minority class by randomly picking additional samples with replacement. Note that if you are using this strategy validation through cross-validation and testing on final data is REQUIRED as over fitting can be an issue.
-    * down tells the pipeline to under sample the majority class so that their is equal balance in the training data presented to the model. Note that if you are using this strategy validation through cross-validation and testing on final data is REQUIRED as over fitting can be an issue.
-    * smote tells the pipeline to using the [SMOTE] sampling strategy. Briefly this tells the model to up sample the minority class by making synthetic samples that represent features found in the minority class. Note that if you are using this strategy validation through cross-validation and testing on final data is REQUIRED as over fitting can be an issue.
-
-* SEED allows you to input a seed number that makes the results from the pipeline reproducible. 
 
 
