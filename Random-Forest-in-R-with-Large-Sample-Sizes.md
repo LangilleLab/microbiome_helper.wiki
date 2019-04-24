@@ -12,7 +12,7 @@
     * [Pre-Processing](#Pre-Processing)
     * [Running the Pipeline](#Running-the-pipeline)
     * [Assessing Model fit](#assessing-model-fit) 
-    * [Identifying Important Features](#identifying-important-features)  
+    * [Feature Importance](#Feature-Importance)  
 * [Random Forest Regression Pipeline](#Random-Forest-Regression-Pipeline)
 
 ## Introduction
@@ -200,7 +200,8 @@ In general most of this parameters won't need much changing for most models. For
     SAVE_PATH <- "path/to/save/rf/results/"
     rf_results <- get_rf_results(feature_table = input_features, classes = classes, metric="ROC", sampling=NULL,
                              repeats=10, path=SAVE_PATH, nmtry=4, ntree=1001, nfolds=3,
-                             nvalues: set to TRUE to print out the expected results from this functioncrossrepeats = 5, pro = 0.8, list_of_seeds = seeds)
+                             nvalues: set to TRUE to print out the expected results from this 
+    functioncrossrepeats = 5, pro = 0.8, list_of_seeds = seeds)
 
 To get an idea of what this function returns we can run the following command:
     
@@ -246,8 +247,8 @@ We can then pass these new scrambled class lists into the get_random_rf_results(
 
 
 We can now compare our cross validation ROC AUCs between our real classes and when the classes are randomised.
-
-   boxplot(rf_results[[1]], rf_random_results[[1]], names=c("Cross Validation ROC AUC Real", "Cross Validation 
+    
+    boxplot(rf_results[[1]], rf_random_results[[1]], names=c("Cross Validation ROC AUC Real", "Cross Validation 
            ROC AUC Random"))
 
 [[images/JTN_RF_Tutorial/cv_auc_real_v_random.png|width=400px|height=475px]]
@@ -268,8 +269,8 @@ We can see that are model is much better than random and can further test for si
 This tells us that our model has a significantly better cross validation AUC when compared to random permutations of the class labels. 
 
 We can also check to see how our test AUCs match up.
-
-   boxplot(rf_results[[2]], rf_random_results[[2]], names=c("Test ROC AUC Real", "Test ROC AUC Random"))
+    
+    boxplot(rf_results[[2]], rf_random_results[[2]], names=c("Test ROC AUC Real", "Test ROC AUC Random"))
 
 [[images/JTN_RF_Tutorial/Test_AUC_real_v_random.png|width=400px|height=475px]]
 
