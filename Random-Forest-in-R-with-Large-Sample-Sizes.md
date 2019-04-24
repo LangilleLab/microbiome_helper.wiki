@@ -249,6 +249,7 @@ We can now compare our cross validation ROC AUCs between our real classes and wh
 
    boxplot(rf_results[[1]], rf_random_results[[1]], names=c("Cross Validation ROC AUC Real", "Cross Validation 
            ROC AUC Random"))
+
 [[images/JTN_RF_Tutorial/cv_auc_real_v_random.png|width=400px|height=475px]]
 
 We can see that are model is much better than random and can further test for significance with:
@@ -269,6 +270,7 @@ This tells us that our model has a significantly better cross validation AUC whe
 We can also check to see how our test AUCs match up.
 
    boxplot(rf_results[[2]], rf_random_results[[2]], names=c("Test ROC AUC Real", "Test ROC AUC Random"))
+
 [[images/JTN_RF_Tutorial/Test_AUC_real_v_random.png|width=400px|height=475px]]
 
     t.test(rf_results[[2]], rf_random_results[[2]])
@@ -292,8 +294,8 @@ One thing that we may be interested in when examining our data is what features 
     split1_impt_feats <- as.data.frame(rf_results[[4]][[1]])
     split1_impt_feats <- split1_impt_feats[order(split1_impt_feats$t1MeanDecreaseAccuracy, decreasing=T),]
     split1_impt_feats[1:1, ]                                                                                                          
-                                             t1Case  t1Control t1MeanDecreaseAccuracy t1MeanDecreaseGini
-....f__Ruminococcaceae._.g__Clostridium_IV 0.009192336 0.09732973          0.0328612           12.87789
+                                                 t1Case  t1Control t1MeanDecreaseAccuracy t1MeanDecreaseGini
+    ....f__Ruminococcaceae._.g__Clostridium_IV 0.009192336 0.09732973          0.0328612           12.87789
   
                                                                                                                                   
 From this we can see that the top feature for data split 1 was Clostridium_IV and when this feature is randomly permuted within the data set it results in a decrease in accuracy of roughly 3.3%. But what about the other data splits???
@@ -308,12 +310,11 @@ Well what we can do is combined all the the feature information from each data s
 
 This tells us that the most important feature overall from all of the data splits is actually Cronobacter! If we examine the table a bit more we will notice that Clostridium_IV is actually the third most important
 
-    Total_impt_feats_decrease_in_accuarcy[1:3, c("Mean", "SD", "Min","Max")]
-                                                                                                                                  
-                                           Mean          SD        Min        Max
-....g__Cronobacter                      0.02586557 0.004608841 0.01543898 0.03131443
-.....f__Enterobacteriaceae._.g__        0.02123790 0.006075840 0.01235502 0.03257328
-.....g__Clostridium_IV                  0.02118547 0.007857878 0.01254713 0.03643650     
+    Total_impt_feats_decrease_in_accuarcy[1:3, c("Mean", "SD", "Min","Max")]                                                                                 
+                                                 Mean          SD        Min        Max
+    ....g__Cronobacter                      0.02586557 0.004608841 0.01543898 0.03131443
+    .....f__Enterobacteriaceae._.g__        0.02123790 0.006075840 0.01235502 0.03257328
+    .....g__Clostridium_IV                  0.02118547 0.007857878 0.01254713 0.03643650     
 
     
 As we can see they are all fairly close so there wasn't one feature that was a silver bullet in this case. This is the end to the classification tutorial the next section will go over using microbiome data to predict a continuous metadata using regression. 
