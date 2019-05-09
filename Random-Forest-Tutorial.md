@@ -31,9 +31,8 @@ You will need the below data and R packages to run all the commands in this tuto
 * [randomForest R package](https://cran.r-project.org/web/packages/randomForest/index.html) (v4.6-12)   
 * [rfUtilities R package](https://cran.r-project.org/web/packages/rfUtilities/index.html) (v2.0-0)  
 * [caret R package](https://cran.r-project.org/web/packages/caret/index.html) (v6.0-73)  
-* [plyr R package](https://cran.r-project.org/web/packages/plyr/index.html) (v1.8.4)    
-
-
+* [plyr R package](https://cran.r-project.org/web/packages/plyr/index.html) (v1.8.4)
+* [e1071 R package](https://cran.r-project.org/web/packages/e1071/index.html)
   
 ### Other Resources
 * Original RF paper: [Leo Breiman. 2001. Random Forests. Machine Learning 45(1):5-32.](https://link.springer.com/article/10.1023%2FA%3A1010933404324)
