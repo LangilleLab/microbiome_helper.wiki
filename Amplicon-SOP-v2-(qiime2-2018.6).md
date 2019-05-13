@@ -411,5 +411,5 @@ biom convert -i deblur_output_exported/feature-table_w_tax.biom -o deblur_output
 # For STAMP profile:
 source deactivate
 biom_to_stamp.py -m taxonomy deblur_output_exported/feature-table_w_tax.biom > deblur_output_exported/feature-table_w_tax.spf
-sed -i -e 's/[^\t]*uncultured[^\t]*/Unclassified/g' -e 's/Ambiguous_taxa/Unclassified/g' -e 's/[^\t]*unidentified[^\t]*/Unclassified/g' deblur_output_exported/feature-table_w_tax.spf
+fix_spf.py -i deblur_output_exported/feature-table_w_tax.spf -o deblur_output_exported/feature-table_w_tax_final.spf
 ```
