@@ -154,7 +154,7 @@ For the **18S version** (note the first command imports the deblur database and 
 ```
 qiime tools import \
   --input-path /home/shared/rRNA_db/gb203_pr2_all_10_28_99p_clean.fasta \
-  --output-path gb203_pr2_all_10_28_99p_clean.qza \
+  --output-path /home/shared/rRNA_db/gb203_pr2_all_10_28_99p_clean.qza \
   --type 'FeatureData[Sequence]'
 
 qiime deblur denoise-other --i-demultiplexed-seqs reads_qza/reads_trimmed_joined_filt.qza \
@@ -171,7 +171,7 @@ For the **ITS version** (note the first command imports the deblur database and 
 ```
 qiime tools import \
   --input-path /home/shared/rRNA_db/UNITE_sh_refs_qiime_ver7_dynamic_20.11.2016.fasta \
-  --output-path UNITE_sh_refs_qiime_ver7_dynamic_20.11.2016.qza \
+  --output-path /home/shared/rRNA_db/UNITE_sh_refs_qiime_ver7_dynamic_20.11.2016.qza \
   --type 'FeatureData[Sequence]'
 
 qiime deblur denoise-other --i-demultiplexed-seqs reads_qza/reads_trimmed_joined_filt.qza \
