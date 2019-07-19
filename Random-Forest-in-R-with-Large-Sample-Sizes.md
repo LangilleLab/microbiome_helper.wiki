@@ -20,7 +20,7 @@ This tutorial is aimed at individuals with a basic background in the R programmi
 
 ### Requirements
 To run through this tutorial you will need to have the following packages installed:
-* [Tutorial Dataset](https://microbiomejournal.biomedcentral.com/articles/10.1186/s40168-015-0109-2)
+* [Tutorial Dataset](https://www.dropbox.com/s/qnt84fesee5cqe1/RF_data.tar.gz?dl=1)
 * [R](https://www.r-project.org/) (v3.3.2)  
 * [RStudio](https://www.rstudio.com/) - recommended, but not necessary (v1.0.136)
 * [randomForest R package](https://cran.r-project.org/web/packages/randomForest/index.html) (v4.6-12)    
