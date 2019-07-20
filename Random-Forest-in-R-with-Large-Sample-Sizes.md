@@ -156,23 +156,32 @@ You will notice that all of the colSums add up to very small close to zero 0 num
 Finally the last step is to set-up the classes of each sample that we want to predict.
 
     classes <- factor(ifelse(clean_metadata$DiseaseState=="EDD","Case","Control"), levels=c("Case","Control"))
+    clean_metadata$classes <- classes
 
 In this case EDD will represent Case samples of enteric infections and H will represent Control samples.
 
 ### Running the pipeline
-We now have all the features ready to input into our model as well as the classes those features represent. To run our model we can use the run_rf_classifcation_pipeline() function found in the RF_utilities.R script in this repository. We can run the script with the following commands:
+We now have all the features ready to input into our model as well as the classes those features represent. To run our model we can use the run_rf_classifcation_pipeline() function found in the RF_utilities.R script in this repository. However, first you will want to setup how many cpu cores you want to run your model training on.
 
-Set the seeds so that our results are can be reproduced:
+To do this once you will first need to load up the RF_utilities.R script:
+
+    source('/path/to/this_repo/RF_utilities.R')
+
+The default number of cores to run on is 1, to change this run the following command where x is the number of cores chosen:
+
+    set_cores(x)
+
+Now that we have set the number of cores we want to use during model training and validation we will set a list of seeds that that our results will be reproducible. 
 
     set.seed(1995)
     seeds <- sample.int(1000000, 10)
 
 Next we can call the main RandomForest Pipeline:
-To get an explaination of each parameter for this function run the following:
+To get an explanation of each parameter for this function run the following:
 
     get_rf_results(help=T)
     
-    Example of function usage: get_rf_results(feature_table = input_features, classes = classes, metric='ROC')
+    Example of function usage: get_rf_results(feature_table = input_features, classes = clean_metadata$classes, metric='ROC')
     Explanation of each parameter:
     feature_table: The input feature table that you want to use to predict the input to classes. The format of 
     this table should be that rows equal samples and columns equal features (such as abundance of each microbe).
@@ -186,7 +195,7 @@ To get an explaination of each parameter for this function run the following:
             sampling, down-sampling, and smote-sampling.
     repeats: the number of training and test data splits you want to be done. Default: 10
     path: this is the path that you want to save the results of this pipeline to.
-    nmtry: is the number of mtry parameters you want to test during model optimisation. Default: 3
+    nmtry: is the number of mtry parameters you want to test during model optimization. Default: 3
     ntree: the number of trees you want you model to use. Default: 1001
     nfolds: the number of even folds to split your data into during cross validation. Default: 3
     ncrossrepeats: the number of times you want to repeat cross validation for each data split. Default: 10
@@ -196,10 +205,11 @@ To get an explaination of each parameter for this function run the following:
     help: Set to TRUE in order to see these messages!
     version: set to TRUE to print out the version of this pipeline
     values: set to TRUE to print out the expected results from this function
+
 In general most of this parameters won't need much changing for most models. For robust estimates in accuracy you may want to increase the number of repeats to 100+, however starting at 10 to get a baseline estimate of accuracy is acceptable. 
     
     SAVE_PATH <- "path/to/save/rf/results/"
-    rf_results <- get_rf_results(feature_table = input_features, classes = classes, metric="ROC", sampling=NULL,
+    rf_results <- get_rf_results(feature_table = input_features, classes = clean_metadata$classes, metric="ROC", sampling=NULL,
                              repeats=10, path=SAVE_PATH, nmtry=4, ntree=1001, nfolds=3,
                              nvalues: set to TRUE to print out the expected results from this 
     functioncrossrepeats = 5, pro = 0.8, list_of_seeds = seeds)
@@ -247,7 +257,7 @@ We can then pass these new scrambled class lists into the get_random_rf_results(
                                                ncrossrepeats = 5, pro = 0.8, list_of_seeds = seeds)
 
 
-We can now compare our cross validation ROC AUCs between our real classes and when the classes are randomised.
+We can now compare our cross validation ROC AUCs between our real classes and when the classes are randomized.
     
     boxplot(rf_results[[1]], rf_random_results[[1]], names=c("Cross Validation ROC AUC Real", "Cross Validation 
            ROC AUC Random"))
@@ -288,6 +298,13 @@ We can also check to see how our test AUCs match up.
 
 Again we see that our test/validation ROC AUCs are significantly better than random indicating that our model is significantly better than random classification. 
 
+We can further generate a graph a graph showing the ROC curve for data split that we made. This can be done with the following code:
+
+    ROC_plot <- generate_ROC_curve(RF_models = rf_results[[5]], dataset = input_features, labels = clean_metadata ,title = 
+    "ROC AUC of Enteric Disease Classifcation")
+    ROC_plot
+
+![plot_zoom_png](https://user-images.githubusercontent.com/31660222/61573341-5ed58500-aa83-11e9-87f2-333297d3e8d7.png)
 
 ### Feature Importance
 
@@ -324,7 +341,7 @@ As we can see they are all fairly close so there wasn't one feature that was a s
 
 ## Regression using Random Forest
 
-
+The regression tutorial will be created soon! It follows a fairly similar idea as classification. The code to run the pipeline is already included in the RF_Utilities.R script, which you may look at and play around with if you would like.
 
 
 
