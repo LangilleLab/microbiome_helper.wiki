@@ -339,7 +339,7 @@ This tells us that the most important feature overall from all of the data split
 As we can see they are all fairly close so there wasn't one feature that was a silver bullet in this case. This is the end to the classification tutorial the next section will go over using microbiome data to predict a continuous metadata using regression. 
 
 
-## Regression using Random Forest
+## Random Forest Regression
 
 The regression tutorial will be created soon! It follows a fairly similar idea as classification. The code to run the pipeline is already included in the RF_Utilities.R script, which you may look at and play around with if you would like.
 
