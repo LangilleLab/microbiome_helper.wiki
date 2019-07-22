@@ -143,7 +143,7 @@ This function will remove any rows (genera) that are non-zero in less than some 
     dim(non_rare_genera)
     [1]  58 272
 
-Removal of rare features using these parameters left us with 58 of the original 153 genera. The next step in our data pre-processing will be to convert our count data into a different representation. Common pre-processing procedures will convert data into Relative abundance, center-log ratio or even PCA variables (given enough features). In this case we have chosen to convert our count table into center-log-ratio values with a pseudo-count of 1. A pseudo count of 1 is required as the value of log(0) is undefined! 
+Removal of rare features using these parameters left us with 58 of the original 153 genera. The next step in our data pre-processing will be to convert our count data into a different representation. Common pre-processing procedures will convert data into Relative abundance, centered log-ratio or even PCA variables (given enough features). In this case we have chosen to convert our count table into centered log-ratio values with a pseudocount of 1. A pseudocount is required since the value of log(0) is undefined! 
 
     input_features <- data.frame(apply(non_rare_genera +1, 2, function(x) {log(x) - mean(log(x))})) 
     colSums(input_features)
