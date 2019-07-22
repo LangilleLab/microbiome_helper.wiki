@@ -13,7 +13,7 @@
     * [Running the Pipeline](#Running-the-pipeline)
     * [Assessing Model fit](#assessing-model-fit) 
     * [Feature Importance](#Feature-Importance)  
-* [Random Forest Regression Pipeline](#Random-Forest-Regression-Pipeline)
+* [Random Forest Regression (In Progress)](#Random-forest-regression)
 
 ## Introduction
 This tutorial is aimed at individuals with a basic background in the R programming language that want to test out how well they can use microbiome sequencing data to either classify samples between different categories or predict a continuous variables outcome (in progress). In this tutorial we will go through how to set up your data to be used in training a RF model, as well as the basic principles that surround model training. By the end you will have learned how to create random forest models in R, assess how well they perform and identify the features of importance. Note that this tutorial is generally aimed at larger studies (greater than 100 samples). If you would like to see a similar tutorial on using random Forest with lower sample sizes please see [this tutorial](https://github.com/LangilleLab/microbiome_helper/wiki/Random-Forest-Tutorial). 
