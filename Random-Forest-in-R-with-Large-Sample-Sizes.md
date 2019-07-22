@@ -121,8 +121,8 @@ In total we have 272 samples that have more than 1000 reads. We will use this li
     all.equal(colnames(clean_Genus_values), rownames(clean_metadata))
     [1]  TRUE
 
-Great the dimensions still match up and so do the row names.
-Now that this is complete the next step we will want to take is to remove genera that are "rare" meaning those that are only found in a small amount of the total samples. To do this we will need to run the follow lines of code to load in our remove rare feature function:
+Great - the dimensions still match up and so do the row names.
+Now that this is complete the next step we will want to take is to remove genera that are "rare" meaning those that are only found in a small number of the total samples. To do this we will need to run the follow lines of code to load in our remove rare feature function:
 
     remove_rare <- function( table , cutoff_pro ) {
       row2keep <- c()
