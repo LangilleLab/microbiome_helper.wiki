@@ -58,7 +58,7 @@ Random Forest models provide multiple advantages compared to single decision tre
 
 Random Forest models also allow users to determine which features within their dataset (in this case microbes) are the most important to make accurate predictions. The importance of each feature within the dataset is determined by scrambling each feature one at a time and re-running the model to determine the change in accuracy. This is useful when trying to determine which microbes may be a major contributing signal between two different classes (such as those with and without disease).
 
-The next section will go over the general work flow of our Random Forest pipeline and will present what each function within the RF_utility.R script is doing.
+The next section will go over the general work flow of our Random Forest pipeline and will present what each function within the `RF_Utilities.R` script is doing.
 
 
 ## General Workflow
