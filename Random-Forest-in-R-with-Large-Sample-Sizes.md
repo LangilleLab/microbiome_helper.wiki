@@ -103,7 +103,7 @@ Lets inspect these tables a bit
     dim(Genus_values)
     [1] 153 283
 
-This means that the genus table has 153 rows and 283 columns. Each column represents a different sample and each row represents a different genus. We will next want to clean up these two tables so that they only include samples that had greater than 1000 reads
+This means that the genus table has 153 rows and 283 columns. Each column represents a different sample and each row represents a different genus. We will next want to clean up these two tables so that they only include samples that have more than 1000 reads.
 
     indexs_to_keep <- which(metadata$total_reads >= 1000)
     length(indexs_to_keep)
