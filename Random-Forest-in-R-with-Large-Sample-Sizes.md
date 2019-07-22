@@ -16,7 +16,7 @@
 * [Random Forest Regression (In Progress)](#Random-forest-regression)
 
 ## Introduction
-This tutorial is aimed at individuals with a basic background in the R programming language that want to test out how well they can use microbiome sequencing data to either classify samples between different categories or predict a continuous variables outcome (in progress). In this tutorial we will go through how to set up your data to be used in training a RF model, as well as the basic principles that surround model training. By the end you will have learned how to create random forest models in R, assess how well they perform and identify the features of importance. Note that this tutorial is generally aimed at larger studies (greater than 100 samples). If you would like to see a similar tutorial on using random Forest with lower sample sizes please see [this tutorial](https://github.com/LangilleLab/microbiome_helper/wiki/Random-Forest-Tutorial). 
+This tutorial is aimed at individuals with a basic background in the R programming language that want to use microbiome sequencing data to either classify samples between different categories or predict a continuous variable outcome (in progress). In this tutorial we will go through how to set up your data to be used in training a RF model, as well as the basic principles that surround model training. By the end you will have learned how to create Random Forest models in R, assess how well they perform, and identify the features of importance. Note that this tutorial is generally aimed at larger studies (greater than 100 samples). If you would like to see a similar tutorial on using Random Forest with lower sample sizes please see [this tutorial](https://github.com/LangilleLab/microbiome_helper/wiki/Random-Forest-Tutorial). 
 
 ### Requirements
 To run through this tutorial you will need to have the following packages installed:
@@ -45,20 +45,20 @@ However, the RandomForest Utility Script that is contained within this Repo will
 
 
 ## Background
-Random Forest modelling is one of the many different algorithms developed within the machine learning field. For a brief description of other models that exist check out this [link](https://www.analyticsvidhya.com/blog/2017/09/common-machine-learning-algorithms/). Due to this random forest may not always be the optimal machine learning algorithm for your data, however, random forest has been [shown](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5989068/) to perform fairly well on microbial DNA sequencing data, is fairly easy to interrupt and is a great place to start your machine learning adventure.
+Random Forest modelling is one of the many different algorithms developed within the machine learning field. For a brief description of other models that exist check out this [link](https://www.analyticsvidhya.com/blog/2017/09/common-machine-learning-algorithms/). Due to this Random Forest may not always be the optimal machine learning algorithm for your data, however, Random Forest has been [shown](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5989068/) to perform fairly well on microbial DNA sequencing data, is fairly easy to interrupt and is a great place to start your machine learning adventure.
 
-Random forest models are based off of decision trees a method for classifying categorical and regressing continuous variables within a data set. Decision trees work by helping you to choose which variables split your date into their chosen classes with the highest accuracy. New variable splits are then chosen in the newly created forks and the process is repeated!
+Random Forest models are based off of decision trees a method for classifying categorical and regressing continuous variables within a data set. Decision trees work by helping you to choose which variables split your date into their chosen classes with the highest accuracy. New variable splits are then chosen in the newly created forks and the process is repeated!
 
 ![](https://www.xoriant.com/blog/wp-content/uploads/2017/08/Decision-Trees-modified-1.png)
 
 
-Random forest takes this algorithm further by creating multiple decision trees from different subsets of the training data that you present the algorithm. The trees in Random Forest are constructed in a similar manner as decision trees with one exception. At each fork (or split) a random subset of the variables is chosen to be tested as the best splitting variable. This helps ensure that the decision trees within the random forest model are not all very similar to one another. Once all trees have been constructed each tree gets to have a vote on which class an object belongs to. In general the majority vote is generally taken as the class of that object, however, this can be changed in some instances when there are class balance issues. 
+Random Forest takes this algorithm further by creating multiple decision trees from different subsets of the training data that you present the algorithm. The trees in Random Forest are constructed in a similar manner as decision trees with one exception. At each fork (or split) a random subset of the variables is chosen to be tested as the best splitting variable. This helps ensure that the decision trees within the Random Forest model are not all very similar to one another. Once all trees have been constructed each tree gets to have a vote on which class an object belongs to. In general the majority vote is generally taken as the class of that object, however, this can be changed in some instances when there are class balance issues. 
 
-Random forest models provide multiple advantages compared to single decision trees. They tend to be less over fit to the dataset that they are trained on (although over fitting can still be an issue). They also allow us to evaluate the model by taking subsets of data that trees within the model have never seen before and testing how well those trees perform. This is how we determine the the out-of-bag error rate a useful metric to evaluate how well your model is performing. 
+Random Forest models provide multiple advantages compared to single decision trees. They tend to be less over fit to the dataset that they are trained on (although over fitting can still be an issue). They also allow us to evaluate the model by taking subsets of data that trees within the model have never seen before and testing how well those trees perform. This is how we determine the the out-of-bag error rate a useful metric to evaluate how well your model is performing. 
 
-Random forest models also allow users to determine which features within their dataset (in this case microbes) are the most important to make accurate predictions. The importance of each feature within the dataset is determined by scrambling each feature one at a time and re-running the model to determine the change in accuracy. This is useful when trying to determine which microbes may be a major contributing signal between two different classes (such as those with and without disease).
+Random Forest models also allow users to determine which features within their dataset (in this case microbes) are the most important to make accurate predictions. The importance of each feature within the dataset is determined by scrambling each feature one at a time and re-running the model to determine the change in accuracy. This is useful when trying to determine which microbes may be a major contributing signal between two different classes (such as those with and without disease).
 
-The next section will go over the general work flow of our random forest pipeline and will present what each function within the RF_utility.R script is doing.
+The next section will go over the general work flow of our Random Forest pipeline and will present what each function within the RF_utility.R script is doing.
 
 
 ## General Workflow
@@ -68,11 +68,11 @@ The general workflow falls into three different steps outlined below
 This is a critical step to evaluating model performance and to avoid reporting the performance of models that are grossly over fit. The idea here is that you take your dataset and split them up into training data and testing data. This split then allows you to determine how well your model would perform on data that it has never seen before which is important to evaluate whether or not your model is over fit. Generally this split is done so that the majority of data is kept for training and a small subset is used for testing purposes. In this tutorial we will use 20% of the data for testing and 80% for training. 
 
 **Step 2: Model Training**
-Once you have your training dataset the next step is begin training your model. There are two parameters that can be changed in this step for random forest modelling; the number of trees and the number of randomly chosen variables to be tested at each split within the trees (mtry). 
+Once you have your training dataset the next step is begin training your model. There are two parameters that can be changed in this step for Random Forest modelling; the number of trees and the number of randomly chosen variables to be tested at each split within the trees (mtry). 
 
 In general as the number of trees increase the performance of the model will increase until a plateau is reached. This plateau can vary between data sets and sometimes its worth trying multiple numbers to find the optimal number of trees. You can always set a very large number for this value and not worry about this issue, however, this will significantly increase the run time of your models.
 
-Determining the best mtry (the only hyper-parameter in random forests) is a bit more difficult because it varies from dataset to dataset. A good starting point is usually the square root of the number of features, however, this is not always the optimal solution. If you set up mtry equal to the number of features within the dataset then you end up with trees in your model that are all very similar to one another (which sometimes can be helpful but is generally not the optimal solution either). In order to find the best mtry parameter for your dataset you will need to do multiple cross-validations. Luckily the scripts presented in this tutorial make this task fairly straight-forward. 
+Determining the best mtry (the only hyper-parameter in Random Forest) is a bit more difficult because it varies from dataset to dataset. A good starting point is usually the square root of the number of features, however, this is not always the optimal solution. If you set up mtry equal to the number of features within the dataset then you end up with trees in your model that are all very similar to one another (which sometimes can be helpful but is generally not the optimal solution either). In order to find the best mtry parameter for your dataset you will need to do multiple cross-validations. Luckily the scripts presented in this tutorial make this task fairly straight-forward. 
 
 Cross-validation is one of many different methods that can be used to combat over fitting when tuning hyper parameters such as mtry. In this case we will focus of k-fold repeated cross validation. K-fold cross validation works by taking the training dataset supplied to the model algorithm and further splitting them up into k even numbered data sets. A model is then trained on each dataset and validated on the other data sets. This helps further protect against picking hyper-parameters that just happen to work really well on the split you made between training and test. Generally this process is then repeated n times to determine which mtry value works best overall and then retraining a model on the entire set of training data the model was supplied with.
 
@@ -82,7 +82,7 @@ This final step is where the test dataset comes into play. During this step you 
 
 
 ## Running the pipeline yourself
-This section will go through how to run the random forest pipeline on a dataset that can be found [here](https://www.dropbox.com/s/qnt84fesee5cqe1/RF_data.tar.gz?dl=1). This dataset was published in [2015 by Singh et al.,](https://microbiomejournal.biomedcentral.com/articles/10.1186/s40168-015-0109-2) who were interested in looking a differences between healthy individuals and those with enteric infections. 
+This section will go through how to run the Random Forest pipeline on a dataset that can be found [here](https://www.dropbox.com/s/qnt84fesee5cqe1/RF_data.tar.gz?dl=1). This dataset was published in [2015 by Singh et al.,](https://microbiomejournal.biomedcentral.com/articles/10.1186/s40168-015-0109-2) who were interested in looking a differences between healthy individuals and those with enteric infections. 
 
 ### Pre-Processing
 The first step will be to read in the dataset and cleaning up the data
@@ -222,7 +222,7 @@ To get an idea of what this function returns we can run the following command:
     Object[[2]] contains all the test AUC values from each data split
     Object[[3]] contains all the tested mtry values and the median ROC for each from each data split
     Object[[4]] contains the list of important features from the best model selected from each data split
-    Object[[5]] contains each caret random forest model from each data split
+    Object[[5]] contains each caret Random Forest model from each data split
     This function will also write a csv with cv AUCS and test AUCS, to the given path as well as an RDS file 
     that contains the resulting object from this function.
 
@@ -239,7 +239,7 @@ We can see that our test/validation AUCs and cross validation AUCS are similar i
     mean(rf_results[[2]])
     [1] 0.9505983
 
-This is an extremely good ROC AUC, which indicates that our model is most likely significantly better than random classification. To confirm this we can run a second pipeline that will scramble our class data and run the same random forest pipeline. We can then compare AUCS to determine whether or not or model is significantly better than random. 
+This is an extremely good ROC AUC, which indicates that our model is most likely significantly better than random classification. To confirm this we can run a second pipeline that will scramble our class data and run the same Random Forest pipeline. We can then compare AUCS to determine whether or not or model is significantly better than random. 
 
 First we need to generate lists of scrambled data:
 
