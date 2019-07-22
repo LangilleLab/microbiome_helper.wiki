@@ -161,11 +161,11 @@ Finally the last step is to set-up the classes of each sample that we want to pr
 In this case EDD will represent Case samples of enteric infections and H will represent Control samples.
 
 ### Running the pipeline
-We now have all the features ready to input into our model as well as the classes those features represent. To run our model we can use the run_rf_classifcation_pipeline() function found in the RF_utilities.R script in this repository. However, first you will want to setup how many cpu cores you want to run your model training on.
+We now have all the features ready to input into our model as well as the classes those features represent. To run our model we can use the run_rf_classifcation_pipeline() function found in the RF_Utilities.R script in this repository. However, first you will want to setup how many cpu cores you want to run your model training on.
 
-To do this once you will first need to load up the RF_utilities.R script:
+To do this once you will first need to load up the RF_Utilities.R script:
 
-    source('/path/to/this_repo/RF_utilities.R')
+    source('/path/to/this_repo/RF_Utilities.R')
 
 The default number of cores to run on is 1, to change this run the following command where x is the number of cores chosen:
 
