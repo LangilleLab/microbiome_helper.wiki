@@ -138,7 +138,7 @@ Note that you will need to trim all sequences to the same length with the ```--p
 qiime demux summarize --i-data reads_qza/reads_trimmed_joined_filt.qza --o-visualization reads_trimmed_joined_filt_summary.qzv
 ``` 
 
-You would then use the generated visualization (Interactive Quality Plot tab) in order to select a length to trim back to that maintains the largest/acceptable quantity of reads. Finally, input that length in the deblur option ```--p-trim-length``` below and rerun the command.
+You would then use the generated .qzv file to visualize (by uploading the file to the [QIIME2view](https://view.qiime2.org/) website and clicking on the Interactive Quality Plot tab at the top of the page) in order to select a length to trim back to that maintains the largest/acceptable quantity of reads. Finally, input that length in the deblur option ```--p-trim-length``` below and rerun the command.
 
 ```
 qiime deblur denoise-16S --i-demultiplexed-seqs reads_qza/reads_trimmed_joined_filt.qza \
