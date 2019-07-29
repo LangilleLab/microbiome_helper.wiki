@@ -33,11 +33,11 @@ mkdir reads_qza
     
 qiime tools import --type SampleData[PairedEndSequencesWithQuality] \
                    --input-path raw_data/ \
-                   --output-path reads_qza/raw_reads.qza \
+                   --output-path reads_qza/reads.qza \
                    --input-format CasavaOneEightSingleLanePerSampleDirFmt
 ```
 
-All of the FASTQs are now in the single artifact file `reads_qza/raw_reads.qza`. This file format can be a little confusing at first, but it is actually just a zipped folder. You can manipulate and explore these files better with the `qiime tools` utilities (e.g. `peek` and `view`).
+All of the FASTQs are now in the single artifact file `reads_qza/reads.qza`. This file format can be a little confusing at first, but it is actually just a zipped folder. You can manipulate and explore these files better with the `qiime tools` utilities (e.g. `peek` and `view`).
 
 ### 1.4 Inspect read quality
 Visualize sequence quality across raw reads. This is important as a sanity check that your reads are of reasonable quality and to determine how your reads should be trimmed in downstream steps. In particular, you will want to determine at what length the reads can be trimmed so that low-quality bases near the end of the reads are discarded while sufficient reads remain overlapping between the forward and reverse reads.
@@ -45,83 +45,70 @@ Visualize sequence quality across raw reads. This is important as a sanity check
 You can run this QIIME 2 command to generate the quality report:
 
 ```
-qiime demux summarize --i-data reads_qza/raw_reads.qza \
-                      --o-visualization reads_qza/raw_reads_summary.qzv
+qiime demux summarize --i-data reads_qza/reads.qza \
+                      --o-visualization reads_qza/reads_summary.qzv
 ```
 
-Note that we gave the output file above the extension `.qzv` since this a special type of artifact file - a *visualization*.
+Note that we gave the output file above the extension `.qzv` since this a special type of artifact file - a **visualization**. You can look at the visualization by uploading the file to the [QIIME2 view website][3] and clicking on the `Interactive Quality Plot` tab at the top of the page.
 
 ### 1.4 Trim primers with cutadapt
-Screen out reads that do not begin with primer sequence and remove primer sequence from reads using the [cutadapt](http://cutadapt.readthedocs.io/en/stable/guide.html) QIIME 2 plugin. The below primers correspond to the 16S V6-V8 region (Bacteria-specific primer set).
+Screen out reads that do not begin with primer sequence and remove primer sequence from reads using the [cutadapt][4] QIIME 2 plugin. The below primers correspond to the 16S V6-V8 region (Bacteria-specific primer set).
 
 ```
-mkdir primer_trimmed_fastqs
-
-parallel --link --jobs 4 \
-  'cutadapt \
-    --pair-filter any \
-    --no-indels \
-    --discard-untrimmed \
-    -g ACGCGHNRAACCTTACC \
-    -G ACGGGCRGTGWGTRCAA \
-    -o primer_trimmed_fastqs/{1/} \
-    -p primer_trimmed_fastqs/{2/} \
-    {1} {2} \
-    > primer_trimmed_fastqs/{1/}_cutadapt_log.txt' \
-  ::: raw_data/*_R1_*.fastq.gz ::: raw_data/*_R2_*.fastq.gz
+qiime cutadapt trim-paired \
+               --i-demultiplexed-sequences reads_qza/reads.qza \
+               --p-cores $NCORES \
+               --p-front-f ACGCGHNRAACCTTACC \
+               --p-front-r ACGGGCRGTGWGTRCAA \
+               --p-discard-untrimmed \
+               --p-no-indels \
+               --o-trimmed-sequences reads_qza/reads_trimmed.qza
 ```
+
+If you received the error `--p-cores option requires an argument` make sure that you set the `NCORES` bash variable as described above.
+
 
 If using 16S V4/V5 primers, use these options in the above command: 
 ```
-    -g GTGYCAGCMGCCGCGGTAA \
-    -G CCGYCAATTYMTTTRAGTTT \
+--p-front-f GTGYCAGCMGCCGCGGTAA \
+--p-front-r CCGYCAATTYMTTTRAGTTT \
 ```
 
 If using 16S V6/V8 Archaeal primers, use these options in the above command: 
 ```
-    -g TYAATYGGANTCAACRCC \
-    -G CRGTGWGTRCAAGGRGCA \
+--p-front-f TYAATYGGANTCAACRCC \
+--p-front-r CRGTGWGTRCAAGGRGCA \
 ```
 
 If using 18S V4 primers, use these options in the above command: 
 ```
-    -g CYGCGGTAATTCCAGCTC \
-    -G AYGGTATCTRATCRTCTTYG \
+--p-front-f CYGCGGTAATTCCAGCTC \
+--p-front-r AYGGTATCTRATCRTCTTYG \
 ```
 
 If using Fungal ITS2 primers, use these options in the above command: 
 ```
-    -g GTGAATCATCGAATCTTTGAA \
-    -G TCCTCCGCTTATTGATATGC \
+--p-front-f GTGAATCATCGAATCTTTGAA \
+--p-front-r TCCTCCGCTTATTGATATGC \
 ```
 
-Each sample's logfile created above can be parsed to put the counts of passing reads into a single table (```cutadapt_log.txt``` by default).
+### 1.5 Summarize trimmed FASTQs
+
+You can re-run the `demux summarize` after trimming the reads to get a report of the number of reads per sample and quality distribution across the reads.
 
 ```
-parse_cutadapt_logs.py -i primer_trimmed_fastqs/*log.txt
+qiime demux summarize --i-data reads_qza/reads_trimmed.qza \
+                      --o-visualization reads_qza/reads_trimmed_summary.qzv
 ```
 
-Lastly, remove the intermediate cutadapt logfiles:
-```
-rm primer_trimmed_fastqs/*log.txt
-```
+## Denoising the reads into amplicon sequence variants
 
-### 1.6 Generating table of sample depths at each step
-
-The script ```qiime2_fastq_lengths.py```, which is part of the Microbiome Helper repo, will output a table of the number of reads in each FASTQ found within a set of QZA files. In other words, it's a way to summarize how read depths change at multiple stages along the workflow.
-
-The command takes on this structure (where at least one QZA file containing FASTQ files needs to be specified):
-
-```
-qiime2_fastq_lengths.py [QZA1] [QZA2] ... [QZAN] --proc 4 -o read_counts.tsv 
-```
-
-At this stage the main 2 pipelines you can use are based on either [deblur](https://github.com/biocore/deblur) or [DADA2](https://benjjneb.github.io/dada2/tutorial.html).
+At this stage the main 2 pipelines you can use are based on either [deblur][5] or [DADA2][6].
 
 ## 2A. Prepping and running deblur workflow (Option 1):
 
 ### 2A.1 Join paired-end reads
-Currently deblur doesn't support unjoined paired-end reads. Forward and reverse reads can be joined with [VSEARCH](https://github.com/torognes/vsearch):
+Currently deblur doesn't support unjoined paired-end reads. Forward and reverse reads can be joined with [VSEARCH][7]:
 
 ```
 qiime vsearch join-pairs --i-demultiplexed-seqs reads_qza/reads_trimmed.qza \
@@ -138,29 +125,24 @@ qiime quality-filter q-score-joined --i-demux reads_qza/reads_trimmed_joined.qza
                                     --o-filtered-sequences reads_qza/reads_trimmed_joined_filt.qza
 ```
 
-It is a good idea at this point just to verify that there haven't been any substantial losses of reads, before going through the whole ASV process, at either the joining or Q-filtering steps above (the cutadapt_log.txt above should be verified for the original read trimming):
+It is a good idea at this point just to verify that there haven't been any substantial losses of reads, before going through the whole ASV process, at either the joining or quality-filtering steps above:
 
 ```
-qiime2_fastq_lengths.py reads_qza/reads_trimmed.qza reads_qza/reads_trimmed_joined.qza reads_qza/reads_trimmed_joined_filt.qza --proc 4 -o read_counts.tsv 
+qiime demux summarize --i-data reads_qza/reads_trimmed_joined_filt.qza \
+                      --o-visualization reads_qza/reads_trimmed_joined_filt_summary.qzv
 ```
 
 ### 2A.3 Running deblur
 
-Run the [deblur](https://github.com/biocore/deblur) workflow to correct reads and get amplicon sequence variants (ASVs). Note that the below command will retain singletons, which would have been filtered out unless we set ```--p-min-reads 1```, and is for 16S sequences only. For other amplicon regions, you can either use the ```denoise-other``` option in the command and specify a reference database of sequences to use for positive filtering (as in the below versions for 18S and ITS) or use DADA2 as described below (the former still being preferred due to speed considerations).
+Run the [deblur][5] workflow to correct reads and get amplicon sequence variants (ASVs). Note that the below command will retain singletons, which would have been filtered out unless we set ```--p-min-reads 1```, and is for 16S sequences only. For other amplicon regions, you can either use the ```denoise-other``` option in the command and specify a reference database of sequences to use for positive filtering (as in the below versions for 18S and ITS) or use DADA2 as described below (the former still being preferred due to speed considerations).
 
-Note that you will need to trim all sequences to the same length with the ```--p-trim-length``` option if you get an error. In order to determine the correct length to trim down to, run the following QC summary on the joined reads:
-
-```
-qiime demux summarize --i-data reads_qza/reads_trimmed_joined_filt.qza --o-visualization reads_trimmed_joined_filt_summary.qzv
-``` 
-
-You would then use the generated .qzv file to visualize (by uploading the file to the [QIIME2 view](https://view.qiime2.org/) website and clicking on the Interactive Quality Plot tab at the top of the page) in order to select a length to trim back to that maintains the largest/acceptable quantity of reads. Finally, input that length in the deblur option ```--p-trim-length``` below and rerun the command.
+Note that you will need to trim all sequences to the same length with the ```--p-trim-length``` option if you get an error. In order to determine the correct length to trim down to, take a look at the summary visualization generated above in order to select a length to trim back to that maintains the largest/acceptable quantity of reads. Finally, input that length in the deblur option ```--p-trim-length``` below and rerun the command.
 
 ```
 qiime deblur denoise-16S --i-demultiplexed-seqs reads_qza/reads_trimmed_joined_filt.qza \
                          --p-trim-length -1 \
                          --p-sample-stats \
-                         --p-jobs-to-start 4 \
+                         --p-jobs-to-start $NCORES \
                          --p-min-reads 1 \
                          --output-dir deblur_output
 ```
@@ -177,7 +159,7 @@ qiime deblur denoise-other --i-demultiplexed-seqs reads_qza/reads_trimmed_joined
                            --i-reference-seqs /home/shared/rRNA_db/gb203_pr2_all_10_28_99p_clean.qza \
                            --p-trim-length -1 \
                            --p-sample-stats \
-                           --p-jobs-to-start 4 \
+                           --p-jobs-to-start $NCORES \
                            --p-min-reads 1 \
                            --output-dir deblur_output
 ```
@@ -194,7 +176,7 @@ qiime deblur denoise-other --i-demultiplexed-seqs reads_qza/reads_trimmed_joined
                            --i-reference-seqs /home/shared/rRNA_db/UNITE_sh_refs_qiime_ver7_dynamic_20.11.2016.qza \
                            --p-trim-length -1 \
                            --p-sample-stats \
-                           --p-jobs-to-start 4 \
+                           --p-jobs-to-start $NCORES \
                            --p-min-reads 1 \
                            --output-dir deblur_output
 ```
@@ -205,12 +187,14 @@ Running the DADA2 pipeline is more straight-forward than the above, but is slowe
 
 ### 2B.1 Running DADA2
 
+DADA2 is a little more flexible with the truncation lengths, but note that these are specified for forward and reverse reads separately. The important thing to consider here is what lengths to use so that the forward and reverse reads can be stitched together accurately. You may also want to lower the maximum number of expected errors allowed depending on your data quality.
+
 ```
 qiime dada2 denoise-paired --i-demultiplexed-seqs reads_qza/reads_trimmed.qza \
                            --p-trunc-len-f 270 \
                            --p-trunc-len-r 210 \
                            --p-max-ee 3 \
-                           --p-n-threads 4 \
+                           --p-n-threads $NCORES \
                            --output-dir dada2_output
 ```
 
@@ -259,7 +243,7 @@ Finally, you can make a new summary of the filtered abundance table:
 qiime feature-table summarize --i-table deblur_output/deblur_table_filt.qza --o-visualization deblur_output/deblur_table_filt_summary.qzv
 ```
 
-## 4. Build quick phylogeny with [FastTree](http://www.microbesonline.org/fasttree/)
+## 4. Build quick phylogeny with [FastTree][8]
 
 ### 4.1 Making multiple-sequence alignment
 
@@ -269,11 +253,11 @@ We'll need to make a multiple-sequence alignment of the ASVs before running Fast
 mkdir tree_out
 ```
 
-We'll use [MAFFT](https://mafft.cbrc.jp/alignment/software/) to make a _de novo_ multiple-sequence alignment of the ASVs.
+We'll use [MAFFT][9] to make a _de novo_ multiple-sequence alignment of the ASVs.
 
 ```
 qiime alignment mafft --i-sequences deblur_output/rep_seqs_filt.qza \
-                      --p-n-threads 4 \
+                      --p-n-threads $NCORES \
                       --o-alignment tree_out/rep_seqs_filt_aligned.qza
 ```
 
@@ -292,7 +276,7 @@ Finally FastTree can be run on this masked multiple-sequence alignment:
 
 ```
 qiime phylogeny fasttree --i-alignment tree_out/rep_seqs_filt_aligned_masked.qza \
-                         --p-n-threads 4 \
+                         --p-n-threads $NCORES \
                          --o-tree tree_out/rep_seqs_filt_aligned_masked_tree
 ```
 
@@ -330,7 +314,7 @@ qiime diversity alpha-rarefaction --i-table deblur_output/deblur_table_filt.qza 
 
 ## 6. Assign taxonomy
 
-You can assign taxonomy to your ASVs using a Naive-Bayes approach implemented in the [scikit learn](http://scikit-learn.org/stable/) Python library and the [SILVA](https://www.arb-silva.de/) database. Note that we have trained classifiers for a few different amplicon regions already (which are available in the ```/home/shared/taxa_classifiers``` folder), but you will need to generate your own if your region of interest isn't there. The classifier filename below is for the V6/V8 B969F-BA1406R region. The regions that we have trained classifiers for are:
+You can assign taxonomy to your ASVs using a Naive-Bayes approach implemented in the [scikit learn][10] Python library and the [SILVA][11] database. Note that we have trained classifiers for a few different amplicon regions already (which are available in the ```/home/shared/taxa_classifiers``` folder), but you will need to generate your own if your region of interest isn't there. The classifier filename below is for the V6/V8 B969F-BA1406R region. The regions that we have trained classifiers for are:
 
 * 16S V4/V5 region (```classifier_silva_132_99_16S_V4.V5_515F_926R.qza```)
 * 16S V6/V8 region (```classifier_silva_132_99_16S_V6.V8_B969F_BA1406R.qza```)
@@ -342,7 +326,7 @@ You can assign taxonomy to your ASVs using a Naive-Bayes approach implemented in
 ```
 qiime feature-classifier classify-sklearn --i-reads deblur_output/rep_seqs_filt.qza \
                                           --i-classifier /home/shared/taxa_classifiers/classifier_silva_132_99_16S_V6.V8_B969F_BA1406R.qza \
-                                          --p-n-jobs 4 \
+                                          --p-n-jobs $NCORES \
                                           --output-dir taxa  
 ```
 
@@ -386,7 +370,7 @@ qiime diversity core-metrics-phylogenetic --i-table deblur_output/deblur_table_f
                                           --i-phylogeny tree_out/rep_seqs_filt_aligned_masked_tree_rooted.qza \
                                           --p-sampling-depth X \
                                           --m-metadata-file metadata.txt \
-                                          --p-n-jobs 4 \
+                                          --p-n-jobs $NCORES \
                                           --output-dir diversity
 ```
 
@@ -400,7 +384,7 @@ qiime diversity alpha-group-significance --i-alpha-diversity diversity/shannon_v
 
 ## 8. Identifying deferentially abundant features with ANCOM
 
-[ANCOM](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4450248/) is one method to test for difference in the relative abundance of features between sample groupings. It is a compositional approach that makes no assumptions about feature distributions. However, it requires that all features have non-zero abundances so a pseudocount of 1 first needs to be added:
+[ANCOM][12] is one method to test for difference in the relative abundance of features between sample groupings. It is a compositional approach that makes no assumptions about feature distributions. However, it requires that all features have non-zero abundances so a pseudocount of 1 first needs to be added:
 
 ```
 qiime composition add-pseudocount --i-table deblur_output/deblur_table_filt.qza \
@@ -438,3 +422,13 @@ fix_spf.py -i deblur_output_exported/feature-table_w_tax.spf -o deblur_output_ex
 
 [1]: https://docs.qiime2.org/2019.4/tutorials/
 [2]: https://docs.qiime2.org/2019.4/tutorials/metadata/#metadata-formatting-requirements
+[3]: https://view.qiime2.org/
+[4]: http://cutadapt.readthedocs.io/en/stable/guide.html
+[5]: https://github.com/biocore/deblur
+[6]: https://benjjneb.github.io/dada2/tutorial.html
+[7]: https://github.com/torognes/vsearch
+[8]: http://www.microbesonline.org/fasttree/
+[9]: https://mafft.cbrc.jp/alignment/software/
+[10]: http://scikit-learn.org/stable/
+[11]: https://www.arb-silva.de/
+[12]: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4450248/
