@@ -45,7 +45,8 @@ Visualize sequence quality across raw reads. This is important as a sanity check
 You can run this QIIME2 command to generate the quality report:
 
 ```
-qiime demux summarize --i-sequences reads_qza/raw_reads.qza --o-visualization reads_qza/raw_reads_summary.qzv
+qiime demux summarize --i-sequences reads_qza/raw_reads.qza \
+                      --o-visualization reads_qza/raw_reads_summary.qzv
 ```
 
 Note that we gave the output file above the extension `.qzv` since this a special typo of artifact - a *visualization*.
