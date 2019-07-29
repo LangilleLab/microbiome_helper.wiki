@@ -1,6 +1,6 @@
 # THIS SOP IS CURRENTLY UNDER CONSTRUCTION
 
-**This workflow is based on the [QIIME2 tutorials](https://docs.qiime2.org/2018.8/tutorials/)** and is meant for users who want to quickly run their amplicon data through the Microbiome Helper virtual box and for internal use. **There are more detailed descriptions and tutorials on the QIIME2 website, which we recommend you check out!**
+**This workflow is based on the [QIIME2 tutorials][1]** and is meant for users who want to quickly run their amplicon data through the Microbiome Helper virtual box and for internal use. **There are more detailed descriptions and tutorials on the QIIME2 website, which we recommend you check out!**
 
 If you use this workflow make sure to keep track of the commands you use locally as this page will be updated over time (see "revisions" above for earlier versions).
 
@@ -9,7 +9,7 @@ This workflow assumes that the input is raw paired-end MiSeq data in demultiplex
 ## 1. First steps
 
 ### 1.1 Format metadata file
-You can format the metadata file (which is in a compatible format to the QIIME1 mapping files) in a spreadsheet and validate the format using a google spreadsheet plugin as described [on the QIIME2 website](https://docs.qiime2.org/2018.4/tutorials/metadata/#metadata-formatting-requirements). The only required column is the sample id column, which should be first. All other columns should correspond to sample metadata. Below, we use the default filename of metadata.txt.
+You can format the metadata file (which is in a compatible format to the QIIME1 mapping files) in a spreadsheet and validate the format using a google spreadsheet plugin as described [on the QIIME2 website](https://docs.qiime2.org/2019.4/tutorials/metadata/#metadata-formatting-requirements). The only required column is the sample id column, which should be first. All other columns should correspond to sample metadata. Below, we use the default filename of metadata.txt.
 
 ### 1.2 Activate conda environment and set number of cores
 You should run this workflow in a conda environment, which makes sure the correct version of the Python packages required by QIIME2 are being used. You can activate this conda environment with this command:
@@ -20,17 +20,18 @@ source activate qiime2-2019.4
 
 Several commands throughout this workflow can run on multiple cores in parallel. How many cores to use in these cases will be saved to the `N_CORES` variable defined below. We set this variable to 1 below, but you can change this to be however many cores you would like to use.
 
-`
+```
 NCORES=1
-`
+```
 
 ### 1.3 Inspect read quality
 Run FastQC to allow manual inspection of sequence quality. This is important as a sanity check that your reads are of reasonable quality and to determine how your reads should be trimmed in downstream steps. In particular, you will want to determine at what length the reads can be trimmed so that low quality bases near the end of the reads are discarded while sufficient reads remain overlapping between the forward and reverse reads. You can run FastQC with this command:
 
 ```
 mkdir fastqc_out
-fastqc -t 4 raw_data/* -o fastqc_out/
+fastqc -t $NCORES raw_data/* -o fastqc_out/
 ```
+
 ### 1.4 Trim primers with cutadapt
 Screen out reads that do not begin with primer sequence and remove primer sequence from reads using [cutadapt](http://cutadapt.readthedocs.io/en/stable/guide.html). The below primers correspond to the 16S V6-V8 region (Bacteria-specific primer set).
 
@@ -427,3 +428,5 @@ source deactivate
 biom_to_stamp.py -m taxonomy deblur_output_exported/feature-table_w_tax.biom > deblur_output_exported/feature-table_w_tax.spf
 fix_spf.py -i deblur_output_exported/feature-table_w_tax.spf -o deblur_output_exported/feature-table_w_tax_final.spf
 ```
+
+[1]: https://docs.qiime2.org/2019.4/tutorials/
