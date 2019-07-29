@@ -259,14 +259,16 @@ qiime feature-table filter-features --i-table deblur_output/table.qza \
 
 ### 4.3 Filter out contaminant and unclassified ASVs
 
-Now that we have assigned taxonomy to our ASVs we can use that information to remove ASVs which are likely contaminants or noise. You can see more information on this 
+Now that we have assigned taxonomy to our ASVs we can use that information to remove ASVs which are likely contaminants or noise based on the taxonomic labels. Two common contaminants in 16S sequencing data are mitochondrial and chloroplast 16S sequences, which can be removed by excluding any ASV which contains those terms in its taxonomic label. It can also be useful to exclude any ASV that is unclassified at the phylum level since these sequences are more likely to be noise (e.g. possible chimeric sequences). However, if you are studying a poorly characterized environment then you may want to retain those ASVs.
 
+```
 qiime taxa filter-table \
   --i-table table.qza \
   --i-taxonomy taxonomy.qza \
   --p-include p__ \
   --p-exclude mitochondria,chloroplast \
   --o-filtered-table table-with-phyla-no-mitochondria-no-chloroplast.qza
+```
 
 ### 4.4 Exclude low-depth samples
 
