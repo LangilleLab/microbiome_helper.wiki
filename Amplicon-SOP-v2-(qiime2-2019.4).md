@@ -402,7 +402,7 @@ qiime composition ancom --i-table deblur_output/deblur_table_filt_pseudocount.qz
 
 ## 9. Exporting the final abundance, profile and sequence files
 
-Lastly, to get the BIOM file (with associated taxonomy), the STAMP profile file (.spf) and FASTA file (one per ASV) for your dataset to plug into other programs you can use the commands below. Note that there are a couple of file manipulations included here since the conversion scripts expect certain slightly different headers than those produced by QIIME 2 by default and certain SILVA taxonomy labeling problems need to be fixed for STAMP:
+Lastly, to get the BIOM file (with associated taxonomy), the STAMP profile file (.spf) and FASTA file (one per ASV) for your dataset to plug into other programs you can use the commands below. [STAMP][13] is a program with a nice graphical user interface that is straight-forward to use, but you should be aware that the statistical tests implemented in this program are not the best for compositional data (like microbiome sequencing data)! Note that there are a couple of file manipulations included here since the conversion scripts expect certain slightly different headers than those produced by QIIME 2 by default and certain SILVA taxonomy labelling problems need to be fixed for STAMP:
 
 ```
 # For FASTA:
@@ -432,3 +432,4 @@ fix_spf.py -i deblur_output_exported/feature-table_w_tax.spf -o deblur_output_ex
 [10]: http://scikit-learn.org/stable/
 [11]: https://www.arb-silva.de/
 [12]: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4450248/
+[13]: http://kiwi.cs.dal.ca/Software/STAMP
