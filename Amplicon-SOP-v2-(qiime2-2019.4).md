@@ -206,17 +206,44 @@ You should take a look at the read count table to see how many reads were retain
 qiime tools export --input-path dada2_output/denoising_stats.qza --output-path dada2_output
 ``` 
 
-## 3. Filtering resultant table
+## 3. Assign taxonomy to ASVs
 
-### 3.1 Summarize output table
+You can assign taxonomy to your ASVs using a Naive-Bayes approach implemented in the [scikit learn][10] Python library and the [SILVA][11] database. Note that we have trained classifiers for a few different amplicon regions already (which are available in the ```/home/shared/taxa_classifiers``` folder of the virtual box image), but you will need to generate your own if your region of interest is not there. The classifier filename below is for the V6/V8 B969F-BA1406R region. The regions that we have trained classifiers in advance for are:
 
-Once a denoising pipeline has been run you can summarize the output table with the below command, which will create a visualization artifact for you to view. You should use this visualization to decide how to filter your table and also if you want to rarefy your data (which simplifies your analyses, but throws out data!) you can choose a cut-off based on this file.
+* 16S V4/V5 region (```classifier_silva_132_99_16S_V4.V5_515F_926R.qza```)
+* 16S V6/V8 region (```classifier_silva_132_99_16S_V6.V8_B969F_BA1406R.qza```)
+* 16S V6/V8 region targeting archaea (```classifier_silva_132_99_16S_V6.V8_A956F_A1401R.qza```)
+* 16S V3/V4 region targeting cyanobacteria (```classifier_silva_132_99_16S_V3.V4_CYA359F_CYA781R.qza```)
+* 18S V4 region (```classifier_silva_132_99_18S_V4_E572F_E1009R.qza```)
+* Full ITS (```classifier_sh_refs_qiime_ver7_99_s_01.12.2017_ITS.qza```)
+
+You can run the taxonomic classification with this command, which is one of the longest running and most memory-intensive command of the SOP. If you receive an error related to insufficient memory you will need to increase your memory usage.
+```
+qiime feature-classifier classify-sklearn --i-reads deblur_output/rep_seqs_filt.qza \
+                                          --i-classifier /home/shared/taxa_classifiers/classifier_silva_132_99_16S_V6.V8_B969F_BA1406R.qza \
+                                          --p-n-jobs $NCORES \
+                                          --output-dir taxa  
+```
+
+As with all QZA files, you can export the output file to take a look at the classifications and confidence scores:
+
+```
+qiime tools export --input-path taxa/classification.qza --output-path taxa
+```
+
+
+## 4. Filtering resultant table
+
+### 4.1 Filter out contaminant ASVs
+
+
+### 4.2 Filter out rare ASVs
+
+The below command will summarize the per-sample read depth and will create a visualization artifact for you to view. You should use this visualization to decide how to filter your table and also if you want to rarefy your data (which simplifies your analyses, but throws out data!) you can choose a cut-off based on this file.
 
 ```
 qiime feature-table summarize --i-table deblur_output/table.qza --o-visualization deblur_output/deblur_table_summary.qzv
 ```
-
-### 3.2 Filter out rare ASVs
 
 Based on the above summary visualization you can choose a cut-off for how frequent a variant needs to be (and optionally how many samples need to have the variant) for it to be retained. One possible choice would be to remove all ASVs that have a frequency of less than 0.1% of the mean sample depth. This cut-off excludes ASVs that are likely due to MiSeq bleed-through between runs (reported by Illumina to be 0.1% of reads). To calculate this cut-off you would identify the mean sample depth in the above visualization, multiply it by 0.001, and round to the nearest integer.
 
@@ -312,29 +339,7 @@ qiime diversity alpha-rarefaction --i-table deblur_output/deblur_table_filt.qza 
                                   --o-visualization rarefaction_curves_eachsample.qzv
 ```
 
-## 6. Assign taxonomy
-
-You can assign taxonomy to your ASVs using a Naive-Bayes approach implemented in the [scikit learn][10] Python library and the [SILVA][11] database. Note that we have trained classifiers for a few different amplicon regions already (which are available in the ```/home/shared/taxa_classifiers``` folder), but you will need to generate your own if your region of interest isn't there. The classifier filename below is for the V6/V8 B969F-BA1406R region. The regions that we have trained classifiers for are:
-
-* 16S V4/V5 region (```classifier_silva_132_99_16S_V4.V5_515F_926R.qza```)
-* 16S V6/V8 region (```classifier_silva_132_99_16S_V6.V8_B969F_BA1406R.qza```)
-* 16S V6/V8 region targeting archaea (```classifier_silva_132_99_16S_V6.V8_A956F_A1401R.qza```)
-* 16S V3/V4 region targeting cyanobacteria (```classifier_silva_132_99_16S_V3.V4_CYA359F_CYA781R.qza```)
-* 18S V4 region (```classifier_silva_132_99_18S_V4_E572F_E1009R.qza```)
-* Full ITS (```classifier_sh_refs_qiime_ver7_99_s_01.12.2017_ITS.qza```)
-
-```
-qiime feature-classifier classify-sklearn --i-reads deblur_output/rep_seqs_filt.qza \
-                                          --i-classifier /home/shared/taxa_classifiers/classifier_silva_132_99_16S_V6.V8_B969F_BA1406R.qza \
-                                          --p-n-jobs $NCORES \
-                                          --output-dir taxa  
-```
-
-As with all QZA files, you can export the output file to take a look at the classifications and confidence scores:
-
-```
-qiime tools export --input-path taxa/classification.qza --output-path taxa
-```
+## 6. Generate stacked barchart of taxa relative abundances
 
 A more useful output is the interactive stacked bar-charts of the taxonomic abundances across samples, which can be output with this command:
 
