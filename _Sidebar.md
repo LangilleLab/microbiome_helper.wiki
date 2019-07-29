@@ -7,7 +7,7 @@
 
 **[Amplicon SOP v2 (virtual box workflow)](https://github.com/LangilleLab/microbiome_helper/wiki/Amplicon-SOP-v2-(qiime2-2018.6))**
 
-**[Amplicon SOP v2 (for latest QIIME2 version)](https://github.com/LangilleLab/microbiome_helper/wiki/Amplicon-SOP-v2-(qiime2-2018.8))**
+**[Amplicon SOP v2 ((qiime2-2018.8))](https://github.com/LangilleLab/microbiome_helper/wiki/Amplicon-SOP-v2-(qiime2-2018.8))**
 
 **[Metagenomics SOP v2](https://github.com/LangilleLab/microbiome_helper/wiki/Metagenomics-standard-operating-procedure-v2)**
 
