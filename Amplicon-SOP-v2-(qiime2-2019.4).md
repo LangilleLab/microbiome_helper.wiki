@@ -9,7 +9,7 @@ This workflow assumes that the input is raw paired-end MiSeq data in demultiplex
 ## 1. First steps
 
 ### 1.1 Format metadata file
-You can format the metadata file (which is in a compatible format to the QIIME1 mapping files) in a spreadsheet and validate the format using a google spreadsheet plugin as described [on the QIIME2 website](https://docs.qiime2.org/2019.4/tutorials/metadata/#metadata-formatting-requirements). The only required column is the sample id column, which should be first. All other columns should correspond to sample metadata. Below, we use the default filename of metadata.txt.
+You can format the metadata file (which is in a compatible format to the QIIME1 mapping files) in a spreadsheet and validate the format using a google spreadsheet plugin as described [on the QIIME2 website][2]. The only required column is the sample id column, which should be first. All other columns should correspond to sample metadata. Below, we use the default filename of metadata.txt.
 
 ### 1.2 Activate conda environment and set number of cores
 You should run this workflow in a conda environment, which makes sure the correct version of the Python packages required by QIIME2 are being used. You can activate this conda environment with this command:
@@ -24,13 +24,31 @@ Several commands throughout this workflow can run on multiple cores in parallel.
 NCORES=1
 ```
 
-### 1.3 Inspect read quality
-Run FastQC to allow manual inspection of sequence quality. This is important as a sanity check that your reads are of reasonable quality and to determine how your reads should be trimmed in downstream steps. In particular, you will want to determine at what length the reads can be trimmed so that low quality bases near the end of the reads are discarded while sufficient reads remain overlapping between the forward and reverse reads. You can run FastQC with this command:
+### 1.3 Import FASTQs as QIIME2 artifact
+
+To standardize QIIME2 analyses and to keep track of provenance (i.e. a list of what commands were previously run to produce a file) a special format is used for all QIIME2 input and output files called an "artifact" (with the extension QZA). The first step is to import the raw reads as a QZA file.
 
 ```
-mkdir fastqc_out
-fastqc -t $NCORES raw_data/* -o fastqc_out/
+mkdir reads_qza
+    
+qiime tools import --type SampleData[PairedEndSequencesWithQuality] \
+                   --input-path raw_data/ \
+                   --output-path reads_qza/raw_reads.qza \
+                   --input-format CasavaOneEightSingleLanePerSampleDirFmt
 ```
+
+All of the FASTQs are now in the single artifact file `reads_qza/raw_reads.qza`. This file format can be a little confusing at first, but it is actually just a zipped folder. You can manipulate and explore these files better with the `qiime tools` utilities (e.g. `peek` and `view`).
+
+### 1.4 Inspect read quality
+Visualize sequence quality across raw reads. This is important as a sanity check that your reads are of reasonable quality and to determine how your reads should be trimmed in downstream steps. In particular, you will want to determine at what length the reads can be trimmed so that low-quality bases near the end of the reads are discarded while sufficient reads remain overlapping between the forward and reverse reads.
+
+You can run this QIIME2 command to generate the quality report:
+
+```
+qiime demux summarize --i-sequences reads_qza/raw_reads.qza --o-visualization reads_qza/raw_reads_summary.qzv
+```
+
+Note that we gave the output file above the extension `.qzv` since this a special typo of artifact - a *visualization*.
 
 ### 1.4 Trim primers with cutadapt
 Screen out reads that do not begin with primer sequence and remove primer sequence from reads using [cutadapt](http://cutadapt.readthedocs.io/en/stable/guide.html). The below primers correspond to the 16S V6-V8 region (Bacteria-specific primer set).
@@ -85,18 +103,6 @@ parse_cutadapt_logs.py -i primer_trimmed_fastqs/*log.txt
 Lastly, remove the intermediate cutadapt logfiles:
 ```
 rm primer_trimmed_fastqs/*log.txt
-```
-
-### 1.5 Import primer trimmed FASTQs as QIIME2 artifact
-To keep the directory clean you can put the artifact files in a new directory 
-
-```
-mkdir reads_qza
-    
-qiime tools import --type SampleData[PairedEndSequencesWithQuality] \
-                   --input-path primer_trimmed_fastqs \
-                   --output-path reads_qza/reads_trimmed.qza \
-                   --input-format CasavaOneEightSingleLanePerSampleDirFmt
 ```
 
 ### 1.6 Generating table of sample depths at each step
@@ -430,3 +436,4 @@ fix_spf.py -i deblur_output_exported/feature-table_w_tax.spf -o deblur_output_ex
 ```
 
 [1]: https://docs.qiime2.org/2019.4/tutorials/
+[2]: https://docs.qiime2.org/2019.4/tutorials/metadata/#metadata-formatting-requirements
