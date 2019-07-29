@@ -234,16 +234,17 @@ qiime tools export --input-path taxa/classification.qza --output-path taxa
 
 ## 4. Filtering resultant table
 
-### 4.1 Filter out contaminant ASVs
+Filtering the denoised table is an important step of microbiome data analysis. You can see more details on this process in the QIIME 2 filtering tutorial][14].
 
+### 4.1 Summarize output table
 
-### 4.2 Filter out rare ASVs
-
-The below command will summarize the per-sample read depth and will create a visualization artifact for you to view. You should use this visualization to decide how to filter your table and also if you want to rarefy your data (which simplifies your analyses, but throws out data!) you can choose a cut-off based on this file.
+Once a denoising pipeline has been run you can summarize the output table with the below command, which will create a visualization artifact for you to view. You should use this visualization to decide how to filter your table and also if you want to rarefy your data (which simplifies your analyses, but throws out data!) you can choose a cut-off based on this file.
 
 ```
 qiime feature-table summarize --i-table deblur_output/table.qza --o-visualization deblur_output/deblur_table_summary.qzv
 ```
+
+### 4.2 Filter out rare ASVs
 
 Based on the above summary visualization you can choose a cut-off for how frequent a variant needs to be (and optionally how many samples need to have the variant) for it to be retained. One possible choice would be to remove all ASVs that have a frequency of less than 0.1% of the mean sample depth. This cut-off excludes ASVs that are likely due to MiSeq bleed-through between runs (reported by Illumina to be 0.1% of reads). To calculate this cut-off you would identify the mean sample depth in the above visualization, multiply it by 0.001, and round to the nearest integer.
 
@@ -256,7 +257,48 @@ qiime feature-table filter-features --i-table deblur_output/table.qza \
                                     --o-filtered-table deblur_output/deblur_table_filt.qza
 ```
 
-Since the ASVs will be in a separate FASTA file you can exclude the low frequency ASVs from the sequence file with this command:
+### 4.3 Filter out contaminant and unclassified ASVs
+
+Now that we have assigned taxonomy to our ASVs we can use that information to remove ASVs which are likely contaminants or noise. You can see more information on this 
+
+qiime taxa filter-table \
+  --i-table table.qza \
+  --i-taxonomy taxonomy.qza \
+  --p-include p__ \
+  --p-exclude mitochondria,chloroplast \
+  --o-filtered-table table-with-phyla-no-mitochondria-no-chloroplast.qza
+
+### 4.4 Exclude low-depth samples
+
+Often certain samples will have quite low depth after these filtering steps, which can be excluded from downstream analyses since they will largely add noise. There is no single cut-off that works best for all datasets, but researchers often use minimum cut-offs within the range of 1000 to 4000 reads. You can also use a cut-off much lower than this if you want to retain all samples except those that failed entirely (e.g. depth < 50 reads). Ideally you would choose this cut-off after visualizing rarefaction curves to determine at what read depth the richness of your samples plateaus and choose a cut-off as close to this plateau as possible while retaining sufficient sample size for your analyses.
+
+To perform this rarefaction curve analysis you would first need to summarize the filtered table we produced in the last step:
+```
+qiime feature-table summarize --i-table deblur_output/deblur_table_filt.qza --o-visualization deblur_output/deblur_table_filt_summary.qzv
+```
+
+From this table you need to determine the maximum depth across your samples. You can then generate the rarefaction curves with this command (where `X` is a placeholder for the max depth across samples).
+
+```
+qiime diversity alpha-rarefaction --i-table deblur_output/deblur_table_filt.qza \
+                                  --p-max-depth X \
+                                  --p-steps 20 \
+                                  --p-metrics 'observed_otus' \
+                                  --o-visualization rarefaction_curves_richness_all.qzv
+```
+
+Take a look at these curves to help decide on a minimum depth cut-off for retaining samples. Once you decide on a hard cut-off you can exclude samples below this cut-off with this command (where `SET_CUTOFF` is a placeholder for the minimum depth you select):
+
+```
+qiime feature-table filter-samples \
+  --i-table deblur_output/deblur_table_filt.qza \
+  --p-min-frequency SET_CUTOFF \
+  --o-filtered-table sample-frequency-filtered-table.qza
+```
+
+### 4.5 Subset and summarize filtered table
+
+Once we have our final filtered table we will need to subset the QZA of ASV sequences to the same set. You can exclude the low frequency ASVs from the sequence file with this command:
 
 ```
 qiime feature-table filter-seqs --i-data deblur_output/representative_sequences.qza \
@@ -264,7 +306,7 @@ qiime feature-table filter-seqs --i-data deblur_output/representative_sequences.
                                 --o-filtered-data deblur_output/rep_seqs_filt.qza
 ```
 
-Finally, you can make a new summary of the filtered abundance table:
+Finally, you can make a new summary of the final filtered abundance table:
 
 ```
 qiime feature-table summarize --i-table deblur_output/deblur_table_filt.qza --o-visualization deblur_output/deblur_table_filt_summary.qzv
@@ -438,3 +480,4 @@ fix_spf.py -i deblur_output_exported/feature-table_w_tax.spf -o deblur_output_ex
 [11]: https://www.arb-silva.de/
 [12]: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4450248/
 [13]: http://kiwi.cs.dal.ca/Software/STAMP
+[14]: https://docs.qiime2.org/2019.4/tutorials/filtering/
