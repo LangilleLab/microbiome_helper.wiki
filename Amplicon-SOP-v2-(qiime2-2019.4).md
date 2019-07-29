@@ -234,7 +234,7 @@ qiime tools export --input-path taxa/classification.qza --output-path taxa
 
 ## 4. Filtering resultant table
 
-Filtering the denoised table is an important step of microbiome data analysis. You can see more details on this process in the QIIME 2 filtering tutorial][14].
+Filtering the denoised table is an important step of microbiome data analysis. You can see more details on this process in the [QIIME 2 filtering tutorial][14].
 
 ### 4.1 Summarize output table
 
