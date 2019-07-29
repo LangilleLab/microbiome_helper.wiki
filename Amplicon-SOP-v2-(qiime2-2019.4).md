@@ -1,18 +1,18 @@
 # THIS SOP IS CURRENTLY UNDER CONSTRUCTION
 
-**This workflow is based on the [QIIME2 tutorials][1]** and is meant for users who want to quickly run their amplicon data through the Microbiome Helper virtual box and for internal use. **There are more detailed descriptions and tutorials on the QIIME2 website, which we recommend you check out!**
+**This workflow is based on the [QIIME 2 tutorials][1]** and is meant for users who want to quickly run their amplicon data through the Microbiome Helper virtual box and for internal use. **There are more detailed descriptions and tutorials on the QIIME 2 website, which we recommend you check out!**
 
 If you use this workflow make sure to keep track of the commands you use locally as this page will be updated over time (see "revisions" above for earlier versions).
 
-This workflow assumes that the input is raw paired-end MiSeq data in demultiplexed FASTQ format located within a folder called `raw_data`. The filenames are expected to look like this: `105CHE6WT_S325_L001_R1_001.fastq.gz`, where each field separated by an `_` character corresponds to: (1) the sample name, (2) the sample# on the run, (3) the lane number, (4) the read number (R1 = forward, R2 = reverse), and (5) the set number. You may need to re-name your files to match this format; however, QIIME2 accepts many different input formats so the format and naming scheme you're using may also be supported.
+This workflow assumes that the input is raw paired-end MiSeq data in demultiplexed FASTQ format located within a folder called `raw_data`. The filenames are expected to look like this: `105CHE6WT_S325_L001_R1_001.fastq.gz`, where each field separated by an `_` character corresponds to: (1) the sample name, (2) the sample# on the run, (3) the lane number, (4) the read number (R1 = forward, R2 = reverse), and (5) the set number. You may need to re-name your files to match this format; however, QIIME 2 accepts many different input formats so the format and naming scheme you're using may also be supported.
 
 ## 1. First steps
 
 ### 1.1 Format metadata file
-You can format the metadata file (which is in a compatible format to the QIIME1 mapping files) in a spreadsheet and validate the format using a google spreadsheet plugin as described [on the QIIME2 website][2]. The only required column is the sample id column, which should be first. All other columns should correspond to sample metadata. Below, we use the default filename of metadata.txt.
+You can format the metadata file (which is in a compatible format to the QIIME 1 mapping files) in a spreadsheet and validate the format using a google spreadsheet plugin as described [on the QIIME 2 website][2]. The only required column is the sample id column, which should be first. All other columns should correspond to sample metadata. Below, we use the default filename of metadata.txt.
 
 ### 1.2 Activate conda environment and set number of cores
-You should run this workflow in a conda environment, which makes sure the correct version of the Python packages required by QIIME2 are being used. You can activate this conda environment with this command:
+You should run this workflow in a conda environment, which makes sure the correct version of the Python packages required by QIIME 2 are being used. You can activate this conda environment with this command:
   
 ```
 source activate qiime2-2019.4
@@ -24,9 +24,9 @@ Several commands throughout this workflow can run on multiple cores in parallel.
 NCORES=1
 ```
 
-### 1.3 Import FASTQs as QIIME2 artifact
+### 1.3 Import FASTQs as QIIME 2 artifact
 
-To standardize QIIME2 analyses and to keep track of provenance (i.e. a list of what commands were previously run to produce a file) a special format is used for all QIIME2 input and output files called an "artifact" (with the extension QZA). The first step is to import the raw reads as a QZA file.
+To standardize QIIME 2 analyses and to keep track of provenance (i.e. a list of what commands were previously run to produce a file) a special format is used for all QIIME 2 input and output files called an "artifact" (with the extension QZA). The first step is to import the raw reads as a QZA file.
 
 ```
 mkdir reads_qza
@@ -42,17 +42,17 @@ All of the FASTQs are now in the single artifact file `reads_qza/raw_reads.qza`.
 ### 1.4 Inspect read quality
 Visualize sequence quality across raw reads. This is important as a sanity check that your reads are of reasonable quality and to determine how your reads should be trimmed in downstream steps. In particular, you will want to determine at what length the reads can be trimmed so that low-quality bases near the end of the reads are discarded while sufficient reads remain overlapping between the forward and reverse reads.
 
-You can run this QIIME2 command to generate the quality report:
+You can run this QIIME 2 command to generate the quality report:
 
 ```
-qiime demux summarize --i-sequences reads_qza/raw_reads.qza \
+qiime demux summarize --i-data reads_qza/raw_reads.qza \
                       --o-visualization reads_qza/raw_reads_summary.qzv
 ```
 
-Note that we gave the output file above the extension `.qzv` since this a special typo of artifact - a *visualization*.
+Note that we gave the output file above the extension `.qzv` since this a special type of artifact file - a *visualization*.
 
 ### 1.4 Trim primers with cutadapt
-Screen out reads that do not begin with primer sequence and remove primer sequence from reads using [cutadapt](http://cutadapt.readthedocs.io/en/stable/guide.html). The below primers correspond to the 16S V6-V8 region (Bacteria-specific primer set).
+Screen out reads that do not begin with primer sequence and remove primer sequence from reads using the [cutadapt](http://cutadapt.readthedocs.io/en/stable/guide.html) QIIME 2 plugin. The below primers correspond to the 16S V6-V8 region (Bacteria-specific primer set).
 
 ```
 mkdir primer_trimmed_fastqs
@@ -154,7 +154,7 @@ Note that you will need to trim all sequences to the same length with the ```--p
 qiime demux summarize --i-data reads_qza/reads_trimmed_joined_filt.qza --o-visualization reads_trimmed_joined_filt_summary.qzv
 ``` 
 
-You would then use the generated .qzv file to visualize (by uploading the file to the [QIIME2view](https://view.qiime2.org/) website and clicking on the Interactive Quality Plot tab at the top of the page) in order to select a length to trim back to that maintains the largest/acceptable quantity of reads. Finally, input that length in the deblur option ```--p-trim-length``` below and rerun the command.
+You would then use the generated .qzv file to visualize (by uploading the file to the [QIIME2 view](https://view.qiime2.org/) website and clicking on the Interactive Quality Plot tab at the top of the page) in order to select a length to trim back to that maintains the largest/acceptable quantity of reads. Finally, input that length in the deblur option ```--p-trim-length``` below and rerun the command.
 
 ```
 qiime deblur denoise-16S --i-demultiplexed-seqs reads_qza/reads_trimmed_joined_filt.qza \
@@ -318,7 +318,7 @@ qiime diversity alpha-rarefaction --i-table deblur_output/deblur_table_filt.qza 
                                   --o-visualization rarefaction_curves.qzv
 ```
 
-For some reason, the QIIME2 default in the above curves with the metadata file (which you can see in the visualization) is to not give you the option of seeing each sample's rarefaction curve individually (even though this is the default later on in stacked barplots!), only the "grouped" curves by each metadata type. As it can be quite important in data QC to see if you have inconsistent samples, we need to rerun the above command, but this time omitting the metadata file (use the same X for the maximum depth, as above).
+For some reason, the QIIME 2 default in the above curves with the metadata file (which you can see in the visualization) is to not give you the option of seeing each sample's rarefaction curve individually (even though this is the default later on in stacked barplots!), only the "grouped" curves by each metadata type. As it can be quite important in data QC to see if you have inconsistent samples, we need to rerun the above command, but this time omitting the metadata file (use the same X for the maximum depth, as above).
 
 ```
 qiime diversity alpha-rarefaction --i-table deblur_output/deblur_table_filt.qza \
@@ -361,7 +361,7 @@ qiime taxa barplot --i-table deblur_output/deblur_table_filt.qza \
                    --o-visualization taxa/taxa_barplot.qzv
 ```
 
-Now the QIIME2 default in the above barplots is to plot each sample individually (opposite of what it was for the rarefaction curves!). However, in the visualizer you can label the samples according to their metadata types, but the plots are not summed together according to their metadata (as we could do in QIIME1 using the summarize_taxa_through_plots.py script), so we have to rerun the above command after running a new command first to group the samples by metadata - this creates a new feature table (you have to do this for each metadata category) which becomes the new input for the above same taxa barplot command (again, run each time for each metadata category). Note that CATEGORY here below is a placeholder for the text label of your category of interest from the metadata file.
+Now the QIIME 2 default in the above barplots is to plot each sample individually (opposite of what it was for the rarefaction curves!). However, in the visualizer you can label the samples according to their metadata types, but the plots are not summed together according to their metadata (as we could do in QIIME1 using the summarize_taxa_through_plots.py script), so we have to rerun the above command after running a new command first to group the samples by metadata - this creates a new feature table (you have to do this for each metadata category) which becomes the new input for the above same taxa barplot command (again, run each time for each metadata category). Note that CATEGORY here below is a placeholder for the text label of your category of interest from the metadata file.
 
 ```
 qiime feature-table group --i-table deblur_output/deblur_table_filt.qza \
@@ -379,7 +379,7 @@ qiime taxa barplot --i-table deblur_output/deblur_table_filt_CATEGORY.qza \
 
 ## 7. Calculating diversity metrics and generating ordination plots
 
-Common alpha and beta-diversity metrics can be calculated with a single command in QIIME2. In addition, ordination plots (such as PCoA plots for weighted UniFrac distances) will be generated automatically as well. This command will also rarefy all samples to the sample sequencing depth before calculating these metrics (X is a placeholder for the lowest _reasonable_ sample depth; samples with depth below this cut-off will be excluded).
+Common alpha and beta-diversity metrics can be calculated with a single command in QIIME 2. In addition, ordination plots (such as PCoA plots for weighted UniFrac distances) will be generated automatically as well. This command will also rarefy all samples to the sample sequencing depth before calculating these metrics (X is a placeholder for the lowest _reasonable_ sample depth; samples with depth below this cut-off will be excluded).
 
 ```
 qiime diversity core-metrics-phylogenetic --i-table deblur_output/deblur_table_filt.qza \
@@ -390,7 +390,7 @@ qiime diversity core-metrics-phylogenetic --i-table deblur_output/deblur_table_f
                                           --output-dir diversity
 ```
 
-You can then produce an alpha-diversity Shannon metric boxplot comparing the different categories in your metadata file using the following command (note that all the individual Shannon values for each sample are inside the shannon_vector.qza input file, if you wish to see them, and QIIME2 has many different metrics if you wish to use them).
+You can then produce an alpha-diversity Shannon metric boxplot comparing the different categories in your metadata file using the following command (note that all the individual Shannon values for each sample are inside the shannon_vector.qza input file, if you wish to see them, and QIIME 2 has many different metrics if you wish to use them).
 
 ```
 qiime diversity alpha-group-significance --i-alpha-diversity diversity/shannon_vector.qza \
@@ -418,7 +418,7 @@ qiime composition ancom --i-table deblur_output/deblur_table_filt_pseudocount.qz
 
 ## 9. Exporting the final abundance, profile and sequence files
 
-Lastly, to get the BIOM file (with associated taxonomy), the STAMP profile file (.spf) and FASTA file (one per ASV) for your dataset to plug into other programs you can use the commands below. Note that there are a couple of file manipulations included here since the conversion scripts expect certain slightly different headers than those produced by QIIME2 by default and certain SILVA taxonomy labeling problems need to be fixed for STAMP:
+Lastly, to get the BIOM file (with associated taxonomy), the STAMP profile file (.spf) and FASTA file (one per ASV) for your dataset to plug into other programs you can use the commands below. Note that there are a couple of file manipulations included here since the conversion scripts expect certain slightly different headers than those produced by QIIME 2 by default and certain SILVA taxonomy labeling problems need to be fixed for STAMP:
 
 ```
 # For FASTA:
