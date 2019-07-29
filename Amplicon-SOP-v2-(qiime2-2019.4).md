@@ -18,7 +18,11 @@ You should run this workflow in a conda environment, which makes sure the correc
 source activate qiime2-2019.4
 ```
 
-Throughout this tutorial 
+Several commands throughout this workflow can run on multiple cores in parallel. How many cores to use in these cases will be saved to the `N_CORES` variable defined below. We set this variable to 1 below, but you can change this to be however many cores you would like to use.
+
+`
+NCORES=1
+`
 
 ### 1.3 Inspect read quality
 Run FastQC to allow manual inspection of sequence quality. This is important as a sanity check that your reads are of reasonable quality and to determine how your reads should be trimmed in downstream steps. In particular, you will want to determine at what length the reads can be trimmed so that low quality bases near the end of the reads are discarded while sufficient reads remain overlapping between the forward and reverse reads. You can run FastQC with this command:
