@@ -390,6 +390,14 @@ qiime diversity alpha-group-significance --i-alpha-diversity diversity/shannon_v
                                          --o-visualization diversity/shannon_compare_groups.qzv
 ```
 
+Testing for beta-diversity significance can be done using an Adonis test. You will have to indicate the column(s) within your metadata file to use in the test by replacing CATEGORY placeholder.
+
+```
+mkdir beta_div_tests
+
+qiime diversity adonis --i-distance-matrix diversity/weighted_unifrac_distance_matrix.qza --m-metadata-file metadata.txt --p-formula CATEGORY --o-visualization beta_div_tests/CATEGORY_adonis.qzv
+```
+
 ## 8. Identifying deferentially abundant features with ANCOM
 
 [ANCOM](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4450248/) is one method to test for difference in the relative abundance of features between sample groupings. It is a compositional approach that makes no assumptions about feature distributions. However, it requires that all features have non-zero abundances so a pseudocount of 1 first needs to be added:
