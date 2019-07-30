@@ -214,16 +214,24 @@ Once a denoising pipeline has been run you can summarize the output table with t
 
 ```
 qiime feature-table summarize --i-table deblur_output/table.qza --o-visualization deblur_output/deblur_table_summary.qzv
+
+```
+### 3.2a Filter out samples with low number of sequences
+
+Based on the summary visualization in 3.1 you can choose a cut-off to remove samples that may not have been adequately sequenced. (Usually, we choose a minimum threshold of 1000 sequences per sample, but you may need to adjust to your data).
+
+```
+qiime feature-table filter-samples --i-table deblur_output/table.qza --p-min-frequency 1000 --o-filtered-table deblur_output/table_filt_sample.qza
 ```
 
-### 3.2 Filter out rare ASVs
+### 3.2b Filter out rare ASVs
 
 Based on the above summary visualization you can choose a cut-off for how frequent a variant needs to be (and optionally how many samples need to have the variant) for it to be retained. One possible choice would be to remove all ASVs that have a frequency of less than 0.1% of the mean sample depth. This cut-off excludes ASVs that are likely due to MiSeq bleed-through between runs (reported by Illumina to be 0.1% of reads). To calculate this cut-off you would identify the mean sample depth in the above visualization, multiply it by 0.001, and round to the nearest integer.
 
 Once you've determined how you would like to filter your table you can do so with this command (X is a placeholder for your choice):
 
 ```
-qiime feature-table filter-features --i-table deblur_output/table.qza \
+qiime feature-table filter-features --i-table deblur_output/table_filt_sample.qza \
                                     --p-min-frequency X \
                                     --p-min-samples 1 \
                                     --o-filtered-table deblur_output/deblur_table_filt.qza
