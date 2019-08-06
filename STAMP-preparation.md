@@ -14,7 +14,7 @@ Then simply type the following to start (try `STAMP` if the below command fails)
 stamp
 ```
 
-2: Prep input files for STAMP. If you just ran the QIIME2 SOP you can prep the files using these commands (the scripts are part of the Microbiome Helper repository):
+2: Prep input files for STAMP. If you just ran the QIIME2 SOP you can prep the files using the below commands (the scripts are part of the Microbiome Helper repository). Note that there are a couple of file manipulations included here since certain SILVA taxonomy labelling problems need to be fixed for STAMP.
 
 ```
 biom_to_stamp.py -m taxonomy deblur_output_exported/feature-table_w_tax.biom > deblur_output_exported/feature-table_w_tax.spf
