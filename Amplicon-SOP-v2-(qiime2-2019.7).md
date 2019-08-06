@@ -277,7 +277,8 @@ Often certain samples will have quite low depth after these filtering steps, whi
 
 To perform this rarefaction curve analysis you would first need to summarize the filtered table we produced in the last step:
 ```
-qiime feature-table summarize --i-table deblur_output/deblur_table_filt.qza --o-visualization deblur_output/deblur_table_filt_summary.qzv
+qiime feature-table summarize --i-table deblur_output/deblur_table_filt.qza \
+                              --o-visualization deblur_output/deblur_table_filt_summary.qzv
 ```
 
 From this table you need to determine the maximum depth across your samples. You can then generate the rarefaction curves with this command (where `X` is a placeholder for the max depth across samples).
