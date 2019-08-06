@@ -365,7 +365,7 @@ qiime phylogeny midpoint-root --i-tree tree_out/rep_seqs_filt_aligned_masked_tre
 
 ## 5. Generate rarefaction curves
 
-A key quality control step is to plot rarefaction curves for all of your samples to determine if you performed sufficient sequencing. The below command will generate these plots (X is a placeholder for the maximum depth in your dataset, which you can determine by running the summarize command above).
+A key quality control step is to plot rarefaction curves for all of your samples to determine if you performed sufficient sequencing. The below command will generate these plots (X is a placeholder for the maximum depth in your dataset, which you can determine by running the summarize command above). Depending on if you decided to exclude any samples you may not want to re-create rarefaction curves. Note however that the below command will output rarefaction curves for a range of alpha-diversity metrics (including phylogenetic metrics), whereas above the curves were based on richness (referred to as `observed_otus`) only.
 
 ```
 qiime diversity alpha-rarefaction --i-table deblur_output/deblur_table_filt.qza \
