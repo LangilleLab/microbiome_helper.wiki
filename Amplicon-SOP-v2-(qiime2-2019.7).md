@@ -331,7 +331,7 @@ qiime fragment-insertion sepp \
   --p-threads $NCORES
 ```
 
-You can specify custom reference files to place other amplicons, but the easiest approach for 18S and ITS data is likely to instead create a [_de novo_ tree][22].
+You can specify custom reference files to place other amplicons, but the easiest approach for **18S and ITS data** is to instead create a [_de novo_ tree][22].
 
 ## 6. Generate rarefaction curves
 
