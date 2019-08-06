@@ -34,7 +34,7 @@ This is an important step for identifying outlier samples with especially low qu
 You can run FASTQC with this command (after creating the output directory).
 ```
 mkdir fastqc_out
-fastqc -t $NCORES raw_data/*.assembled.fastq -o fastqc_out
+fastqc -t $NCORES raw_data/*.fastq.gz -o fastqc_out
 ```
 
 If you receive the error `Value "FASTQ" invalid for option threads (number expected)` (where "FASTQ" is an input filename) then make sure you have defined the `NCORES` variable correctly and re-run the command.
