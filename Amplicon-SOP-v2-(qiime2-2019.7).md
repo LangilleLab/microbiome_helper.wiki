@@ -230,10 +230,11 @@ You can download these classifiers [here][18], which were created using [these c
 
 You can run the taxonomic classification with this command, which is one of the longest running and most memory-intensive command of the SOP. If you receive an error related to insufficient memory you will need to increase your memory usage.
 ```
-qiime feature-classifier classify-sklearn --i-reads deblur_output/representative_sequences.qza \
-                                          --i-classifier /home/shared/taxa_classifiers/classifier_silva_132_99_16S_V6.V8_B969F_BA1406R.qza \
-                                          --p-n-jobs $NCORES \
-                                          --output-dir taxa  
+qiime feature-classifier classify-sklearn \
+     --i-reads deblur_output/representative_sequences.qza \
+     --i-classifier /home/shared/taxa_classifiers/classifier_silva_132_99_16S_V6.V8_B969F_BA1406R.qza \
+     --p-n-jobs $NCORES \
+     --output-dir taxa  
 ```
 
 As with all QZA files, you can export the output file to take a look at the classifications and confidence scores:
