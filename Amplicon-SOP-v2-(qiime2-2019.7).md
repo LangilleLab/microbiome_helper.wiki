@@ -326,7 +326,7 @@ qiime feature-table summarize --i-table deblur_output/deblur_table_filt.qza \
 ```
 qiime fragment-insertion sepp \
   --i-representative-sequences rep-seqs.qza \
-  --o-tree insertion-tree.qza \
+  --o-tree asvs-tree.qza \
   --o-placements insertion-placements.qza \
   --p-threads $NCORES
 ```
@@ -341,7 +341,7 @@ A key quality control step is to plot rarefaction curves for all of your samples
 qiime diversity alpha-rarefaction --i-table deblur_output/deblur_table_filt.qza \
                                   --p-max-depth X \
                                   --p-steps 20 \
-                                  --i-phylogeny insertion-tree.qza \
+                                  --i-phylogeny asvs-tree.qza \
                                   --m-metadata-file metadata.txt \
                                   --o-visualization rarefaction_curves.qzv
 ```
@@ -352,7 +352,7 @@ For some reason, the QIIME 2 default in the above curves with the metadata file 
 qiime diversity alpha-rarefaction --i-table deblur_output/deblur_table_filt.qza \
                                   --p-max-depth X \
                                   --p-steps 20 \
-                                  --i-phylogeny insertion-tree.qza \
+                                  --i-phylogeny asvs-tree.qza \
                                   --o-visualization rarefaction_curves_eachsample.qzv
 ```
 
@@ -389,7 +389,7 @@ Common alpha and beta-diversity metrics can be calculated with a single command 
 
 ```
 qiime diversity core-metrics-phylogenetic --i-table deblur_output/deblur_table_filt.qza \
-                                          --i-phylogeny insertion-tree.qza \
+                                          --i-phylogeny asvs-tree.qza \
                                           --p-sampling-depth X \
                                           --m-metadata-file metadata.txt \
                                           --p-n-jobs $NCORES \
