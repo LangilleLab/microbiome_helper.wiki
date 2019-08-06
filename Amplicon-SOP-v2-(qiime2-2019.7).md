@@ -468,3 +468,4 @@ biom convert -i deblur_output_exported/feature-table_w_tax.biom -o deblur_output
 [19]: https://github.com/LangilleLab/microbiome_helper/wiki/Creating-QIIME2-Taxonomic-Classifiers
 [20]: https://github.com/LangilleLab/microbiome_helper/wiki/STAMP-preparation
 [21]: http://kronos.pharmacology.dal.ca/public_files/deblur_ref/
+[22]: https://github.com/picrust/picrust2/wiki/QIIME-2-de-novo-tree-creation
