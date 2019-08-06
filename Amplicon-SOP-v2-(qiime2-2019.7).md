@@ -31,7 +31,7 @@ Visualize sequence quality across raw reads. This is important as a sanity check
 
 This is an important step for identifying outlier samples with especially low quality, read sizes, read depth, and other metrics.
 
-You can run FASTQC with this command (after creating the output directory). Note that `$NCORES` 
+You can run FASTQC with this command (after creating the output directory).
 ```
 mkdir fastqc_out
 fastqc -t $NCORES raw_data/*.assembled.fastq -o fastqc_out
