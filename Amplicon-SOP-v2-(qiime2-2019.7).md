@@ -408,7 +408,7 @@ Note that you can also export (see below) this or any other diversity metric fil
 
 ## 9. Identifying differentially abundant features with ANCOM
 
-[ANCOM][12] is one method to test for difference in the relative abundance of features between sample groupings. It is a compositional approach that makes no assumptions about feature distributions. However, it requires that all features have non-zero abundances so a pseudocount first needs to be added (1 is a typical pseudocount choice):
+[ANCOM][12] is one method to test for differences in the relative abundance of features between sample groupings. It is a compositional approach that makes no assumptions about feature distributions. However, it requires that all features have non-zero abundances so a pseudocount first needs to be added (1 is a typical pseudocount choice):
 
 ```
 qiime composition add-pseudocount --i-table deblur_output/deblur_table_filt.qza \
