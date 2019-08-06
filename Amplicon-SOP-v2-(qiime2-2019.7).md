@@ -319,51 +319,19 @@ qiime feature-table summarize --i-table deblur_output/deblur_table_filt.qza \
                               --o-visualization deblur_output/deblur_table_filt_summary.qzv
 ```
 
-## 5. Build quick phylogeny with [FastTree][8]
+## 5. Build tree with [SEPP QIIME 2 plugin][8]
 
-### 5.1 Making multiple-sequence alignment
-
-We'll need to make a multiple-sequence alignment of the ASVs before running FastTree. First, we'll make a folder for the output files.
+[SEPP][9] is one method for placing short sequences into a reference phylogenetic tree. This is a useful way of determining a phylogenetic tree for your ASVs. **For 16S data** you can do this with q2-fragment-insertion using the below command:
 
 ```
-mkdir tree_out
+qiime fragment-insertion sepp \
+  --i-representative-sequences rep-seqs.qza \
+  --o-tree insertion-tree.qza \
+  --o-placements insertion-placements.qza \
+  --p-threads $NCORES
 ```
 
-We'll use [MAFFT][9] to make a _de novo_ multiple-sequence alignment of the ASVs.
-
-```
-qiime alignment mafft --i-sequences deblur_output/rep_seqs_filt.qza \
-                      --p-n-threads $NCORES \
-                      --o-alignment tree_out/rep_seqs_filt_aligned.qza
-```
-
-### 5.2 Filtering multiple-sequence alignment
-
-Variable positions in the alignment need to be masked before FastTree is run, which can be done with this command:
-
-```
-qiime alignment mask --i-alignment tree_out/rep_seqs_filt_aligned.qza \
-  --o-masked-alignment tree_out/rep_seqs_filt_aligned_masked.qza
-```
-
-### 5.3 Running FastTree
-
-Finally FastTree can be run on this masked multiple-sequence alignment:
-
-```
-qiime phylogeny fasttree --i-alignment tree_out/rep_seqs_filt_aligned_masked.qza \
-                         --p-n-threads $NCORES \
-                         --o-tree tree_out/rep_seqs_filt_aligned_masked_tree
-```
-
-### 5.4 Add root to tree
-
-FastTree returns an unrooted tree. One basic way to add a root to a tree is to add it add it at the midpoint of the largest tip-to-tip distance in the tree, which is done with this command:
-
-```
-qiime phylogeny midpoint-root --i-tree tree_out/rep_seqs_filt_aligned_masked_tree.qza \
-                              --o-rooted-tree tree_out/rep_seqs_filt_aligned_masked_tree_rooted.qza
-```
+You can specify custom reference files to place other amplicons, but the easiest approach for 18S and ITS data is likely to instead create a [_de novo_ tree][22].
 
 ## 6. Generate rarefaction curves
 
@@ -373,7 +341,7 @@ A key quality control step is to plot rarefaction curves for all of your samples
 qiime diversity alpha-rarefaction --i-table deblur_output/deblur_table_filt.qza \
                                   --p-max-depth X \
                                   --p-steps 20 \
-                                  --i-phylogeny tree_out/rep_seqs_filt_aligned_masked_tree_rooted.qza \
+                                  --i-phylogeny insertion-tree.qza \
                                   --m-metadata-file metadata.txt \
                                   --o-visualization rarefaction_curves.qzv
 ```
@@ -384,7 +352,7 @@ For some reason, the QIIME 2 default in the above curves with the metadata file 
 qiime diversity alpha-rarefaction --i-table deblur_output/deblur_table_filt.qza \
                                   --p-max-depth X \
                                   --p-steps 20 \
-                                  --i-phylogeny tree_out/rep_seqs_filt_aligned_masked_tree_rooted.qza \
+                                  --i-phylogeny insertion-tree.qza \
                                   --o-visualization rarefaction_curves_eachsample.qzv
 ```
 
@@ -421,7 +389,7 @@ Common alpha and beta-diversity metrics can be calculated with a single command 
 
 ```
 qiime diversity core-metrics-phylogenetic --i-table deblur_output/deblur_table_filt.qza \
-                                          --i-phylogeny tree_out/rep_seqs_filt_aligned_masked_tree_rooted.qza \
+                                          --i-phylogeny insertion-tree.qza \
                                           --p-sampling-depth X \
                                           --m-metadata-file metadata.txt \
                                           --p-n-jobs $NCORES \
@@ -486,8 +454,8 @@ biom convert -i deblur_output_exported/feature-table_w_tax.biom -o deblur_output
 [5]: https://github.com/biocore/deblur
 [6]: https://benjjneb.github.io/dada2/tutorial.html
 [7]: https://github.com/torognes/vsearch
-[8]: http://www.microbesonline.org/fasttree/
-[9]: https://mafft.cbrc.jp/alignment/software/
+[8]: https://github.com/qiime2/q2-fragment-insertion
+[9]: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5904434/
 [10]: http://scikit-learn.org/stable/
 [11]: https://www.arb-silva.de/
 [12]: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4450248/
