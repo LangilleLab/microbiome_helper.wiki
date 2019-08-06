@@ -167,6 +167,8 @@ qiime deblur denoise-16S --i-demultiplexed-seqs reads_qza/reads_trimmed_joined_f
                          --output-dir deblur_output
 ```
 
+When running 18S and ITS data with deblur you will need to specify custom reference files, which can be downloaded [here][21].
+
 For the **18S version** (note the first command imports the deblur database and only needs to be run once on your system):
 
 ```
@@ -188,12 +190,12 @@ For the **ITS version** (note the first command imports the deblur database and 
 
 ```
 qiime tools import \
-  --input-path /home/shared/rRNA_db/UNITE_sh_refs_qiime_ver7_dynamic_20.11.2016.fasta \
-  --output-path /home/shared/rRNA_db/UNITE_sh_refs_qiime_ver7_dynamic_20.11.2016.qza \
+  --input-path /home/shared/rRNA_db/UNITE_sh_refs_qiime_ver8_99_s_all_02.02.2019.fasta \
+  --output-path /home/shared/rRNA_db/UNITE_sh_refs_qiime_ver8_99_s_all_02.02.2019.qza \
   --type 'FeatureData[Sequence]'
 
 qiime deblur denoise-other --i-demultiplexed-seqs reads_qza/reads_trimmed_joined_filt.qza \
-                           --i-reference-seqs /home/shared/rRNA_db/UNITE_sh_refs_qiime_ver7_dynamic_20.11.2016.qza \
+                           --i-reference-seqs /home/shared/rRNA_db/UNITE_sh_refs_qiime_ver8_99_s_all_02.02.2019.qza \
                            --p-trim-length -1 \
                            --p-sample-stats \
                            --p-jobs-to-start $NCORES \
@@ -492,3 +494,4 @@ If you want to use [STAMP][13] to visualize your data see [here][20].
 [18]: http://kronos.pharmacology.dal.ca/public_files/taxa_classifiers/qiime2-2019.7_classifiers/
 [19]: https://github.com/LangilleLab/microbiome_helper/wiki/Creating-QIIME2-Taxonomic-Classifiers
 [20]: https://github.com/LangilleLab/microbiome_helper/wiki/STAMP-preparation
+[21]: http://kronos.pharmacology.dal.ca/public_files/deblur_ref/
