@@ -15,7 +15,7 @@ You can format the metadata file (which is in a compatible format to the QIIME 1
 You should run this workflow in a conda environment, which makes sure the correct version of the Python packages required by QIIME 2 are being used. You can activate this conda environment with this command:
   
 ```
-source activate qiime2-2019.4
+source activate qiime2-2019.7
 ```
 
 Several commands throughout this workflow can run on multiple cores in parallel. How many cores to use in these cases will be saved to the `N_CORES` variable defined below. We set this variable to 1 below, but you can change this to be however many cores you would like to use.
@@ -469,8 +469,8 @@ biom_to_stamp.py -m taxonomy deblur_output_exported/feature-table_w_tax.biom > d
 fix_spf.py -i deblur_output_exported/feature-table_w_tax.spf -o deblur_output_exported/feature-table_w_tax_final.spf
 ```
 
-[1]: https://docs.qiime2.org/2019.4/tutorials/
-[2]: https://docs.qiime2.org/2019.4/tutorials/metadata/#metadata-formatting-requirements
+[1]: https://docs.qiime2.org/2019.7/tutorials/
+[2]: https://docs.qiime2.org/2019.7/tutorials/metadata/#metadata-formatting-requirements
 [3]: https://view.qiime2.org/
 [4]: http://cutadapt.readthedocs.io/en/stable/guide.html
 [5]: https://github.com/biocore/deblur
@@ -482,4 +482,4 @@ fix_spf.py -i deblur_output_exported/feature-table_w_tax.spf -o deblur_output_ex
 [11]: https://www.arb-silva.de/
 [12]: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4450248/
 [13]: http://kiwi.cs.dal.ca/Software/STAMP
-[14]: https://docs.qiime2.org/2019.4/tutorials/filtering/
+[14]: https://docs.qiime2.org/2019.7/tutorials/filtering/
