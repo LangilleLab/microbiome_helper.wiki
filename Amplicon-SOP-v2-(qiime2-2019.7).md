@@ -4,19 +4,21 @@
 
 If you use this workflow make sure to keep track of the commands you use locally as this page will be updated over time (see "revisions" above for earlier versions).
 
-This workflow assumes that the input is raw paired-end MiSeq data in demultiplexed FASTQ format located within a folder called `raw_data`. The filenames are expected to look like this: `105CHE6WT_S325_L001_R1_001.fastq.gz`, where each field separated by an `_` character corresponds to: (1) the sample name, (2) the sample# on the run, (3) the lane number, (4) the read number (R1 = forward, R2 = reverse), and (5) the set number. You may need to re-name your files to match this format; however, QIIME 2 accepts many different input formats so the format and naming scheme you're using may also be supported.
+This workflow assumes that the input is raw paired-end MiSeq data in demultiplexed FASTQ format located within a folder called `raw_data`. The filenames are expected to look like this: `105CHE6WT_S325_L001_R1_001.fastq.gz`, where each field separated by an `_` character corresponds to:
+1. The sample name (_105CHE6WT_)
+2. The sample number on the run (_S325_)
+3. The lane number (_L001_)
+4. The read number (_R1_ for forward and _R2_ for reverse)
+5. The set number (_001_)
+
+We assume your files are in this format for this SOP, but QIIME 2 accepts many different formats so if your files are not already in this format you would likely just need to use slightly different commands for importing your data.
 
 ## 1. First steps
 
 ### 1.1 Format metadata file
 You can format the metadata file (which is in a compatible format to the QIIME 1 mapping files) in a spreadsheet and validate the format using a google spreadsheet plugin as described [on the QIIME 2 website][2]. The only required column is the sample id column, which should be first. All other columns should correspond to sample metadata. Below, we use the default filename of metadata.txt.
 
-### 1.2 Activate conda environment and set number of cores
-You should run this workflow in a conda environment, which makes sure the correct version of the Python packages required by QIIME 2 are being used. You can activate this conda environment with this command:
-  
-```
-source activate qiime2-2019.7
-```
+### 1.2 Set number of cores
 
 Several commands throughout this workflow can run on multiple cores in parallel. How many cores to use in these cases will be saved to the `N_CORES` variable defined below. We set this variable to 1 below, but you can change this to be however many cores you would like to use.
 
@@ -24,7 +26,37 @@ Several commands throughout this workflow can run on multiple cores in parallel.
 NCORES=1
 ```
 
-### 1.3 Import FASTQs as QIIME 2 artifact
+### 1.3 Inspect read quality
+Visualize sequence quality across raw reads. This is important as a sanity check that your reads are of reasonable quality and to determine how your reads should be trimmed in downstream steps. QIIME 2 comes with a plugin for visualizing read quality, which we will use at a later step. However, when dealing with raw reads the easiest method to use is a combination of [FASTQC][15] and [MultiQC][16]. Note that these tools are not packaged with QIIME2 so you will need to install them separately.
+
+This is an important step for identifying outlier samples with especially low quality, read sizes, read depth, and other metrics.
+
+You can run FASTQC with this command (after creating the output directory). Note that `$NCORES` 
+```
+mkdir fastqc_out
+fastqc -t $NCORES raw_data/*.assembled.fastq -o fastqc_out
+```
+
+If you receive the error `Value "FASTQ" invalid for option threads (number expected)` (where "FASTQ" is an input filename) then make sure you have defined the `NCORES` variable correctly and re-run the command.
+
+FASTQC generates a report for each individual file. To aggregate the summary files into a single report we can run MultiQC with these commands (including entering and leaving the FASTQC output directory):
+```
+cd fastqc_out
+multiqc .
+cd ..
+```
+
+The full report is found within `multiqc_report.html` in the FASTQC output directory. You can view this report in a web-browser on your local computer. The most important reason to visualize this report is to ensure that your samples are of high-quality (based largely on whether the per-base quality is >30 across most of the reads) and that there are no outlier samples.
+
+### 1.4 Activate QIIME 2 conda environment
+
+You should run the rest of the workflow in a conda environment, which makes sure the correct version of the Python packages required by QIIME 2 are being used. You can activate this conda environment with this command (you may need to swap in `source` for `conda` if you get an error):
+  
+```
+conda activate qiime2-2019.7
+```
+
+### 1.5 Import FASTQs as QIIME 2 artifact
 
 To standardize QIIME 2 analyses and to keep track of provenance (i.e. a list of what commands were previously run to produce a file) a special format is used for all QIIME 2 input and output files called an "artifact" (with the extension QZA). The first step is to import the raw reads as a QZA file.
 
@@ -39,19 +71,7 @@ qiime tools import --type SampleData[PairedEndSequencesWithQuality] \
 
 All of the FASTQs are now in the single artifact file `reads_qza/reads.qza`. This file format can be a little confusing at first, but it is actually just a zipped folder. You can manipulate and explore these files better with the `qiime tools` utilities (e.g. `peek` and `view`).
 
-### 1.4 Inspect read quality
-Visualize sequence quality across raw reads. This is important as a sanity check that your reads are of reasonable quality and to determine how your reads should be trimmed in downstream steps. In particular, you will want to determine at what length the reads can be trimmed so that low-quality bases near the end of the reads are discarded while sufficient reads remain overlapping between the forward and reverse reads.
-
-You can run this QIIME 2 command to generate the quality report:
-
-```
-qiime demux summarize --i-data reads_qza/reads.qza \
-                      --o-visualization reads_qza/reads_summary.qzv
-```
-
-Note that we gave the output file above the extension `.qzv` since this a special type of artifact file - a **visualization**. You can look at the visualization by uploading the file to the [QIIME2 view website][3] and clicking on the `Interactive Quality Plot` tab at the top of the page.
-
-### 1.4 Trim primers with cutadapt
+### 1.6 Trim primers with cutadapt
 Screen out reads that do not begin with primer sequence and remove primer sequence from reads using the [cutadapt][4] QIIME 2 plugin. The below primers correspond to the 16S V6-V8 region (Bacteria-specific primer set).
 
 ```
@@ -92,22 +112,22 @@ If using Fungal ITS2 primers, use these options in the above command:
 --p-front-r TCCTCCGCTTATTGATATGC \
 ```
 
-### 1.5 Summarize trimmed FASTQs
+### 1.7 Summarize trimmed FASTQs
 
-You can re-run the `demux summarize` after trimming the reads to get a report of the number of reads per sample and quality distribution across the reads.
+You can run the `demux summarize` command after trimming the reads to get a report of the number of reads per sample and quality distribution across the reads. This generates a more basic output compared to FASTQC/MultiQC, but is sufficient for this step.
 
 ```
 qiime demux summarize --i-data reads_qza/reads_trimmed.qza \
                       --o-visualization reads_qza/reads_trimmed_summary.qzv
 ```
 
+Note that we gave the output file above the extension `.qzv` since this a special type of artifact file - a **visualization**. You can look at the visualization by uploading the file to the [QIIME2 view website][3] and clicking on the `Interactive Quality Plot` tab at the top of the page
+
 ## Denoising the reads into amplicon sequence variants
 
-At this stage the main 2 pipelines you can use are based on either [deblur][5] or [DADA2][6].
+At this stage the main 2 pipelines you can use are based on either [deblur][5] or [DADA2][6]. Below we will describe the commands for running deblur. See [here][17] if you are interested in running DADA2. 
 
-## 2A. Prepping and running deblur workflow (Option 1):
-
-### 2A.1 Join paired-end reads
+### 2.1 Join paired-end reads
 Currently deblur doesn't support unjoined paired-end reads. Forward and reverse reads can be joined with [VSEARCH][7]:
 
 ```
@@ -115,7 +135,7 @@ qiime vsearch join-pairs --i-demultiplexed-seqs reads_qza/reads_trimmed.qza \
                          --o-joined-sequences reads_qza/reads_trimmed_joined.qza
 ```
 
-### 2A.2 Filter out low-quality reads.
+### 2.2 Filter out low-quality reads.
 
 This command will filter out low-quality reads based on the default options.
 
@@ -132,7 +152,7 @@ qiime demux summarize --i-data reads_qza/reads_trimmed_joined_filt.qza \
                       --o-visualization reads_qza/reads_trimmed_joined_filt_summary.qzv
 ```
 
-### 2A.3 Running deblur
+### 2.3 Running deblur
 
 Run the [deblur][5] workflow to correct reads and get amplicon sequence variants (ASVs). Note that the below command will retain singletons, which would have been filtered out unless we set ```--p-min-reads 1```, and is for 16S sequences only. For other amplicon regions, you can either use the ```denoise-other``` option in the command and specify a reference database of sequences to use for positive filtering (as in the below versions for 18S and ITS) or use DADA2 as described below (the former still being preferred due to speed considerations).
 
@@ -180,31 +200,6 @@ qiime deblur denoise-other --i-demultiplexed-seqs reads_qza/reads_trimmed_joined
                            --p-min-reads 1 \
                            --output-dir deblur_output
 ```
-
-## 2B. Running DADA2 workflow (Option 2):
-
-Running the DADA2 pipeline is more straight-forward than the above, but is slower.
-
-### 2B.1 Running DADA2
-
-DADA2 is a little more flexible with the truncation lengths, but note that these are specified for forward and reverse reads separately. The important thing to consider here is what lengths to use so that the forward and reverse reads can be stitched together accurately. You may also want to lower the maximum number of expected errors allowed depending on your data quality.
-
-```
-qiime dada2 denoise-paired --i-demultiplexed-seqs reads_qza/reads_trimmed.qza \
-                           --p-trunc-len-f 270 \
-                           --p-trunc-len-r 210 \
-                           --p-max-ee 3 \
-                           --p-n-threads $NCORES \
-                           --output-dir dada2_output
-```
-
-### 2B.2 Convert stats QZA to TSV
-
-You should take a look at the read count table to see how many reads were retained at each step of the DADA2 pipeline:
-
-```
-qiime tools export --input-path dada2_output/denoising_stats.qza --output-path dada2_output
-``` 
 
 ## 3. Assign taxonomy to ASVs
 
@@ -483,3 +478,6 @@ fix_spf.py -i deblur_output_exported/feature-table_w_tax.spf -o deblur_output_ex
 [12]: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4450248/
 [13]: http://kiwi.cs.dal.ca/Software/STAMP
 [14]: https://docs.qiime2.org/2019.7/tutorials/filtering/
+[15]: https://www.bioinformatics.babraham.ac.uk/projects/fastqc/
+[16]: https://multiqc.info/
+[17]: https://github.com/LangilleLab/microbiome_helper/wiki/QIIME2-DADA2-Quick-Reference
