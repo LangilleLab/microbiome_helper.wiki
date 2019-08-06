@@ -201,6 +201,16 @@ qiime deblur denoise-other --i-demultiplexed-seqs reads_qza/reads_trimmed_joined
                            --output-dir deblur_output
 ```
 
+### 2.4 Summarizing deblur output
+
+Once a denoising pipeline has been run you can summarize the output table with the below command, which will create a visualization artifact for you to view.
+
+```
+qiime feature-table summarize --i-table deblur_output/table.qza --o-visualization deblur_output/deblur_table_summary.qzv
+```
+
+We will use this visualization later to determine the the cut-offs for filtering the table below, but for now you should mainly take a look at the visualization to **ensure that sufficient reads have been retained after running deblur**. This denoising tool filters out reads that either do match to known noise or that do not match with low similarity to the expected amplicon region. If your samples have very low depth after running deblur (compared to the input read depth) this could be a red flag that either you ran the tool incorrectly, you have a lot of noise in your data, or that deblur is inappropriate for your dataset.
+
 ## 3. Assign taxonomy to ASVs
 
 You can assign taxonomy to your ASVs using a Naive-Bayes approach implemented in the [scikit learn][10] Python library and the [SILVA][11] database. Note that we have trained classifiers for a few different amplicon regions already (which are available in the ```/home/shared/taxa_classifiers``` folder of the virtual box image), but you will need to generate your own if your region of interest is not there. The classifier filename below is for the V6/V8 B969F-BA1406R region. The regions that we have trained classifiers in advance for are:
@@ -210,7 +220,10 @@ You can assign taxonomy to your ASVs using a Naive-Bayes approach implemented in
 * 16S V6/V8 region targeting archaea (```classifier_silva_132_99_16S_V6.V8_A956F_A1401R.qza```)
 * 16S V3/V4 region targeting cyanobacteria (```classifier_silva_132_99_16S_V3.V4_CYA359F_CYA781R.qza```)
 * 18S V4 region (```classifier_silva_132_99_18S_V4_E572F_E1009R.qza```)
-* Full ITS (```classifier_sh_refs_qiime_ver7_99_s_01.12.2017_ITS.qza```)
+* Full ITS - fungi only (```classifier_sh_refs_qiime_ver8_99_s_02.02.2019_ITS.qza```)
+* Full ITS - all eukaryotes (```classifier_sh_refs_qiime_ver8_99_s_all_02.02.2019_ITS.qza```)
+
+You can download these classifiers [here][18], which were created using [these commands][19].
 
 You can run the taxonomic classification with this command, which is one of the longest running and most memory-intensive command of the SOP. If you receive an error related to insufficient memory you will need to increase your memory usage.
 ```
@@ -231,17 +244,9 @@ qiime tools export --input-path taxa/classification.qza --output-path taxa
 
 Filtering the denoised table is an important step of microbiome data analysis. You can see more details on this process in the [QIIME 2 filtering tutorial][14].
 
-### 4.1 Summarize output table
+### 4.1 Filter out rare ASVs
 
-Once a denoising pipeline has been run you can summarize the output table with the below command, which will create a visualization artifact for you to view. You should use this visualization to decide how to filter your table and also if you want to rarefy your data (which simplifies your analyses, but throws out data!) you can choose a cut-off based on this file.
-
-```
-qiime feature-table summarize --i-table deblur_output/table.qza --o-visualization deblur_output/deblur_table_summary.qzv
-```
-
-### 4.2 Filter out rare ASVs
-
-Based on the above summary visualization you can choose a cut-off for how frequent a variant needs to be (and optionally how many samples need to have the variant) for it to be retained. One possible choice would be to remove all ASVs that have a frequency of less than 0.1% of the mean sample depth. This cut-off excludes ASVs that are likely due to MiSeq bleed-through between runs (reported by Illumina to be 0.1% of reads). To calculate this cut-off you would identify the mean sample depth in the above visualization, multiply it by 0.001, and round to the nearest integer.
+Based on the summary visualization created in step 2.4 above you can choose a cut-off for how frequent a variant needs to be (and optionally how many samples need to have the variant) for it to be retained. One possible choice would be to remove all ASVs that have a frequency of less than 0.1% of the mean sample depth. This cut-off excludes ASVs that are likely due to MiSeq bleed-through between runs (reported by Illumina to be 0.1% of reads). To calculate this cut-off you would identify the mean sample depth in the visualization created in step 2.4, multiply it by 0.001, and round to the nearest integer.
 
 Once you've determined how you would like to filter your table you can do so with this command (X is a placeholder for your choice):
 
@@ -481,3 +486,5 @@ fix_spf.py -i deblur_output_exported/feature-table_w_tax.spf -o deblur_output_ex
 [15]: https://www.bioinformatics.babraham.ac.uk/projects/fastqc/
 [16]: https://multiqc.info/
 [17]: https://github.com/LangilleLab/microbiome_helper/wiki/QIIME2-DADA2-Quick-Reference
+[18]: http://kronos.pharmacology.dal.ca/public_files/taxa_classifiers/qiime2-2019.7_classifiers/
+[19]: https://github.com/LangilleLab/microbiome_helper/wiki/Creating-QIIME2-Taxonomic-Classifiers
