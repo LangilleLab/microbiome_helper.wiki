@@ -397,7 +397,7 @@ qiime taxa barplot --i-table deblur_output/deblur_table_filt.qza \
                    --o-visualization taxa/taxa_barplot.qzv
 ```
 
-Now the QIIME 2 default in the above barplots is to plot each sample individually (opposite of what it was for the rarefaction curves!). However, in the visualizer you can label the samples according to their metadata types, but the plots are not summed together according to their metadata (as we could do in QIIME1 using the summarize_taxa_through_plots.py script), so we have to rerun the above command after running a new command first to group the samples by metadata - this creates a new feature table (you have to do this for each metadata category) which becomes the new input for the above same taxa barplot command (again, run each time for each metadata category). Note that CATEGORY here below is a placeholder for the text label of your category of interest from the metadata file.
+Now the QIIME 2 default in the above barplots is to plot each sample individually. However, in the visualizer you can label the samples according to their metadata types, but the plots are not summed together according to their metadata (as we could do in QIIME1 using the summarize_taxa_through_plots.py script), so we have to rerun the above command after running a new command first to group the samples by metadata - this creates a new feature table (you have to do this for each metadata category) which becomes the new input for the above same taxa barplot command (again, run each time for each metadata category). Note that CATEGORY here below is a placeholder for the text label of your category of interest from the metadata file.
 
 ```
 qiime feature-table group --i-table deblur_output/deblur_table_filt.qza \
@@ -426,7 +426,7 @@ qiime diversity core-metrics-phylogenetic --i-table deblur_output/deblur_table_f
                                           --output-dir diversity
 ```
 
-You can then produce an alpha-diversity Shannon metric boxplot comparing the different categories in your metadata file using the following command (note that all the individual Shannon values for each sample are inside the shannon_vector.qza input file, if you wish to see them, and QIIME 2 has many different metrics if you wish to use them).
+You can then produce boxplots comparing the different categories in your metadata file. For example, to create boxplots comparing the Shannon alpha-diversity metric you can use this command:
 
 ```
 qiime diversity alpha-group-significance --i-alpha-diversity diversity/shannon_vector.qza \
@@ -434,12 +434,15 @@ qiime diversity alpha-group-significance --i-alpha-diversity diversity/shannon_v
                                          --o-visualization diversity/shannon_compare_groups.qzv
 ```
 
-## 8. Identifying deferentially abundant features with ANCOM
+Note that you can also export (see below) this or any other diversity metric file (ending in _.qza_) and analyze them with a different program.
 
-[ANCOM][12] is one method to test for difference in the relative abundance of features between sample groupings. It is a compositional approach that makes no assumptions about feature distributions. However, it requires that all features have non-zero abundances so a pseudocount of 1 first needs to be added:
+## 8. Identifying differentially abundant features with ANCOM
+
+[ANCOM][12] is one method to test for difference in the relative abundance of features between sample groupings. It is a compositional approach that makes no assumptions about feature distributions. However, it requires that all features have non-zero abundances so a pseudocount first needs to be added (1 is a typical pseudocount choice):
 
 ```
 qiime composition add-pseudocount --i-table deblur_output/deblur_table_filt.qza \
+                                  --p-pseudocount 1 \
                                   --o-composition-table deblur_output/deblur_table_filt_pseudocount.qza
 ```
 
@@ -466,11 +469,7 @@ qiime tools export --input-path deblur_output/deblur_table_filt.qza --output-pat
 biom add-metadata -i deblur_output_exported/feature-table.biom -o deblur_output_exported/feature-table_w_tax.biom --observation-metadata-fp taxa/taxonomy.tsv --sc-separated taxonomy
 biom convert -i deblur_output_exported/feature-table_w_tax.biom -o deblur_output_exported/feature-table_w_tax.txt --to-tsv --header-key taxonomy
 
-# For STAMP profile:
-source deactivate
-biom_to_stamp.py -m taxonomy deblur_output_exported/feature-table_w_tax.biom > deblur_output_exported/feature-table_w_tax.spf
-fix_spf.py -i deblur_output_exported/feature-table_w_tax.spf -o deblur_output_exported/feature-table_w_tax_final.spf
-```
+If you want to use [STAMP][13] to visualize your data see [here][20].
 
 [1]: https://docs.qiime2.org/2019.7/tutorials/
 [2]: https://docs.qiime2.org/2019.7/tutorials/metadata/#metadata-formatting-requirements
@@ -491,3 +490,4 @@ fix_spf.py -i deblur_output_exported/feature-table_w_tax.spf -o deblur_output_ex
 [17]: https://github.com/LangilleLab/microbiome_helper/wiki/QIIME2-DADA2-Quick-Reference
 [18]: http://kronos.pharmacology.dal.ca/public_files/taxa_classifiers/qiime2-2019.7_classifiers/
 [19]: https://github.com/LangilleLab/microbiome_helper/wiki/Creating-QIIME2-Taxonomic-Classifiers
+[20]: https://github.com/LangilleLab/microbiome_helper/wiki/STAMP-preparation
