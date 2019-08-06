@@ -325,7 +325,7 @@ qiime feature-table summarize --i-table deblur_output/deblur_table_filt.qza \
 
 ```
 qiime fragment-insertion sepp \
-  --i-representative-sequences rep-seqs.qza \
+  --i-representative-sequences deblur_output/rep_seqs_filt.qza \
   --o-tree asvs-tree.qza \
   --o-placements insertion-placements.qza \
   --p-threads $NCORES
