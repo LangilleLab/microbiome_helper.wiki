@@ -317,9 +317,9 @@ qiime feature-table summarize --i-table deblur_output/deblur_table_filt.qza \
                               --o-visualization deblur_output/deblur_table_filt_summary.qzv
 ```
 
-## 4. Build quick phylogeny with [FastTree][8]
+## 5. Build quick phylogeny with [FastTree][8]
 
-### 4.1 Making multiple-sequence alignment
+### 5.1 Making multiple-sequence alignment
 
 We'll need to make a multiple-sequence alignment of the ASVs before running FastTree. First, we'll make a folder for the output files.
 
@@ -335,7 +335,7 @@ qiime alignment mafft --i-sequences deblur_output/rep_seqs_filt.qza \
                       --o-alignment tree_out/rep_seqs_filt_aligned.qza
 ```
 
-### 4.2 Filtering multiple-sequence alignment
+### 5.2 Filtering multiple-sequence alignment
 
 Variable positions in the alignment need to be masked before FastTree is run, which can be done with this command:
 
@@ -344,7 +344,7 @@ qiime alignment mask --i-alignment tree_out/rep_seqs_filt_aligned.qza \
   --o-masked-alignment tree_out/rep_seqs_filt_aligned_masked.qza
 ```
 
-### 4.3 Running FastTree
+### 5.3 Running FastTree
 
 Finally FastTree can be run on this masked multiple-sequence alignment:
 
@@ -354,7 +354,7 @@ qiime phylogeny fasttree --i-alignment tree_out/rep_seqs_filt_aligned_masked.qza
                          --o-tree tree_out/rep_seqs_filt_aligned_masked_tree
 ```
 
-### 4.4 Add root to tree
+### 5.4 Add root to tree
 
 FastTree returns an unrooted tree. One basic way to add a root to a tree is to add it add it at the midpoint of the largest tip-to-tip distance in the tree, which is done with this command:
 
@@ -363,7 +363,7 @@ qiime phylogeny midpoint-root --i-tree tree_out/rep_seqs_filt_aligned_masked_tre
                               --o-rooted-tree tree_out/rep_seqs_filt_aligned_masked_tree_rooted.qza
 ```
 
-## 5. Generate rarefaction curves
+## 6. Generate rarefaction curves
 
 A key quality control step is to plot rarefaction curves for all of your samples to determine if you performed sufficient sequencing. The below command will generate these plots (X is a placeholder for the maximum depth in your dataset, which you can determine by running the summarize command above). Depending on if you decided to exclude any samples you may not want to re-create rarefaction curves. Note however that the below command will output rarefaction curves for a range of alpha-diversity metrics (including phylogenetic metrics), whereas above the curves were based on richness (referred to as `observed_otus`) only.
 
@@ -386,7 +386,7 @@ qiime diversity alpha-rarefaction --i-table deblur_output/deblur_table_filt.qza 
                                   --o-visualization rarefaction_curves_eachsample.qzv
 ```
 
-## 6. Generate stacked barchart of taxa relative abundances
+## 7. Generate stacked barchart of taxa relative abundances
 
 A more useful output is the interactive stacked bar-charts of the taxonomic abundances across samples, which can be output with this command:
 
@@ -413,7 +413,7 @@ qiime taxa barplot --i-table deblur_output/deblur_table_filt_CATEGORY.qza \
                    --o-visualization taxa/taxa_barplot_CATEGORY.qzv
 ```
 
-## 7. Calculating diversity metrics and generating ordination plots
+## 8. Calculating diversity metrics and generating ordination plots
 
 Common alpha and beta-diversity metrics can be calculated with a single command in QIIME 2. In addition, ordination plots (such as PCoA plots for weighted UniFrac distances) will be generated automatically as well. This command will also rarefy all samples to the sample sequencing depth before calculating these metrics (X is a placeholder for the lowest _reasonable_ sample depth; samples with depth below this cut-off will be excluded).
 
@@ -436,7 +436,7 @@ qiime diversity alpha-group-significance --i-alpha-diversity diversity/shannon_v
 
 Note that you can also export (see below) this or any other diversity metric file (ending in _.qza_) and analyze them with a different program.
 
-## 8. Identifying differentially abundant features with ANCOM
+## 9. Identifying differentially abundant features with ANCOM
 
 [ANCOM][12] is one method to test for difference in the relative abundance of features between sample groupings. It is a compositional approach that makes no assumptions about feature distributions. However, it requires that all features have non-zero abundances so a pseudocount first needs to be added (1 is a typical pseudocount choice):
 
