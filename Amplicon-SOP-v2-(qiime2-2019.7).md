@@ -257,7 +257,7 @@ qiime feature-table filter-features --i-table deblur_output/table.qza \
                                     --o-filtered-table deblur_output/deblur_table_filt.qza
 ```
 
-### 4.3 Filter out contaminant and unclassified ASVs
+### 4.2 Filter out contaminant and unclassified ASVs
 
 Now that we have assigned taxonomy to our ASVs we can use that information to remove ASVs which are likely contaminants or noise based on the taxonomic labels. Two common contaminants in 16S sequencing data are mitochondrial and chloroplast 16S sequences, which can be removed by excluding any ASV which contains those terms in its taxonomic label. It can also be useful to exclude any ASV that is unclassified at the phylum level since these sequences are more likely to be noise (e.g. possible chimeric sequences). However, if you are studying a poorly characterized environment then you may want to retain those ASVs.
 
@@ -270,7 +270,7 @@ qiime taxa filter-table \
   --o-filtered-table table-with-phyla-no-mitochondria-no-chloroplast.qza
 ```
 
-### 4.4 Exclude low-depth samples
+### 4.3 Exclude low-depth samples
 
 Often certain samples will have quite low depth after these filtering steps, which can be excluded from downstream analyses since they will largely add noise. There is no single cut-off that works best for all datasets, but researchers often use minimum cut-offs within the range of 1000 to 4000 reads. You can also use a cut-off much lower than this if you want to retain all samples except those that failed entirely (e.g. depth < 50 reads). Ideally you would choose this cut-off after visualizing rarefaction curves to determine at what read depth the richness of your samples plateaus and choose a cut-off as close to this plateau as possible while retaining sufficient sample size for your analyses.
 
@@ -298,7 +298,7 @@ qiime feature-table filter-samples \
   --o-filtered-table sample-frequency-filtered-table.qza
 ```
 
-### 4.5 Subset and summarize filtered table
+### 4.4 Subset and summarize filtered table
 
 Once we have our final filtered table we will need to subset the QZA of ASV sequences to the same set. You can exclude the low frequency ASVs from the sequence file with this command:
 
@@ -311,7 +311,8 @@ qiime feature-table filter-seqs --i-data deblur_output/representative_sequences.
 Finally, you can make a new summary of the final filtered abundance table:
 
 ```
-qiime feature-table summarize --i-table deblur_output/deblur_table_filt.qza --o-visualization deblur_output/deblur_table_filt_summary.qzv
+qiime feature-table summarize --i-table deblur_output/deblur_table_filt.qza \
+                              --o-visualization deblur_output/deblur_table_filt_summary.qzv
 ```
 
 ## 4. Build quick phylogeny with [FastTree][8]
