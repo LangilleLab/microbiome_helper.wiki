@@ -268,7 +268,7 @@ Now that we have assigned taxonomy to our ASVs we can use that information to re
 ```
 qiime taxa filter-table \
   --i-table deblur_output/deblur_table_filt.qza \
-  --i-taxonomy taxa/taxonomy.qza \
+  --i-taxonomy taxa/classification.qza \
   --p-include D_1__ \
   --p-exclude mitochondria,chloroplast \
   --o-filtered-table deblur_output/deblur_table_filt_contam.qza
