@@ -457,16 +457,16 @@ qiime composition ancom --i-table deblur_output/deblur_table_filt_pseudocount.qz
                         --output-dir ancom_output
 ```
 
-## 9. Exporting the final abundance, profile and sequence files
+## 10. Exporting the final abundance, profile and sequence files
 
 Lastly, to get the BIOM file (with associated taxonomy) and FASTA file (one per ASV) for your dataset to plug into other programs you can use the commands below.
 
-For the FASTA
+To export the FASTA:
 ```
 qiime tools export --input-path deblur_output/rep_seqs_filt.qza --output-path deblur_output_exported
 ```
 
-For the BIOM table (with taxonomy added as metadata).
+To export the BIOM table (with taxonomy added as metadata):
 ```
 sed -i -e '1 s/Feature/#Feature/' -e '1 s/Taxon/taxonomy/' taxa/taxonomy.tsv
 
