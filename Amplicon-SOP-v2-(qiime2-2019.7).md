@@ -458,10 +458,10 @@ biom convert -i deblur_output_exported/feature-table_w_tax.biom \
 
 There are many other possible QIIME 2 analyses that we recommend you look into. You may also find these other resources useful:
 
-* [ALDEx2 for testing for differential relative abundances in R][25]
-* [corncob for testing for differential relative abundances in R][26]
+* [ALDEx2][25] for testing for differential relative abundances in R
+* [corncob][26] for testing for differential relative abundances in R
 * [Building Random Forest Models in R][24]
-* [PICRUSt2 for metagenome prediction based on amplicon sequences][23]
+* [PICRUSt2][23] for metagenome prediction based on amplicon sequences
 * [STAMP][13] for straight-forward visualization (see [workflow here][20])
 
 [1]: https://docs.qiime2.org/2019.7/tutorials/
