@@ -1,17 +1,21 @@
 # THIS SOP IS CURRENTLY UNDER CONSTRUCTION
 
-**This workflow is based on the [QIIME 2 tutorials][1]** and is meant for users who want to quickly run their amplicon data through the Microbiome Helper virtual box and for internal use. **There are more detailed descriptions and tutorials on the QIIME 2 website, which we recommend you check out!**
+**This standard operating procedure (SOP) is based on the [QIIME 2 tutorials][1]** and is meant for users who want to quickly run their amplicon data through the Microbiome Helper virtual box and for internal use. **There are more detailed descriptions and tutorials on the QIIME 2 website, which we recommend you check out!**
 
 If you use this workflow make sure to keep track of the commands you use locally as this page will be updated over time (see "revisions" above for earlier versions).
 
-This workflow assumes that the input is raw paired-end MiSeq data in demultiplexed FASTQ format located within a folder called `raw_data`. The filenames are expected to look like this: `105CHE6WT_S325_L001_R1_001.fastq.gz`, where each field separated by an `_` character corresponds to:
+## Requirements
+
+This workflow assumes that you have QIIME 2 (version 2019.7) installed in a conda environment and that you also have [FASTQC][15] and [MultiQC][16] installed in this environment.
+
+This workflow also assumes that the input is raw paired-end MiSeq data in demultiplexed FASTQ format located within a folder called `raw_data`. The filenames are expected to look like this: `105CHE6WT_S325_L001_R1_001.fastq.gz`, where each field separated by an `_` character corresponds to:
 1. The sample name (_105CHE6WT_)
 2. The sample number on the run (_S325_)
 3. The lane number (_L001_)
 4. The read number (_R1_ for forward and _R2_ for reverse)
 5. The set number (_001_)
 
-We assume your files are in this format for this SOP, but QIIME 2 accepts many different formats so if your files are not already in this format you would likely just need to use slightly different commands for importing your data.
+Often you will need to re-name your files to match this syntax. However, QIIME 2 accepts many different formats so if your files are not already in this format (e.g. not demultiplexed) you would just need to use slightly different commands for importing your data.
 
 ## 1. First steps
 
