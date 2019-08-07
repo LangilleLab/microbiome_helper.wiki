@@ -129,7 +129,7 @@ qiime demux summarize \
 
 Note that we gave the output file above the extension `.qzv` since this a special type of artifact file - a **visualization**. You can look at the visualization by uploading the file to the [QIIME2 view website][3] and clicking on the `Interactive Quality Plot` tab at the top of the page
 
-## Denoising the reads into amplicon sequence variants
+## 2. Denoising the reads into amplicon sequence variants
 
 At this stage the main 2 pipelines you can use are based on either [deblur][5] or [DADA2][6]. Below we will describe the commands for running deblur. See [here][17] if you are interested in running DADA2. 
 
