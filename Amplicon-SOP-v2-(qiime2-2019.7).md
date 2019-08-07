@@ -454,7 +454,15 @@ biom convert -i deblur_output_exported/feature-table_w_tax.biom \
              --header-key taxonomy
 ```
 
-[STAMP][13] is a program with a nice graphical user interface that is straight-forward to use, but you should be aware that the statistical tests implemented in this program are not the best for compositional data (like microbiome sequencing data)! If you nonetheless want to use [STAMP][13] to visualize your data see [here][20].
+## Other resources
+
+There are many other possible QIIME 2 analyses that we recommend you look into. You may also find these other resources useful:
+
+* [ALDEx2 for testing for differential relative abundances in R][25]
+* [corncob for testing for differential relative abundances in R][26]
+* [Building Random Forest Models in R][24]
+* [PICRUSt2 for metagenome prediction based on amplicon sequences][23]
+* [STAMP][13] for straight-forward visualization (see [workflow here][20])
 
 [1]: https://docs.qiime2.org/2019.7/tutorials/
 [2]: https://docs.qiime2.org/2019.7/tutorials/metadata/#metadata-formatting-requirements
@@ -478,3 +486,7 @@ biom convert -i deblur_output_exported/feature-table_w_tax.biom \
 [20]: https://github.com/LangilleLab/microbiome_helper/wiki/STAMP-preparation
 [21]: http://kronos.pharmacology.dal.ca/public_files/deblur_ref/
 [22]: https://github.com/picrust/picrust2/wiki/QIIME-2-de-novo-tree-creation
+[23]: https://github.com/picrust/picrust2/wiki
+[24]: https://github.com/LangilleLab/microbiome_helper/wiki/Random-Forest-Tutorial
+[25]: https://bioconductor.org/packages/release/bioc/html/ALDEx2.html
+[26]: https://github.com/bryandmartin/corncob
