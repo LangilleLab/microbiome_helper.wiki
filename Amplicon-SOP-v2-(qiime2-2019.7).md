@@ -63,10 +63,11 @@ To standardize QIIME 2 analyses and to keep track of provenance (i.e. a list of 
 ```
 mkdir reads_qza
     
-qiime tools import --type SampleData[PairedEndSequencesWithQuality] \
-                   --input-path raw_data/ \
-                   --output-path reads_qza/reads.qza \
-                   --input-format CasavaOneEightSingleLanePerSampleDirFmt
+qiime tools import \
+   --type SampleData[PairedEndSequencesWithQuality] \
+   --input-path raw_data/ \
+   --output-path reads_qza/reads.qza \
+   --input-format CasavaOneEightSingleLanePerSampleDirFmt
 ```
 
 All of the FASTQs are now in the single artifact file `reads_qza/reads.qza`. This file format can be a little confusing at first, but it is actually just a zipped folder. You can manipulate and explore these files better with the `qiime tools` utilities (e.g. `peek` and `view`).
@@ -76,13 +77,13 @@ Screen out reads that do not begin with primer sequence and remove primer sequen
 
 ```
 qiime cutadapt trim-paired \
-               --i-demultiplexed-sequences reads_qza/reads.qza \
-               --p-cores $NCORES \
-               --p-front-f ACGCGHNRAACCTTACC \
-               --p-front-r ACGGGCRGTGWGTRCAA \
-               --p-discard-untrimmed \
-               --p-no-indels \
-               --o-trimmed-sequences reads_qza/reads_trimmed.qza
+   --i-demultiplexed-sequences reads_qza/reads.qza \
+   --p-cores $NCORES \
+   --p-front-f ACGCGHNRAACCTTACC \
+   --p-front-r ACGGGCRGTGWGTRCAA \
+   --p-discard-untrimmed \
+   --p-no-indels \
+   --o-trimmed-sequences reads_qza/reads_trimmed.qza
 ```
 
 If you received the error `--p-cores option requires an argument` make sure that you set the `NCORES` bash variable as described above.
@@ -90,26 +91,26 @@ If you received the error `--p-cores option requires an argument` make sure that
 
 If using 16S V4/V5 primers, use these options in the above command: 
 ```
---p-front-f GTGYCAGCMGCCGCGGTAA \
---p-front-r CCGYCAATTYMTTTRAGTTT \
+   --p-front-f GTGYCAGCMGCCGCGGTAA \
+   --p-front-r CCGYCAATTYMTTTRAGTTT \
 ```
 
 If using 16S V6/V8 Archaeal primers, use these options in the above command: 
 ```
---p-front-f TYAATYGGANTCAACRCC \
---p-front-r CRGTGWGTRCAAGGRGCA \
+   --p-front-f TYAATYGGANTCAACRCC \
+   --p-front-r CRGTGWGTRCAAGGRGCA \
 ```
 
 If using 18S V4 primers, use these options in the above command: 
 ```
---p-front-f CYGCGGTAATTCCAGCTC \
---p-front-r AYGGTATCTRATCRTCTTYG \
+   --p-front-f CYGCGGTAATTCCAGCTC \
+   --p-front-r AYGGTATCTRATCRTCTTYG \
 ```
 
 If using Fungal ITS2 primers, use these options in the above command: 
 ```
---p-front-f GTGAATCATCGAATCTTTGAA \
---p-front-r TCCTCCGCTTATTGATATGC \
+   --p-front-f GTGAATCATCGAATCTTTGAA \
+   --p-front-r TCCTCCGCTTATTGATATGC \
 ```
 
 ### 1.7 Summarize trimmed FASTQs
@@ -117,8 +118,9 @@ If using Fungal ITS2 primers, use these options in the above command:
 You can run the `demux summarize` command after trimming the reads to get a report of the number of reads per sample and quality distribution across the reads. This generates a more basic output compared to FASTQC/MultiQC, but is sufficient for this step.
 
 ```
-qiime demux summarize --i-data reads_qza/reads_trimmed.qza \
-                      --o-visualization reads_qza/reads_trimmed_summary.qzv
+qiime demux summarize \
+   --i-data reads_qza/reads_trimmed.qza \
+   --o-visualization reads_qza/reads_trimmed_summary.qzv
 ```
 
 Note that we gave the output file above the extension `.qzv` since this a special type of artifact file - a **visualization**. You can look at the visualization by uploading the file to the [QIIME2 view website][3] and clicking on the `Interactive Quality Plot` tab at the top of the page
@@ -131,8 +133,9 @@ At this stage the main 2 pipelines you can use are based on either [deblur][5] o
 Currently deblur doesn't support unjoined paired-end reads. Forward and reverse reads can be joined with [VSEARCH][7]:
 
 ```
-qiime vsearch join-pairs --i-demultiplexed-seqs reads_qza/reads_trimmed.qza \
-                         --o-joined-sequences reads_qza/reads_trimmed_joined.qza
+qiime vsearch join-pairs \
+   --i-demultiplexed-seqs reads_qza/reads_trimmed.qza \
+   --o-joined-sequences reads_qza/reads_trimmed_joined.qza
 ```
 
 ### 2.2 Filter out low-quality reads.
@@ -140,16 +143,18 @@ qiime vsearch join-pairs --i-demultiplexed-seqs reads_qza/reads_trimmed.qza \
 This command will filter out low-quality reads based on the default options.
 
 ```
-qiime quality-filter q-score-joined --i-demux reads_qza/reads_trimmed_joined.qza \
-                                    --o-filter-stats filt_stats.qza \
-                                    --o-filtered-sequences reads_qza/reads_trimmed_joined_filt.qza
+qiime quality-filter q-score-joined \
+   --i-demux reads_qza/reads_trimmed_joined.qza \
+   --o-filter-stats filt_stats.qza \
+   --o-filtered-sequences reads_qza/reads_trimmed_joined_filt.qza
 ```
 
 It is a good idea at this point just to verify that there haven't been any substantial losses of reads, before going through the whole ASV process, at either the joining or quality-filtering steps above:
 
 ```
-qiime demux summarize --i-data reads_qza/reads_trimmed_joined_filt.qza \
-                      --o-visualization reads_qza/reads_trimmed_joined_filt_summary.qzv
+qiime demux summarize \
+   --i-data reads_qza/reads_trimmed_joined_filt.qza \
+   --o-visualization reads_qza/reads_trimmed_joined_filt_summary.qzv
 ```
 
 ### 2.3 Running deblur
@@ -159,12 +164,13 @@ Run the [deblur][5] workflow to correct reads and get amplicon sequence variants
 Note that you will need to trim all sequences to the same length with the ```--p-trim-length``` option if you get an error. In order to determine the correct length to trim down to, take a look at the summary visualization generated above in order to select a length to trim back to that maintains the largest/acceptable quantity of reads. Finally, input that length in the deblur option ```--p-trim-length``` below and rerun the command.
 
 ```
-qiime deblur denoise-16S --i-demultiplexed-seqs reads_qza/reads_trimmed_joined_filt.qza \
-                         --p-trim-length -1 \
-                         --p-sample-stats \
-                         --p-jobs-to-start $NCORES \
-                         --p-min-reads 1 \
-                         --output-dir deblur_output
+qiime deblur denoise-16S \
+   --i-demultiplexed-seqs reads_qza/reads_trimmed_joined_filt.qza \
+   --p-trim-length -1 \
+   --p-sample-stats \
+   --p-jobs-to-start $NCORES \
+   --p-min-reads 1 \
+   --output-dir deblur_output
 ```
 
 When running 18S and ITS data with deblur you will need to specify custom reference files, which can be downloaded [here][21].
@@ -173,34 +179,36 @@ For the **18S version** (note the first command imports the deblur database and 
 
 ```
 qiime tools import \
-  --input-path /home/shared/rRNA_db/gb203_pr2_all_10_28_99p_clean.fasta \
-  --output-path /home/shared/rRNA_db/gb203_pr2_all_10_28_99p_clean.qza \
-  --type 'FeatureData[Sequence]'
+   --input-path /home/shared/rRNA_db/gb203_pr2_all_10_28_99p_clean.fasta \
+   --output-path /home/shared/rRNA_db/gb203_pr2_all_10_28_99p_clean.qza \
+   --type 'FeatureData[Sequence]'
 
-qiime deblur denoise-other --i-demultiplexed-seqs reads_qza/reads_trimmed_joined_filt.qza \
-                           --i-reference-seqs /home/shared/rRNA_db/gb203_pr2_all_10_28_99p_clean.qza \
-                           --p-trim-length -1 \
-                           --p-sample-stats \
-                           --p-jobs-to-start $NCORES \
-                           --p-min-reads 1 \
-                           --output-dir deblur_output
+qiime deblur denoise-other \
+   --i-demultiplexed-seqs reads_qza/reads_trimmed_joined_filt.qza \
+   --i-reference-seqs /home/shared/rRNA_db/gb203_pr2_all_10_28_99p_clean.qza \
+    --p-trim-length -1 \
+   --p-sample-stats \
+   --p-jobs-to-start $NCORES \
+   --p-min-reads 1 \
+   --output-dir deblur_output
 ```
 
 For the **ITS version** (note the first command imports the deblur database and only needs to be run once on your system):
 
 ```
 qiime tools import \
-  --input-path /home/shared/rRNA_db/UNITE_sh_refs_qiime_ver8_99_s_all_02.02.2019.fasta \
-  --output-path /home/shared/rRNA_db/UNITE_sh_refs_qiime_ver8_99_s_all_02.02.2019.qza \
-  --type 'FeatureData[Sequence]'
+   --input-path /home/shared/rRNA_db/UNITE_sh_refs_qiime_ver8_99_s_all_02.02.2019.fasta \
+   --output-path /home/shared/rRNA_db/UNITE_sh_refs_qiime_ver8_99_s_all_02.02.2019.qza \
+   --type 'FeatureData[Sequence]'
 
-qiime deblur denoise-other --i-demultiplexed-seqs reads_qza/reads_trimmed_joined_filt.qza \
-                           --i-reference-seqs /home/shared/rRNA_db/UNITE_sh_refs_qiime_ver8_99_s_all_02.02.2019.qza \
-                           --p-trim-length -1 \
-                           --p-sample-stats \
-                           --p-jobs-to-start $NCORES \
-                           --p-min-reads 1 \
-                           --output-dir deblur_output
+qiime deblur denoise-other \
+   --i-demultiplexed-seqs reads_qza/reads_trimmed_joined_filt.qza \
+   --i-reference-seqs /home/shared/rRNA_db/UNITE_sh_refs_qiime_ver8_99_s_all_02.02.2019.qza \
+   --p-trim-length -1 \
+   --p-sample-stats \
+   --p-jobs-to-start $NCORES \
+   --p-min-reads 1 \
+   --output-dir deblur_output
 ```
 
 ### 2.4 Summarizing deblur output
@@ -208,8 +216,9 @@ qiime deblur denoise-other --i-demultiplexed-seqs reads_qza/reads_trimmed_joined
 Once a denoising pipeline has been run you can summarize the output table with the below command, which will create a visualization artifact for you to view.
 
 ```
-qiime feature-table summarize --i-table deblur_output/table.qza \
-                              --o-visualization deblur_output/deblur_table_summary.qzv
+qiime feature-table summarize \
+   --i-table deblur_output/table.qza \
+   --o-visualization deblur_output/deblur_table_summary.qzv
 ```
 
 We will use this visualization later to determine the the cut-offs for filtering the table below, but for now you should mainly take a look at the visualization to **ensure that sufficient reads have been retained after running deblur**. This denoising tool filters out reads that either do match to known noise or that do not match with low similarity to the expected amplicon region. If your samples have very low depth after running deblur (compared to the input read depth) this could be a red flag that either you ran the tool incorrectly, you have a lot of noise in your data, or that deblur is inappropriate for your dataset.
@@ -231,16 +240,17 @@ You can download these classifiers [here][18], which were created using [these c
 You can run the taxonomic classification with this command, which is one of the longest running and most memory-intensive command of the SOP. If you receive an error related to insufficient memory you will need to increase your memory usage.
 ```
 qiime feature-classifier classify-sklearn \
-     --i-reads deblur_output/representative_sequences.qza \
-     --i-classifier /home/shared/taxa_classifiers/classifier_silva_132_99_16S_V6.V8_B969F_BA1406R.qza \
-     --p-n-jobs $NCORES \
-     --output-dir taxa  
+   --i-reads deblur_output/representative_sequences.qza \
+   --i-classifier /home/shared/taxa_classifiers/classifier_silva_132_99_16S_V6.V8_B969F_BA1406R.qza \
+   --p-n-jobs $NCORES \
+   --output-dir taxa  
 ```
 
 As with all QZA files, you can export the output file to take a look at the classifications and confidence scores:
 
 ```
-qiime tools export --input-path taxa/classification.qza --output-path taxa
+qiime tools export \
+   --input-path taxa/classification.qza --output-path taxa
 ```
 
 
@@ -255,10 +265,11 @@ Based on the summary visualization created in step 2.4 above you can choose a cu
 Once you've determined how you would like to filter your table you can do so with this command (X is a placeholder for your choice):
 
 ```
-qiime feature-table filter-features --i-table deblur_output/table.qza \
-                                    --p-min-frequency X \
-                                    --p-min-samples 1 \
-                                    --o-filtered-table deblur_output/deblur_table_filt.qza
+qiime feature-table filter-features \
+   --i-table deblur_output/table.qza \
+   --p-min-frequency X \
+   --p-min-samples 1 \
+   --o-filtered-table deblur_output/deblur_table_filt.qza
 ```
 
 ### 4.2 Filter out contaminant and unclassified ASVs
@@ -267,11 +278,11 @@ Now that we have assigned taxonomy to our ASVs we can use that information to re
 
 ```
 qiime taxa filter-table \
-  --i-table deblur_output/deblur_table_filt.qza \
-  --i-taxonomy taxa/classification.qza \
-  --p-include D_1__ \
-  --p-exclude mitochondria,chloroplast \
-  --o-filtered-table deblur_output/deblur_table_filt_contam.qza
+   --i-table deblur_output/deblur_table_filt.qza \
+   --i-taxonomy taxa/classification.qza \
+   --p-include D_1__ \
+   --p-exclude mitochondria,chloroplast \
+   --o-filtered-table deblur_output/deblur_table_filt_contam.qza
 ```
 
 ### 4.3 Exclude low-depth samples
@@ -280,27 +291,29 @@ Often certain samples will have quite low depth after these filtering steps, whi
 
 To perform this rarefaction curve analysis you would first need to summarize the filtered table we produced in the last step:
 ```
-qiime feature-table summarize --i-table deblur_output/deblur_table_filt_contam.qza \
-                              --o-visualization deblur_output/deblur_table_filt_contam_summary.qzv
+qiime feature-table summarize \
+   --i-table deblur_output/deblur_table_filt_contam.qza \
+   --o-visualization deblur_output/deblur_table_filt_contam_summary.qzv
 ```
 
 From this table you need to determine the maximum depth across your samples. You can then generate the rarefaction curves with this command (where `X` is a placeholder for the max depth across samples).
 
 ```
-qiime diversity alpha-rarefaction --i-table deblur_output/deblur_table_filt_contam.qza \
-                                  --p-max-depth X \
-                                  --p-steps 20 \
-                                  --p-metrics 'observed_otus' \
-                                  --o-visualization rarefaction_curves_richness_all.qzv
+qiime diversity alpha-rarefaction \
+   --i-table deblur_output/deblur_table_filt_contam.qza \
+   --p-max-depth X \
+   --p-steps 20 \
+   --p-metrics 'observed_otus' \
+   --o-visualization rarefaction_curves_richness_all.qzv
 ```
 
 Take a look at these curves to help decide on a minimum depth cut-off for retaining samples. Once you decide on a hard cut-off you can exclude samples below this cut-off with this command (where `SET_CUTOFF` is a placeholder for the minimum depth you select):
 
 ```
 qiime feature-table filter-samples \
-  --i-table deblur_output/deblur_table_filt_contam.qza \
-  --p-min-frequency SET_CUTOFF \
-  --o-filtered-table deblur_output/deblur_table_final.qza
+   --i-table deblur_output/deblur_table_filt_contam.qza \
+   --p-min-frequency SET_CUTOFF \
+   --o-filtered-table deblur_output/deblur_table_final.qza
 ```
 
 ### 4.4 Subset and summarize filtered table
@@ -308,16 +321,18 @@ qiime feature-table filter-samples \
 Once we have our final filtered table we will need to subset the QZA of ASV sequences to the same set. You can exclude the low frequency ASVs from the sequence file with this command:
 
 ```
-qiime feature-table filter-seqs --i-data deblur_output/representative_sequences.qza \
-                                --i-table deblur_output/deblur_table_final.qza \
-                                --o-filtered-data deblur_output/rep_seqs_filt.qza
+qiime feature-table filter-seqs \
+   --i-data deblur_output/representative_sequences.qza \
+   --i-table deblur_output/deblur_table_final.qza \
+   --o-filtered-data deblur_output/rep_seqs_filt.qza
 ```
 
 Finally, you can make a new summary of the final filtered abundance table:
 
 ```
-qiime feature-table summarize --i-table deblur_output/deblur_table_final.qza \
-                              --o-visualization deblur_output/deblur_table_filt_summary.qzv
+qiime feature-table summarize \
+   --i-table deblur_output/deblur_table_final.qza \
+   --o-visualization deblur_output/deblur_table_filt_summary.qzv
 ```
 
 ## 5. Build tree with [SEPP QIIME 2 plugin][8]
@@ -326,10 +341,10 @@ qiime feature-table summarize --i-table deblur_output/deblur_table_final.qza \
 
 ```
 qiime fragment-insertion sepp \
-  --i-representative-sequences deblur_output/rep_seqs_filt.qza \
-  --o-tree asvs-tree.qza \
-  --o-placements insertion-placements.qza \
-  --p-threads $NCORES
+   --i-representative-sequences deblur_output/rep_seqs_filt.qza \
+   --o-tree asvs-tree.qza \
+   --o-placements insertion-placements.qza \
+   --p-threads $NCORES
 ```
 
 You can specify custom reference files to place other amplicons, but the easiest approach for **18S and ITS data** is to instead create a [_de novo_ tree][22].
@@ -339,22 +354,24 @@ You can specify custom reference files to place other amplicons, but the easiest
 A key quality control step is to plot rarefaction curves for all of your samples to determine if you performed sufficient sequencing. The below command will generate these plots (X is a placeholder for the maximum depth in your dataset, which you can determine by running the summarize command above). Depending on if you decided to exclude any samples you may not want to re-create rarefaction curves. Note however that the below command will output rarefaction curves for a range of alpha-diversity metrics (including phylogenetic metrics), whereas above the curves were based on richness (referred to as `observed_otus`) only.
 
 ```
-qiime diversity alpha-rarefaction --i-table deblur_output/deblur_table_final.qza \
-                                  --p-max-depth X \
-                                  --p-steps 20 \
-                                  --i-phylogeny asvs-tree.qza \
-                                  --m-metadata-file metadata.txt \
-                                  --o-visualization rarefaction_curves.qzv
+qiime diversity alpha-rarefaction \
+   --i-table deblur_output/deblur_table_final.qza \
+   --p-max-depth X \
+   --p-steps 20 \
+   --i-phylogeny asvs-tree.qza \
+   --m-metadata-file metadata.txt \
+   --o-visualization rarefaction_curves.qzv
 ```
 
 For some reason, the QIIME 2 default in the above curves with the metadata file (which you can see in the visualization) is to not give you the option of seeing each sample's rarefaction curve individually (even though this is the default later on in stacked barplots!), only the "grouped" curves by each metadata type. As it can be quite important in data QC to see if you have inconsistent samples, we need to rerun the above command, but this time omitting the metadata file (use the same X for the maximum depth, as above).
 
 ```
-qiime diversity alpha-rarefaction --i-table deblur_output/deblur_table_final.qza \
-                                  --p-max-depth X \
-                                  --p-steps 20 \
-                                  --i-phylogeny asvs-tree.qza \
-                                  --o-visualization rarefaction_curves_eachsample.qzv
+qiime diversity alpha-rarefaction \
+   --i-table deblur_output/deblur_table_final.qza \
+   --p-max-depth X \
+   --p-steps 20 \
+   --i-phylogeny asvs-tree.qza \
+   --o-visualization rarefaction_curves_eachsample.qzv
 ```
 
 ## 7. Generate stacked barchart of taxa relative abundances
@@ -362,26 +379,29 @@ qiime diversity alpha-rarefaction --i-table deblur_output/deblur_table_final.qza
 A more useful output is the interactive stacked bar-charts of the taxonomic abundances across samples, which can be output with this command:
 
 ```
-qiime taxa barplot --i-table deblur_output/deblur_table_final.qza \
-                   --i-taxonomy taxa/classification.qza \
-                   --m-metadata-file metadata.txt \
-                   --o-visualization taxa/taxa_barplot.qzv
+qiime taxa barplot \
+   --i-table deblur_output/deblur_table_final.qza \
+   --i-taxonomy taxa/classification.qza \
+   --m-metadata-file metadata.txt \
+   --o-visualization taxa/taxa_barplot.qzv
 ```
 
 Now the QIIME 2 default in the above barplots is to plot each sample individually. However, in the visualizer you can label the samples according to their metadata types, but the plots are not summed together according to their metadata (as we could do in QIIME1 using the summarize_taxa_through_plots.py script), so we have to rerun the above command after running a new command first to group the samples by metadata - this creates a new feature table (you have to do this for each metadata category) which becomes the new input for the above same taxa barplot command (again, run each time for each metadata category). Note that CATEGORY here below is a placeholder for the text label of your category of interest from the metadata file.
 
 ```
-qiime feature-table group --i-table deblur_output/deblur_table_final.qza \
-                          --p-axis sample \
-                          --p-mode sum \
-                          --m-metadata-file metadata.txt \
-                          --m-metadata-column CATEGORY \
-                          --o-grouped-table deblur_output/deblur_table_filt_CATEGORY.qza
+qiime feature-table group \
+   --i-table deblur_output/deblur_table_final.qza \
+   --p-axis sample \
+   --p-mode sum \
+   --m-metadata-file metadata.txt \
+   --m-metadata-column CATEGORY \
+   --o-grouped-table deblur_output/deblur_table_filt_CATEGORY.qza
 
-qiime taxa barplot --i-table deblur_output/deblur_table_filt_CATEGORY.qza \
-                   --i-taxonomy taxa/classification.qza \
-                   --m-metadata-file metadata.txt \
-                   --o-visualization taxa/taxa_barplot_CATEGORY.qzv
+qiime taxa barplot \
+   --i-table deblur_output/deblur_table_filt_CATEGORY.qza \
+   --i-taxonomy taxa/classification.qza \
+   --m-metadata-file metadata.txt \
+   --o-visualization taxa/taxa_barplot_CATEGORY.qzv
 ```
 
 ## 8. Calculating diversity metrics and generating ordination plots
@@ -389,20 +409,22 @@ qiime taxa barplot --i-table deblur_output/deblur_table_filt_CATEGORY.qza \
 Common alpha and beta-diversity metrics can be calculated with a single command in QIIME 2. In addition, ordination plots (such as PCoA plots for weighted UniFrac distances) will be generated automatically as well. This command will also rarefy all samples to the sample sequencing depth before calculating these metrics (X is a placeholder for the lowest _reasonable_ sample depth; samples with depth below this cut-off will be excluded).
 
 ```
-qiime diversity core-metrics-phylogenetic --i-table deblur_output/deblur_table_final.qza \
-                                          --i-phylogeny asvs-tree.qza \
-                                          --p-sampling-depth X \
-                                          --m-metadata-file metadata.txt \
-                                          --p-n-jobs $NCORES \
-                                          --output-dir diversity
+qiime diversity core-metrics-phylogenetic \
+   --i-table deblur_output/deblur_table_final.qza \
+   --i-phylogeny asvs-tree.qza \
+   --p-sampling-depth X \
+   --m-metadata-file metadata.txt \
+   --p-n-jobs $NCORES \
+   --output-dir diversity
 ```
 
 You can then produce boxplots comparing the different categories in your metadata file. For example, to create boxplots comparing the Shannon alpha-diversity metric you can use this command:
 
 ```
-qiime diversity alpha-group-significance --i-alpha-diversity diversity/shannon_vector.qza \
-                                         --m-metadata-file metadata.txt \
-                                         --o-visualization diversity/shannon_compare_groups.qzv
+qiime diversity alpha-group-significance \
+   --i-alpha-diversity diversity/shannon_vector.qza \
+   --m-metadata-file metadata.txt \
+   --o-visualization diversity/shannon_compare_groups.qzv
 ```
 
 Note that you can also export (see below) this or any other diversity metric file (ending in _.qza_) and analyze them with a different program.
@@ -412,18 +434,20 @@ Note that you can also export (see below) this or any other diversity metric fil
 [ANCOM][12] is one method to test for differences in the relative abundance of features between sample groupings. It is a compositional approach that makes no assumptions about feature distributions. However, it requires that all features have non-zero abundances so a pseudocount first needs to be added (1 is a typical pseudocount choice):
 
 ```
-qiime composition add-pseudocount --i-table deblur_output/deblur_table_final.qza \
-                                  --p-pseudocount 1 \
-                                  --o-composition-table deblur_output/deblur_table_filt_pseudocount.qza
+qiime composition add-pseudocount \
+   --i-table deblur_output/deblur_table_final.qza \
+   --p-pseudocount 1 \
+   --o-composition-table deblur_output/deblur_table_filt_pseudocount.qza
 ```
 
 Then ANCOM can be run with this command; note that CATEGORY is a placeholder for the text label of your category of interest from the metadata file:
 
 ```
-qiime composition ancom --i-table deblur_output/deblur_table_filt_pseudocount.qza \
-                        --m-metadata-file metadata.txt \
-                        --m-metadata-column CATEGORY \
-                        --output-dir ancom_output
+qiime composition ancom \
+   --i-table deblur_output/deblur_table_filt_pseudocount.qza \
+   --m-metadata-file metadata.txt \
+   --m-metadata-column CATEGORY \
+   --output-dir ancom_output
 ```
 
 ## 10. Exporting the final abundance, profile and sequence files
@@ -432,26 +456,30 @@ Lastly, to get the BIOM file (with associated taxonomy) and FASTA file (one per 
 
 To export the FASTA:
 ```
-qiime tools export --input-path deblur_output/rep_seqs_filt.qza \
-                   --output-path deblur_output_exported
+qiime tools export \
+   --input-path deblur_output/rep_seqs_filt.qza \
+   --output-path deblur_output_exported
 ```
 
 To export the BIOM table (with taxonomy added as metadata):
 ```
 sed -i -e '1 s/Feature/#Feature/' -e '1 s/Taxon/taxonomy/' taxa/taxonomy.tsv
 
-qiime tools export --input-path deblur_output/deblur_table_final.qza \
-                   --output-path deblur_output_exported
+qiime tools export \
+   --input-path deblur_output/deblur_table_final.qza \
+   --output-path deblur_output_exported
 
-biom add-metadata -i deblur_output_exported/feature-table.biom \
-                  -o deblur_output_exported/feature-table_w_tax.biom \
-                  --observation-metadata-fp taxa/taxonomy.tsv \
-                  --sc-separated taxonomy
+biom add-metadata \
+   -i deblur_output_exported/feature-table.biom \
+   -o deblur_output_exported/feature-table_w_tax.biom \
+   --observation-metadata-fp taxa/taxonomy.tsv \
+   --sc-separated taxonomy
 
-biom convert -i deblur_output_exported/feature-table_w_tax.biom \
-             -o deblur_output_exported/feature-table_w_tax.txt \
-             --to-tsv \
-             --header-key taxonomy
+biom convert \
+   -i deblur_output_exported/feature-table_w_tax.biom \
+   -o deblur_output_exported/feature-table_w_tax.txt \
+   --to-tsv \
+   --header-key taxonomy
 ```
 
 ## Other resources
