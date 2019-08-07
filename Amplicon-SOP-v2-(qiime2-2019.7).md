@@ -229,7 +229,9 @@ We will use this visualization later to determine the the cut-offs for filtering
 
 ## 3. Assign taxonomy to ASVs
 
-You can assign taxonomy to your ASVs using a Naive-Bayes approach implemented in the [scikit learn][10] Python library and the [SILVA][11] database. Note that we have trained classifiers for a few different amplicon regions already (which are available in the ```/home/shared/taxa_classifiers``` folder of the virtual box image), but you will need to generate your own if your region of interest is not there. The classifier filename below is for the V6/V8 B969F-BA1406R region. The regions that we have trained classifiers in advance for are:
+You can assign taxonomy to your ASVs using a Naive-Bayes approach implemented in the [scikit learn][10] Python library and the [SILVA][11] database. Note that we have trained classifiers for a few different amplicon regions already (which are available in the ```/home/shared/taxa_classifiers``` folder of the virtual box image). Below we will describe these classifiers, but if your primer set is not there you should check what classifiers are available on the [QIIME 2 website][27] or [generate your own][19].
+
+The classifier filename below is for the V6/V8 B969F-BA1406R region. The regions that we have trained classifiers in advance for are:
 
 * 16S V4/V5 region (```classifier_silva_132_99_16S_V4.V5_515F_926R.qza```)
 * 16S V6/V8 region (```classifier_silva_132_99_16S_V6.V8_B969F_BA1406R.qza```)
@@ -522,3 +524,4 @@ There are many other possible QIIME 2 analyses that we recommend you look into. 
 [24]: https://github.com/LangilleLab/microbiome_helper/wiki/Random-Forest-Tutorial
 [25]: https://bioconductor.org/packages/release/bioc/html/ALDEx2.html
 [26]: https://github.com/bryandmartin/corncob
+[27]: https://docs.qiime2.org/2019.7/data-resources/
