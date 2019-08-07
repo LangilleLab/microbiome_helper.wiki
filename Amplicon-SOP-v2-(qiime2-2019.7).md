@@ -4,6 +4,34 @@
 
 If you use this workflow make sure to keep track of the commands you use locally as this page will be updated over time (see "revisions" above for earlier versions).
 
+* [Requirements](#requirements)
+* [1. First steps](#1-first-steps)
+    * [1.1 Format metadata file](#11-format-metadata-file)
+    * [1.2 Set number of cores](#12-set-number-of-cores)
+    * [1.3 Inspect read quality](#13-inspect-read-quality)
+    * [1.4 Activate QIIME 2 conda environment](#14-activate-qiime-2-conda-environment)
+    * [1.5 Import FASTQs as QIIME 2 artifact](#15-import-fastqs-as-qiime-2-artifact)
+    * [1.6 Trim primers with cutadapt](#16-trim-primers-with-cutadapt)
+    * [1.7 Summarize trimmed FASTQs](#17-summarize-trimmed-fastqs)
+* [2. Denoising the reads into amplicon sequence variants](#2-denoising-the-reads-into-amplicon-sequence-variants)
+    * [2.1 Join paired-end reads](#21-join-paired-end-reads)
+    * [2.2 Filter out low-quality reads](#22-filter-out-low-quality-reads)
+    * [2.3 Running deblur](#23-running-deblur)
+    * [2.4 Summarizing deblur output](#24-summarizing-deblur-output)
+* [3. Assign taxonomy to ASVs](#3-assign-taxonomy-to-asvs)
+* [4. Filtering resultant table](#4-filtering-resultant-table)
+    * [4.1 Filter out rare ASVs](#41-filter-out-rare-asvs)
+    * [4.2 Filter out contaminant and unclassified ASVs](#42-filter-out-contaminant-and-unclassified-asvs)
+    * [4.3 Exclude low-depth samples](#43-exclude-low-depth-samples)
+    * [4.4 Subset and summarize filtered table](#44-subset-and-summarize-filtered-table)
+* [5. Build tree with SEPP QIIME 2 plugin](#5-build-tree-with-sepp-qiime-2-plugin)
+* [6. Generate rarefaction curves](#6-generate-rarefaction-curves)
+* [7. Generate stacked barchart of taxa relative abundances](#7-generate-stacked-barchart-of-taxa-relative-abundances)
+* [8. Calculating diversity metrics and generating ordination plots](#8-calculating-diversity-metrics-and-generating-ordination-plots)
+* [9. Identifying differentially abundant features with ANCOM](#9-identifying-differentially-abundant-features-with-ancom)
+* [10. Exporting the final abundance, profile and sequence files](#10-exporting-the-final-abundance-profile-and-sequence-files)
+* [Other resources](#other-resources)
+
 ## Requirements
 
 This workflow assumes that you have QIIME 2 (version 2019.7) installed in a conda environment and that you also have [FASTQC][15] and [MultiQC][16] installed in this environment.
@@ -142,7 +170,7 @@ qiime vsearch join-pairs \
    --o-joined-sequences reads_qza/reads_trimmed_joined.qza
 ```
 
-### 2.2 Filter out low-quality reads.
+### 2.2 Filter out low-quality reads
 
 This command will filter out low-quality reads based on the default options.
 
