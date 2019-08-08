@@ -52,7 +52,7 @@ You can format the metadata file (which is in a compatible format to the QIIME 1
 
 ### 1.2 Set number of cores
 
-Several commands throughout this workflow can run on multiple cores in parallel. How many cores to use in these cases will be saved to the `N_CORES` variable defined below. We set this variable to 1 below, but you can change this to be however many cores you would like to use.
+Several commands throughout this workflow can run on multiple cores in parallel. How many cores to use in these cases will be saved to the `NCORES` variable defined below. We set this variable to 1 below, but you can change this to be however many cores you would like to use.
 
 ```
 NCORES=1
