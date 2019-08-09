@@ -350,6 +350,8 @@ qiime feature-table filter-samples \
    --o-filtered-table deblur_output/deblur_table_final.qza
 ```
 
+**Alternatively, if you do not wish to exclude any samples** then you can simply make a copy of the QZA file with the final table filename (i.e. `cp deblur_output/deblur_table_filt_contam.qza deblur_output/deblur_table_final.qza`), since this is the filename used for the remaining commands below.
+
 ### 4.4 Subset and summarize filtered table
 
 Once we have our final filtered table we will need to subset the QZA of ASV sequences to the same set. You can exclude the low frequency ASVs from the sequence file with this command:
