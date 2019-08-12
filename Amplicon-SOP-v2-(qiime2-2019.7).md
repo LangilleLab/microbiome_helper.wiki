@@ -50,10 +50,10 @@ Often you will need to re-name your files to match this syntax. However, QIIME 2
 ### 1.1 Format metadata file
 You can format the metadata file (which is in a compatible format to the QIIME 1 mapping files) in a spreadsheet and validate the format using a google spreadsheet plugin as described [on the QIIME 2 website][2]. The only required column is the sample id column, which should be first. All other columns should correspond to sample metadata. Below, we assume that your metadata filename has been assigned to a bash variable called "$METADATA".
 
-This can be done like so (for example if your file is called `metadata.txt`):
+This can be done like so (for example if your file is called `metadata.txt` and is found in the folder `/home/user`):
 
 ```
-METADATA="metadata.txt"
+METADATA="/home/user/metadata.txt"
 ```
 
 ### 1.2 Set number of cores
