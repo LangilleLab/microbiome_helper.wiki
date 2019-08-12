@@ -374,7 +374,7 @@ Finally, you can make a new summary of the final filtered abundance table:
 ```
 qiime feature-table summarize \
    --i-table deblur_output/deblur_table_final.qza \
-   --o-visualization deblur_output/deblur_table_filt_summary.qzv
+   --o-visualization deblur_output/deblur_table_final_summary.qzv
 ```
 
 ## 5. Build tree with [SEPP QIIME 2 plugin][8]
@@ -437,10 +437,10 @@ qiime feature-table group \
    --p-mode sum \
    --m-metadata-file $METADATA \
    --m-metadata-column CATEGORY \
-   --o-grouped-table deblur_output/deblur_table_filt_CATEGORY.qza
+   --o-grouped-table deblur_output/deblur_table_final_CATEGORY.qza
 
 qiime taxa barplot \
-   --i-table deblur_output/deblur_table_filt_CATEGORY.qza \
+   --i-table deblur_output/deblur_table_final_CATEGORY.qza \
    --i-taxonomy taxa/classification.qza \
    --m-metadata-file $METADATA \
    --o-visualization taxa/taxa_barplot_CATEGORY.qzv
@@ -479,14 +479,14 @@ Note that you can also export (see below) this or any other diversity metric fil
 qiime composition add-pseudocount \
    --i-table deblur_output/deblur_table_final.qza \
    --p-pseudocount 1 \
-   --o-composition-table deblur_output/deblur_table_filt_pseudocount.qza
+   --o-composition-table deblur_output/deblur_table_final_pseudocount.qza
 ```
 
 Then ANCOM can be run with this command; note that CATEGORY is a placeholder for the text label of your category of interest from the metadata file:
 
 ```
 qiime composition ancom \
-   --i-table deblur_output/deblur_table_filt_pseudocount.qza \
+   --i-table deblur_output/deblur_table_final_pseudocount.qza \
    --m-metadata-file $METADATA \
    --m-metadata-column CATEGORY \
    --output-dir ancom_output
