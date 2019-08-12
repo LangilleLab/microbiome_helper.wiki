@@ -48,7 +48,11 @@ Often you will need to re-name your files to match this syntax. However, QIIME 2
 ## 1. First steps
 
 ### 1.1 Format metadata file
-You can format the metadata file (which is in a compatible format to the QIIME 1 mapping files) in a spreadsheet and validate the format using a google spreadsheet plugin as described [on the QIIME 2 website][2]. The only required column is the sample id column, which should be first. All other columns should correspond to sample metadata. Below, we use the default filename of metadata.txt.
+You can format the metadata file (which is in a compatible format to the QIIME 1 mapping files) in a spreadsheet and validate the format using a google spreadsheet plugin as described [on the QIIME 2 website][2]. The only required column is the sample id column, which should be first. All other columns should correspond to sample metadata. Below, we assume that your metadata filename has been assigned to a bash variable called "$METADATA".
+
+This can be done like so (for example if your file is called `metadata.txt`):
+
+METADATA="metadata.txt"
 
 ### 1.2 Set number of cores
 
@@ -395,7 +399,7 @@ qiime diversity alpha-rarefaction \
    --p-max-depth X \
    --p-steps 20 \
    --i-phylogeny asvs-tree.qza \
-   --m-metadata-file metadata.txt \
+   --m-metadata-file $METADATA \
    --o-visualization rarefaction_curves.qzv
 ```
 
@@ -418,7 +422,7 @@ A more useful output is the interactive stacked bar-charts of the taxonomic abun
 qiime taxa barplot \
    --i-table deblur_output/deblur_table_final.qza \
    --i-taxonomy taxa/classification.qza \
-   --m-metadata-file metadata.txt \
+   --m-metadata-file $METADATA \
    --o-visualization taxa/taxa_barplot.qzv
 ```
 
@@ -429,14 +433,14 @@ qiime feature-table group \
    --i-table deblur_output/deblur_table_final.qza \
    --p-axis sample \
    --p-mode sum \
-   --m-metadata-file metadata.txt \
+   --m-metadata-file $METADATA \
    --m-metadata-column CATEGORY \
    --o-grouped-table deblur_output/deblur_table_filt_CATEGORY.qza
 
 qiime taxa barplot \
    --i-table deblur_output/deblur_table_filt_CATEGORY.qza \
    --i-taxonomy taxa/classification.qza \
-   --m-metadata-file metadata.txt \
+   --m-metadata-file $METADATA \
    --o-visualization taxa/taxa_barplot_CATEGORY.qzv
 ```
 
@@ -449,7 +453,7 @@ qiime diversity core-metrics-phylogenetic \
    --i-table deblur_output/deblur_table_final.qza \
    --i-phylogeny asvs-tree.qza \
    --p-sampling-depth X \
-   --m-metadata-file metadata.txt \
+   --m-metadata-file $METADATA \
    --p-n-jobs $NCORES \
    --output-dir diversity
 ```
@@ -459,7 +463,7 @@ You can then produce boxplots comparing the different categories in your metadat
 ```
 qiime diversity alpha-group-significance \
    --i-alpha-diversity diversity/shannon_vector.qza \
-   --m-metadata-file metadata.txt \
+   --m-metadata-file $METADATA \
    --o-visualization diversity/shannon_compare_groups.qzv
 ```
 
@@ -481,7 +485,7 @@ Then ANCOM can be run with this command; note that CATEGORY is a placeholder for
 ```
 qiime composition ancom \
    --i-table deblur_output/deblur_table_filt_pseudocount.qza \
-   --m-metadata-file metadata.txt \
+   --m-metadata-file $METADATA \
    --m-metadata-column CATEGORY \
    --output-dir ancom_output
 ```
