@@ -52,7 +52,9 @@ You can format the metadata file (which is in a compatible format to the QIIME 1
 
 This can be done like so (for example if your file is called `metadata.txt`):
 
+```
 METADATA="metadata.txt"
+```
 
 ### 1.2 Set number of cores
 
