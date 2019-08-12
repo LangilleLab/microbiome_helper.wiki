@@ -366,7 +366,7 @@ Once we have our final filtered table we will need to subset the QZA of ASV sequ
 qiime feature-table filter-seqs \
    --i-data deblur_output/representative_sequences.qza \
    --i-table deblur_output/deblur_table_final.qza \
-   --o-filtered-data deblur_output/rep_seqs_filt.qza
+   --o-filtered-data deblur_output/rep_seqs_final.qza
 ```
 
 Finally, you can make a new summary of the final filtered abundance table:
@@ -383,7 +383,7 @@ qiime feature-table summarize \
 
 ```
 qiime fragment-insertion sepp \
-   --i-representative-sequences deblur_output/rep_seqs_filt.qza \
+   --i-representative-sequences deblur_output/rep_seqs_final.qza \
    --o-tree asvs-tree.qza \
    --o-placements insertion-placements.qza \
    --p-threads $NCORES
@@ -499,7 +499,7 @@ Lastly, to get the BIOM file (with associated taxonomy) and FASTA file (one per 
 To export the FASTA:
 ```
 qiime tools export \
-   --input-path deblur_output/rep_seqs_filt.qza \
+   --input-path deblur_output/rep_seqs_final.qza \
    --output-path deblur_output_exported
 ```
 
