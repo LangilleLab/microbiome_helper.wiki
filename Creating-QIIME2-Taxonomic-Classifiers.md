@@ -17,6 +17,12 @@ Finally, make sure there are no instances of trailing spaces with:
 grep " $" FILE
 ```
 
+If there are cases of trailing whitespace then you can remove them with this command:
+
+```
+sed -i s/ $//g' FILE
+```
+
 ### Importing files
 
 All of the files then need to be imported as QIIME2 artifacts.
