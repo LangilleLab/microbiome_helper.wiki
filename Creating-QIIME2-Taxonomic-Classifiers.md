@@ -2,20 +2,20 @@ We use the below commands when creating new QIIME2 taxonomic classifiers. These 
 
 First, the appropriate reference files need to be downloaded. For the QIIME2 2019.7 SOP we used the SILVA v132 99% 16S and 18S FASTAs and taxonomy files and the UNITE (02.02.2019) ITS database (with and without all eukaryotes) datafiles. We assume that these FASTAs and taxonomy files are in a folder called `raw_files`.
 
-### Check taxonomy files
+### Prep taxonomy files
 
-First check that there are no trailing whitespaces in your taxonomy files with (for example):
-
+First remove all comment characters from taxa ids (for example):
 ```
-grep " $" raw_files/silva_132_99_16S_majority_taxonomy_7_levels_exported/taxonomy.tsv
-```
-
-If there are lines with trailing whitespaces these can cause downstream issues in QIIME 2 so be sure to remove them (for example):
-
-```
-sed -i 's/ $//g' raw_files/silva_132_99_16S_majority_taxonomy_7_levels_exported/taxonomy.tsv
+sed -i 's/#//g' FILE
 ```
 
+Then add the tab-delimited columns "Feature ID" and "Taxon" manually to the taxonomy tables.
+
+Finally, make sure there are no instances of trailing spaces with:
+
+```
+grep " $" FILE
+```
 
 ### Importing files
 
