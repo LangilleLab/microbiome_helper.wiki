@@ -344,7 +344,7 @@ qiime diversity alpha-rarefaction \
    --p-max-depth X \
    --p-steps 20 \
    --p-metrics 'observed_otus' \
-   --o-visualization rarefaction_curves_richness_all.qzv
+   --o-visualization rarefaction_curves_test.qzv
 ```
 
 Take a look at these curves to help decide on a minimum depth cut-off for retaining samples. Once you decide on a hard cut-off you can exclude samples below this cut-off with this command (where `SET_CUTOFF` is a placeholder for the minimum depth you select):
