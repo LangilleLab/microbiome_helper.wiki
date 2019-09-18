@@ -28,6 +28,6 @@ Trained QIIME2 taxonomic classifiers can be found [here](http://kronos.pharmacol
 
 **Perl modules** 
 
-    File::Basename Getopt::Long List::Util Parallel::ForkManager Pod::Usage Sys::Cpu
+    File::Basename Getopt::Long List::Util Parallel::ForkManager Pod::Usage Sys::CPU
 
 If you're looking for earlier SOP database files, you can find them [here](https://github.com/LangilleLab/microbiome_helper/wiki/Past-SOP-databases).
