@@ -166,7 +166,7 @@ Note that we gave the output file above the extension `.qzv` since this a specia
 At this stage the main 2 pipelines you can use are based on either [deblur][5] or [DADA2][6]. Below we will describe the commands for running deblur. See [here][17] if you are interested in running DADA2. 
 
 ### 2.1 Join paired-end reads
-Currently deblur doesn't support unjoined paired-end reads. Forward and reverse reads can be joined with [VSEARCH][7]:
+Currently deblur doesn't support unjoined paired-end reads. Forward and reverse reads can be joined with [VSEARCH][7] as shown below. Note that this command is more stringent than other approaches like [PEAR][28] when joining reads. If a low proportion of reads are joined at this step then one solution would be to export the data from QIIME2, run PEAR (see the `run_pear.pl` script that is part of this repository), and then re-import your data.
 
 ```
 qiime vsearch join-pairs \
@@ -559,3 +559,4 @@ There are many other possible QIIME 2 analyses that we recommend you look into. 
 [25]: https://bioconductor.org/packages/release/bioc/html/ALDEx2.html
 [26]: https://github.com/bryandmartin/corncob
 [27]: https://docs.qiime2.org/2019.7/data-resources/
+[28]: https://cme.h-its.org/exelixis/web/software/pear/
