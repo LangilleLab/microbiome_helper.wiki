@@ -327,6 +327,8 @@ qiime feature-classifier classify-sklearn --i-reads deblur_output/rep_seqs_filt.
 As with all QZA files, you can export the output file to take a look at the classifications and confidence scores:
 
 ```
+mkdir taxa
+
 qiime tools export taxa/classification.qza --output-dir taxa
 ```
 
