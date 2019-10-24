@@ -1,8 +1,11 @@
+
+** This has been moved to https://github.com/nearinj/RandomForestUtils **
+
+
 **Author**: Jacob Nearing
     
 **First Created**: 17 April 2019
   
-**Last Edited**: 24 April 2019
 
 * [Introduction](#introduction)  
     * [Requirements](#requirements)  
