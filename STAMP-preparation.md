@@ -5,7 +5,6 @@ There are many possible ways to analyze amplicon sequencing data. [STAMP](http:/
 * Mac or Linux:
 
 ```
-conda deactivate
 conda install -c bioconda stamp
 ```
 
@@ -17,9 +16,13 @@ stamp
 2: Prep input files for STAMP. If you just ran the QIIME2 SOP you can prep the files using the below commands (the scripts are part of the Microbiome Helper repository). Note that there are a couple of file manipulations included here since certain SILVA taxonomy labelling problems need to be fixed for STAMP.
 
 ```
-biom_to_stamp.py -m taxonomy deblur_output_exported/feature-table_w_tax.biom > deblur_output_exported/feature-table_w_tax.spf
+biom_to_stamp.py -m taxonomy \
+                 deblur_output_exported/feature-table_w_tax.biom \
+                 > deblur_output_exported/feature-table_w_tax.spf
 
-fix_spf.py -i deblur_output_exported/feature-table_w_tax.spf -o deblur_output_exported/feature-table_w_tax_final.spf
+fix_spf.py -i deblur_output_exported/feature-table_w_tax.spf \
+           -o deblur_output_exported/feature-table_w_tax_final.spf \
+           --replace_ambig
 ```
 
 3: Start up STAMP and load in `feature-table_w_tax_final.spf` as the **Profile File**, and your metadata file as the **Group metadata file**. You can now explore the data overall with heatmaps and ordination tools like PCA (although note that QIIME 2 already outputs more valid ordinations) or alternatively compare boxplots of the relative abundance of individual features.
