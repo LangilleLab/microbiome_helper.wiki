@@ -275,7 +275,7 @@ This approach requires that a classifier be trained in advance on a reference da
 
 If you nonetheless would like to try our custom 16S classifiers or require a non-16S classifier you can see the below list of classifiers. Below we will describe these classifiers, but if your primer set is not there you should check what classifiers are available on the [QIIME 2 website][27]. In addition, **it is especially important to manually check the taxonomic assignment of ASVs when using these custom classifiers to double-check that they performed properly on your dataset.** In addition, although theoretically the assignments can be improved by using primer-specific classifiers, we recommend the full-length 16S classifier be run as well whenever you are running a custom 16S classifier for the first time or on a new environment.
 
-The custom classifiers available include:
+The custom classifiers available include ([see here for download][18]):
 * 16S V4/V5 region (```classifier_silva_132_99_16S_V4.V5_515F_926R.qza```)
 * 16S V6/V8 region (```classifier_silva_132_99_16S_V6.V8_B969F_BA1406R.qza```)
 * 16S V6/V8 region targeting archaea (```classifier_silva_132_99_16S_V6.V8_A956F_A1401R.qza```)
@@ -283,8 +283,6 @@ The custom classifiers available include:
 * 18S V4 region (```classifier_silva_132_99_18S_V4_E572F_E1009R.qza```)
 * Full ITS - fungi only (```classifier_sh_refs_qiime_ver8_99_s_02.02.2019_ITS.qza```)
 * Full ITS - all eukaryotes (```classifier_sh_refs_qiime_ver8_99_s_all_02.02.2019_ITS.qza```)
-
-You can download these classifiers [here][18].
 
 ### 3.2 Run taxonomic classification
 
