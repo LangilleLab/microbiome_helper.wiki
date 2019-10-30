@@ -261,10 +261,17 @@ We will use this visualization later to determine the the cut-offs for filtering
 
 ## 3. Assign taxonomy to ASVs
 
-You can assign taxonomy to your ASVs using a Naive-Bayes approach implemented in the [scikit learn][10] Python library and the [SILVA][11] database. Note that we have trained classifiers for a few different amplicon regions already (which are available in the ```/home/shared/taxa_classifiers``` folder of the virtual box image). Below we will describe these classifiers, but if your primer set is not there you should check what classifiers are available on the [QIIME 2 website][27] or [generate your own][19].
+You can assign taxonomy to your ASVs using a Naive-Bayes approach implemented in the [scikit learn][10] Python library and the [SILVA][11] database.
 
-The classifier filename below is for the V6/V8 B969F-BA1406R region. The regions that we have trained classifiers in advance for are:
+### 3.1 Build or acquire taxonomic classifier
 
+This approach requires that a classifier be trained in advance on a reference database. The QIIME2 team recommends that classifiers be built specifically for primer sets analyzed, but we have recently encountered issues with classifiers built on specific variable regions such as V6-V8. The main issue is that the classifier would assign the vast majority of ASVs as the genus _Alteromonas_ for certain datasets, indicating a likely overfitting problem. 
+
+**To get around this issue we are currently suggesting that users use the full-length 16S classifier developed by the QIIME2 developers (`silva-132-99-nb-classifier.qza` - available [here](https://docs.qiime2.org/2019.7/data-resources/#taxonomy-classifiers-for-use-with-q2-feature-classifier)). You should also double-check the taxonomy assignment of a few ASVs with BLAST, as described below.**
+
+If you nonetheless would like to try our custom 16S classifiers or require a non-16S classifier you can see the below list of classifiers. Below we will describe these classifiers, but if your primer set is not there you should check what classifiers are available on the [QIIME 2 website][27]. In addition, **it is especially important to manually check the taxonomic assignment of ASVs when using these custom classifiers to double-check that they performed properly on your dataset.**
+
+The custom classifiers available include:
 * 16S V4/V5 region (```classifier_silva_132_99_16S_V4.V5_515F_926R.qza```)
 * 16S V6/V8 region (```classifier_silva_132_99_16S_V6.V8_B969F_BA1406R.qza```)
 * 16S V6/V8 region targeting archaea (```classifier_silva_132_99_16S_V6.V8_A956F_A1401R.qza```)
@@ -273,15 +280,17 @@ The classifier filename below is for the V6/V8 B969F-BA1406R region. The regions
 * Full ITS - fungi only (```classifier_sh_refs_qiime_ver8_99_s_02.02.2019_ITS.qza```)
 * Full ITS - all eukaryotes (```classifier_sh_refs_qiime_ver8_99_s_all_02.02.2019_ITS.qza```)
 
-You can download these classifiers [here][18], which were created using [these commands][19].
+You can download these classifiers [here][18].
+
+### 3.2 Run taxonomic classification
 
 You can run the taxonomic classification with this command, which is one of the longest running and most memory-intensive command of the SOP. If you receive an error related to insufficient memory you will need to increase your memory usage.
 ```
 qiime feature-classifier classify-sklearn \
    --i-reads deblur_output/representative_sequences.qza \
-   --i-classifier /home/shared/taxa_classifiers/qiime2-2019.7_classifiers/classifier_silva_132_99_16S_V6.V8_B969F_BA1406R.qza \
+   --i-classifier /home/shared/taxa_classifiers/qiime2-2019.7_classifiers/silva-132-99-nb-classifier.qza \
    --p-n-jobs $NCORES \
-   --output-dir taxa  
+   --output-dir taxa
 ```
 
 As with all QZA files, you can export the output file to take a look at the classifications and confidence scores:
@@ -290,6 +299,19 @@ As with all QZA files, you can export the output file to take a look at the clas
 qiime tools export \
    --input-path taxa/classification.qza --output-path taxa
 ```
+
+### 3.3 Assess subset of taxonomic assignments with BLAST
+
+The performance of the taxonomic classification is difficult to assess without a gold-standard reference, but nonetheless one basic sanity check is to compare the taxonomic assignments with the top BLASTn hits for certain ASVs.
+
+It is simple to do this with QIIME2 by running:
+
+`
+qiime feature-table tabulate-seqs --i-data deblur_output/representative_sequences.qza \
+                                  --o-visualization deblur_output/representative_sequences.qzv
+`
+
+The file `deblur_output/representative_sequences.qzv` is a QIIME2 visualization file that you can open in the [QIIME 2 viewer][3]. The format makes it easy to BLAST certain ASVs against the NCBI nt database. By comparing these BLAST hits with the taxonomic assignment of ASVs generated above you can reassure yourself that the taxonomic assignments overall worked correctly. It's a good idea to select ~5 ASVs to BLAST for this validation, which should be from taxonomically different groups, such as different phyla.
 
 
 ## 4. Filtering resultant table
@@ -550,7 +572,6 @@ There are many other possible QIIME 2 analyses that we recommend you look into. 
 [16]: https://multiqc.info/
 [17]: https://github.com/LangilleLab/microbiome_helper/wiki/QIIME2-DADA2-Quick-Reference
 [18]: http://kronos.pharmacology.dal.ca/public_files/taxa_classifiers/qiime2-2019.7_classifiers/
-[19]: https://github.com/LangilleLab/microbiome_helper/wiki/Creating-QIIME2-Taxonomic-Classifiers
 [20]: https://github.com/LangilleLab/microbiome_helper/wiki/STAMP-preparation
 [21]: http://kronos.pharmacology.dal.ca/public_files/deblur_ref/
 [22]: https://github.com/picrust/picrust2/wiki/QIIME-2-de-novo-tree-creation
