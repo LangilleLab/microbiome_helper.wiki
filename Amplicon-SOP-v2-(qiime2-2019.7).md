@@ -17,6 +17,10 @@ If you use this workflow make sure to keep track of the commands you use locally
     * [2.3 Running deblur](#23-running-deblur)
     * [2.4 Summarizing deblur output](#24-summarizing-deblur-output)
 * [3. Assign taxonomy to ASVs](#3-assign-taxonomy-to-asvs)
+    * [3.1 Build or acquire taxonomic classifier](https://github.com/LangilleLab/microbiome_helper/wiki/Amplicon-SOP-v2-(qiime2-2019.7)#31-build-or-acquire-taxonomic-classifier)
+    * [3.2 Run taxonomic classification](https://github.com/LangilleLab/microbiome_helper/wiki/Amplicon-SOP-v2-(qiime2-2019.7)#32-run-taxonomic-classification)
+    * [3.3 Assess subset of taxonomic assignments with BLAST](https://github.com/LangilleLab/microbiome_helper/wiki/Amplicon-SOP-v2-(qiime2-2019.7)#33-assess-subset-of-taxonomic-assignments-with-blast
+)
 * [4. Filtering resultant table](#4-filtering-resultant-table)
     * [4.1 Filter out rare ASVs](#41-filter-out-rare-asvs)
     * [4.2 Filter out contaminant and unclassified ASVs](#42-filter-out-contaminant-and-unclassified-asvs)
