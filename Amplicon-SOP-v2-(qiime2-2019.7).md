@@ -269,9 +269,9 @@ You can assign taxonomy to your ASVs using a Naive-Bayes approach implemented in
 
 ### 3.1 Build or acquire taxonomic classifier
 
-This approach requires that a classifier be trained in advance on a reference database. The QIIME2 team recommends that classifiers be built specifically for primer sets analyzed, but we have recently encountered issues with classifiers built on specific variable regions such as V6-V8. The main issue is that the classifier would assign the vast majority of ASVs as the genus _Alteromonas_ for certain datasets, indicating a likely overfitting problem. 
+This approach requires that a classifier be trained in advance on a reference database. The QIIME 2 team recommends that classifiers be built specifically for primer sets analyzed, but we have recently **encountered issues with classifiers built on specific variable regions such as V6-V8**. The main issue is that the classifier would assign the vast majority of ASVs as the genus _Alteromonas_ for certain datasets, indicating a likely overfitting problem. 
 
-**To get around this issue we are currently suggesting that users use the full-length 16S classifier developed by the QIIME2 developers (`silva-132-99-nb-classifier.qza` - available [here](https://docs.qiime2.org/2019.7/data-resources/#taxonomy-classifiers-for-use-with-q2-feature-classifier)). You should also double-check the taxonomy assignment of a few ASVs with BLAST, as described below.**
+![#f03c15](https://placehold.it/15/f03c15/000000?text=+) **To get around this issue we are currently suggesting that users use the full-length 16S classifier developed by the QIIME 2 developers (`silva-132-99-nb-classifier.qza` - available [here](https://docs.qiime2.org/2019.7/data-resources/#taxonomy-classifiers-for-use-with-q2-feature-classifier)). You should also double-check the taxonomy assignment of a few ASVs with BLAST, as described below.** ![#f03c15](https://placehold.it/15/f03c15/000000?text=+)
 
 If you nonetheless would like to try our custom 16S classifiers or require a non-16S classifier you can see the below list of classifiers. Below we will describe these classifiers, but if your primer set is not there you should check what classifiers are available on the [QIIME 2 website][27]. In addition, **it is especially important to manually check the taxonomic assignment of ASVs when using these custom classifiers to double-check that they performed properly on your dataset.** In addition, although theoretically the assignments can be improved by using primer-specific classifiers, we recommend the full-length 16S classifier be run as well whenever you are running a custom 16S classifier for the first time or on a new environment.
 
@@ -306,14 +306,14 @@ qiime tools export \
 
 The performance of the taxonomic classification is difficult to assess without a gold-standard reference, but nonetheless one basic sanity check is to compare the taxonomic assignments with the top BLASTn hits for certain ASVs.
 
-It is simple to do this with QIIME2 by running:
+It is simple to do this with QIIME 2 by running:
 
 `
 qiime feature-table tabulate-seqs --i-data deblur_output/representative_sequences.qza \
                                   --o-visualization deblur_output/representative_sequences.qzv
 `
 
-The file `deblur_output/representative_sequences.qzv` is a QIIME2 visualization file that you can open in the [QIIME 2 viewer][3]. The format makes it easy to BLAST certain ASVs against the NCBI nt database. By comparing these BLAST hits with the taxonomic assignment of ASVs generated above you can reassure yourself that the taxonomic assignments overall worked correctly. It's a good idea to select ~5 ASVs to BLAST for this validation, which should be from taxonomically different groups, such as different phyla.
+The file `deblur_output/representative_sequences.qzv` is a QIIME 2 visualization file that you can open in the [QIIME 2 viewer][3]. The format makes it easy to BLAST certain ASVs against the NCBI nt database. By comparing these BLAST hits with the taxonomic assignment of ASVs generated above you can reassure yourself that the taxonomic assignments overall worked correctly. It's a good idea to select ~5 ASVs to BLAST for this validation, which should be from taxonomically different groups, such as different phyla.
 
 
 ## 4. Filtering resultant table
