@@ -1,8 +1,6 @@
 **Author**: Gavin Douglas
     
 **First Created**: 7 March 2017
-  
-**Last Edited**: 23 May 2017
 
 * [Introduction](#introduction)  
     * [Requirements](#requirements)  
@@ -150,17 +148,25 @@ We might also be interested in excluding OTUs that don't vary much across sample
   
 ### Transforming Your Data
   
-Random forest doesn't make any assumptions about how your input features are distributed so in many cases it isn't necessary to transform your data. However, certain transformations that help make features more comparable across samples can be useful when using relative abundance data.  
-  
+Random forest doesn't make any assumptions about how your input features are distributed so in many cases it isn't necessary to transform your data. However, certain transformations that help make features more comparable across samples can be useful when using relative abundance data. **Note that the below discussion of data transformations is only applicable to microbiome sequencing data and does not represent standard approaches for transforming data in general prior to Random Forest**.
+
+This can be important to do to help resolve the issue of compositionality inherit in sequencing datasets. Because the data is compositional that can make it very difficult to compare relative abundances across samples. For example, if a feature is at 90% in sample A and missing in all others then the relative abundance of all other features in sample A will be lower on average compared to the other samples (regardless of what the actual absolute abundances in each sample are). There are many possible ways to transform microbiome sequencing data and unfortunately it usually is not clear which method would be most appropriate for machine learning. For further discussion on this issue you can see [here](https://www.frontiersin.org/articles/10.3389/fmicb.2017.02224/full) and [here](https://www.nature.com/articles/s41467-019-10656-5).
+
 One approach is to standardize the data by subtracting each sample's mean (_center_) and then dividing by the sample's standard deviation (_scale_). In other words, each value is converted into a Z-score. This is easy to do in R:  
-  
-    otu_table_scaled <- scale(otu_table_rare_removed_norm, center = TRUE, scale = TRUE)  
-  
+
+```
+otu_table_scaled <- scale(otu_table_rare_removed_norm, center = TRUE, scale = TRUE)  
+```
+
 Another method is to take the inverse hyperbolic sine and then to mean center by sample, which is also straight-forward to run in R:  
-  
-    otu_table_asinh_mean_centred <- scale( asinh(otu_table), center=TRUE, scale=FALSE)  
-  
-In this case I will use the standardized data although both of these transformations are used in practice. There are many other possible transformations that could be performed as well; you should think carefully about what transformation is most likely to help your model's performance without detracting too much from the interpretability.  
+
+```
+otu_table_asinh_mean_centred <- scale(asinh(otu_table), center=TRUE, scale=FALSE)  
+```
+
+In this case I will use the standardized data, but it should be clear that this is not the best transformation for all datasets. You should think carefully about what transformation is most likely to help your model's performance without detracting too much from the interpretability.
+
+Another transformation you should be familiar with for microbiome sequencing data in the centred log-ratio (CLR) transformation. This is one of the most common transformations for **read counts** in each sample. Note that again typically this is performed on read counts rather than relative abundances, because a pseudocount needs to be added to deal with 0 values in the table. A pseudocount choice of 0.5 or 1 is typically chosen when dealing with read counts, although other approaches, such as those implemented in the `zCompositions` R package, are also available. This transformation can be easily calculated with the `clr` function in the `compositions` R package.
 
 ## Running Model  
   
