@@ -145,39 +145,55 @@ qiime feature-classifier extract-reads --i-sequences ../qiime2-2019.7_files/impo
 
 ### Train Naive Bayes Classifiers	
 
-Lastly, we need to generate the classifiers themselves, which is performed with the below commands. We will generate a classifier on the entire 16S region as well although that typically is not used. Again note the `&` at the end of each command to enable them to be run in the background.	
+Lastly, we need to generate the classifiers themselves, which is performed with the below commands. We will generate a classifier on the entire 16S region as well although that typically is not used. Again note the `&` at the end of each command to enable them to be run in the background. Also, the ITS classifiers are based on the entire ITS region and that two different classifiers are created based on the UNITE database for either all eukaryotes (`sh_refs_qiime_ver8_99_s_all_02.02.2019_ITS.qza`) or based on just fungi (`sh_refs_qiime_ver8_99_s_02.02.2019_ITS.qza`).
 
 ```	
-mkdir taxa_classifiers	
-qiime feature-classifier fit-classifier-naive-bayes \	
-  --i-reference-reads imported_files/silva_132_99_16S.qza \	
-  --i-reference-taxonomy imported_files/silva_132_99_16S_majority_taxonomy_7_levels.qza \	
-  --o-classifier taxa_classifiers/classifier_silva_132_99_16S.qza &	
-qiime feature-classifier fit-classifier-naive-bayes \	
-  --i-reference-reads extracted_reads/silva_132_99_16S_V6.V8_B969F_BA1406R.qza \	
-  --i-reference-taxonomy imported_files/silva_132_99_16S_majority_taxonomy_7_levels.qza \	
-  --o-classifier taxa_classifiers/classifier_silva_132_99_16S_V6.V8_B969F_BA1406R.qza &	
-  	
-  qiime feature-classifier fit-classifier-naive-bayes \	
-  --i-reference-reads extracted_reads/silva_132_99_16S_V6.V8_A956F_A1401R.qza \	
-  --i-reference-taxonomy imported_files/silva_132_99_16S_majority_taxonomy_7_levels.qza \	
-  --o-classifier taxa_classifiers/classifier_silva_132_99_16S_V6.V8_A956F_A1401R.qza &	
-qiime feature-classifier fit-classifier-naive-bayes \	
-  --i-reference-reads extracted_reads/silva_132_99_16S_V4.V5_515F_926R.qza \	
-  --i-reference-taxonomy imported_files/silva_132_99_16S_majority_taxonomy_7_levels.qza \	
-  --o-classifier taxa_classifiers/classifier_silva_132_99_16S_V4.V5_515F_926R.qza &	
-qiime feature-classifier fit-classifier-naive-bayes \	
-  --i-reference-reads extracted_reads/silva_132_99_18S_V4_E572F_E1009R.qza \	
-  --i-reference-taxonomy imported_files/silva_132_99_18S_majority_taxonomy_7_levels.qza \	
-  --o-classifier taxa_classifiers/classifier_silva_132_99_18S_V4_E572F_E1009R.qza &	
-qiime feature-classifier fit-classifier-naive-bayes \	
-  --i-reference-reads imported_files/sh_refs_qiime_ver8_99_s_02.02.2019_ITS.qza \	
-  --i-reference-taxonomy imported_files/sh_taxonomy_qiime_ver8_99_s_02.02.2019.qza \	
-  --o-classifier taxa_classifiers/classifier_sh_refs_qiime_ver8_99_s_02.02.2019_ITS.qza &	
-qiime feature-classifier fit-classifier-naive-bayes \	
-  --i-reference-reads imported_files/sh_refs_qiime_ver8_99_s_all_02.02.2019_ITS.qza \	
-  --i-reference-taxonomy imported_files/sh_taxonomy_qiime_ver8_99_s_all_02.02.2019.qza \	
-  --o-classifier taxa_classifiers/classifier_sh_refs_qiime_ver8_99_s_all_02.02.2019_ITS.qza &	
+mkdir taxa_classifiers
+
+qiime feature-classifier fit-classifier-naive-bayes \
+  --i-reference-reads ../qiime2-2019.7_files/imported_files/sh_refs_qiime_ver8_99_s_02.02.2019_ITS.qza \
+  --i-reference-taxonomy ../qiime2-2019.7_files/imported_files/sh_taxonomy_qiime_ver8_99_s_02.02.2019.qza \
+  --o-classifier taxa_classifiers/classifier_sh_refs_qiime_ver8_99_s_02.02.2019_ITS.qza &
+
+qiime feature-classifier fit-classifier-naive-bayes \
+  --i-reference-reads ../qiime2-2019.7_files/imported_files/sh_refs_qiime_ver8_99_s_all_02.02.2019_ITS.qza \
+  --i-reference-taxonomy ../qiime2-2019.7_files/imported_files/sh_taxonomy_qiime_ver8_99_s_all_02.02.2019.qza \
+  --o-classifier taxa_classifiers/classifier_sh_refs_qiime_ver8_99_s_all_02.02.2019_ITS.qza &
+
+qiime feature-classifier fit-classifier-naive-bayes \
+  --i-reference-reads ../qiime2-2019.7_files/imported_files/silva_132_99_16S.qza \
+  --i-reference-taxonomy ../qiime2-2019.7_files/imported_files/silva_132_99_16S_majority_taxonomy_7_levels.qza \
+  --o-classifier taxa_classifiers/classifier_silva_132_99_16S.qza
+
+qiime feature-classifier fit-classifier-naive-bayes \
+  --i-reference-reads ../qiime2-2019.7_files/imported_files/silva_132_99_18S.qza \
+  --i-reference-taxonomy ../qiime2-2019.7_files/imported_files/silva_132_99_18S_majority_taxonomy_7_levels.qza \
+  --o-classifier taxa_classifiers/classifier_silva_132_99_18S.qza
+  
+qiime feature-classifier fit-classifier-naive-bayes \
+  --i-reference-reads extracted_reads/silva_132_99_16S_V6.V8_B969F_BA1406R_stringent.qza \
+  --i-reference-taxonomy ../qiime2-2019.7_files/imported_files/silva_132_99_16S_majority_taxonomy_7_levels.qza \
+  --o-classifier taxa_classifiers/classifier_silva_132_99_16S_V6.V8_B969F_BA1406R.qza
+  
+  qiime feature-classifier fit-classifier-naive-bayes \
+  --i-reference-reads extracted_reads/silva_132_99_16S_V6.V8_A956F_A1401R_stringent.qza \
+  --i-reference-taxonomy ../qiime2-2019.7_files/imported_files/silva_132_99_16S_majority_taxonomy_7_levels.qza \
+  --o-classifier taxa_classifiers/classifier_silva_132_99_16S_V6.V8_A956F_A1401R.qza
+
+qiime feature-classifier fit-classifier-naive-bayes \
+  --i-reference-reads extracted_reads/silva_132_99_16S_V4.V5_515F_926R_stringent.qza \
+  --i-reference-taxonomy ../qiime2-2019.7_files/imported_files/silva_132_99_16S_majority_taxonomy_7_levels.qza \
+  --o-classifier taxa_classifiers/classifier_silva_132_99_16S_V4.V5_515F_926R.qza
+
+qiime feature-classifier fit-classifier-naive-bayes \
+  --i-reference-reads extracted_reads/silva_132_99_16S_V3.V4_341F_805R_stringent.qza  \
+  --i-reference-taxonomy ../qiime2-2019.7_files/imported_files/silva_132_99_16S_majority_taxonomy_7_levels.qza \
+  --o-classifier taxa_classifiers/classifier_silva_132_99_16S_V3.V4_341F_805R.qza
+
+qiime feature-classifier fit-classifier-naive-bayes \
+  --i-reference-reads extracted_reads/silva_132_99_16S_V3.V4_CYA359F_CYA781R_stringent.qza \
+  --i-reference-taxonomy ../qiime2-2019.7_files/imported_files/silva_132_99_16S_majority_taxonomy_7_levels.qza \
+  --o-classifier taxa_classifiers/classifier_silva_132_99_16S_V3.V4_CYA359F_CYA781R.qza
 ```	
 
-Voila - your taxonomic classifiers are prepared!
+Voila - your taxonomic classifiers are prepared! It's important that you now run sanity checks on these classifiers to ensure they were created correctly. This is best done by comparing the taxonomic assignments on test input sequences based on these classifiers to the assignments based on an independent approach. I've written a quick pipeline for running these sanity checks specifically for these amplicon regions, which you can see [here](https://github.com/gavinmdouglas/taxa_sanity_check).
