@@ -133,7 +133,7 @@ If using 16S V4/V5 primers, use these options in the above command:
 ```
    --p-front-f GTGYCAGCMGCCGCGGTAA \
    --p-front-r CCGYCAATTYMTTTRAGTTT \
-```
+``
 
 If using 16S V6/V8 Archaeal primers, use these options in the above command: 
 ```
@@ -277,6 +277,7 @@ If you nonetheless would like to try our custom 16S classifiers or require a non
 
 The custom classifiers available include ([see download][18] and [commands used to create these files](https://github.com/LangilleLab/microbiome_helper/wiki/Creating-QIIME-2-Taxonomic-Classifiers)):
 * 16S V4/V5 region (```classifier_silva_132_99_16S_V4.V5_515F_926R.qza```)
+* 16S V3/V4 region (```classifier_silva_132_99_16S_V3.V4_341F_805R.qza```)
 * 16S V6/V8 region (```classifier_silva_132_99_16S_V6.V8_B969F_BA1406R.qza```)
 * 16S V6/V8 region targeting archaea (```classifier_silva_132_99_16S_V6.V8_A956F_A1401R.qza```)
 * 16S V3/V4 region targeting cyanobacteria (```classifier_silva_132_99_16S_V3.V4_CYA359F_CYA781R.qza```)
