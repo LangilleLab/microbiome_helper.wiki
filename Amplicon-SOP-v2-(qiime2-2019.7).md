@@ -133,7 +133,7 @@ If using 16S V4/V5 primers, use these options in the above command:
 ```
    --p-front-f GTGYCAGCMGCCGCGGTAA \
    --p-front-r CCGYCAATTYMTTTRAGTTT \
-``
+```
 
 If using 16S V6/V8 Archaeal primers, use these options in the above command: 
 ```
