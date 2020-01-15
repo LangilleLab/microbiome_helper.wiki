@@ -576,7 +576,7 @@ There are many other possible QIIME 2 analyses that we recommend you look into. 
 [18]: http://kronos.pharmacology.dal.ca/public_files/taxa_classifiers/qiime2-2019.10_classifiers_new_stringent
 [20]: https://github.com/LangilleLab/microbiome_helper/wiki/STAMP-preparation
 [21]: http://kronos.pharmacology.dal.ca/public_files/deblur_ref/
-[22]: https://github.com/picrust/picrust2/wiki/QIIME-2-de-novo-tree-creation
+[22]: https://github.com/LangilleLab/microbiome_helper/wiki/QIIME-2-de-novo-tree-creation
 [23]: https://github.com/picrust/picrust2/wiki
 [24]: https://github.com/LangilleLab/microbiome_helper/wiki/Random-Forest-Tutorial
 [25]: https://bioconductor.org/packages/release/bioc/html/ALDEx2.html
