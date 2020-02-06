@@ -319,7 +319,7 @@ You can assign taxonomy to your ASVs using a Naive-Bayes approach implemented in
 * 18S V4 region (```classifier_silva_132_99_18S_V4_E572F_E1009R.qza```)
 * Full ITS (```classifier_sh_refs_qiime_ver7_99_s_01.12.2017_ITS.qza```)
 
-Note that this is a memory intensive job. If you receive an error related to insufficient memory (and if you cannot increase your memory usage) then you can look into the `--p-reads-per-batch` option and set this to be lower than the default and also try running the command with fewer jobs (e.g. set `--p-n-jobs 1`).
+Note that this is a memory intensive job. If you receive an error related to insufficient memory (and if you cannot increase your memory usage) then you can look into the `--p-reads-per-batch` option and set this to be lower than the default (which is dynamic depending on sample depth and the number of threads) and also try running the command with fewer jobs (e.g. set `--p-n-jobs 1`).
 
 ```
 qiime feature-classifier classify-sklearn --i-reads deblur_output/rep_seqs_filt.qza \
