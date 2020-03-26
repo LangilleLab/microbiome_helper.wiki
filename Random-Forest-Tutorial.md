@@ -23,7 +23,7 @@ The below tutorial will focus on a dataset of 40 samples, where partitioning the
 ### Requirements 
 You will need the below data and R packages to run all the commands in this tutorial. I have also noted the version of each package that I was using for this tutorial. You shouldn't need to use exactly the same versions as I did, but be aware that there could be updates to these packages since this tutorial was posted.    
    
-* Tutorial [OTU table](https://www.dropbox.com/s/ekdtod64ov0i9s7/otu_table_RF_tutorial.txt?dl=1) and [mapfile](https://www.dropbox.com/s/9t9hfh0fomwqu8c/metadata_RF_tutorial.txt?dl=1).
+* Tutorial [OTU table](https://www.dropbox.com/s/i7of7zcur3icg2g/otu_table_RF_tutorial.txt?dl=1) and [mapfile](https://www.dropbox.com/s/fwi4a117yml86e1/metadata_RF_tutorial.txt?dl=1).
 * [R](https://www.r-project.org/) (v3.3.2)  
 * [RStudio](https://www.rstudio.com/) - recommended, but not necessary (v1.0.136)
 * [randomForest R package](https://cran.r-project.org/web/packages/randomForest/index.html) (v4.6-12)   
