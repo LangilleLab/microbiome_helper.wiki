@@ -10,11 +10,11 @@ If you plan on running GNU Parallel on a server with many CPUs you should note t
 
 ### Downloading the data  
   
-I downloaded example sequences from the [Protein Data Bank sequences](http://www.rcsb.org/pdb/home/home.do) and generated a blast database. You'll need to download [this database and the tutorial data](https://www.dropbox.com/s/v7twasg0fro45x0/parallel_example.tar.gz?dl=1) (45 MB) if you want to run the examples commands below. This data is just a toy example and isn't meant to demonstrate the best way to run blastp!    
+I downloaded example sequences from the [Protein Data Bank sequences](http://www.rcsb.org/pdb/home/home.do) and generated a blast database. You'll need to download [this database and the tutorial data](https://www.dropbox.com/s/o3voqto2ps45wqa/parallel_example.tar.gz?dl=1) (45 MB) if you want to run the examples commands below. This data is just a toy example and isn't meant to demonstrate the best way to run blastp!    
   
 You can download the data with this command: 
    
-    wget https://www.dropbox.com/s/v7twasg0fro45x0/parallel_example.tar.gz?dl=1 -O parallel_example.tar.gz  
+    wget https://www.dropbox.com/s/o3voqto2ps45wqa/parallel_example.tar.gz?dl=1 -O parallel_example.tar.gz  
   
 And decompress the data with this command:  
   
