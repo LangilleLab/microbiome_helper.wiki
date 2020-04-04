@@ -10,5 +10,5 @@ This is the answer sheet for the [16S chemerin tutorial](https://github.com/mlan
 **Q8)** 494  
 **Q9)** You should have a plot similar to this:  
 
-<img src="https://www.dropbox.com/s/po5e0erwhtcvcmu/g__Prevotella_barplot.png?raw=1" height="539" width="659.4">
+<img src="https://www.dropbox.com/s/tbt80lta463cngc/g__Prevotella_barplot.png?raw=1" height="539" width="659.4">
   
