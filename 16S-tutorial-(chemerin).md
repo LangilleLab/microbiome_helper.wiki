@@ -27,7 +27,7 @@ The tutorial is split into 3 main parts:
 * OTU picking (using QIIME to assign taxonomies, removing OTUs called by very few reads, and rarifying to a reasonable read depth)
 * Some downstream diversity analyses. 
 
-This tutorial is based on a previous tutorial we posted, except this version of the dataset was down-sampled to many fewer reads (you can download the original raw reads [here](https://www.dropbox.com/s/4fqgi6t3so69224/Sinal_Langille_raw_data.tar.gz?dl=1)).
+This tutorial is based on a previous tutorial we posted, except this version of the dataset was down-sampled to many fewer reads.
 
 Throughout the tutorial there will be questions to help you learn. The [answers are here](https://github.com/mlangill/microbiome_helper/wiki/16S-tutorial-answers).
 
@@ -44,7 +44,7 @@ __Last edited:__ June 2017
 ### Requirements
 * Basic unix skills (This is a good introductory tutorial: http://korflab.ucdavis.edu/bootcamp.html)
 * The exact commands we'll be running assume that you're running this tutorial on our [Ubuntu Desktop virtual box](https://github.com/mlangill/microbiome_helper/wiki/MicrobiomeHelper-Virtual-Box). If you are running it elsewhere just be aware you will need to change the file paths. 
-* Download the [tutorial dataset](https://www.dropbox.com/s/r2jqqc7brxg4jhx/16S_chemerin_tutorial.zip?dl=1) (9 MB). I'm assuming the unzipped folder will be in your Desktop.
+* Download the [tutorial dataset](https://www.dropbox.com/s/4p9noig8276fib7/16S_chemerin_tutorial.zip?dl=1) (9 MB). I'm assuming the unzipped folder will be in your Desktop.
 * We will be following [our 16S pipeline](https://github.com/mlangill/microbiome_helper/wiki/16S-Bacteria-and-Archaea-Standard-Operating-Procedure), which uses several wrapper scripts to help automate running many files.
 
 ### Background
@@ -71,7 +71,7 @@ We are going to work within the Desktop directory so you can easily see the file
 
 Now we need to download the data using 'wget':
 
-    wget https://www.dropbox.com/s/r2jqqc7brxg4jhx/16S_chemerin_tutorial.zip?dl=1 -O 16S_chemerin_tutorial.zip
+    wget https://www.dropbox.com/s/4p9noig8276fib7/16S_chemerin_tutorial.zip?dl=1 -O 16S_chemerin_tutorial.zip
 
 Now decompress the data using "unzip" command and change into that directory:
 
