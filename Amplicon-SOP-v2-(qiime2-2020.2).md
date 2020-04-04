@@ -219,14 +219,14 @@ For the **18S version** (note the first command imports the deblur database and 
 
 ```
 qiime tools import \
-   --input-path /home/shared/rRNA_db/gb203_pr2_all_10_28_99p_clean.fasta \
-   --output-path /home/shared/rRNA_db/gb203_pr2_all_10_28_99p_clean.qza \
+   --input-path /home/shared/rRNA_db/gb203_pr2_all_10_28_99p_clean_prob-rm.fasta \
+   --output-path /home/shared/rRNA_db/gb203_pr2_all_10_28_99p_clean_prob-rm.qza \
    --type 'FeatureData[Sequence]'
 
 qiime deblur denoise-other \
    --i-demultiplexed-seqs reads_qza/reads_trimmed_joined_filt.qza \
-   --i-reference-seqs /home/shared/rRNA_db/gb203_pr2_all_10_28_99p_clean.qza \
-    --p-trim-length -1 \
+   --i-reference-seqs /home/shared/rRNA_db/gb203_pr2_all_10_28_99p_clean_prob-rm.qza \
+   --p-trim-length -1 \
    --p-sample-stats \
    --p-jobs-to-start $NCORES \
    --p-min-reads 1 \
