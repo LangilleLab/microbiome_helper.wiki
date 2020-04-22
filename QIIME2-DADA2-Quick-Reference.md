@@ -6,8 +6,9 @@ Here is a quick reference for running DADA2 in QIIME2 (note that you will likely
 qiime dada2 denoise-paired --i-demultiplexed-seqs reads_qza/reads_trimmed.qza \
                            --p-trunc-len-f 270 \
                            --p-trunc-len-r 210 \
-                           --p-max-ee 3 \
-                           --p-n-threads 1 \
+                           --p-max-ee-f 2 \
+                           --p-max-ee-r 3 \
+                           --p-n-threads 30 \
                            --output-dir dada2_output
 ```
 
