@@ -48,28 +48,28 @@ parallel -j 4 'cutadapt -a ^CTGGTTGATYCTGCCAGT...GTAGGTGAACCTGCAGAAGGATCA$ \
                ::: raw_data_cat/*_cat.fastq
 ```
 
-If using our full-length fungal ITS primers, use the following command (again, size-range is modified for the proper range to keep variation, but hopefully remove larger dimers):
+If using our full-length fungal ITS primers, use the following command (again, size-range is modified for the proper range to keep variation, but hopefully remove larger dimers; ~600 nt average size):
 ```
 parallel -j 4 'cutadapt -a ^TAGAGGAAGTAAAAGTCGTAA...GCAWAWCAAWAAGCGGAGGA$ \
-                --discard-untrimmed --no-indels -j 1 -m X -M X \
+                --discard-untrimmed --no-indels -j 1 -m 300 -M 900 \
                 -o trimmed_reads/{/.}_trim.fastq {}' \
                ::: raw_data_cat/*_cat.fastq
 ```
 
-
+If you see substantial losses of read numbers after this step (ie: your file-sizes are now much smaller than the original "raw" CCS files), then make absolutely certain you are using the correct primer sequences (in the correct linked orientations) and have not filtered out most of your reads due to the size-range restrictions - this would indicate a problem in matching your fragment with the correct parameters (especially important if using custom primers and adjusting all the above values).
 
 ### 1.7 Import FASTQs as QIIME 2 artifact
 
-To standardize QIIME 2 analyses and to keep track of provenance (i.e. a list of what commands were previously run to produce a file) a special format is used for all QIIME 2 input and output files called an "artifact" (with the extension QZA). The first step is to import the raw reads as a QZA file.
+The trimmed reads can now be imported into the QIIME 2 "artifact" file format (with the extension QZA). The slight difference here compared to standard Illumina file importing is that you need to use a "manifest" file - consult the [QIIME2 documentation][4] about preparing it, but essentially it is just a tab-delimited text file containing the sample names + absolute path to each file.
 
 ```
 mkdir reads_qza
-    
+
 qiime tools import \
-   --type SampleData[PairedEndSequencesWithQuality] \
-   --input-path raw_data/ \
-   --output-path reads_qza/reads.qza \
-   --input-format CasavaOneEightSingleLanePerSampleDirFmt
+    --type SampleData[SequencesWithQuality] \
+    --input-path PacBioCCSmanifest.tsv \
+    --output-path reads_qza/trimmed_reads.qza \
+    --input-format SingleEndFastqManifestPhred33V2
 ```
 
 All of the FASTQs are now in the single artifact file `reads_qza/reads.qza`. This file format can be a little confusing at first, but it is actually just a zipped folder. You can manipulate and explore these files better with the `qiime tools` utilities (e.g. `peek` and `view`).
@@ -86,11 +86,11 @@ qiime demux summarize \
 
 ## 2. Denoising the reads into amplicon sequence variants
 
-At this stage the main 2 pipelines you can use are based on either [deblur][4] or [DADA2][5]. Below we will describe the commands for running DADA2, which now supports PacBio reads, as Deblur may not work correctly since it does not currently have a PacBio mode. 
+At this stage the main 2 pipelines you can use are based on either [deblur][5] or [DADA2][6]. Below we will describe the commands for running DADA2, which now supports PacBio reads, as Deblur may not work correctly since it does not currently have a PacBio mode. 
 
 ### 2.1 Running DADA2
 
-Run the [DADA2][5] workflow to correct reads and get amplicon sequence variants (ASVs). Note that the below command will retain singletons, which would have been filtered out unless we set ```--p-min-reads 1```, and is for 16S sequences only. For other amplicon regions, you can either use the ```denoise-other``` option in the command and specify a reference database of sequences to use for positive filtering (as in the below versions for 18S and ITS) or use DADA2 as described below (the former still being preferred due to speed considerations).
+Run the [DADA2][6] workflow to correct reads and get amplicon sequence variants (ASVs). Note that the below command will retain singletons, which would have been filtered out unless we set ```--p-min-reads 1```, and is for 16S sequences only. For other amplicon regions, you can either use the ```denoise-other``` option in the command and specify a reference database of sequences to use for positive filtering (as in the below versions for 18S and ITS) or use DADA2 as described below (the former still being preferred due to speed considerations).
 
 Note that you will need to trim all sequences to the same length with the ```--p-trim-length``` option if you get an error. In order to determine the correct length to trim down to, take a look at the summary visualization generated above in order to select a length to trim back to that maintains the largest/acceptable quantity of reads. Finally, input that length in the deblur option ```--p-trim-length``` below and rerun the command.
 
@@ -159,5 +159,6 @@ We will use this visualization later to determine the the cut-offs for filtering
 [1]: https://docs.qiime2.org/2020.2/
 [2]: https://github.com/lh3/seqtk
 [3]: http://cutadapt.readthedocs.io/en/stable/guide.html
-[4]: https://github.com/biocore/deblur
-[5]: https://benjjneb.github.io/dada2/tutorial.html
+[4]: https://docs.qiime2.org/2020.2/tutorials/importing/#fastq-manifest-formats
+[5]: https://github.com/biocore/deblur
+[6]: https://benjjneb.github.io/dada2/tutorial.html
