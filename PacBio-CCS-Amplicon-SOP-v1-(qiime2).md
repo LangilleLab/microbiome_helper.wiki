@@ -121,7 +121,7 @@ mv dada2_output/stats.tsv dada2_output/dada2_stats.tsv
 
 Continue on with the standard Illumina amplicon SOP, keeping in mind the following notes:
 1. Remember to modify the expected filenames and folders from "deblur..." to "dada2..." throughout.
-2. There is no "bleed-through" phenomenon in PacBio sequencing (addressed in Step 4.1), therefore you may have to adjust the levels to which you filter out rare sequences (although some filtering to remove noise is still recommended).
+2. There is no "bleed-through" phenomenon in PacBio sequencing (addressed in Step 4.1) and depth is much shallower than Illumina, therefore you may have to adjust the levels to which you filter out rare sequences (although some filtering to remove noise/singletons is probably still recommended).
 3. Remember to use the full-length versions of the taxonomic reference files when identifying ASVs.
 
 [1]: https://docs.qiime2.org/2020.2/
