@@ -12,7 +12,7 @@ rm stitched_reads/*unassembled*
 
 ...then import into QIIME2:
 
-'''
+```
 mkdir reads_qza
 
 qiime tools import \
@@ -20,19 +20,19 @@ qiime tools import \
    --input-path stitched_reads/ \
    --output-path reads_qza/reads_stitched.qza \
    --input-format CasavaOneEightSingleLanePerSampleDirFmt
-'''
+```
 
 ...summarize the stitched reads (in order to compare to post-trimming below):
 
-'''
+```
 qiime demux summarize \
    --i-data reads_qza/reads_stitched.qza \
    --o-visualization reads_qza/reads_stitched_summary.qzv
-'''
+```
 
 ...trim the reads (note this is the example for the 16S primers and will have to be changed for other sets - be aware that this uses **linked anchored adapter** notation to list the F+R primers as they would be on either ends on the reconstructed insert):
 
-'''
+```
 qiime cutadapt trim-single \
    --i-demultiplexed-sequences reads_qza/reads_stitched.qza \
    --p-cores 4 \
@@ -41,11 +41,11 @@ qiime cutadapt trim-single \
    --p-discard-untrimmed \
    --p-no-indels \
    --o-trimmed-sequences reads_qza/reads_trimmed_joined.qza
-'''
+```
 
 ...finally, quality-filter the reads and create the summary:
 
-'''
+```
 qiime quality-filter q-score \
    --i-demux reads_qza/reads_trimmed_joined.qza \
    --o-filter-stats filt_stats.qza \
@@ -54,6 +54,6 @@ qiime quality-filter q-score \
 qiime demux summarize \
    --i-data reads_qza/reads_trimmed_joined_filt.qza \
    --o-visualization reads_qza/reads_trimmed_joined_filt_summary.qzv
-'''
+```
 
 At this point, you then continue on as normal from Step 2.3 of the Illumina amplicon SOP.
