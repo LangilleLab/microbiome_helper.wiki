@@ -2,13 +2,13 @@ We have found that some amplicons seem to fail pairing more often with VSEARCH, 
 
 First steps are running PEAR and cleaning up intermediary files so that they can easily be imported into QIIME2:
 
-'''
+```
 run_pear.pl -g -p 4 -o stitched_reads/ raw_data/*
 
 rename 's/.assembled/_R1_001/' stitched_reads/*.assembled*
 rm stitched_reads/*discarded*
 rm stitched_reads/*unassembled*
-'''
+```
 
 ...then import into QIIME2:
 
