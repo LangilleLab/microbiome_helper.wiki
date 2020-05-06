@@ -30,7 +30,7 @@ qiime demux summarize \
    --o-visualization reads_qza/reads_stitched_summary.qzv
 ```
 
-...trim the reads (note this is the example for the 16S primers and will have to be changed for other sets - be aware that this uses **linked anchored adapter** notation to list the F+R primers as they would be on either ends on the reconstructed insert):
+...trim the reads (note this is the example for the 16S primers and will have to be changed for other sets - be aware that this uses **linked anchored adapter** notation to list the F+R primers as they would appear on either ends on the reconstructed insert in a 5'-3' "forward" orientation):
 
 ```
 qiime cutadapt trim-single \
@@ -56,4 +56,4 @@ qiime demux summarize \
    --o-visualization reads_qza/reads_trimmed_joined_filt_summary.qzv
 ```
 
-At this point, you then continue on as normal from Step 2.3 of the Illumina amplicon SOP.
+At this point, you then continue on as normal from **Step 2.3 of the Illumina amplicon SOP**.
