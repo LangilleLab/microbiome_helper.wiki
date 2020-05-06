@@ -94,7 +94,7 @@ qiime tools export --input-path dada2_output/denoising_stats.qza --output-path d
 mv dada2_output/stats.tsv dada2_output/dada2_stats.tsv
 ```
 
-## Assign taxonomy to ASVs
+## 3. Assign taxonomy to ASVs
 
 As IonTorrent sequencing does not produce reads in a consistent F or R direction, unlike Illumina, the resulting ASV files have reads in both the 5'-3' plus 3'-5' directions...these "mixed orientation" files then break most pipelines in that many tools cannot read both orientations at the same time (ie: some tools can search the other orientation, but would assume **all** reads would be reversed if it found any). The easiest way to resolve this problem for taxonomic assignment, without resorting to complex scripting, is to simply use the [VSEARCH classifier][5] instead of the typical scikit-learn method we use for our typical Illumina SOP. Consult the documentation for more details on the parameters and preparation of the reference files required (although they are much more straightforward than the scikit-learn files) - the reference files listed below (16S only) are for our internal files+paths and you will have to change them to correspond to your system:
 
