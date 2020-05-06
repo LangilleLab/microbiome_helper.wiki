@@ -65,7 +65,7 @@ qiime demux summarize \
 
 ### 2.2 Running DADA2
 
-Run the [DADA2][4] workflow to correct reads and get amplicon sequence variants (ASVs). Note that we are using the '--p-trim-left 15' parameter as recommended for IonTorrent data due to the lower quality of the beginning bases of those reads. You will probably want to increase the number of threads used below to the maximum your system has available.
+Run the [DADA2][4] workflow to correct reads and get amplicon sequence variants (ASVs). Note that we are using the `--p-trim-left 15` parameter as recommended for IonTorrent data due to the lower quality of the beginning bases of those reads. You will probably want to increase the number of threads used below to the maximum your system has available.
 
 ```
 qiime dada2 denoise-single \
