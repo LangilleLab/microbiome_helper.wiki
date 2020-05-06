@@ -21,8 +21,8 @@ As PacBio sequencing does not produce reads in a consistent F or R direction, un
 ```
 mkdir raw_data_rc/
 mkdir raw_data_cat/
-parallel -j 40 'seqtk seq -r {} > raw_data_rc/{/.}_rc.fastq' ::: raw_data/*.fastq
-parallel -j 40 --link 'cat {1} {2} > raw_data_cat/{1/.}_cat.fastq' ::: raw_data/*.fastq ::: raw_data_rc/*_rc.fastq
+parallel -j 4 'seqtk seq -r {} > raw_data_rc/{/.}_rc.fastq' ::: raw_data/*.fastq
+parallel -j 4 --link 'cat {1} {2} > raw_data_cat/{1/.}_cat.fastq' ::: raw_data/*.fastq ::: raw_data_rc/*_rc.fastq
 ```
 
 ### 1.6 Trim primers with cutadapt
@@ -88,14 +88,14 @@ At this stage, the main 2 pipelines you can use are based on either [deblur][5] 
 
 ### 2.1 Running DADA2
 
-Run the [DADA2][6] workflow to correct reads and get amplicon sequence variants (ASVs). Note that we are not doing any form of initial quality filtering (unlike our Illumina SOP) or truncation in the below command due to the fact the CCS reads are already of very high quality when produced (99.9% consensus accuracy). If your PacBio data is not CCS in nature or you have used a lower consensus threshold (ie: <99%), then we would suggest you add in a quality-filter step.
+Run the [DADA2][6] workflow to correct reads and get amplicon sequence variants (ASVs). Note that we are not doing any form of initial quality filtering (unlike our Illumina SOP) or truncation in the below command due to the fact the CCS reads are already of very high quality when produced (99.9% consensus accuracy). You will probably also want to increase the number of threads used below to the maximum your system has available. If your PacBio data is not CCS in nature or you have used a lower consensus threshold (ie: <99%), then we would suggest you add in a quality-filter step.
 
 ```
 qiime dada2 denoise-single \
    --i-demultiplexed-seqs reads_qza/trimmed_reads.qza \
    --p-trunc-len 0 \
    --p-max-ee 3 \
-   --p-n-threads 40 \
+   --p-n-threads 4 \
    --p-n-reads-learn 100000 \
    --output-dir dada2_output
 ```
