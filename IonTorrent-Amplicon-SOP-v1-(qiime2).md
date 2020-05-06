@@ -18,7 +18,7 @@ As per the Illumina amplicon SOP.
 
 ### 1.5 Import FASTQs as QIIME 2 artifact
 
-Note that the client datasets we have seen had reads already trimmed of adapters+barcodes+primers directly off the IonTorrent software/machine. If this is your case, then proceed here below. However, if not, you will have to employ the strategy at the beginning of our **PacBio SOP (Steps 1.5-1.7)** in order to resolve the mixed orientation problem, that is also common to IonTorrent, followed by trimming outside QIIME2 before importing.
+_Note that the client datasets we have seen had reads already trimmed of adapters+barcodes+primers directly off the IonTorrent software/machine. If this is your case, then proceed here below. However, if not, you will have to employ the strategy at the beginning of our **PacBio SOP (Steps 1.5-1.7)** in order to resolve the mixed orientation problem, that is also common to IonTorrent, followed by trimming outside QIIME2 before importing._
 
 The trimmed reads are imported into the QIIME 2 "artifact" file format (with the extension QZA). The slight difference here compared to standard Illumina file importing is that you need to use a "manifest" file - consult the [QIIME2 documentation][2] about preparing it, but essentially it is just a tab-delimited text file containing the sample names + absolute path to each file.
 
@@ -27,28 +27,26 @@ mkdir reads_qza
 
 qiime tools import \
     --type SampleData[SequencesWithQuality] \
-    --input-path PacBioCCSmanifest.tsv \
-    --output-path reads_qza/trimmed_reads.qza \
+    --input-path IonTorrentManifest.tsv \
+    --output-path reads_qza/reads_trimmed.qza \
     --input-format SingleEndFastqManifestPhred33V2
 ```
 
-### 1.8 Summarize trimmed FASTQs
+### 1.6 Trim primers with cutadapt
 
-You can run the `demux summarize` command after trimming the reads to get a report of the number of reads per sample and quality distribution across the reads. This generates a more basic output compared to FASTQC/MultiQC, but is sufficient for this step.
+As mentioned above, skip this step with data that was received already trimmed, otherwise complete it as per the Illumina amplicon SOP.
 
-```
-qiime demux summarize \
-   --i-data reads_qza/trimmed_reads.qza \
-   --o-visualization reads_qza/trimmed_reads_summary.qzv
-```
+### 1.7 Summarize trimmed FASTQs
+
+As per the Illumina amplicon SOP.
 
 ## 2. Denoising the reads into amplicon sequence variants
 
-At this stage, the main 2 pipelines you can use are based on either [deblur][5] or [DADA2][6]. Below we will describe the commands for running DADA2, which now supports PacBio reads, as Deblur may not work correctly since it does not currently have a PacBio mode.
+At this stage, the main 2 pipelines you can use are based on either [deblur][3] or [DADA2][4]. Below we will describe the commands for running DADA2, which now supports PacBio reads, as Deblur may not work correctly since it does not currently have a PacBio mode.
 
 ### 2.1 Running DADA2
 
-Run the [DADA2][6] workflow to correct reads and get amplicon sequence variants (ASVs). Note that we are not doing any form of initial quality filtering (unlike our Illumina SOP) or truncation in the below command due to the fact the CCS reads are already of very high quality when produced (99.9% consensus accuracy). If your PacBio data is not CCS in nature or you have used a lower consensus threshold (ie: <99%), then we would suggest you add in a quality-filter step.
+Run the [DADA2][4] workflow to correct reads and get amplicon sequence variants (ASVs). Note that we are not doing any form of initial quality filtering (unlike our Illumina SOP) or truncation in the below command due to the fact the CCS reads are already of very high quality when produced (99.9% consensus accuracy). If your PacBio data is not CCS in nature or you have used a lower consensus threshold (ie: <99%), then we would suggest you add in a quality-filter step.
 
 ```
 qiime dada2 denoise-single \
@@ -86,7 +84,5 @@ Continue on with the standard Illumina amplicon SOP, keeping in mind the followi
 
 [1]: https://docs.qiime2.org/2020.2/
 [2]: https://docs.qiime2.org/2020.2/tutorials/importing/#fastq-manifest-formats
-
-
-[5]: https://github.com/biocore/deblur
-[6]: https://benjjneb.github.io/dada2/tutorial.html
+[3]: https://github.com/biocore/deblur
+[4]: https://benjjneb.github.io/dada2/tutorial.html
