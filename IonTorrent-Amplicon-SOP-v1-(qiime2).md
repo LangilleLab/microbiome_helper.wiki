@@ -117,7 +117,7 @@ qiime tools export --input-path taxa/classification.qza --output-path taxa
 
 Continue on with the standard Illumina amplicon SOP, keeping in mind the following notes:
 1. Remember to modify the expected filenames and folders from "deblur..." to "dada2..." throughout.
-2. There is no "bleed-through" phenomenon in IonTorrent sequencing (addressed in Step 4.1) therefore you may have to adjust the levels to which you filter out rare sequences. On the other hand, IonTorrent quality is poorer, therefore the two may balance each other our and you could still proceed with the same 0.1% filter level.
+2. There is no "bleed-through" phenomenon in IonTorrent sequencing (addressed in Step 4.1) therefore you may have to adjust the levels to which you filter out rare sequences. On the other hand, IonTorrent quality is poorer, therefore the two may balance each other out and you could still proceed with the same 0.1% filter level.
 
 [1]: https://docs.qiime2.org/2020.2/
 [2]: https://docs.qiime2.org/2020.2/tutorials/importing/#fastq-manifest-formats
