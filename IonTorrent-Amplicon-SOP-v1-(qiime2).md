@@ -42,19 +42,38 @@ As per the Illumina amplicon SOP.
 
 ## 2. Denoising the reads into amplicon sequence variants
 
-At this stage, the main 2 pipelines you can use are based on either [deblur][3] or [DADA2][4]. Below we will describe the commands for running DADA2, which now supports PacBio reads, as Deblur may not work correctly since it does not currently have a PacBio mode.
+At this stage, the main 2 pipelines you can use are based on either [deblur][3] or [DADA2][4]. Below we will describe the commands for running DADA2 which we have found to perform better with IonTorrent data in the small amount of testing we had done (plus forum posts of other's experiences).
 
-### 2.1 Running DADA2
+### 2.1 Filter out low-quality reads
 
-Run the [DADA2][4] workflow to correct reads and get amplicon sequence variants (ASVs). Note that we are not doing any form of initial quality filtering (unlike our Illumina SOP) or truncation in the below command due to the fact the CCS reads are already of very high quality when produced (99.9% consensus accuracy). If your PacBio data is not CCS in nature or you have used a lower consensus threshold (ie: <99%), then we would suggest you add in a quality-filter step.
+This command will filter out low-quality reads based on the default options.
+
+```
+qiime quality-filter q-score \
+   --i-demux reads_qza/reads_trimmed.qza \
+   --o-filter-stats filt_stats.qza \
+   --o-filtered-sequences reads_qza/reads_trimmed_filt.qza
+```
+
+Note that you may encounter a more significant amount of read loss here for IonTorrent data due to its much poorer quality overall compared to Illumina data. You can visualize the state of your filtered reads using the command below:
+
+```
+qiime demux summarize \
+   --i-data reads_qza/reads_trimmed_filt.qza \
+   --o-visualization reads_qza/reads_trimmed_filt_summary.qzv
+```
+
+### 2.2 Running DADA2
+
+Run the [DADA2][4] workflow to correct reads and get amplicon sequence variants (ASVs). Note that we are using the '--p-trim-left 15' parameter as recommended for IonTorrent data due to the lower quality of the beginning bases of those reads. You will probably want to increase the number of threads used below to the maximum your system has available.
 
 ```
 qiime dada2 denoise-single \
-   --i-demultiplexed-seqs reads_qza/trimmed_reads.qza \
+   --i-demultiplexed-seqs reads_qza/reads_trimmed_filt.qza \
    --p-trunc-len 0 \
+   --p-trim-left 15 \
    --p-max-ee 3 \
-   --p-n-threads 40 \
-   --p-n-reads-learn 100000 \
+   --p-n-threads 4 \
    --output-dir dada2_output
 ```
 
