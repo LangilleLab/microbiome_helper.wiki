@@ -94,14 +94,33 @@ qiime tools export --input-path dada2_output/denoising_stats.qza --output-path d
 mv dada2_output/stats.tsv dada2_output/dada2_stats.tsv
 ```
 
-## Steps 3 and Onward
+## Assign taxonomy to ASVs
+
+As IonTorrent sequencing does not produce reads in a consistent F or R direction, unlike Illumina, the resulting ASV files have reads in both the 5'-3' plus 3'-5' directions...these "mixed orientation" files then break most pipelines in that many tools cannot read both orientations at the same time (ie: some tools can search the other orientation, but would assume **all** reads would be reversed if it found any). The easiest way to resolve this problem for taxonomic assignment, without resorting to complex scripting, is to simply use the [VSEARCH classifier][5] instead of the typical scikit-learn method we use for our typical Illumina SOP. Consult the documentation for more details on the parameters and preparation of the reference files required (although they are much more straightforward than the scikit-learn files) - the reference files listed below (16S only) are for our internal files+paths and you will have to change them to correspond to your system:
+
+```
+qiime feature-classifier classify-consensus-vsearch \
+   --i-query dada2_output/representative_sequences.qza \
+   --i-reference-reads /home/shared/rRNA_db/ForVSEARCH/silva_132_99_16S.qza \
+   --i-reference-taxonomy /home/shared/rRNA_db/ForVSEARCH/silva_132_99_16S_majority_taxonomy_7_levels.qza \
+   --p-threads $NCORES \
+   --output-dir taxa
+```
+
+As with all QZA files, you can export the output file to take a look at the classifications and confidence scores:
+
+```
+qiime tools export --input-path taxa/classification.qza --output-path taxa
+```
+
+## Steps 4 and Onward
 
 Continue on with the standard Illumina amplicon SOP, keeping in mind the following notes:
 1. Remember to modify the expected filenames and folders from "deblur..." to "dada2..." throughout.
-2. There is no "bleed-through" phenomenon in PacBio sequencing (addressed in Step 4.1) and depth is much shallower than Illumina, therefore you may have to adjust the levels to which you filter out rare sequences (although some filtering to remove noise/singletons is probably still recommended).
-3. Remember to use the full-length versions of the taxonomic reference files when identifying ASVs.
+2. There is no "bleed-through" phenomenon in IonTorrent sequencing (addressed in Step 4.1) therefore you may have to adjust the levels to which you filter out rare sequences. On the other hand, IonTorrent quality is poorer, therefore the two may balance each other our and you could still proceed with the same 0.1% filter level.
 
 [1]: https://docs.qiime2.org/2020.2/
 [2]: https://docs.qiime2.org/2020.2/tutorials/importing/#fastq-manifest-formats
 [3]: https://github.com/biocore/deblur
 [4]: https://benjjneb.github.io/dada2/tutorial.html
+[5]: https://docs.qiime2.org/2020.2/plugins/available/feature-classifier/classify-consensus-vsearch/
