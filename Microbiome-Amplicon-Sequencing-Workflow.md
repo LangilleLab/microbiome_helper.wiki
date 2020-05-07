@@ -205,4 +205,4 @@ _Note: We have found that the anticipated 1-2 ng/µL output from the SequalPrep 
 
 15. Proceed with loading the 600 µL sample in the _v3 Reagent Cartridge_ and continue the _MiSeq_ run start procedure, as instructed – the only slight change is that the default filename (just the cartridge barcode) of the _Sample Sheet_ will not be found since we appended the run name to the end of the CSV file (for the above ex.: _MSxxxxxxx-600V3-Run15.csv_); browse to and select the correct file.
 
-[1]: Illumina-customfusionprimers-template.xlsx
+[1]: https://github.com/LangilleLab/microbiome_helper/blob/master/Illumina-customfusionprimers-template.xlsx
