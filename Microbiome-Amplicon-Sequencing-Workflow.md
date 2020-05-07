@@ -35,7 +35,7 @@ _Last updated: 07 May 2020 (see "revisions" above for earlier versions)_
 * PCR plate films (such as _Bio-Rad_ #MSB1001)
 * _Thermo Phusion_ High-Fidelity DNA Polymerase (#F-530L) or similar
 * dNTP mix (at 40 mM = 10 mM of each base)
-* _Illumina_ fusion primers (see below and Excel template)
+* _Illumina_ fusion primers (see below and [Excel template][1])
 * PCR-grade water
 * _Invitrogen E-Gels 96 2% with SYBR Safe_ (#G7208-02)
 * _Invitrogen E-Gel Low Range Ladder_ (#12373-031; diluted 1:1 with PCR-grade water)
