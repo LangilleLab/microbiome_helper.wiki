@@ -57,7 +57,7 @@ _Last updated: 07 Jul 2018 (see "revisions" above for earlier versions)_
 
 ## Advance Preparation – Order and Aliquot Primers (1 h)
 
-A. Use our Excel template to copy existing 16S/18S/ITS primers or to design your own custom gene primers with the proper _Illumina_ indices and _Nextera_ adapter orientations. We order _IDT “Ultramers”_ (www.idtdna.com) for such long primers (~80-90 nt) as their coupling efficiency is one of the highest available (critical for obtaining high proportions of full-length oligos in the mix you obtain). Order the fusion primers at 4 nmole scale in deep-well plates; one set per 96-well plate, arranged as follows, leaving blank rows in between sets:
+A. Use our Excel template to copy existing 16S/18S/ITS primers or to design your own custom gene primers with the proper _Illumina_ indices and _Nextera_ adapter orientations ([download here][1]). We order _IDT “Ultramers”_ (www.idtdna.com) for such long primers (~80-90 nt) as their coupling efficiency is one of the highest available (critical for obtaining high proportions of full-length oligos in the mix you obtain). Order the fusion primers at 4 nmole scale in deep-well plates; one set per 96-well plate, arranged as follows, leaving blank rows in between sets:
 [[images/PrimerLayout.jpg]]
 
 B. Once arrived, add 400 µL of PCR-grade water to each well containing the primers in order to reconstitute them at a concentration of 10 µM (1/10th the typical 100 µM working stock concentration for primers). We have found that these usually need a significant incubation time for the lyophilized pellets to re-suspend – we typically leave them overnight at 4°C.
@@ -204,3 +204,5 @@ _Note: We have found that the anticipated 1-2 ng/µL output from the SequalPrep 
 14. Combine 570 µL of the library with 30 µL (=**5%**) of the already diluted and denatured _PhiX Control Library_. We always use **5%** with amplicon libraries, regardless of anticipated diversity.
 
 15. Proceed with loading the 600 µL sample in the _v3 Reagent Cartridge_ and continue the _MiSeq_ run start procedure, as instructed – the only slight change is that the default filename (just the cartridge barcode) of the _Sample Sheet_ will not be found since we appended the run name to the end of the CSV file (for the above ex.: _MSxxxxxxx-600V3-Run15.csv_); browse to and select the correct file.
+
+[1]: Illumina-customfusionprimers-template.xlsx
