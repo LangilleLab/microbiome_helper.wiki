@@ -32,7 +32,7 @@ We now do the standard screening out of reads that do not begin+end with the cor
 ```
 mkdir trimmed_reads/
 
-parallel -j 4 'cutadapt -a ^AGRGTTYGATYMTGGCTCAG...AAGTCGTAACAAGGTARCY$ \
+parallel -j 4 'cutadapt -g AGRGTTYGATYMTGGCTCAG...AAGTCGTAACAAGGTARCY \
                 --discard-untrimmed --no-indels -j 1 -m 1200 -M 1800 \
                 -o trimmed_reads/{/.}_trim.fastq {}' \
                ::: raw_data_cat/*_cat.fastq
@@ -42,7 +42,7 @@ Note we are using **linked anchored adapters** here to ensure only reads having 
 
 If using our full-length 18S primers, use the following command (note a much wider size-range, around the ~1800 nt normal size, due to the fact some species of Eukaryotes have much larger indels in their rRNA than Bacteria do):
 ```
-parallel -j 4 'cutadapt -a ^CTGGTTGATYCTGCCAGT...GTAGGTGAACCTGCAGAAGGATCA$ \
+parallel -j 4 'cutadapt -g CTGGTTGATYCTGCCAGT...GTAGGTGAACCTGCAGAAGGATCA \
                 --discard-untrimmed --no-indels -j 1 -m 1000 -M 3000 \
                 -o trimmed_reads/{/.}_trim.fastq {}' \
                ::: raw_data_cat/*_cat.fastq
@@ -50,7 +50,7 @@ parallel -j 4 'cutadapt -a ^CTGGTTGATYCTGCCAGT...GTAGGTGAACCTGCAGAAGGATCA$ \
 
 If using our full-length fungal ITS primers, use the following command (again, size-range is modified for the proper range to keep variation, but hopefully remove larger dimers; ~600 nt average size):
 ```
-parallel -j 4 'cutadapt -a ^TAGAGGAAGTAAAAGTCGTAA...GCAWAWCAAWAAGCGGAGGA$ \
+parallel -j 4 'cutadapt -g TAGAGGAAGTAAAAGTCGTAA...GCAWAWCAAWAAGCGGAGGA \
                 --discard-untrimmed --no-indels -j 1 -m 300 -M 900 \
                 -o trimmed_reads/{/.}_trim.fastq {}' \
                ::: raw_data_cat/*_cat.fastq
