@@ -2,6 +2,7 @@ _Note that this workflow is continually being updated. If you want to use the be
     
 _Last updated: 9 Oct 2018 (see ```revisions``` above for earlier minor versions and ```Metagenomics SOPs``` on the SOP for earlier major versions)_   
 
+
 Important points to keep in mind:
 * The below options are not necessarily best for your data; it is important to explore different options, especially at the read quality filtering stage.
 * If you are confused about a particular step be sure to check out the pages under ```Metagenomic Resources``` on the right side-bar.
