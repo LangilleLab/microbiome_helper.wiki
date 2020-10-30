@@ -35,6 +35,7 @@ If you use this workflow make sure to keep track of the commands you use locally
 * [9. Identifying differentially abundant features with ANCOM](#9-identifying-differentially-abundant-features-with-ancom)
 * [10. Exporting the final abundance, profile and sequence files](#10-exporting-the-final-abundance-profile-and-sequence-files)
 * [Other resources](#other-resources)
+* [Changelog](#changelog)
 
 ## Requirements
 
@@ -558,6 +559,10 @@ There are many other possible QIIME 2 analyses that we recommend you look into. 
 * [Building Random Forest Models in R][24]
 * [PICRUSt2][23] for metagenome prediction based on amplicon sequences
 * [STAMP][13] for straight-forward visualization (see [workflow here][20])
+
+## Changelog
+* **v2020.8*** (2020/10/30): Changed qiime ```quality-filter q-score-joined``` to be ```qiime quality-filter q-score```.
+* **v2020.8*** (2020/10/30): Updated taxa classifiers, but no longer output classifiers for individual 16S variable regions.
 
 [1]: https://docs.qiime2.org/2020.2/tutorials/
 [2]: https://docs.qiime2.org/2020.2/tutorials/metadata/#metadata-formatting-requirements
