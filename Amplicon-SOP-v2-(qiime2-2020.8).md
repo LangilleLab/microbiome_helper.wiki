@@ -561,8 +561,8 @@ There are many other possible QIIME 2 analyses that we recommend you look into. 
 * [STAMP][13] for straight-forward visualization (see [workflow here][20])
 
 ## Changelog
-* **v2020.8*** (2020/10/30): Changed qiime ```quality-filter q-score-joined``` to be ```qiime quality-filter q-score```.
-* **v2020.8*** (2020/10/30): Updated taxa classifiers, but no longer output classifiers for individual 16S variable regions.
+* **v2020.8** (2020/10/30): Changed qiime ```quality-filter q-score-joined``` to be ```qiime quality-filter q-score```.
+* **v2020.8** (2020/10/30): Updated taxa classifiers, but no longer output classifiers for individual 16S variable regions.
 
 [1]: https://docs.qiime2.org/2020.2/tutorials/
 [2]: https://docs.qiime2.org/2020.2/tutorials/metadata/#metadata-formatting-requirements
