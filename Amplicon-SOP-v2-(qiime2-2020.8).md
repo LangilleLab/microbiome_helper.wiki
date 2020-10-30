@@ -19,9 +19,9 @@ If you use this workflow make sure to keep track of the commands you use locally
     * [2.3 Running deblur](#23-running-deblur)
     * [2.4 Summarizing deblur output](#24-summarizing-deblur-output)
 * [3. Assign taxonomy to ASVs](#3-assign-taxonomy-to-asvs)
-    * [3.1 Build or acquire taxonomic classifier](https://github.com/LangilleLab/microbiome_helper/wiki/Amplicon-SOP-v2-(qiime2-2020.2)#31-build-or-acquire-taxonomic-classifier)
-    * [3.2 Run taxonomic classification](https://github.com/LangilleLab/microbiome_helper/wiki/Amplicon-SOP-v2-(qiime2-2020.2)#32-run-taxonomic-classification)
-    * [3.3 Assess subset of taxonomic assignments with BLAST](https://github.com/LangilleLab/microbiome_helper/wiki/Amplicon-SOP-v2-(qiime2-2020.2)#33-assess-subset-of-taxonomic-assignments-with-blast
+    * [3.1 Build or acquire taxonomic classifier](https://github.com/LangilleLab/microbiome_helper/wiki/Amplicon-SOP-v2-(qiime2-2020.8)#31-build-or-acquire-taxonomic-classifier)
+    * [3.2 Run taxonomic classification](https://github.com/LangilleLab/microbiome_helper/wiki/Amplicon-SOP-v2-(qiime2-2020.8)#32-run-taxonomic-classification)
+    * [3.3 Assess subset of taxonomic assignments with BLAST](https://github.com/LangilleLab/microbiome_helper/wiki/Amplicon-SOP-v2-(qiime2-2020.8)#33-assess-subset-of-taxonomic-assignments-with-blast
 )
 * [4. Filtering resultant table](#4-filtering-resultant-table)
     * [4.1 Filter out rare ASVs](#41-filter-out-rare-asvs)
@@ -39,7 +39,7 @@ If you use this workflow make sure to keep track of the commands you use locally
 
 ## Requirements
 
-This workflow assumes that you have QIIME 2 (version 2020.2) installed in a conda environment and that you also have [FASTQC][15] and [MultiQC][16] installed in this environment.
+This workflow assumes that you have QIIME 2 (version 2020.8) installed in a conda environment and that you also have [FASTQC][15] and [MultiQC][16] installed in this environment.
 
 This workflow also assumes that the input is raw paired-end MiSeq data in demultiplexed FASTQ format located within a folder called `raw_data`. The filenames are expected to look like this: `105CHE6WT_S325_L001_R1_001.fastq.gz`, where each field separated by an `_` character corresponds to:
 1. The sample name (_105CHE6WT_)
@@ -96,7 +96,7 @@ The full report is found within `multiqc_report.html` in the FASTQC output direc
 You should run the rest of the workflow in a conda environment, which makes sure the correct version of the Python packages required by QIIME 2 are being used. You can activate this conda environment with this command (you may need to swap in `source` for `conda` if you get an error):
   
 ```
-conda activate qiime2-2020.2
+conda activate qiime2-2020.8
 ```
 
 ### 1.5 Import FASTQs as QIIME 2 artifact
@@ -272,9 +272,9 @@ You can assign taxonomy to your ASVs using a Naive-Bayes approach implemented in
 
 ### 3.1 Build or acquire taxonomic classifier
 
-This approach requires that a classifier be trained in advance on a reference database. The QIIME 2 team recommends that classifiers be built specifically for primer sets analyzed. Note that in a previous iteration we **encountered issues with classifiers built on specific variable regions such as V6-V8**. The main issue is that the classifier would assign the vast majority of ASVs as the genus _Alteromonas_ for certain datasets, indicating a likely overfitting problem. This problem appears to be resolved in the latest taxa classifiers, but it's a good idea to run a few sanity checks on the output to make sure it worked correctly for your data (see below).
+This approach requires that a classifier be trained in advance on a reference database. We recommend users use a widely used classifiers to help ensure there are no unexpected issues with the Naive-Bayes model. We previously maintained primer-specific classifiers, which theoretically can provide more accurate classifications, but we no longer do this due to concerns regarding issues with the trained models that are difficult to catch if only a couple people are running them. No matter what approach you use, it's a good idea to run a few sanity checks on the output to make sure it worked correctly for your data (see below).
 
-If you would like to try our custom 16S classifiers or require a non-16S classifier you can see the below list of classifiers. Below we will describe these classifiers, but if your primer set is not there you should check what classifiers are available on the [QIIME 2 website][27]. In addition, **it is especially important to manually check the taxonomic assignment of ASVs when using these custom classifiers to double-check that they performed properly on your dataset.** In addition, although theoretically the assignments can be improved by using primer-specific classifiers, we recommend the full-length 16S classifier be run as well whenever you are running a custom 16S classifier for the first time or on a new environment.
+The full-length 16S classifier can be downloaded from the [QIIME 2 website][27] (```silva-138-99-nb-classifier.qza``` for the latest classifier).
 
 The custom classifiers available include ([see download][18] and [commands used to create these files](https://github.com/LangilleLab/microbiome_helper/wiki/Creating-QIIME-2-Taxonomic-Classifiers)):
 * 16S V4/V5 region (```classifier_silva_132_99_16S_V4.V5_515F_926R.qza```)
@@ -293,7 +293,7 @@ You can run the taxonomic classification with this command, which is one of the 
 ```
 qiime feature-classifier classify-sklearn \
    --i-reads deblur_output/representative_sequences.qza \
-   --i-classifier /home/shared/taxa_classifiers/qiime2-2020.2_classifiers/classifier_silva_132_99_16S.qza \
+   --i-classifier /home/shared/taxa_classifiers/qiime2-2020.8_classifiers/classifier_silva_132_99_16S.qza \
    --p-n-jobs $NCORES \
    --output-dir taxa
 ```
@@ -564,8 +564,8 @@ There are many other possible QIIME 2 analyses that we recommend you look into. 
 * **v2020.8** (2020/10/30): Changed qiime ```quality-filter q-score-joined``` to be ```qiime quality-filter q-score```.
 * **v2020.8** (2020/10/30): Updated taxa classifiers, but no longer output classifiers for individual 16S variable regions.
 
-[1]: https://docs.qiime2.org/2020.2/tutorials/
-[2]: https://docs.qiime2.org/2020.2/tutorials/metadata/#metadata-formatting-requirements
+[1]: https://docs.qiime2.org/2020.8/tutorials/
+[2]: https://docs.qiime2.org/2020.8/tutorials/metadata/#metadata-formatting-requirements
 [3]: https://view.qiime2.org/
 [4]: http://cutadapt.readthedocs.io/en/stable/guide.html
 [5]: https://github.com/biocore/deblur
@@ -577,11 +577,11 @@ There are many other possible QIIME 2 analyses that we recommend you look into. 
 [11]: https://www.arb-silva.de/
 [12]: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4450248/
 [13]: http://kiwi.cs.dal.ca/Software/STAMP
-[14]: https://docs.qiime2.org/2020.2/tutorials/filtering/
+[14]: https://docs.qiime2.org/2020.8/tutorials/filtering/
 [15]: https://www.bioinformatics.babraham.ac.uk/projects/fastqc/
 [16]: https://multiqc.info/
 [17]: https://github.com/LangilleLab/microbiome_helper/wiki/QIIME2-DADA2-Quick-Reference
-[18]: http://kronos.pharmacology.dal.ca/public_files/taxa_classifiers/qiime2-2020.2_classifiers
+[18]: http://kronos.pharmacology.dal.ca/public_files/taxa_classifiers/qiime2-2020.8_classifiers
 [20]: https://github.com/LangilleLab/microbiome_helper/wiki/STAMP-preparation
 [21]: http://kronos.pharmacology.dal.ca/public_files/deblur_ref/
 [22]: https://github.com/LangilleLab/microbiome_helper/wiki/QIIME-2-de-novo-tree-creation
@@ -589,7 +589,7 @@ There are many other possible QIIME 2 analyses that we recommend you look into. 
 [24]: https://github.com/LangilleLab/microbiome_helper/wiki/Random-Forest-Tutorial
 [25]: https://bioconductor.org/packages/release/bioc/html/ALDEx2.html
 [26]: https://github.com/bryandmartin/corncob
-[27]: https://docs.qiime2.org/2020.2/data-resources/
+[27]: https://docs.qiime2.org/2020.8/data-resources/
 [28]: https://cme.h-its.org/exelixis/web/software/pear/
 [29]: https://library.qiime2.org/plugins/q2-fragment-insertion/16/
 [30]: https://github.com/LangilleLab/microbiome_helper/wiki/Alternative-Processing-of-Reads-with-PEAR
