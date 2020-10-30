@@ -185,7 +185,7 @@ qiime vsearch join-pairs \
 This command will filter out low-quality reads based on the default options.
 
 ```
-qiime quality-filter q-score-joined \
+qiime quality-filter q-score \
    --i-demux reads_qza/reads_trimmed_joined.qza \
    --o-filter-stats filt_stats.qza \
    --o-filtered-sequences reads_qza/reads_trimmed_joined_filt.qza
