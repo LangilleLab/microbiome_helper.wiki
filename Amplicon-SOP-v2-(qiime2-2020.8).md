@@ -1,5 +1,3 @@
-### CURRENTLY UNDER CONSTRUCTION
-
 This standard operating procedure (SOP) is based on the [QIIME 2 tutorials][1] and is meant for users who want to quickly run their amplicon data through the Microbiome Helper virtual box image and for internal use. **There are more detailed descriptions and tutorials on the QIIME 2 website, which we recommend you check out!**
 
 If you use this workflow make sure to keep track of the commands you use locally as this page will be updated over time (see "revisions" above for earlier versions).
@@ -272,19 +270,13 @@ You can assign taxonomy to your ASVs using a Naive-Bayes approach implemented in
 
 ### 3.1 Build or acquire taxonomic classifier
 
-This approach requires that a classifier be trained in advance on a reference database. We recommend users use a widely used classifiers to help ensure there are no unexpected issues with the Naive-Bayes model. We previously maintained primer-specific classifiers, which theoretically can provide more accurate classifications, but we no longer do this due to concerns regarding issues with the trained models that are difficult to catch if only a couple people are running them. No matter what approach you use, it's a good idea to run a few sanity checks on the output to make sure it worked correctly for your data (see below).
+This approach requires that a classifier be trained in advance on a reference database. We recommend users use a widely used classifier to help ensure there are no unexpected issues with the Naive-Bayes model. We previously maintained primer-specific classifiers, which theoretically can provide more accurate classifications, but we no longer do this due to concerns regarding issues with the trained models that are difficult to catch if only a couple people are running them. No matter what approach you use, it's a good idea to run a few sanity checks on the output to make sure it worked correctly for your data (see below).
 
-The full-length 16S classifier can be downloaded from the [QIIME 2 website][27] (```silva-138-99-nb-classifier.qza``` for the latest classifier).
+The full-length 16S/18S classifier can be downloaded from the [QIIME 2 website][27] (```silva-138-99-nb-classifier.qza``` for the latest classifier).
 
-The custom classifiers available include ([see download][18] and [commands used to create these files](https://github.com/LangilleLab/microbiome_helper/wiki/Creating-QIIME-2-Taxonomic-Classifiers)):
-* 16S V4/V5 region (```classifier_silva_132_99_16S_V4.V5_515F_926R.qza```)
-* 16S V3/V4 region (```classifier_silva_132_99_16S_V3.V4_341F_805R.qza```)
-* 16S V6/V8 region (```classifier_silva_132_99_16S_V6.V8_B969F_BA1406R.qza```)
-* 16S V6/V8 region targeting archaea (```classifier_silva_132_99_16S_V6.V8_A956F_A1401R.qza```)
-* 16S V3/V4 region targeting cyanobacteria (```classifier_silva_132_99_16S_V3.V4_CYA359F_CYA781R.qza```)
-* 18S V4 region (```classifier_silva_132_99_18S_V4_E572F_E1009R.qza```)
-* Full ITS - fungi only (```classifier_sh_refs_qiime_ver8_99_s_02.02.2019_ITS.qza```)
-* Full ITS - all eukaryotes (```classifier_sh_refs_qiime_ver8_99_s_all_02.02.2019_ITS.qza```)
+Custom classifiers for the ITS region that we have generated are available as well ([see downloads][18] and [commands used to create these files](https://github.com/LangilleLab/microbiome_helper/wiki/Creating-QIIME-2-Taxonomic-Classifiers)):
+* Full ITS - fungi only (```classifier_sh_refs_qiime_ver8_99_s_04.02.2020_ITS.qza```)
+* Full ITS - all eukaryotes (```classifier_sh_refs_qiime_ver8_99_s_all_04.02.2020_ITS.qza```)
 
 ### 3.2 Run taxonomic classification
 
@@ -293,7 +285,7 @@ You can run the taxonomic classification with this command, which is one of the 
 ```
 qiime feature-classifier classify-sklearn \
    --i-reads deblur_output/representative_sequences.qza \
-   --i-classifier /home/shared/taxa_classifiers/qiime2-2020.8_classifiers/classifier_silva_132_99_16S.qza \
+   --i-classifier /home/shared/taxa_classifiers/qiime2-2020.8_classifiers/silva-138-99-nb-classifier.qza \
    --p-n-jobs $NCORES \
    --output-dir taxa
 ```
