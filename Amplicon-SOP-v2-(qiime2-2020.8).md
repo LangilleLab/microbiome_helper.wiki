@@ -360,7 +360,7 @@ qiime diversity alpha-rarefaction \
    --i-table deblur_output/deblur_table_filt_contam.qza \
    --p-max-depth X \
    --p-steps 20 \
-   --p-metrics 'observed_otus' \
+   --p-metrics 'observed_features' \
    --o-visualization rarefaction_curves_test.qzv
 ```
 
@@ -411,7 +411,7 @@ Note that if you do not already have this file locally you will need to download
 
 ## 6. Generate rarefaction curves
 
-A key quality control step is to plot rarefaction curves for all of your samples to determine if you performed sufficient sequencing. The below command will generate these plots (X is a placeholder for the maximum depth in your dataset, which you can determine by running the summarize command above). Depending on if you decided to exclude any samples you may not want to re-create rarefaction curves. Note however that the below command will output rarefaction curves for a range of alpha-diversity metrics (including phylogenetic metrics), whereas above the curves were based on richness (referred to as `observed_otus`) only. Also note that the `$METADATA` bash variable was defined at the first step of this SOP and simply points to the metadata table.
+A key quality control step is to plot rarefaction curves for all of your samples to determine if you performed sufficient sequencing. The below command will generate these plots (X is a placeholder for the maximum depth in your dataset, which you can determine by running the summarize command above). Depending on if you decided to exclude any samples you may not want to re-create rarefaction curves. Note however that the below command will output rarefaction curves for a range of alpha-diversity metrics (including phylogenetic metrics), whereas above the curves were based on richness (referred to as `observed_features`) only. Also note that the `$METADATA` bash variable was defined at the first step of this SOP and simply points to the metadata table.
 
 ```
 qiime diversity alpha-rarefaction \
