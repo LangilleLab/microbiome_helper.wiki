@@ -30,7 +30,7 @@ qiime demux summarize \
    --o-visualization reads_qza/reads_stitched_summary.qzv
 ```
 
-...trim the reads (note this is the example for the 16S primers and will have to be changed for other sets - be aware that this uses **linked anchored adapter** notation to list the F+R primers as they would appear on either ends on the reconstructed insert in a 5'-3' "forward" orientation):
+...trim the reads (note this is the example for the ITS2 primers and will have to be changed for other sets - be aware that this uses **linked anchored adapter** notation to list the F+R primers as they would appear on either ends on the reconstructed insert in a 5'-3' "forward" orientation):
 
 ```
 qiime cutadapt trim-single \
