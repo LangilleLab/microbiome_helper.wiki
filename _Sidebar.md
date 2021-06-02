@@ -13,6 +13,8 @@
 
 **[Metagenomics SOP v2](https://github.com/LangilleLab/microbiome_helper/wiki/Metagenomics-standard-operating-procedure-v2)**
 
+**[Metagenomics SOP v3](https://github.com/LangilleLab/microbiome_helper/wiki/Metagenomics-Standard-Operating-Procedure-v3)**
+
 **[Old SOPs](https://github.com/LangilleLab/microbiome_helper/wiki/Old-SOPs)**
 
 **Tutorials**
