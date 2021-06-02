@@ -100,13 +100,16 @@ Use Kraken2 with memory-/time-saving parameters to create the taxonomic profiles
 
 First, copy the Kraken2 database to the mounted **ramdisk** in your **scratch** location (on SSD drive) to put the database directly into RAM, which speeds up processing enormously as the database normally has to be read for each sample:
 
+```
+cp -r /home/shared/Kraken2.0.8_Bracken150mer_RefSeqCompleteV93/ /scratch/ramdisk/
+```
 
 Then run Kraken2 with the ```--memory-mapping``` mode which looks for the database in memory instead of loading it from the disk. Note that, aside from the underlying database used, the most important parameter which determines the quality of your results is the **confidence threshold** and we are using a value of 0.5 - we have done extensive testing and this value seems the most appropriate (eventual link to upcoming pre-print), but you may have to adjust it if you are missing key organisms that you know to be in your samples (and that you have for sure in the reference database).
 
 ```
 parallel -j 1 'kraken2 --db /scratch/ramdisk/Kraken2.0.8_Bracken150mer_RefSeqCompleteV93/ \
 --threads 4 --output kraken2_outraw/{/.}.kraken.txt --report kraken2_kreport/{/.}.kreport \
---use-names --memory-mapping --confidence 0.5 {}'
+--use-names --memory-mapping --confidence 0.5 {}' \
  ::: kneaddata_out/*.fastq
 ```
 
