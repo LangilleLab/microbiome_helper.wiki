@@ -5,7 +5,7 @@ In addition, the following programs should be installed with commands accessible
 **Both pipelines**
 * FastQC (optional): http://www.bioinformatics.babraham.ac.uk/projects/fastqc/
 
-**Metagenomics**
+**Metagenomics v1+v2**
 * Bowtie2: http://bowtie-bio.sourceforge.net/bowtie2/index.shtml
 * DIAMOND (> v.0.7.0): http://ab.inf.uni-tuebingen.de/software/diamond/
 * Human pre-indexed database: ftp://ftp.ccb.jhu.edu/pub/data/bowtie2_indexes/hg19.zip
