@@ -6,7 +6,7 @@
 
 **Main SOPs**
 
-**[Microbiome Amplicon Sequencing Prep Workflow](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Amplicon-Sequencing-Workflow)**
+**[Microbiome Amplicon Wet-lab SOP](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Amplicon-Sequencing-Workflow)**
 
 **[Amplicon SOP v2 (virtual box workflow)](https://github.com/LangilleLab/microbiome_helper/wiki/Amplicon-SOP-v2-(qiime2-2018.6))**
 
