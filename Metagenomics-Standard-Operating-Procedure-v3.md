@@ -1,4 +1,4 @@
-# (Currently under active development!)
+# (Currently draft stage!)
 
 _Note that this workflow is continually being updated. If you want to use the below commands be sure to keep track of them locally._   
     
