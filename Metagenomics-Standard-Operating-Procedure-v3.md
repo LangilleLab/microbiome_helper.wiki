@@ -94,12 +94,20 @@ You should check over the commands that are printed to screen to make sure the c
 
 ## 3. Determine Taxonomy with Kraken2+Bracken
 
-### 3.1 Run something
+### 3.1 Use Kraken2 to obtain "raw" taxonomy profiles
 
-Text.
+Use Kraken2 with memory-/time-saving parameters to create the taxonomic profiles using the NCBI RefSeq Complete database for identification. Kraken2 assigns taxonomy to all reads (vs. marker-gene approaches such as MetaPhlAn) and so we use that information here and for later constructing the stratified functional output. Note that here we are using a very large (~800 GB) reference database that will be prohibitive for most users (since requires ~1 TB of RAM). This can be substituted for one of the smaller [pre-compiled Kraken2 databases](https://benlangmead.github.io/aws-indexes/k2) or you can follow our instructions for creating your own custom database (link coming soon).
+
+First, copy the Kraken2 database to the mounted **ramdisk** in your **scratch** location (on SSD drive) to put the database directly into RAM, which speeds up processing enormously as the database normally has to be read for each sample:
+
+
+Then run Kraken2 with the ```--memory-mapping``` mode which looks for the database in memory instead of loading it from the disk. Note that, aside from the underlying database used, the most important parameter which determines the quality of your results is the **confidence threshold** and we are using a value of 0.5 - we have done extensive testing and this value seems the most appropriate (eventual link to upcoming pre-print), but you may have to adjust it if you are missing key organisms that you know to be in your samples (and that you have for sure in the reference database).
 
 ```
-commands
+parallel -j 1 'kraken2 --db /scratch/ramdisk/Kraken2.0.8_Bracken150mer_RefSeqCompleteV93/ \
+--threads 4 --output kraken2_outraw/{/.}.kraken.txt --report kraken2_kreport/{/.}.kreport \
+--use-names --memory-mapping --confidence 0.5 {}'
+ ::: kneaddata_out/*.fastq
 ```
 
 ### 3.2 X
