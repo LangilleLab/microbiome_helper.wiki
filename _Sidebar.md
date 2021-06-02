@@ -1,3 +1,4 @@
+**Main Sections**
 * [Wiki home](https://github.com/LangilleLab/microbiome_helper/wiki/Home)
 * [Requirements](https://github.com/LangilleLab/microbiome_helper/wiki/Requirements)
 * [Brief description of scripts](https://github.com/LangilleLab/microbiome_helper/wiki/Brief-description-of-scripts)
