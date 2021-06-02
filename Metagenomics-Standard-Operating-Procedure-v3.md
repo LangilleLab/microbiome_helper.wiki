@@ -58,6 +58,16 @@ parallel -j 1 --link 'kneaddata -i {1} -i {2} -o kneaddata_out/ \
  ::: cat_lanes/*_R1.fastq ::: cat_lanes/*_R2.fastq
 ```
 
+**Optional:** If you stitched the F+R reads together above, then use the following version.
+    
+```
+parallel -j 1 --link 'kneaddata -i {} -o kneaddata_out/ \
+-db /home/shared/bowtiedb/GRCh38_PhiX --trimmomatic /usr/local/prg/Trimmomatic-0.36/ \
+-t 4 --trimmomatic-options "SLIDINGWINDOW:4:20 MINLEN:50" \
+--bowtie2-options "--very-sensitive --dovetail" --remove-intermediate-output' \
+ ::: stitched_reads/*.assembled.fastq
+```
+
 Clean up the output directory (helps downstream commands) by moving the discarded sequences to a subfolder:
 
 ```
