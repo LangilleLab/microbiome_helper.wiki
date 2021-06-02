@@ -36,7 +36,7 @@ fastqc -t 4 cat_lanes/* -o fastqc_out/
 
 ### 1.3 (Optional) Stitch F+R reads
 
-Stitch paired-end reads together (summary of stitching results are written to "pear_summary_log.txt"). Note: it is important to check the % of reads assembled. It may be better to concatenate the forward and reverse reads together if the assembly % is too low (see step 2.2).
+Stitch paired-end reads together with PEAR (summary of stitching results are written to "pear_summary_log.txt"). Note: it is important to check the % of reads assembled. It may be better to concatenate the forward and reverse reads together if the assembly % is too low (see step 2.2).
 
 ```
 run_pear.pl -p 4 -o stitched_reads cat_lanes/*
@@ -84,7 +84,7 @@ kneaddata_read_count_table --input kneaddata_out --output kneaddata_read_counts.
 
 ### 2.2 Concatenate unstitched output (omit if data stitched above)
 
-If you did not stitch your paired-end reads together with ```pear```, then you can concatenate the forward and reverse FASTQs together now. Note this is done after quality filtering so that both reads in a pair are either discarded or retained. It's important to only specify the "paired" FASTQs outputted by ```kneaddata``` in the below command.
+If you did not stitch your paired-end reads together with PEAR, then you can concatenate the forward and reverse FASTQs together now. Note this is done after quality filtering so that both reads in a pair are either discarded or retained. It's important to only specify the "paired" FASTQs outputted by ```kneaddata``` in the below command.
 
 ```
 concat_paired_end.pl -p 4 --no_R_match -o cat_reads kneaddata_out/*_paired_*.fastq 
