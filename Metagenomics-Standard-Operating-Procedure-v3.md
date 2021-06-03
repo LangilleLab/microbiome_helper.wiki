@@ -110,7 +110,7 @@ Then run Kraken2 with the ```--memory-mapping``` mode which looks for the databa
 parallel -j 1 'kraken2 --db /scratch/ramdisk/Kraken2.0.8_Bracken150mer_RefSeqCompleteV93/ \
     --threads 4 --output kraken2_outraw/{/.}.kraken.txt --report kraken2_kreport/{/.}.kreport \
     --use-names --memory-mapping --confidence 0.5 {}' \
-    ::: kneaddata_out/*.fastq
+    ::: cat_reads/*.fastq
 ```
 
 ### 3.2 Correct "raw" Kraken2 taxonomy output with Bracken
@@ -121,12 +121,12 @@ The raw numbers output by Kraken2 are always supposed to be corrected afterwards
 parallel -j 4 'bracken -d /scratch/ramdisk/Kraken2.0.8_Bracken150mer_RefSeqCompleteV93/ \
     -i {} -o bracken_out/{/.}.genus.bracken \
     -r 150 -l G -t 10' \
-    ::: kraken2_kreport/*kneaddata.kreport
+    ::: kraken2_kreport/*.kreport
 
 parallel -j 4 'bracken -d /scratch/ramdisk/Kraken2.0.8_Bracken150mer_RefSeqCompleteV93/ \
     -i {} -o bracken_out/{/.}.phylum.bracken \
     -r 150 -l P -t 10' \
-    ::: kraken2_kreport/*kneaddata.kreport
+    ::: kraken2_kreport/*.kreport
 ```
 
 ### 3.3 Collate the Bracken results
@@ -146,22 +146,49 @@ Lastly we can convert this Bracken abundance table to STAMP format.
 command
 ```
 
-## 4. Determine Function with Mmseqs2
+## 4. Determine Function with MMseqs2
 
-### 4.1 Run something
+We will now use the MMseqs2 program to map reads to the UniRef90 protein database (other options are/will eventually be the RefSeqComplete or COG). This is accomplished in multiple steps below where jobfiles are generated to run all samples together and top hits are selected to later combine taxa+function.
 
-Text.
+### 4.1 Generate jobfiles (executables) containing parameters to run MMseqs2
 
-```
-commands
-```
-
-### 4.2 X
-
-Text.
+Running this script generates a jobfile correspnding to each sample included in the input folder with certain parameters for running MMseqs2. It assumes the default processing pipeline above in that the forward and reverse reads were concatenated together. If you instead assembled your reads above, you need to change ```cat_reads/*.fastq``` to ```kneaddata_out/*.fastq```. Note that the below option of ```-p 4``` is setting the number of processors that will be used when running **each** job/sample, so be conscious of your total available resources and how many jobfiles you want to run at the same time (see discussion/options below).
 
 ```
-commands
+/usr/bin/perl /home/dhwani/MyGit/MH2_test/run_TaxonomyFunctionSearchMegan.pl \
+    --mapmethod mmseqs --db /home/dhwani/databases/mmseqsUniref90DB -p 4 \
+    -o mmseqs_U90_out cat_reads/*.fastq
+```
+
+### 4.2 Execute the jobfiles to generate the functional prediction
+
+Here you have two options, depending on the amount of computing resources available to you (processors+RAM) and the total number of samples to be run.
+
+**Option 1**: Run each jobfile individually, so that one sample is processed at a time using a high number of CPUs for each sample. If this is the case, you'd want to increase the CPU flag in the above step of generating the jobfiles to something approaching your resource limit (such as ```-p 40``` on a 48 core machine). In this way, a sample will be classified the fastest possible and is the option I prefer - it allows for quick testing to make sure everything is working and will give you a good idea of how long your entire project processing is going to take given the size of functional database you are using. If using this option, you would simply run a jobfile as follows (change the SampleID and data information for each file):
+
+```
+./mmseqs-SAMPLEID-YEAR-MM-DD-HH-MM-SS-jobfile.sh
+```
+
+**Option 2**: Run all jobfiles simultaneously, so that all samples are processed at the same time using a low number of CPUs for each sample. If this is the case, you'd keep the CPU flag in the above step of generating the jobfiles to something quite low so that when it is multiplied by the total number of samples that you remain within your resource limits (such as ```-p 4``` with 10 samples on a 48 core machine). If using this option, you first make a text file containing the list of all the jobfiles generated in the above step and then execute the file-of-files using a another script:
+
+```
+ls -1 *YEAR-MM-DD*jobfile.sh > jobfiles.list
+bash /home/dhwani/MyGit/MH2_test/run-mmseqs-jobfiles.sh
+```
+
+Using either option, I prefer to then clean up the root directory by moving the now used jobfiles to a separate folder:
+
+```
+mkdir mmseqs_jobfiles
+mv *jobfiles.sh mmseqs_jobfiles/
+```
+
+### 4.3 Pick the top functional hit for each read
+
+```
+mkdir mmseqs_U90_tophit
+/home/dhwani/MyGit/MH2_test/pick_uniref_top_hit.py --unirefm8Dir mmseqs_m8_files/ --output_path mmseqs_U90_out_tophit
 ```
 
 ### 4.X Format STAMP function file
