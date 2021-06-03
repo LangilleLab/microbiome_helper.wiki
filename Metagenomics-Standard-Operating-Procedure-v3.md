@@ -2,12 +2,13 @@
 
 _Note that this workflow is continually being updated. If you want to use the below commands be sure to keep track of them locally._   
     
-_Last updated: 2 Jun 2021 (see ```revisions``` above for earlier minor versions and ```Metagenomics SOPs``` on the SOP for earlier major versions)_   
+_Last updated: 3 Jun 2021 (see ```revisions``` above for earlier minor versions and ```Metagenomics SOPs``` on the SOP for earlier major versions)_   
 
 -----------------------------------------
 
 Important points to keep in mind:
-* The below options are not necessarily best for your data; it is important to explore different options, especially at the read quality filtering stage.
+* Make sure you have all the required tools, scripts, databases and accessory files required for this pipeline installed - the list is [here](https://github.com/LangilleLab/microbiome_helper/wiki/Requirements).
+* The below options are not necessarily best for your data; it is important to explore different options, especially at the read QC stage and those surrounding Kraken2/Bracken + MMseqs2 database choices.
 * If you are confused about a particular step be sure to check out the pages under ```Metagenomic Resources``` on the right side-bar.
 * You should check that only the FASTQs of interest are being specified at each step (e.g. with the ```ls``` command). If you are re-running commands multiple times or using optional steps the input filenames and/or folders could differ.
 * The tool ```parallel``` comes up several times in this workflow. Be sure to check out our tutorial on this tool [here](https://github.com/LangilleLab/microbiome_helper/wiki/Quick-Introduction-to-GNU-Parallel).
