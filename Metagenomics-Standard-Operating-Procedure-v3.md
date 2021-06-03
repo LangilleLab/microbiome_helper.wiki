@@ -139,14 +139,6 @@ combine_bracken_outputs.py --files bracken_out/*.genus.bracken -o bracken_out_me
 combine_bracken_outputs.py --files bracken_out/*.phylum.bracken -o bracken_out_merged/merged_output.phylum.bracken
 ```
 
-### 3.4 Format STAMP taxonomy file
-
-Lastly we can convert this Bracken abundance table to STAMP format.
-
-```
-command
-```
-
 ## 4. Determine Function with MMseqs2
 
 We will now use the MMseqs2 program to map reads to the UniRef90 protein database (other options are/will eventually be the RefSeqComplete or COG). This is accomplished in multiple steps below where jobfiles are generated to run all samples together and top hits are selected to later combine taxa+function.
@@ -201,7 +193,15 @@ mkdir mmseqs_U90_tophit
 /home/dhwani/MyGit/MH2_test/pick_uniref_top_hit.py --unirefm8Dir mmseqs_m8_files/ --output_path mmseqs_U90_out_tophit
 ```
 
-### 5.X Format STAMP functional files
+## 5. Create Final Normalized Taxa+Function Tables
+
+Now that we have the taxonomic AND functional assignments for the reads, we can combine them and convert the counts into final normalized RPKM (Reads Per Kilobase per Million) tables using the multiple ways of running the ```parse_TaxonomyFunction.py``` script, after we have prepared a master file-of-files.
+
+### 5.1 Prepare a master input file
+
+### 5.2 Generate the final normalized tables (multiple options)
+
+### 5.X Format STAMP taxa and/or functional files
 
 Convert unstratified Mmseqs2 abundance tables to STAMP format by changing header-line. These commands remove the comment character and the spaces in the name of the first column. Trailing descriptions of the abundance datatype are also removed from each sample's column name.
 
