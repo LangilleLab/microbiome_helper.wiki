@@ -160,7 +160,7 @@ Running this script generates a jobfile correspnding to each sample included in 
     -o mmseqs_U90_out cat_reads/*.fastq
 ```
 
-### 4.2 Execute the jobfiles to generate the functional prediction
+### 4.2 Execute the jobfiles to generate the functional predictions
 
 Here you have two options, depending on the amount of computing resources available to you (processors+RAM) and the total number of samples to be run.
 
@@ -184,14 +184,23 @@ mkdir mmseqs_jobfiles
 mv *jobfiles.sh mmseqs_jobfiles/
 ```
 
+Finally, clean up all the intermediate files in the ```mmseqs_U90_out``` folder to keep only the ```m8``` results files or move all the ```m8``` files to a new folder:
+
+```
+mkdir mmseqs_m8_files
+mv mmseqs_U90_out/*.m8 mmseqs_m8_files/
+```
+
 ### 4.3 Pick the top functional hit for each read
+
+One of the parameters that we set in the jobfiles above sets the max number of hits (```--max-seqs```) to 25 in order to be comparable to default DIAMOND output. The multiple hits are also useful if you plan to use MEGAN  or some other "consensus method" for assigning taxonomy to the reads instead of Kraken2 that we used here. For our purposes, we are keeping only the top functional hit/assignment for each read and do so with the following script:
 
 ```
 mkdir mmseqs_U90_tophit
 /home/dhwani/MyGit/MH2_test/pick_uniref_top_hit.py --unirefm8Dir mmseqs_m8_files/ --output_path mmseqs_U90_out_tophit
 ```
 
-### 4.X Format STAMP function file
+### 5.X Format STAMP functional files
 
 Convert unstratified Mmseqs2 abundance tables to STAMP format by changing header-line. These commands remove the comment character and the spaces in the name of the first column. Trailing descriptions of the abundance datatype are also removed from each sample's column name.
 
