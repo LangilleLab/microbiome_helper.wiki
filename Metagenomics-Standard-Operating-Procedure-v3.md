@@ -52,20 +52,20 @@ Use ```kneaddata``` to run pre-processing tools. First Trimmomatic is run to rem
     
 ```
 parallel -j 1 --link 'kneaddata -i {1} -i {2} -o kneaddata_out/ \
--db /home/shared/bowtiedb/GRCh38_PhiX --trimmomatic /usr/local/prg/Trimmomatic-0.36/ \
--t 4 --trimmomatic-options "SLIDINGWINDOW:4:20 MINLEN:50" \
---bowtie2-options "--very-sensitive --dovetail" --remove-intermediate-output' \
- ::: cat_lanes/*_R1.fastq ::: cat_lanes/*_R2.fastq
+    -db /home/shared/bowtiedb/GRCh38_PhiX --trimmomatic /usr/local/prg/Trimmomatic-0.36/ \
+    -t 4 --trimmomatic-options "SLIDINGWINDOW:4:20 MINLEN:50" \
+    --bowtie2-options "--very-sensitive --dovetail" --remove-intermediate-output' \
+    ::: cat_lanes/*_R1.fastq ::: cat_lanes/*_R2.fastq
 ```
 
 **Optional:** If you stitched the F+R reads together above, then use the following version.
     
 ```
 parallel -j 1 --link 'kneaddata -i {} -o kneaddata_out/ \
--db /home/shared/bowtiedb/GRCh38_PhiX --trimmomatic /usr/local/prg/Trimmomatic-0.36/ \
--t 4 --trimmomatic-options "SLIDINGWINDOW:4:20 MINLEN:50" \
---bowtie2-options "--very-sensitive --dovetail" --remove-intermediate-output' \
- ::: stitched_reads/*.assembled.fastq
+    -db /home/shared/bowtiedb/GRCh38_PhiX --trimmomatic /usr/local/prg/Trimmomatic-0.36/ \
+    -t 4 --trimmomatic-options "SLIDINGWINDOW:4:20 MINLEN:50" \
+    --bowtie2-options "--very-sensitive --dovetail" --remove-intermediate-output' \
+    ::: stitched_reads/*.assembled.fastq
 ```
 
 Clean up the output directory (helps downstream commands) by moving the discarded sequences to a subfolder:
@@ -108,20 +108,37 @@ Then run Kraken2 with the ```--memory-mapping``` mode which looks for the databa
 
 ```
 parallel -j 1 'kraken2 --db /scratch/ramdisk/Kraken2.0.8_Bracken150mer_RefSeqCompleteV93/ \
---threads 4 --output kraken2_outraw/{/.}.kraken.txt --report kraken2_kreport/{/.}.kreport \
---use-names --memory-mapping --confidence 0.5 {}' \
- ::: kneaddata_out/*.fastq
+    --threads 4 --output kraken2_outraw/{/.}.kraken.txt --report kraken2_kreport/{/.}.kreport \
+    --use-names --memory-mapping --confidence 0.5 {}' \
+    ::: kneaddata_out/*.fastq
 ```
 
-### 3.2 X
+### 3.2 Correct "raw" Kraken2 taxonomy output with Bracken
 
-Text.
+The raw numbers output by Kraken2 are always supposed to be corrected afterwards with Bracken. Below are the examples for running the genus- and phylum-level corrections, but you can go through all levels by changing the ```-l``` flag (remember to change the output file extension such as ".genus.bracken" each time you change levels or it will overwrite previous files). Note that we are also requiring at least 150 reads to have mapped to any specific taxon (```-r 150```) in order to filter out some of the false-positive noise.
 
 ```
-commands
+parallel -j 4 'bracken -d /scratch/ramdisk/Kraken2.0.8_Bracken150mer_RefSeqCompleteV93/ \
+    -i {} -o bracken_out/{/.}.genus.bracken \
+    -r 150 -l G -t 10' \
+    ::: kraken2_kreport/*kneaddata.kreport
+
+parallel -j 4 'bracken -d /scratch/ramdisk/Kraken2.0.8_Bracken150mer_RefSeqCompleteV93/ \
+    -i {} -o bracken_out/{/.}.phylum.bracken \
+    -r 150 -l P -t 10' \
+    ::: kraken2_kreport/*kneaddata.kreport
 ```
 
-### 3.X Format STAMP taxonomy file
+### 3.3 Collate the Bracken results
+
+We can now use an additional Bracken script (in the ```analysis_scripts``` folder of your Bracken install) to collate the result files (one per sample) into final summary files (one per level). Note below are again the examples for just the genus- and phylum-level files.
+
+```
+combine_bracken_outputs.py --files bracken_out/*.genus.bracken -o bracken_out_merged/merged_output.genus.bracken
+combine_bracken_outputs.py --files bracken_out/*.phylum.bracken -o bracken_out_merged/merged_output.phylum.bracken
+```
+
+### 3.4 Format STAMP taxonomy file
 
 Lastly we can convert this Bracken abundance table to STAMP format.
 
