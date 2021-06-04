@@ -232,6 +232,26 @@ To generate the stratified RPKM table with functions mapped to EC numbers:
 python ~/MyGit/MH2_test/parse_TaxonomyFunction.py --multisample multi-sample-outfiles-w-m8.txt --outputf PROJECT-strat-matrix-RPKM-withEC.txt --stratified Y --map2EC Y
 ```
 
+Finally, we can use one of the existing PICRUSt2.0 scripts to append the descriptions of the functions to the tables:
+
+```
+add_descriptions.py -i PROJECT-unstrat-matrix-RPKM-withEC.txt -m EC -o PROJECT-unstrat-matrix-RPKM-withEC-withlabels.txt
+```
+
+In order for this script to work on the stratified table, you need to first split the first column of the stratified matrix into two separate function+taxonomy columns (for example in Excel). Rename the resulting new split table ```PROJECT-strat-matrix-RPKM-withEC-split-for-picrust2.txt```, then run:
+
+```
+add_descriptions.py -i PROJECT-strat-matrix-RPKM-withEC-split-for-picrust2.txt -m EC -o PROJECT-strat-matrix-RPKM-withEC-withlabels.txt
+```
+
+### 5.3 Generate pathway information
+
+We can use a second PICRUSt2.0 script to calculate the MetaCyc/BioCyc pathway abundances and coverages from the unstratified table containing the EC numbers:
+
+```
+pathway_pipeline.py -i PROJECT-unstrat-matrix-RPKM-withEC.txt -o pathways_out --intermediate minpath_working -p 4
+```
+
 ### 5.X Format STAMP taxa and/or functional files
 
 Convert unstratified Mmseqs2 abundance tables to STAMP format by changing header-line. These commands remove the comment character and the spaces in the name of the first column. Trailing descriptions of the abundance datatype are also removed from each sample's column name.
