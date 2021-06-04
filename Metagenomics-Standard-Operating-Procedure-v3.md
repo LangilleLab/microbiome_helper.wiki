@@ -210,6 +210,28 @@ Here, column1 is the SampleID, column2 is the path to the Kraken2 classification
 
 ### 5.2 Generate the final normalized tables (multiple options)
 
+With this above file as input, we can now generate all the different versions of the final normalized tables, depending on the level of detail required.
+
+To generate the unstratified RPKM table (ie: no taxonomy):
+```
+python ~/MyGit/MH2_test/parse_TaxonomyFunction.py --multisample multi-sample-outfiles-w-m8.txt --outputf PROJECT-unstrat-matrix-RPKM.txt --unstratified Y
+```
+
+To generate the fully stratified RPKM table (ie: functions with breakdown of each taxa within them):
+```
+python ~/MyGit/MH2_test/parse_TaxonomyFunction.py --multisample multi-sample-outfiles-w-m8.txt --outputf PROJECT-strat-matrix-RPKM.txt --stratified Y
+```
+
+To generate the unstratified RPKM table with functions mapped to EC numbers:
+```
+python ~/MyGit/MH2_test/parse_TaxonomyFunction.py --multisample multi-sample-outfiles-w-m8.txt --outputf PROJECT-unstrat-matrix-RPKM-withEC.txt --unstratified Y --map2EC Y
+```
+
+To generate the stratified RPKM table with functions mapped to EC numbers:
+```
+python ~/MyGit/MH2_test/parse_TaxonomyFunction.py --multisample multi-sample-outfiles-w-m8.txt --outputf PROJECT-strat-matrix-RPKM-withEC.txt --stratified Y --map2EC Y
+```
+
 ### 5.X Format STAMP taxa and/or functional files
 
 Convert unstratified Mmseqs2 abundance tables to STAMP format by changing header-line. These commands remove the comment character and the spaces in the name of the first column. Trailing descriptions of the abundance datatype are also removed from each sample's column name.
