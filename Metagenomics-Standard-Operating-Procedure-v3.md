@@ -240,7 +240,7 @@ We can use one of the existing PICRUSt2.0 scripts to append the EC descriptions 
 add_descriptions.py -i PROJECT-unstrat-matrix-RPKM-withEC.txt -m EC -o PROJECT-unstrat-matrix-RPKM-withEC-withlabels.txt
 ```
 
-In order for this script to work on the stratified table, you need to first split the first column of the stratified matrix into two separate function+taxonomy columns (for example in Excel). Rename the resulting new split table ```PROJECT-strat-matrix-RPKM-withEC-split-for-picrust2.txt```, then run:
+In order for this script to work on the stratified table, you need to first split the first column of the stratified matrix (e.g. "EC:6.3.2.6|Terriglobus roseus DSM 18391 (taxid 926566)") into two separate function+taxonomy columns (for example in Excel using the | delimiter). Rename the resulting new split table ```PROJECT-strat-matrix-RPKM-withEC-split-for-picrust2.txt```, then run:
 
 ```
 add_descriptions.py -i PROJECT-strat-matrix-RPKM-withEC-split-for-picrust2.txt -m EC -o PROJECT-strat-matrix-RPKM-withEC-withlabels.txt
