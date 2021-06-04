@@ -199,6 +199,15 @@ Now that we have the taxonomic AND functional assignments for the reads, we can 
 
 ### 5.1 Prepare a master input file
 
+Prepare a tab-delimited input file specifying the corresponding taxonomy assignment file, functional assignment file, etc. for each sample ID. This file should have the following format:
+
+```
+Sample1  kraken2_outraw/Sample1.kraken.txt  kraken2  mmseqs_U90_out_tophit/mmseqs-Sample1-s1.m8-parsed.txt  uniref  mmseqs_U90_out/mmseqs-Sample2-s1.m8
+Sample2  kraken2_outraw/Sample2.kraken.txt  kraken2  mmseqs_U90_out_tophit/mmseqs-Sample2-s1.m8-parsed.txt  uniref  mmseqs_U90_out/mmseqs-Sample2-s1.m8
+```
+
+Here, column1 is the SampleID, column2 is the path to the Kraken2 classification files, column3 is the type of taxonomic input run (```kraken2``` or ```MEGAN```), column4 is the path to the functional annotation file, column5 is the type of functional database used (```refseq```, ```uniref``` or ```COG```), and the last column is the raw output of the MMseqs2 mapping (m8 BLAST format file). Lets call this file ```multi-sample-outfiles-w-m8.txt```.
+
 ### 5.2 Generate the final normalized tables (multiple options)
 
 ### 5.X Format STAMP taxa and/or functional files
