@@ -14,7 +14,7 @@ We'll be using a subsampled version of the metagenomics dataset from [Schmidt et
 
 ## Requirements
 * Basic unix skills (there are many tutorials online such as [this one](http://korflab.ucdavis.edu/bootcamp.html))  
-* [Tutorial data](http://kronos.pharmacology.dal.ca/public_files/tutorial_datasets/mgs_tutorial_Oct2017.zip) (commands to download are below)
+* [Tutorial data](http://kronos.pharmacology.dal.ca/public_files/MH/tutorial_datasets/mgs_tutorial_Oct2017.zip) (commands to download are below)
 * Full [Microbiome Helper Virtual Box Image](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-Virtual-Box)
 
 ## Initial Setup
@@ -25,7 +25,7 @@ Open a terminal/console and change to the directory containing the tutorial data
 
 ```
 cd ~/Desktop/  
-wget http://kronos.pharmacology.dal.ca/public_files/tutorial_datasets/mgs_tutorial_Oct2017.zip
+wget http://kronos.pharmacology.dal.ca/public_files/MH/tutorial_datasets/mgs_tutorial_Oct2017.zip
 unzip mgs_tutorial_Oct2017.zip   
 cd mgs_tutorial_Oct2017  
 ```
