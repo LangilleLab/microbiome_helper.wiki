@@ -2,7 +2,7 @@
 
 _Note that this workflow is continually being updated. If you want to use the below commands be sure to keep track of them locally._   
     
-_Last updated: 3 Jun 2021 (see ```revisions``` above for earlier minor versions and ```Metagenomics SOPs``` on the SOP for earlier major versions)_   
+_Last updated: 7 Jun 2021 (see ```revisions``` above for earlier minor versions and ```Metagenomics SOPs``` on the SOP for earlier major versions)_   
 
 -----------------------------------------
 
@@ -254,11 +254,6 @@ We can use a second PICRUSt2.0 script to calculate the MetaCyc/BioCyc pathway ab
 pathway_pipeline.py -i PROJECT-unstrat-matrix-RPKM-withEC.txt -o pathways_out --intermediate minpath_working -p 4
 ```
 
-### 5.X Format STAMP taxa and/or functional files
+### 5.5 Format taxa and/or functional files for use in downstream visualization
 
-Convert unstratified Mmseqs2 abundance tables to STAMP format by changing header-line. These commands remove the comment character and the spaces in the name of the first column. Trailing descriptions of the abundance datatype are also removed from each sample's column name.
-
-```
-commands
-```
-
+Under development! We are currently working on various analysis/visualization workflows based upon [BURRITO](http://borenstein-lab.github.io/burrito/), [Metacoder](https://rpubs.com/dhwanikdesai/736732) and our own new visualization tool currently under development (due to the lack of a comprehensive tool able to handle stratified output tables).
