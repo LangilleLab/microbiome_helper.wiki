@@ -5,23 +5,34 @@ In addition, the following programs should be installed with commands accessible
 **Both pipelines**
 * FastQC (optional): http://www.bioinformatics.babraham.ac.uk/projects/fastqc/
 
-**Metagenomics v1+v2**
-* Bowtie2: http://bowtie-bio.sourceforge.net/bowtie2/index.shtml
-* DIAMOND (> v.0.7.0): http://ab.inf.uni-tuebingen.de/software/diamond/
-* Human pre-indexed database: ftp://ftp.ccb.jhu.edu/pub/data/bowtie2_indexes/hg19.zip
-* HUMAnN2: http://huttenhower.sph.harvard.edu/humann2
-* GNU Parallel (>= v20170322): https://www.gnu.org/software/parallel/
-* kneadData: https://bitbucket.org/biobakery/kneaddata/wiki/Home
-* MetaPhlAn2: https://bitbucket.org/biobakery/metaphlan2
-* PEAR: http://sco.h-its.org/exelixis/web/software/pear/doc.html  
-* Trimmomatic: http://www.usadellab.org/cms/?page=trimmomatic
-
-The human (GRCh38) and PhiX bowtie2 index files can be downloaded [here](http://kronos.pharmacology.dal.ca/public_files/GRCh38_PhiX_bowtie2_index.tar.gz).
-
 **16S**
 * [QIIME2](https://qiime2.org/) 
 
 Trained QIIME2 taxonomic classifiers can be found [here](http://kronos.pharmacology.dal.ca/public_files/taxa_classifiers/).
+
+**Metagenomics v3**
+* Bowtie2: http://bowtie-bio.sourceforge.net/bowtie2/index.shtml
+* Bracken: https://ccb.jhu.edu/software/bracken/
+* GNU Parallel (>= v20170322): https://www.gnu.org/software/parallel/
+* KneadData: https://bitbucket.org/biobakery/kneaddata/wiki/Home
+* Kraken2: https://github.com/DerrickWood/kraken2/
+* MMseqs2: https://github.com/soedinglab/MMseqs2
+* PEAR: http://sco.h-its.org/exelixis/web/software/pear/doc.html  
+* PICRUSt2.0: https://github.com/picrust/picrust2/
+* Trimmomatic: http://www.usadellab.org/cms/?page=trimmomatic
+
+The human (GRCh38) and PhiX bowtie2 index files can be downloaded [here](http://kronos.pharmacology.dal.ca/public_files/GRCh38_PhiX_bowtie2_index.tar.gz).
+
+**Old Metagenomics v1+v2**
+* Bowtie2: http://bowtie-bio.sourceforge.net/bowtie2/index.shtml
+* DIAMOND (> v.0.7.0): http://ab.inf.uni-tuebingen.de/software/diamond/
+* GNU Parallel (>= v20170322): https://www.gnu.org/software/parallel/
+* Human pre-indexed database: ftp://ftp.ccb.jhu.edu/pub/data/bowtie2_indexes/hg19.zip
+* HUMAnN2: http://huttenhower.sph.harvard.edu/humann2
+* MetaPhlAn2: https://bitbucket.org/biobakery/metaphlan2
+* KneadData: https://bitbucket.org/biobakery/kneaddata/wiki/Home
+* PEAR: http://sco.h-its.org/exelixis/web/software/pear/doc.html  
+* Trimmomatic: http://www.usadellab.org/cms/?page=trimmomatic
 
 **Visualization**
 * STAMP: http://kiwi.cs.dal.ca/Software/STAMP
