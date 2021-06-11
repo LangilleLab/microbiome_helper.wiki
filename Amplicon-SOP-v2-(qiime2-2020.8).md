@@ -573,9 +573,9 @@ There are many other possible QIIME 2 analyses that we recommend you look into. 
 [15]: https://www.bioinformatics.babraham.ac.uk/projects/fastqc/
 [16]: https://multiqc.info/
 [17]: https://github.com/LangilleLab/microbiome_helper/wiki/QIIME2-DADA2-Quick-Reference
-[18]: http://kronos.pharmacology.dal.ca/public_files/taxa_classifiers/qiime2-2020.8_classifiers
+[18]: http://kronos.pharmacology.dal.ca/public_files/MH/taxa_classifiers/qiime2-2020.8_classifiers
 [20]: https://github.com/LangilleLab/microbiome_helper/wiki/STAMP-preparation
-[21]: http://kronos.pharmacology.dal.ca/public_files/deblur_ref/
+[21]: http://kronos.pharmacology.dal.ca/public_files/MH/deblur_non16S_ref/
 [22]: https://github.com/LangilleLab/microbiome_helper/wiki/QIIME-2-de-novo-tree-creation
 [23]: https://github.com/picrust/picrust2/wiki
 [24]: https://github.com/LangilleLab/microbiome_helper/wiki/Random-Forest-Tutorial
