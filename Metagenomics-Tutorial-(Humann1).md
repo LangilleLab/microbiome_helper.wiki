@@ -34,7 +34,7 @@ This lab component will use samples collected and sequenced through the Human Mi
 
 * Basic unix skills (This is a good introductory tutorial: http://korflab.ucdavis.edu/bootcamp.html)
 * [Microbiome Helper Virtual Box](https://github.com/mlangill/microbiome_helper/wiki/Microbiome-Helper-Virtual-Box) (install it and ensure it is working)
-* [Tutorial Data](https://kronos.pharmacology.dal.ca/public_data/tutorial_data/hmp_metagenomics_downsampled.zip)
+* [Tutorial Data](https://kronos.pharmacology.dal.ca/public_files/tutorial_data/hmp_metagenomics_downsampled.zip)
 
 ## Initial Setup
 * Open this tutorial within the Microbiome Helper Virtual Box. **Note that this tutorial will only work with versions 1.1.0 and greater.**  
