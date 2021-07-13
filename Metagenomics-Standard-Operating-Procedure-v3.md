@@ -191,8 +191,8 @@ mv mmseqs_U90_out/*.m8 mmseqs_m8_files/
 One of the parameters that we set in the jobfiles above sets the max number of hits (```--max-seqs```) to 25 in order to be comparable to default DIAMOND output. The multiple hits are also useful if you plan to use MEGAN  or some other "consensus method" for assigning taxonomy to the reads instead of Kraken2 that we used here. For our purposes, we are keeping only the top functional hit/assignment for each read and do so with the following script:
 
 ```
-mkdir mmseqs_U90_tophit
-/home/dhwani/MyGit/MH2_test/pick_uniref_top_hit.py --unirefm8Dir mmseqs_m8_files/ --output_path mmseqs_U90_out_tophit
+mkdir mmseqs_U90_out_tophit
+python /home/dhwani/MyGit/MH2_test/pick_uniref_top_hit.py --unirefm8Dir mmseqs_m8_files/ --output_path mmseqs_U90_out_tophit
 ```
 
 ## 5. Create Final Normalized Taxa+Function Tables
