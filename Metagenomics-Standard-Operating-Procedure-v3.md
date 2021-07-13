@@ -176,7 +176,7 @@ Using either option, I prefer to then clean up the root directory by moving the 
 
 ```
 mkdir mmseqs_jobfiles
-mv *jobfiles.sh mmseqs_jobfiles/
+mv *jobfile.sh mmseqs_jobfiles/
 ```
 
 Finally, clean up all the intermediate files in the ```mmseqs_U90_out``` folder to keep only the ```m8``` results files or move all the ```m8``` files to a new folder:
