@@ -22,7 +22,7 @@ PICRUSt2 is a tool that predicts the abundance of gene families and higher-level
 
 For this lab we will be processing 16S sequencing of ileum and rectum biopsy samples from the [Inflammatory Bowel Disease Multi'omics Database](https://ibdmdb.org/). Although shotgun metagenomics is becoming cheaper it typically isn't done with biopsy samples since it requires an enormous amount of sequencing (due to the large amount of host DNA!). 16S sequencing doesn't suffer from this issue since only the 16S is amplified - there typically is no host contamination.
 
-This tutorial was meant for PICRUSt v2.0.0-b.2. The input files which are described below can be downloaded [here](https://www.dropbox.com/s/5wg3nrud291a0t2/picrust2_input_files.tar.gz?dl=1), but **these are already present on the student server!**
+This tutorial was meant for PICRUSt v2.4.1 The input files which are described below can be downloaded [here] **UPDATE LINK**, but **these are already present on the student server!**
 
 ### Teaching objectives
 
@@ -42,30 +42,12 @@ This tutorial was meant for PICRUSt v2.0.0-b.2. The input files which are descri
 
 ### Activating the conda environment
 
-PICRUSt2 is installed on the student server in a [conda](https://conda.io/docs/user-guide/getting-started.html) environment, which is a tool for managing environments. This is helpful since sometimes different tools require different versions of packages as dependencies. It also allows users to easily install software with a simple command. The environment we'll be using for this tutorial is called ```picrust2-dev```.
+PICRUSt2 is installed on the student server in a [conda](https://conda.io/docs/user-guide/getting-started.html) environment, which is a tool for managing environments. This is helpful since sometimes different tools require different versions of packages as dependencies. It also allows users to easily install software with a simple command. The environment we'll be using for this tutorial is called ```picrust2```.
 
-A different version of Python is installed in this environment. Before activating this environment you can check where the global version of Python is installed and its version.
-
-This command will identify where Python is installed.
-```
-which python
-```
-
-And this command will let you know its version:
-```
-python --version
-```
-
-You can activate this tutorial with this command:
+You can activate the environment for this tutorial with this command:
 ```
 source /usr/local/miniconda3/bin/activate picrust2-dev
 ```
-
-Compare the location and version of Python in this environment to what was outputted above.
-
-Note that although ```conda``` is often used for managing Python versions it can be used to manage _any_ environment. For example, PICRUSt2 is dependent on certain ```R``` packages and a different version of R is installed in this environment.
-
-**Question 1: What version of R is installed in the ```picrust2-dev``` environment and where is the ```R``` script located (note that it's capitalized unlike ```python```)?**
 
 When you're **finished** this tutorial you can deactivate the environment with this command:
 
@@ -76,9 +58,11 @@ source /usr/local/miniconda3/bin/deactivate
 
 ### Exploring input files
 
-Two input files are required to run PICRUSt2: (1) a FASTA file of each study sequence and (2) the abundance of each study sequence in each sample. The workflow will work with _any_ sequences that can be reliably placed in the reference tree (which is based on 16S rRNA genes [16S] by default), but typically users will input either the representative sequences of OTUs or amplicon sequence variants (ASVs).
+Two input files are required to run PICRUSt2: (1) a FASTA file of each study sequence and (2) the abundance of each study sequence in each sample. The workflow will work with _any_ sequences that can be reliably placed in the reference tree (which is based on 16S rRNA genes [16S] by default), but typically users will input either the representative sequences of OTUs or amplicon sequence variants (ASVs). Think back to your earlier sessions on 16S sequences to remind yourself what ASVs/OTUs are!
 
-These two files are in the ```/home/ubuntu/CourseData/metagenomics/Module3/input_files``` folder:
+
+
+These two files are in the ```BLANK``` folder:
 * ```ASV_abun.tsv```
 * ```ASVs.fna```
 
