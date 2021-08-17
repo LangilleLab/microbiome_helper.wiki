@@ -106,13 +106,13 @@ The first step of the workflow involves taking the study sequences and putting t
 To run the sequence placement algorithm and produce a new phylogenetic tree with our sequences placed within them we can run the following command.
 
 ```
-place_seqs.py -s input_files/ASVs.fna -o tutorial.tre --threads 3 --intermediate place_seqs_working
+place_seqs.py -s input_files/ASVs.fna -o tutorial.tre -p 3 --intermediate place_seqs_working
 ```
 
 These are the inputs to this tool (besides changing the default reference files we talked about eariler):
 * ```-s FASTA```: your study sequences (i.e. FASTA of amplicon sequence variants or operational taxonomic units)
 * ```-o TREEFILE```: Output tree with placed study sequences.
-* ```--threads INT```: Number of threads to use.
+* ```-p INT```: Number of threads to use.
 * ```--intermediate```: Option to specify a folder where intermediate files will be written (otherwise they will not be kept).
 * ```--print_cmds```: Option to specify that wrapped commands will be printed to screen (useful for troubleshooting!).
 
