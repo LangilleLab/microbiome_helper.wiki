@@ -131,13 +131,13 @@ We will also need to predict how many 16S copies are expected to be in the genom
 This command will run HSP using maximum parsimony to predict the number 16S genes per predicted genome and will calculate NSTI values for each study sequence:
 
 ```
-hsp.py -i 16S -t tutorial.tre -o 16S_predicted -m mp -p 3 -n
+hsp.py -i 16S -t tutorial.tre -o 16S_predicted.tsv -m mp -p 3 -n
 ```
 
 Similarly, this command will generate predictions on how many copies of each gene family are found in each predicted genome. We wont bother calculating NSTI values again since it would be the same as above. Note that this command will take a lot longer (~5-10 minutes) since predictions are being made for 1000s of gene families instead of just 1 as above. **While the below command is running you can get started on below section to explore the 16S predictions file.**
 
 ```
-hsp.py -i EC -t tutorial.tre -o EC_predicted -p 3 -m mp
+hsp.py -i EC -t tutorial.tre -o EC_predicted.tsv -p 3 -m mp
 ```
 
 The input arguments and options are:
@@ -164,34 +164,37 @@ Next, it's a good idea to check whether any of your input sequences have very hi
 Now that we have the predicted _genomes_ for each study sequence we can predict the _metagenomes_ for each sample. The basic approach here is to multiply the predicted number of genes by the abundance of each corresponding "genome" (i.e. the abundance of the study sequence). However, before predicting the metagenomes the sequence abundances are normalized by the number of marker gene copies in each predicted genome (i.e. how many 16S copies they have).
 
 ```
-metagenome_pipeline.py -i input_files/ASV_abun.tsv -f EC_predicted.tsv -m 16S_predicted.tsv
+metagenome_pipeline.py -i input_files/ASV_abun.tsv -m 16S_predicted.tsv -f EC_predicted.tsv -o EC_metagenome_out
 ```
 
 The input arguments/options are:
 * ```-i STUDY.tsv``` - Table of ASV abundances across all samples (either TSV or BIOM format).
 * ```-m MARKER_PREDICTED.txt``` - Output predicted 16S copy numbers (or other marker) for all study sequences.
 * ```-f FUNC_PREDICTED.txt``` - Output predicted functional abundances for all study sequences.
-* ```-p INT``` - Number of processes to run in parallel to speed up execution.
 * ```--max_nsti INT``` - Max NSTI values per study sequence (sequences with values above this cut-off will be removed). Default: 2.
 * ```-o OUTPUT_DIR``` - Output directory.
+* ```--strat_out``` - Indicates we would like to generate an additional file with the functional contributions from each individual ASV.
 
-The above command output the predicted metagenomes to the folder ```metagenome_out``` by default. There are 4 output files in this directory:
-* ```pred_metagenome_strat.tsv```: predicted metagenomes stratified by which sequence is contributing each function.
-* ```pred_metagenome_unstrat.tsv```: predicted metagenomes over all sequences.
-* ```seqtab_norm.tsv```: sequence table normalized by predicted number of marker genes.
-* ```weighted_nsti.tsv```: weighted NSTI values per sample (over all sequences weighted by the abundance in that sample).
+The above command output the predicted metagenomes to the folder ```EC_metagenome_out``` by default. There are 4 output files in this directory:
+* ```pred_metagenome_contrib.tsv.gz```: Predicted functional contribution to the metagenome from each individual ASV
+* ```pred_metagenome_unstrat.tsv.gz```: predicted metagenomes over all sequences.
+* ```seqtab_norm.tsv.gz```: sequence table normalized by predicted number of marker genes.
+* ```weighted_nsti.tsv.gz```: weighted NSTI values per sample (over all sequences weighted by the abundance in that sample).
 
-Take a look at the normalized sequence abundance table with ```less```. The abundances in this file are the number of reads divided by the predicted number of marker genes.
+You will notice that these files are compressed in gzip format. We will go ahead and uncompress them with the following command:
+```
+gunzip EC_metagenome_out/*
+```
+
+Take a look at the normalized sequence abundance table with ```less EC_metagenome_out/seqtab_norm.tsv```. The abundances in this file are the number of reads divided by the predicted number of marker genes.
 
 **Question 8: What is the abundance of sequence ```132b62bcbd3f280208e314eeab566a4d``` in sample ```HMP.2.206659``` in this normalized table? Given that the unnormalized abundance was 11 how many predicted 16S sequences must there have been?**
 
 The output weighted NSTI values are also useful to explore. You can check out the option section at the bottom of this page if you have time!
 
-The key output files are the stratified and unstratified metagenome predictions. The key difference in the stratified table (```metagenome_out/pred_metagenome_strat.tsv```) is that it contains a column called "sequence", which breaks down the number of genes contributed by individual ASVs. Both of these predicted metagenome files contain the numbers of gene families in each sample. 
+*** EXPLAIN unstrat and contrib TABLES HERE ***
 
-Note that these values are derived from the input read depth; therefore, the magnitude of the values will depend on the sequencing depth per sample. Also, note that the sum of gene family abundances per sample (i.e. column sums) will not be equal.
-
-**Question 9: Why would the column sums not be equal even if the input sequence abundance table was rarified so that all samples had the same depth?**
+**Question 9: Why would the column sums in the unstratified predictions not be equal even if the input sequence abundance table was rarified so that all samples had the same depth?**
 
 ## Pathway inference
 
