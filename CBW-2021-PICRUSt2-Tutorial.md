@@ -219,6 +219,9 @@ The abundance of pathways in these files is based on the mean abundance of the r
   
 **1. The stratified pathway abundances represent the abundances expressed by predicted genomes independently**  
 **2. The stratified pathway abundances represent the abundances of the community-wide pathway levels contributed by an individual predicted genome.**
+## Visualizing pathway abundances
+
+*** Small section on how they will visiual the pathway abundances ***
 
 ## Explore JPLACE file with iTOL (optional)
 
@@ -240,44 +243,3 @@ You should now see red dots where the placements are located within the tree. We
 * To search for individual placements, click on the "show query form" button within the "Datasets" tab. A search box opens up on the left which can be used to search by ASV ids. 
 
 **Question 11: Search for the ASV ```d3d5bc15a5f947217d626ad4a99c5757``` - how many possible placements are there for this sequence?**
-
-## Explore weighted NSTI values (optional)
-
-If you still have time you can explore the weighted NSTI values per sample in R. These metrics are useful measures of how close the ASVs in each sample are to reference 16S sequences _on average_.
-
-The weighted NSTIs are output automatically at the ```metagenome_pipeline.py``` step above to this file: ```metagenome_out/weighted_nsti.tsv```.
-
-You can read this file and the metadata for the samples into R with these **commands run in RStudio** (you will need to change the point the path to your working directory, which you can identify by typing ```pwd``` on the command-line):
-
-```{r }
-weighted_nsti <- read.table("/path/to/metagenome_out/weighted_nsti.tsv", header=T, sep="\t", row.names=1)
-in_meta <- read.table("/path/to/input_files/picrust2_lab_metadata.tsv", header=T, sep="\t")
-```
-
-R provides straight-forwards commands for getting basic descriptions of your data. For instance, you can get basic summary statistics with this command:
-
-```{r }
-summary(weighted_nsti$weighted_NSTI)
-```
-
-This max weighted NSTI value per sample is ~0.05 in this dataset, which is quite low (anything less than 0.06 is considered low).
-
-**Question 12: Why would it be surprising to see high weighted NSTI values in this dataset?**
-
-Let's take a look at the metadata file we read in now. The two key columns are ```biopsy_location``` (either Rectum or Ileum) and ```diagnosis``` (either CD or nonIBD). Note that the biopsies were taken from the same individuals, so the ileum and rectum samples aren't independent of each other. There can be potential biases if more ASVs with higher NSTI values were in samples from one particular biopsy location or with one particular state. It's a good idea to check if the weighted NSTI values differ depending on sample features and conditions of interest. We'll do so by visualizing the weighted NSTI values per sample across both of these key variables. 
-
-To begin we'll need to combine the metadata and weighted NSTI values into the sample dataframe object. These commands will combine the two dataframes and remove unnecessary columns.
-
-```{r }
-rownames(in_meta) <- in_meta$External.ID
-combined_tab <- in_meta[rownames(weighted_nsti), ]
-combined_tab$weighted_NSTI <- weighted_nsti$weighted_NSTI
-combined_tab <- combined_tab[, -c(1,2)]
-```
-
-To make quick boxplots of how weighted NSTI values differ depending on the conditions described above you can use this command:
-```{r }
-boxplot(weighted_NSTI ~ ., data=combined_tab, ylim=c(0, 0.055), ylab="Weighted NSTI")
-```
-
-Based on these plots it looks like there could be a difference in weighted NSTI values depending on disease state (this isn't significant with the tutorial dataset, but is significant with all samples)! This isn't necessarily surprising since increases in the relative abundance in Proteobacteria and other less common gut bacteria is a key signature of Crohn's disease. Based on this result, these microbes may have slightly higher NSTI values on average, which could result in the PICRUSt2 predictions being slightly less accurate. In this example the difference is quite subtle and is unlikely to have much of an effect, but hopefully this hammers home that this is an important bias to check for in your own data!
