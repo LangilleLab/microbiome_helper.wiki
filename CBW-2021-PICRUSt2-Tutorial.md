@@ -22,8 +22,7 @@ PICRUSt2 is a tool that predicts the abundance of gene families and higher-level
 
 For this lab we will be processing 16S sequencing of ileum and rectum biopsy samples from the [Inflammatory Bowel Disease Multi'omics Database](https://ibdmdb.org/). Although shotgun metagenomics is becoming cheaper it typically isn't done with biopsy samples since it requires an enormous amount of sequencing (due to the large amount of host DNA!). 16S sequencing doesn't suffer from this issue since only the 16S is amplified - there typically is no host contamination.
 
-This tutorial was meant for PICRUSt v2.4.1 The input files which are described below can be downloaded [here] **UPDATE LINK**, but **these are already present on the student server!**
-
+This tutorial was meant for PICRUSt v2.4.1.
 ### Teaching objectives
 
 1. Run and understand major steps of PICRUSt2 workflow.
@@ -46,13 +45,13 @@ PICRUSt2 is installed on the student server in a [conda](https://conda.io/docs/u
 
 You can activate the environment for this tutorial with this command:
 ```
-source /usr/local/miniconda3/bin/activate picrust2-dev
+conda activate picrust2.4.1
 ```
 
 When you're **finished** this tutorial you can deactivate the environment with this command:
 
 ```
-source /usr/local/miniconda3/bin/deactivate
+conda deactivate
 ```
 
 
@@ -61,27 +60,22 @@ source /usr/local/miniconda3/bin/deactivate
 Two input files are required to run PICRUSt2: (1) a FASTA file of each study sequence and (2) the abundance of each study sequence in each sample. The workflow will work with _any_ sequences that can be reliably placed in the reference tree (which is based on 16S rRNA genes [16S] by default), but typically users will input either the representative sequences of OTUs or amplicon sequence variants (ASVs). Think back to your earlier sessions on 16S sequences to remind yourself what ASVs/OTUs are!
 
 
-
-These two files are in the ```BLANK``` folder:
-* ```ASV_abun.tsv```
-* ```ASVs.fna```
-
-We will make a new directory in our workspace for this tutorial and then copy the `input_files` to this new directory:
+The first step will be to make a new directory for this tutorial so that we can keep all of our files organized. We will also download the required files for this tutorial using the wget command.
 ```
-mkdir ~/workspace/Module3
-cd ~/workspace/Module3
-cp -r /home/ubuntu/CourseData/metagenomics/Module3/input_files ./
+mkdir ~/Picrust2_tut
+cd ~/Picrust2_tut
+mkdir input_files
+wget XXXXXXX
 ```
+The above wget commands will have downloaded three files.
 
-The ```ASV_abun.tsv``` represents each sample as a column (sample ids are in first row), each ASV as a row (ASV ids are in first column), and the numbers in the table as counts of ASVs per sample.
+The first file ```ASV_abun.tsv``` represents each sample as a column (sample ids are in first row), each ASV as a row (ASV ids are in first column), and the numbers in the table as counts of ASVs per sample.
 
 View the ```ASV_abun.tsv``` file with the ```less``` command and the option ```-S``` which turns off line wrapping (use the left and right arrow keys to scroll to see the entire file):
 
 ```
 less -S input_files/ASV_abun.tsv
 ```
-
-There is also a table of sample metadata in this folder named ```picrust2_lab_metadata.tsv```, which you can take a peek at, but we wont use unless you're plotting the weighted NSTI values.
 
 You can also see how many lines there in the sequence table with this command:
 
@@ -93,19 +87,27 @@ There are 100 sequences in this table (the first line is the header!)
 
 **Question 2: How many samples are in this dataset?**
 
+
+The second file is named ```picrust2_lab_metadata.tsv```. This file contains all the metadata for the samples of interest. 
+
+The final file is named ```ASVs.fna```. This file contains all of the representative sequences for the ASVs in our ASV abundance table. You will notice that this file ends in ```.fna``` and not ```.fasta```. You may encounter this on your own but do not worry as ```.fna``` format is just another file identifier for FASTA formatted files.
+
+
 **Question 3: As a sanity check, how could you check how many sequences are in the FASTA file ```input_files/ASVs.fna```?**
 
 ## Read placement
 
-The first step of the workflow involves taking the study sequences and putting them into the pre-existing phylogenetic tree based on the 16S sequences from the reference genomes with the script ```place_seqs.py```. As with all of the scripts in this workflow you can see the arguments and options for this tool by typing ```place_seqs.py --help```. The default reference tree is based on full-length 16S sequences parsed from genomes in the [Integrated Microbial Genomes database](https://img.jgi.doe.gov/). The multiple-sequence alignment (MSA) of these reference 16S sequences is also required as input since it is required for the first placement step (done by _PaPaRa_).
+The first step of the workflow involves taking the study sequences and putting them into the pre-existing phylogenetic tree based on the 16S sequences from the reference genomes with the script ```place_seqs.py```. As with all of the scripts in this workflow you can see the arguments and options for this tool by typing ```place_seqs.py --help```. The default reference tree is based on full-length 16S sequences parsed from genomes in the [Integrated Microbial Genomes database](https://img.jgi.doe.gov/). The multiple-sequence alignment (MSA) of these reference 16S sequences is also required as input since it is required for the first placement step (done by _PaPaRa_). However, luckily for us this script automatically points to this MSA file that was included with our PICRUSt2 installation!
 
 **Question 4: Based on the output of ```place_seqs.py --help``` where are the default reference files and how many sequences are in the reference MSA?**
 
+To run the sequence placement algorithm and produce a new phylogenetic tree with our sequences placed within them we can run the following command.
+
 ```
-place_seqs.py -s input_files/ASVs.fna -o tutorial.tre --threads 4 --intermediate place_seqs_working
+place_seqs.py -s input_files/ASVs.fna -o tutorial.tre --threads 3 --intermediate place_seqs_working
 ```
 
-These are the inputs to this tool (besides changing the default reference files):
+These are the inputs to this tool (besides changing the default reference files we talked about eariler):
 * ```-s FASTA```: your study sequences (i.e. FASTA of amplicon sequence variants or operational taxonomic units)
 * ```-o TREEFILE```: Output tree with placed study sequences.
 * ```--threads INT```: Number of threads to use.
@@ -122,18 +124,18 @@ Visualizing this output can be very informative. If you have time you can option
 
 Now that we have the study sequences placed in the reference tree we can proceed to the heart of the PICRUSt2 pipeline: hidden-state prediction (HSP). For each placed study sequence the predicted abundances of gene families of interest will be predicted, which below will be Enzyme Classification (E.C.) numbers.
 
-We will also predict how many 16S copies are expected to be in the genome corresponding to each study sequence. Predicting how many 16S copies there are is important since this will be used in the next step to normalize the abundance of each sequence. We will also calculate the nearest-sequenced taxon index (NSTI), which is the measure of how distant each study sequence from the nearest reference sequence in the tree.
+We will also need to predict how many 16S copies are expected to be in the genome corresponding to each study sequence. Predicting how many 16S copies there are is important since this will be used in the next step to normalize the abundance of each sequence. We will also calculate the nearest-sequenced taxon index (NSTI), which is the measure of how distant each study sequence from the nearest reference sequence in the tree.
 
 This command will run HSP using maximum parsimony to predict the number 16S genes per predicted genome and will calculate NSTI values for each study sequence:
 
 ```
-hsp.py -i 16S -n -t tutorial.tre -o 16S_predicted -m mp -n --seed 163
+hsp.py command for 16S and NSTI
 ```
 
-Similarly, this command will generate predictions how many copies of each gene family are found in each predicted genome. We wont bother calculating NSTI values again since it would be the same as above. Note that this command will take a lot longer (~5-10 minutes) since predictions are being made for 1000s of gene families instead of just 1 as above. **While the below command is running you can get started on the R commands to explore the 16S predictions file.**
+Similarly, this command will generate predictions on how many copies of each gene family are found in each predicted genome. We wont bother calculating NSTI values again since it would be the same as above. Note that this command will take a lot longer (~5-10 minutes) since predictions are being made for 1000s of gene families instead of just 1 as above. **While the below command is running you can get started on below section to explore the 16S predictions file.**
 
 ```
-hsp.py -i EC -t tutorial.tre -o EC_predicted -p 4 -m mp --seed 163
+hsp.py -i EC -t tutorial.tre -o EC_predicted -p 3 -m mp --seed 163
 ```
 
 The input arguments and options are:
@@ -147,46 +149,20 @@ The input arguments and options are:
 * ```-n```: Indicates that Nearest-sequenced taxon index (NSTI) values should be calculated.
 * ```-c```: Specifies that pseudo-confidence intervals will be output.
 
-**Question 5: Note that a random seed (```--seed 163```) was specified for each above command. Why is this important to set?**
-
 It's a good idea to check whether any of your input sequences have very high NSTI values. It's possible that sequences with high NSTI values (e.g. > 1) could be uncharacterized taxa, but often they are simply garbage sequences.
 
-To take a look at the NSTI values open RStudio in your browser and **run these commands in R**:
-```{r }
-hsp_16S_nsti <- read.table("/path/to/16S_predicted.tsv", header=T, sep="\t", row.names=1)
-hist(hsp_16S_nsti$metadata_NSTI, breaks=100, col="grey", main="", xlab="Nearest-sequenced taxon index", ylim=c(0,40))
+*** REPLACE WITH TERMINAL COMMANDS TO LOOK AT NSTI VALUES ***
 ```
-
-You should get a histogram that looks like this: 
-
-[[images/CBW_2018/picrust2_tutorial_NSTI_hist.png]]
-
-The majority of sequences have reasonably low NSTI values (< 0.3). There is one outlier with a value >0.3. We could identify which sequence this is with these commands:
-
-```{r }
-max_nsti_val <- max(hsp_16S_nsti$metadata_NSTI)
-
-hsp_16S_nsti[which(hsp_16S_nsti$metadata_NSTI == max_nsti_val), ]
-```
-
-The above commands should have returned:
-
-```
-# X16S_rRNA_Count metadata_NSTI
-#70334369bb15777be95200a4edaa90be               1      0.338791
-```
-
-Which identifies sequence ```70334369bb15777be95200a4edaa90be``` as having the highest NSTI value of 0.338791.
 
 **Question 6: Using a similar approach as above how could you figure out what the lowest NSTI value is?**
 
-**Question 7: Either within RStudio or by simply `less`ing the `16S_predicted.tsv` file, which sequence is predicted to have the most copies of the 16S gene? How many copies does it have?**
+**Question 7: In the `16S_predicted.tsv` file, which sequence is predicted to have the most copies of the 16S gene? How many copies does it have?**
 
 ## Metagenome pipeline
 Now that we have the predicted _genomes_ for each study sequence we can predict the _metagenomes_ for each sample. The basic approach here is to multiply the predicted number of genes by the abundance of each corresponding "genome" (i.e. the abundance of the study sequence). However, before predicting the metagenomes the sequence abundances are normalized by the number of marker gene copies in each predicted genome (i.e. how many 16S copies they have).
 
 ```
-metagenome_pipeline.py -i input_files/ASV_abun.tsv -f EC_predicted.tsv -m 16S_predicted.tsv -p 4
+metagenome_pipeline.py -i input_files/ASV_abun.tsv -f EC_predicted.tsv -m 16S_predicted.tsv
 ```
 
 The input arguments/options are:
