@@ -65,7 +65,9 @@ The first step will be to make a new directory for this tutorial so that we can 
 mkdir ~/Picrust2_tut
 cd ~/Picrust2_tut
 mkdir input_files
-wget XXXXXXX
+wget https://www.dropbox.com/s/cjqy61z4g1pylbz/ASV_abun.tsv?dl=1
+wget https://www.dropbox.com/s/j865g782dc3t96g/ASVs.fna?dl=1
+wget https://www.dropbox.com/s/mhly9pf53vsfx7l/picrust2_lab_metadata.tsv?dl=1
 ```
 The above wget commands will have downloaded three files.
 
