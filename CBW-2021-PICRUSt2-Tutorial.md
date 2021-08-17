@@ -45,13 +45,13 @@ PICRUSt2 is installed on the student server in a [conda](https://conda.io/docs/u
 
 You can activate the environment for this tutorial with this command:
 ```
-conda activate picrust2.4.1
+source activate picrust2.4.1
 ```
 
 When you're **finished** this tutorial you can deactivate the environment with this command:
 
 ```
-conda deactivate
+source deactivate
 ```
 
 
