@@ -131,28 +131,28 @@ We will also need to predict how many 16S copies are expected to be in the genom
 This command will run HSP using maximum parsimony to predict the number 16S genes per predicted genome and will calculate NSTI values for each study sequence:
 
 ```
-hsp.py command for 16S and NSTI
+hsp.py -i 16S -t tutorial.tre -o 16S_predicted -m mp -p 3 -n
 ```
 
 Similarly, this command will generate predictions on how many copies of each gene family are found in each predicted genome. We wont bother calculating NSTI values again since it would be the same as above. Note that this command will take a lot longer (~5-10 minutes) since predictions are being made for 1000s of gene families instead of just 1 as above. **While the below command is running you can get started on below section to explore the 16S predictions file.**
 
 ```
-hsp.py -i EC -t tutorial.tre -o EC_predicted -p 3 -m mp --seed 163
+hsp.py -i EC -t tutorial.tre -o EC_predicted -p 3 -m mp
 ```
 
 The input arguments and options are:
 * ```-t TREEFILE```: Newick tree with study sequences placed amongst reference sequences.
 * ```-i TRAIT_OPTION```: Which default pre-calculated count table to use (one of '16S', 'COG', 'EC', 'KO', 'PFAM', 'TIGRFAM')
-* ```-o PREFIX```: Prefix for output files: RDS (R object containing state probabilities), predicted counts, and optionally a table of CIs.
-* ```--observed_trait_table TRAIT_COUNTFILE```: Trait file to use if a **non-default** file is needed (most users should use one of the default trait options above).
+* ```-o FILENAME```: Named of output file containing predicted counts.
 * ```-m METHOD```: Hidden-state prediction method to use.
 * ```-p INT```: Number of processes to run in parallel.
-* ```--chunk_size INT```: Number of gene families to read in for a given processor.
 * ```-n```: Indicates that Nearest-sequenced taxon index (NSTI) values should be calculated.
-* ```-c```: Specifies that pseudo-confidence intervals will be output.
 
-It's a good idea to check whether any of your input sequences have very high NSTI values. It's possible that sequences with high NSTI values (e.g. > 1) could be uncharacterized taxa, but often they are simply garbage sequences.
+There are a few other options which you can look at using the command ```hsp.py --help``` however I would suggest users stick to the default values for the other arguments unless they are using a custom database.
 
+Next, it's a good idea to check whether any of your input sequences have very high NSTI values. It's possible that sequences with high NSTI values (e.g. > 1) could be uncharacterized taxa, but often they are simply garbage sequences.
+
+```
 *** REPLACE WITH TERMINAL COMMANDS TO LOOK AT NSTI VALUES ***
 ```
 
