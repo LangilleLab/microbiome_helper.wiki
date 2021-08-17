@@ -200,26 +200,20 @@ The output weighted NSTI values are also useful to explore. You can check out th
 
 The final step in the PICRUSt2 pipeline is to infer pathway abundances based on the presence of gene families. This step is done by wrapping [MinPath](http://omics.informatics.indiana.edu/MinPath/), which determines the minimum number of pathways that can be explained given the presence of gene families.
 
-You can run MinPath over all samples with this command:
+You can run this step on the Stratified table using this command:
 
 ```
-run_minpath.py -i metagenome_out/pred_metagenome_strat.tsv -m /usr/local/picrust2/MinPath/ec2metacyc_picrust_prokaryotic.txt -p 4 --intermediate minpath_intermediate -o minpath_out
+pathway_pipeline.py -i EC_metagenome_out/pred_metagenome_contrib.tsv -o pathways_out -p 3
 ```
 
 The inputs to this tool are:
-* ```-i metagenome_out/pred_metagenome_strat.tsv``` - Stratified output of ```metagenome_pipeline.py``` step.
-* ```-m MINPATH_MAPFILE``` - path to mapfile of gene families to pathways of interest.
-* ```-o OUT_PREFIX``` - Prefix for the two output files.
-* ```--intermediate``` - Optional folder where intermediate files will be written..
+* ```-i EC_metagenome_out/pred_metagenome_contrib.tsv``` - Stratified output of ```metagenome_pipeline.py``` step. (Note you can also input the unstratified table, however if a stratified table is input then it will generate both stratified and unstratifeid pathway tables)
+* ```-o pathways_out``` - The name of the folder to output files into.
 * ```-p INT``` - Number of processes to run simultaneously.
 
-Once again both stratified and unstratified output files are created: ```minpath_out_strat_path.tsv``` and ```minpath_out_unstrat_path.tsv``` respectively.
+Once again both stratified and unstratified output files are created: ```pathways_out/path_abun_contrib.tsv.gz``` and ```pathways_out/path_abun_unstrat.tsv.gz``` respectively.
 
 The abundance of pathways in these files is based on the mean abundance of the required gene families.
-
-The mapping between pathways and the underlying gene families was given as an input file to the above command (```/usr/local/picrust2/MinPath/ec2metacyc_picrust_prokaryotic.txt```). The intermediate MinPath output files were saved in ```minpath_intermediate```. There is a lot of information in this folder and it wont be used by most users, but it's useful to have these raw files in case you want to more information on how MinPath predicted the presence of a pathway in a sample.
-
-Note that the stratified abundances sum to be equal to the unstratified abundances, which are the overall abundance of that pathway in the sample (**NOTE:** this is a different approach then what is outputted by HUMAnN2 which will be discussed in a future module!).
 
 **Question 10: Given the above, which one of the two following statements is correct?**
   
