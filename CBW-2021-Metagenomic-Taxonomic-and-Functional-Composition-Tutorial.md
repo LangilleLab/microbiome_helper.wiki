@@ -195,9 +195,25 @@ mv *_contam*fastq intermediate_fastqs
 mv *unmatched*fastq intermediate_fastqs
 cd ..
 ```
+
+We have one last step before we are ready to begin generating taxonomic profiles! At this point we have reached a fork in the road where we have two options. The first option is to stitch our forward and reverse reads together while the second is to simple concatenate (combined) the forward and reveres reads into a single sequencing file.
+
+## Stitching reads
+
+The process of stitching involves taking the forward read and combining it with the reverse complement of the reverse read based on where the reads would overlap in the middle.
+
+*** PHOTO for concept***
+
+This process can result in the majority of your reads being thrown out during the stitching process as many metagenomic reads will have little to no overlap. This is because in many cases during library preparation the DNA fragments are to large for the forward and reverse reads to completely traverse them. Remember that the forward and reverse reads only cover 100-300bp depending on platform and DNA fragments can be larger than 1Kb. As such I would suggest skipping this step to avoid losing a majority of reads. If you would like to read more about how you might go about the stitching process using the program [PEAR](https://academic.oup.com/bioinformatics/article/30/5/614/247231) check out this page [here](https://github.com/LangilleLab/microbiome_helper/wiki/Metagenomics-standard-operating-procedure-v2#1-first-steps).
+
 ### Generating Taxonomic Profiles with Kraken2 + Bracken
 
 Now that we have processed all of our reads the next step is to user [Kraken2](https://ccb.jhu.edu/software/kraken2/) to classify them with taxonomic labels. Kraken2 is one of many popular tools for classifying metagenomic reads into taxonomic profiles. In this case Kraken2 uses a kmer approach to assign reads to specific taxonomic lineages (look back at the lecture slides to remind urself how kmers are used to classify reads). 
 
 Unlike metagenomic assembly we will be classify our sequenced reads based on how similar they are to reads we have already classified in a reference database. Kraken2 comes with a default database that is 32Gb much to large to be run on our instances that only have 16Gb of RAM. Therefore we will have to use the a secondary database supplied by the Kraken2 develops called the [minikraken2](http://ccb.jhu.edu/software/kraken2/index.shtml?t=downloads). This database is only 8Gb in size which allow you to run it on workstations with a lower amount of RAM. Note that by default kraken uses NCBI taxonomy, however, there are a number of other databases that users have made using different styles of taxonomy such as the [Genome Taxonomy Database](https://gtdb.ecogenomic.org/)
 
+
+We are going to use our knowledge about parallel from above to process both of our samples through kraken2 one after another!
+
+```
+parallel -j 1 'kraken2 
