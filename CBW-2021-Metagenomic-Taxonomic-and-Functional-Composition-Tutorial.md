@@ -161,12 +161,11 @@ Even though these reads have already been through one round of quality filtering
 
 We'll use ```kneaddata```, which is a wrapper script for multiple pre-processing tools, to check for contaminant sequences. Contaminant sequences are identified by this tool by mapping reads to the human and PhiX reference genomes with Bowtie2. You would also typically trim trailing low-quality bases from the reads at this step with Trimmomatic, which kneaddata will do automatically if you didn't use ```skip-trim``` option below.
 
-The below command will pass the read pairs to the same command, similar to how we ran them above. Note that in this case we're running 1 job at a time (```-j 1```) and each job is being run over 4 threads (```-t 4```). The Bowtie2 index files have already been made and are passed to the tool with this option: ```-db /home/ubuntu/CourseData/metagenomics/Module4/database_files/human_PhiX_bowtie2/GRCh38_PhiX```.
+The below command will pass the read pairs to the same command, similar to how we ran them above. Note that in this case we're running 1 job at a time (```-j 1```) and each job is being run over 4 threads (```-t 4```). This means we are using 4 processors at a time while running this program (the maximum number on your workstation!) The Bowtie2 index files have already been made and are passed to the tool with this option: ```-db bowtie2_db/GRCh38_PhiX```.
 
 ```
 parallel --eta -j 1 --link 'kneaddata -i {1} -i {2} -o kneaddata_out/ \
--db /home/ubuntu/CourseData/metagenomics/Module4/database_files/human_PhiX_bowtie2/GRCh38_PhiX \
--t 4 --bypass-trim' ::: /home/ubuntu/CourseData/metagenomics/Module4/raw_data/*_R1_subsampled.fastq.gz ::: /home/ubuntu/CourseData/metagenomics/Module4/raw_data/*_R2_subsampled.fastq.gz
+-db bowtie2_db/GRCh38_PhiX -t 4 --bypass-trim' ::: raw_data/*_R1_subsampled.fastq.gz ::: raw_data/*_R2_subsampled.fastq.gz
 ```
 
 If you take a peek in ```kneaddata_out``` you'll see that a number of output files have been created! The key information we want to know is how many reads were removed. This command will generate a simple count table:
@@ -188,7 +187,7 @@ cd kneaddata_out
 ls -lh *fastq
 ```
 
-In this example case the output files are quite small, but for typical datasets these files can be extremely large so you may want to delete the intermediate FASTQs if you're running your own data through this pipeline. Also, note that the output FASTQs are not gzipped - you could gzip these files if you planed on saving them long-term. In the meantime you can move the intermediate FASTQs to their own directory with these commands:
+In this example case the output files are quite small (~5 megabytes), but for typical datasets these files can be extremely large so you may want to delete the intermediate FASTQs if you're running your own data through this pipeline. Also, note that the output FASTQs are not gzipped - you could gzip these files if you planed on saving them long-term. In the meantime you can move the intermediate FASTQs to their own directory with these commands:
 
 ```
 mkdir intermediate_fastqs
@@ -196,3 +195,9 @@ mv *_contam*fastq intermediate_fastqs
 mv *unmatched*fastq intermediate_fastqs
 cd ..
 ```
+### Generating Taxonomic Profiles with Kraken2 + Bracken
+
+Now that we have processed all of our reads the next step is to user [Kraken2](https://ccb.jhu.edu/software/kraken2/) to classify them with taxonomic labels. Kraken2 is one of many popular tools for classifying metagenomic reads into taxonomic profiles. In this case Kraken2 uses a kmer approach to assign reads to specific taxonomic lineages (look back at the lecture slides to remind urself how kmers are used to classify reads). 
+
+Unlike metagenomic assembly we will be classify our sequenced reads based on how similar they are to reads we have already classified in a reference database. Kraken2 comes with a default database that is 32Gb much to large to be run on our instances that only have 16Gb of RAM. Therefore we will have to use the a secondary database supplied by the Kraken2 develops called the [minikraken2](http://ccb.jhu.edu/software/kraken2/index.shtml?t=downloads). This database is only 8Gb in size which allow you to run it on workstations with a lower amount of RAM. Note that by default kraken uses NCBI taxonomy, however, there are a number of other databases that users have made using different styles of taxonomy such as the [Genome Taxonomy Database](https://gtdb.ecogenomic.org/)
+
