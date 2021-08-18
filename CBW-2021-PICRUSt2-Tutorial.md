@@ -156,9 +156,9 @@ Lets first inspect the ```16S_predicted.tsv``` file using the ```less``` command
 WHATS THE BEST WAY TO GO ABOUT THIS??? Need thoughts from Morgan here.
 
 
-**Question 6: Using a similar approach as above how could you figure out what the lowest NSTI value is?**
+**Question 4: Using a similar approach as above how could you figure out what the lowest NSTI value is?**
 
-**Question 7: In the `16S_predicted.tsv` file, which sequence is predicted to have the most copies of the 16S gene? How many copies does it have?**
+**Question 5: In the `16S_predicted.tsv` file, which sequence is predicted to have the most copies of the 16S gene? How many copies does it have?**
 
 ## Metagenome pipeline
 Now that we have the predicted _genomes_ for each study sequence we can predict the _metagenomes_ for each sample. The basic approach here is to multiply the predicted number of genes by the abundance of each corresponding "genome" (i.e. the abundance of the study sequence). However, before predicting the metagenomes the sequence abundances are normalized by the number of marker gene copies in each predicted genome (i.e. how many 16S copies they have).
