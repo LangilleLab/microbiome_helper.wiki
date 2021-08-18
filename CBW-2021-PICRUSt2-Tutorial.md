@@ -192,9 +192,11 @@ Take a look at the normalized sequence abundance table with ```less EC_metagenom
 
 The output weighted NSTI values are also useful to explore. You can check out the option section at the bottom of this page if you have time!
 
-*** EXPLAIN unstrat and contrib TABLES HERE ***
+You will also notice that this part of the pipeline output two different predicted metagenome files. The first file ```pred_metagenome_unstart.tsv``` represents a table similar to what we saw with the ASV_abun.tsv file. On columns we have each different sample and on the rows we have the predicted normalized abundance for each enzyme classification ID.
 
-**Question 7: Why would the column sums in the unstratified predictions not be equal even if the input sequence abundance table was rarified so that all samples had the same depth?**
+**Question 7: Why would the column sums (total predicted abundance in each sample) in the unstratified predictions not be equal even if the input sequence abundance table was rarified so that all samples had the same depth?**
+
+The second predicted metagenome file is similar to the first file however it contains an extra column after each EC ID. This column is called sequence and as such breaks down the predictions of each EC numbers abundance per sample by the corresponding ASV/OTU sequence. 
 
 ## Pathway inference
 
