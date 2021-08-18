@@ -52,8 +52,13 @@ Often in bioinformatics research we need to run files corresponding to different
 First we will need to download the zip folder containing our test data:
 
 ```
-wget 
-unzip
+wget https://www.dropbox.com/s/58grzx1ir7o8d3k/gnu_parallel_examples.zip?dl=1 -O gnu_parallel_examples.zip
+unzip gnu_parallel_examples.zip
+``` 
+
+We can now safely remove the zip file and move into the gnu_parallel_examples folder.
+```
+rm gnu_parallel_examples.zip
 cd gnu_parallel_examples
 ```
 
@@ -68,11 +73,16 @@ parallel --dry-run -j 2 'gzip {}' ::: example_files/fastqs/*fastq
 This command will run ```gzip``` (compression) on the test files that are in ```example_files/fastqs/```. There are 3 parts to this command:
 
 1. The options passed to GNU Parallel: ```--dry-run -j 2```.
-    The ```-j``` option specifies how many jobs should be run at a time, which is 2 in this case. Again, ```--dry-run``` will just print the commands to be run to the screen; this option needs to be removed when you actually want to run the commands!
+    The ```-j``` option specifies how many jobs should be run at a time, which is 2 in this case. This means that both of the commands printed out will be run at the same time. This is what makes parallel so powerful as it allows you to manipulate multiple files at the same time. 
+
+**NOTE you should avoid trying to run more jobs at once than there are available processors on your workstation**
+The workstations that we are working on have a total of 4 CPUs! This will vary depending on the hardware you are working on. 
+
 2. The commands to be run: ```'gzip {}'```. The syntax ```{}``` stands for the input filename that is the last part of the command.
+
 3. The files to loop over: ```::: example_files/fastqs/*fastq```. Everything after ```:::``` is interpreted as the files to read in!
 
-Remove ```--dry-run``` from the above command and try running it again.
+Remove ```--dry-run``` from the above command and try running it again. This should result in both fastq files located in ```example_files/fastqs/``` to be compressed in gzip format. You can recognize this compression type as the files will always end in ```.gz```.
 
 Sometimes multiple files need to be in given to the same command you're trying to run in parallel. As an example of how to do this, take a look at the paired-end FASTQ files in this example folder:
 
@@ -80,7 +90,7 @@ Sometimes multiple files need to be in given to the same command you're trying t
 ls example_files/paired_fastqs/*fastq
 ```
 
-The "R1" and "R2" in the filenames specify forward and reverse reads respectively. If we wanted to concatenate the forward and reverse files together we could use the below command:
+The "R1" and "R2" in the filenames specify forward and reverse reads respectively. If we wanted to concatenate the forward and reverse files together (paste them one after another into a single file for each pair) we could use the below command:
 ```
 parallel --dry-run -j 2 --link 'cat {1} {2} > {1/.}_R2_cat.fastq' ::: example_files/paired_fastqs/*R1.fastq ::: example_files/paired_fastqs/*R2.fastq
 ```
