@@ -86,7 +86,7 @@ wc -l input_files/ASV_abun.tsv
 
 There are 100 sequences in this table (the first line is the header!)
 
-**Question 2: How many samples are in this dataset?**
+**Question 1: How many samples are in this dataset?**
 
 
 The second file is named ```picrust2_lab_metadata.tsv```. This file contains all the metadata for the samples of interest. 
