@@ -40,7 +40,7 @@ This tutorial was meant for PICRUSt v2.4.1.
 
 ### Activating the conda environment
 
-PICRUSt2 is installed on the student server in a [conda](https://conda.io/docs/user-guide/getting-started.html) environment, which is a tool for managing environments. This is helpful since sometimes different tools require different versions of packages as dependencies. It also allows users to easily install software with a simple command. The environment we'll be using for this tutorial is called ```picrust2```.
+PICRUSt2 is already installed on each of the students instances in a [conda](https://conda.io/docs/user-guide/getting-started.html) environment, which is a tool for managing environments. This is helpful since sometimes different tools require different versions of packages as dependencies. It also allows users to easily install software with a simple command. The environment we'll be using for this tutorial is called ```picrust2```.
 
 You can activate the environment for this tutorial with this command:
 ```
