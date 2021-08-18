@@ -177,7 +177,7 @@ The input arguments/options are:
 * ```--wide_table``` - Indicates we would like the stratified abundance predictions to be in a wide format rather than a long format.
 
 The above command output the predicted metagenomes to the folder ```EC_metagenome_out``` by default. There are 4 output files in this directory:
-* ```pred_metagenome_contrib.tsv.gz```: Predicted functional contribution to the metagenome from each individual ASV
+* ```pred_metagenome_strat.tsv.gz```: Predicted functional contribution to the metagenome from each individual ASV
 * ```pred_metagenome_unstrat.tsv.gz```: predicted metagenomes over all sequences.
 * ```seqtab_norm.tsv.gz```: sequence table normalized by predicted number of marker genes.
 * ```weighted_nsti.tsv.gz```: weighted NSTI values per sample (over all sequences weighted by the abundance in that sample).
@@ -206,19 +206,20 @@ The final step in the PICRUSt2 pipeline is to infer pathway abundances based on 
 You can run this step on the Stratified table using this command:
 
 ```
-pathway_pipeline.py -i EC_metagenome_out/pred_metagenome_contrib.tsv -o pathways_out -p 3
+pathway_pipeline.py -i EC_metagenome_out/pred_metagenome_strat.tsv -o pathways_out -p 3 --wide_table
 ```
 
 The inputs to this tool are:
 * ```-i EC_metagenome_out/pred_metagenome_contrib.tsv``` - Stratified output of ```metagenome_pipeline.py``` step. (Note you can also input the unstratified table, however if a stratified table is input then it will generate both stratified and unstratifeid pathway tables)
 * ```-o pathways_out``` - The name of the folder to output files into.
 * ```-p INT``` - Number of processes to run simultaneously.
+* ```--wide_table``` - Indicates we are inputting stratified abundances that are in wide format.
 
-Once again both stratified and unstratified output files are created: ```pathways_out/path_abun_contrib.tsv.gz``` and ```pathways_out/path_abun_unstrat.tsv.gz``` respectively.
+Once again both stratified and unstratified output files are created: ```pathways_out/path_abun_strat.tsv.gz``` and ```pathways_out/path_abun_unstrat.tsv.gz``` respectively.
 
 The abundance of pathways in these files is based on the mean abundance of the required gene families.
 
-**Question 10: Given the above, which one of the two following statements is correct?**
+**Question 8: Given the above, which one of the two following statements is correct?**
   
 **1. The stratified pathway abundances represent the abundances expressed by predicted genomes independently**  
 **2. The stratified pathway abundances represent the abundances of the community-wide pathway levels contributed by an individual predicted genome.**
