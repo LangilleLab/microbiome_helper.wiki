@@ -227,7 +227,7 @@ Unlike metagenomic assembly we will be classify our sequenced reads based on how
 In fact we would not normally recommend the use of these smaller databases such as minikraken2 unless the users cannot get access to a workstation with a large amount of RAM. This is because these smaller databases can suffer from lower levels of classification especially if you increase the confidence threshold used by kraken2. 
 
 
-### Running Kraken2
+### Running Kraken2 + Bracken
 We are going to use our knowledge about parallel from above to process both of our samples through kraken2 one after another!
 
 We will make directories to hold our results
@@ -249,9 +249,18 @@ parallel --dry-run -j 1 'kraken2 --db  kraken_db/minikraken2_v2_8GB_201904_UPDAT
 * ```--report``` - This argument points to the file name we want to output the reports for each sample to
 * ```--use-names``` - This indicates we want the classifier to output the taxon names rather than their NCBI IDs. 
 
-** Question 3: What does the text ```{/.}.kraken.txt``` and ```{/.}.kreport``` do in the above command? (Hint look at our above discussion of parallel).
+** Question 3: What does the text ```{/.}.kraken.txt``` and ```{/.}.kreport``` do in the above command? (Hint look at our above discussion of parallel). **
 
 Check to make sure the command you are running is the one you expected using the --dry-run flag. Once you are sure remove the flag and run the command.
 
 Some summary information will be output to the console when you run this command including the number of sequences that were classified versus unclassified.
+
+#### Correcting raw kraken2 output with bracken
+The raw output files created by Kraken2 should be corrected using Bracken to get more accurate estimations on the abundance of different taxa at various taxonomic levels. While Kraken2 classifies each of our reads to their best locations with a taxonomic tree it does not estimate the abundance of taxa at various different taxonomic lineages.
+
+To apply Bracken to our samples to estimate the species level abundances we can run the following commands:
+
+```
+
+```
 
