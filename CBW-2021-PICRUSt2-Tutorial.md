@@ -151,9 +151,10 @@ There are a few other options which you can look at using the command ```hsp.py 
 
 Next, it's a good idea to check whether any of your input sequences have very high NSTI values. It's possible that sequences with high NSTI values (e.g. > 1) could be uncharacterized taxa, but often they are simply garbage sequences.
 
-```
-*** REPLACE WITH TERMINAL COMMANDS TO LOOK AT NSTI VALUES ***
-```
+Lets first inspect the ```16S_predicted.tsv``` file using the ```less``` command. By doing this you will notice that there are three columns within the file: sequence, 16S_rRNA_Count and metadata_NSTI. 
+
+WHATS THE BEST WAY TO GO ABOUT THIS??? Need thoughts from Morgan here.
+
 
 **Question 6: Using a similar approach as above how could you figure out what the lowest NSTI value is?**
 
