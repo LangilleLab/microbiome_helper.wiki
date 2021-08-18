@@ -16,8 +16,8 @@ Throughout this tutorial there will be questions are aimed at helping students u
 1. Become familiar with raw shotgun metagenomics data
 2. Learn how to use [GNU Parallel](https://www.gnu.org/software/parallel/) to easily run commands on multiple files
 3. Learn common approaches to pre-processing MGS data
-4. Learn how to generate taxonomic profiles from your MGS data using [Kraken2]() + [Braken]() possible include metaphlan3 as well?
-5. Learn how to generate functional profiles using MMseqs2 possibily include humann3 as well??
+4. Learn how to generate taxonomic profiles from your MGS data using both kmer based strategies [Kraken2]() + [Braken]() and a marker gene based strategy  [MetapPlAn3])(https://huttenhower.sph.harvard.edu/metaphlan).
+5. Learn how to generate functional profiles using MMseqs2 in combination with Kraken2 or using HUMAnN3.
 
 ### Bioinformatic tool citations
 Properly citing bioinformatic tools is important to ensure that developers are getting the proper recognition. If you use any of the commands in this tutorial for your own work be sure to cite the relevant tools listed below!
