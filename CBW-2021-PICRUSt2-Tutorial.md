@@ -35,8 +35,8 @@ This tutorial was meant for PICRUSt v2.4.1.
 * **iTOL** ([website](https://itol.embl.de/))
  * **MinPath** ([website](http://omics.informatics.indiana.edu/MinPath/), [paper](http://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1000465))
 * **PaPaRa** ([website](https://github.com/sim82/papara_nt), [paper](https://academic.oup.com/bioinformatics/article/27/15/2068/400617))
-* **PICRUSt2** ([website](https://github.com/picrust/picrust2/wiki), [PICRUSt2 paper](https://www.nature.com/articles/s41587-020-0548-6)
-* **HMMER** ([website](http://hmmer.org/), [paper](https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1002195)
+* **PICRUSt2** ([website](https://github.com/picrust/picrust2/wiki), [PICRUSt2 paper](https://www.nature.com/articles/s41587-020-0548-6))
+* **HMMER** ([website](http://hmmer.org/), [paper](https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1002195))
 
 ### Activating the conda environment
 
