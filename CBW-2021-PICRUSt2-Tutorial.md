@@ -164,7 +164,7 @@ WHATS THE BEST WAY TO GO ABOUT THIS??? Need thoughts from Morgan here.
 Now that we have the predicted _genomes_ for each study sequence we can predict the _metagenomes_ for each sample. The basic approach here is to multiply the predicted number of genes by the abundance of each corresponding "genome" (i.e. the abundance of the study sequence). However, before predicting the metagenomes the sequence abundances are normalized by the number of marker gene copies in each predicted genome (i.e. how many 16S copies they have).
 
 ```
-metagenome_pipeline.py -i input_files/ASV_abun.tsv -m 16S_predicted.tsv -f EC_predicted.tsv -o EC_metagenome_out
+metagenome_pipeline.py -i input_files/ASV_abun.tsv -m 16S_predicted.tsv -f EC_predicted.tsv -o EC_metagenome_out --strat_out
 ```
 
 The input arguments/options are:
@@ -174,6 +174,7 @@ The input arguments/options are:
 * ```--max_nsti INT``` - Max NSTI values per study sequence (sequences with values above this cut-off will be removed). Default: 2.
 * ```-o OUTPUT_DIR``` - Output directory.
 * ```--strat_out``` - Indicates we would like to generate an additional file with the functional contributions from each individual ASV.
+* ```--wide_table``` - Indicates we would like the stratified abundance predictions to be in a wide format rather than a long format.
 
 The above command output the predicted metagenomes to the folder ```EC_metagenome_out``` by default. There are 4 output files in this directory:
 * ```pred_metagenome_contrib.tsv.gz```: Predicted functional contribution to the metagenome from each individual ASV
@@ -196,7 +197,7 @@ You will also notice that this part of the pipeline output two different predict
 
 **Question 7: Why would the column sums (total predicted abundance in each sample) in the unstratified predictions not be equal even if the input sequence abundance table was rarified so that all samples had the same depth?**
 
-The second predicted metagenome file is similar to the first file however it contains an extra column after each EC ID. This column is called sequence and as such breaks down the predictions of each EC numbers abundance per sample by the corresponding ASV/OTU sequence. 
+The second predicted metagenome file ```pred_metagenome_strat.tsv``` is similar to the first file however it contains an additional column named sequence which breaks down the predicted EC abundance contributed to each sample per sequence (taxon) in our dataset.
 
 ## Pathway inference
 
