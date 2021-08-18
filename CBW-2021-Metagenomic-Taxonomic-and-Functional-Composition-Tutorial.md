@@ -109,3 +109,85 @@ cd ..
 ```
 
 Finally one thing to keep in mind when running slow command with ```parallel``` is that you can keep track of their progress (e.g. how many are left to run and the average runtime) with the ```--eta``` option.
+
+### Exploring the raw data
+
+Alright now let's take a look at the data we'll be using for the main tutorial! The input files are FASTQ files, which contain information on the base-pairs in sequenced reads and the quality scores of each base-pair.
+
+Eventually we'll take a look at 20 samples that are part of the [Inflammatory Bowel Disease Multi'omics database](https://ibdmdb.org/). The basic metadata for these samples is in ```/home/ubuntu/CourseData/metagenomics/Module4/module4_metadata.txt```.
+
+For now we'll work with two example subsampled FASTQs, which are in this folder: ```/home/ubuntu/CourseData/metagenomics/Module4/raw_data```.
+
+Take a look with ```less``` at the forward ("R1") and reverse ("R2") reads. You'll see that there are 4 lines for each individual read. Also, note that in the forward and reverse FASTQs for each sample that the read ids (the 1st line for each read) are the same and in the same order (except for ```/1``` or ```/2``` at the end).
+
+To find out how many reads are in each forward FASTQ we can simply take the line numbers. Since the files are gzipped we'll need to use ```zcat``` to uncompress them on the fly and pipe (```|```) this as input to the ```wc -l``` command, which will return the number of lines in plaintext files.
+
+```
+zcat /home/ubuntu/CourseData/metagenomics/Module4/raw_data/CSM79HR8_R1_subsampled.fastq.gz | wc -l
+zcat /home/ubuntu/CourseData/metagenomics/Module4/raw_data/HSM7J4QT_R1_subsampled.fastq.gz | wc -l
+```
+
+**Question 1: Based on the above line counts can you tell how many reads should be in the reverse FASTQs?**
+
+## Pre-processing
+
+Pre-processing is an important step when analyzing sequencing data. When not performed you could be allowing contaminants and/or low-quality reads to introduce noise to downstream analyses.
+
+### Visualizing read quality
+
+A standard first step with pre-processing sequence data is to visualize the base-qualities over the reads along with other helpful statistics. FASTQC is a simple program that will allow you to explore this information!
+
+You can FASTQC on the two test samples with this command (after making the output directory):
+
+```
+mkdir fastqc_out
+fastqc -t 4 /home/ubuntu/CourseData/metagenomics/Module4/raw_data/*fastq.gz -o fastqc_out
+```
+
+If you open one of output HTML files in your browser, you should see something like this under the per-base quality section:
+
+[[images/CBW_2018/CSM79HR8_R1_fastqc_qual.png]]
+
+These base qualities are **not** typical! Usually you would see the quality scores drop off near the end of the reads (and this tends to be even worse for reverse reads). However, it turns out that these reads have already been filtered! Importantly, this wouldn't have been obvious without visualizing the quality scores.
+
+### Filtering out low-quality reads
+
+Even though these reads have already been through one round of quality filtering, we'll check them for contaminant sequences. Since these are human stool samples it's possible that there could be some human DNA that was sequenced (and could be high quality!). Also, sometimes PhiX sequences (a common sequencing control) aren't properly removed from output files. We'll want to remove both these types of sequences before proceeding.
+
+We'll use ```kneaddata```, which is a wrapper script for multiple pre-processing tools, to check for contaminant sequences. Contaminant sequences are identified by this tool by mapping reads to the human and PhiX reference genomes with Bowtie2. You would also typically trim trailing low-quality bases from the reads at this step with Trimmomatic, which kneaddata will do automatically if you didn't use ```skip-trim``` option below.
+
+The below command will pass the read pairs to the same command, similar to how we ran them above. Note that in this case we're running 1 job at a time (```-j 1```) and each job is being run over 4 threads (```-t 4```). The Bowtie2 index files have already been made and are passed to the tool with this option: ```-db /home/ubuntu/CourseData/metagenomics/Module4/database_files/human_PhiX_bowtie2/GRCh38_PhiX```.
+
+```
+parallel --eta -j 1 --link 'kneaddata -i {1} -i {2} -o kneaddata_out/ \
+-db /home/ubuntu/CourseData/metagenomics/Module4/database_files/human_PhiX_bowtie2/GRCh38_PhiX \
+-t 4 --bypass-trim' ::: /home/ubuntu/CourseData/metagenomics/Module4/raw_data/*_R1_subsampled.fastq.gz ::: /home/ubuntu/CourseData/metagenomics/Module4/raw_data/*_R2_subsampled.fastq.gz
+```
+
+If you take a peek in ```kneaddata_out``` you'll see that a number of output files have been created! The key information we want to know is how many reads were removed. This command will generate a simple count table:
+
+```
+kneaddata_read_count_table --input kneaddata_out --output kneaddata_read_counts.txt
+```
+
+**Question 2: Take a look at ```kneaddata_read_counts.txt```: how many reads in sample CSM79HR8 were dropped?**
+
+You should have found that only a small number of reads were discarded at this step, which is **not** typical. It happens that the developers of [IBDMDB](https://www.ibdmdb.org/) have provided the pre-processed data to researchers so it would have been strange to find many low-quality reads. 
+
+**Question 3: It's reasonable that the processed data was provided by IBDMDB since their goal is to provide standardized data that can be used for many projects. However, why is it important that _normally_ all raw data be uploaded to public repositories?**
+
+Let's enter the kneaddata output folder now and see how large the output files are:
+
+```
+cd kneaddata_out
+ls -lh *fastq
+```
+
+In this example case the output files are quite small, but for typical datasets these files can be extremely large so you may want to delete the intermediate FASTQs if you're running your own data through this pipeline. Also, note that the output FASTQs are not gzipped - you could gzip these files if you planed on saving them long-term. In the meantime you can move the intermediate FASTQs to their own directory with these commands:
+
+```
+mkdir intermediate_fastqs
+mv *_contam*fastq intermediate_fastqs
+mv *unmatched*fastq intermediate_fastqs
+cd ..
+```
