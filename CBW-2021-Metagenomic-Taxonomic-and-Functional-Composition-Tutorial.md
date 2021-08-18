@@ -211,7 +211,8 @@ This process can result in the majority of your reads being thrown out during th
 Instead of dealing with the issue of stitching we will instead concatenate (combined) the forward and reverse reads into a single file. This is why its important during our filtering steps to only keep reads that both pairs passed all filtering parameters. If not we might end up with unaccounted for bias due to more forward reads being included in our concatenated reads than reverse. 
 
 We can do this by running the command:
-```./helper_scripts/concat_paired_end.pl -p 4 --no_R_match -o cat_reads kneaddata_out/*_paired_*.fastq
+```
+./helper_scripts/concat_paired_end.pl -p 4 --no_R_match -o cat_reads kneaddata_out/*_paired_*.fastq
 ```
 
 ** Always double check the output to make sure the correct files are being concatenated together **
@@ -220,10 +221,37 @@ We can do this by running the command:
 
 Now that we have processed all of our reads the next step is to user [Kraken2](https://ccb.jhu.edu/software/kraken2/) to classify them with taxonomic labels. Kraken2 is one of many popular tools for classifying metagenomic reads into taxonomic profiles. In this case Kraken2 uses a kmer approach to assign reads to specific taxonomic lineages (look back at the lecture slides to remind urself how kmers are used to classify reads). 
 
+### Databases
 Unlike metagenomic assembly we will be classify our sequenced reads based on how similar they are to reads we have already classified in a reference database. Kraken2 comes with a default database that is 32Gb much to large to be run on our instances that only have 16Gb of RAM. Therefore we will have to use the a secondary database supplied by the Kraken2 develops called the [minikraken2](http://ccb.jhu.edu/software/kraken2/index.shtml?t=downloads). This database is only 8Gb in size which allow you to run it on workstations with a lower amount of RAM. Note that by default kraken uses NCBI taxonomy, however, there are a number of other databases that users have made using different styles of taxonomy such as the [Genome Taxonomy Database](https://gtdb.ecogenomic.org/)
 
+In fact we would not normally recommend the use of these smaller databases such as minikraken2 unless the users cannot get access to a workstation with a large amount of RAM. This is because these smaller databases can suffer from lower levels of classification especially if you increase the confidence threshold used by kraken2. 
 
+
+### Running Kraken2
 We are going to use our knowledge about parallel from above to process both of our samples through kraken2 one after another!
 
+We will make directories to hold our results
 ```
-parallel -j 1 'kraken2 
+mkdir kraken2_outraw
+mkdir kraken2_kreport
+```
+
+
+```
+parallel --dry-run -j 1 'kraken2 --db  kraken_db/minikraken2_v2_8GB_201904_UPDATE \
+    --threads 4 --output kraken2_outraw/{/.}.kraken.txt --report kraken2_kreport/{/.}.kreport \
+    --use-names {}' \
+    ::: cat_reads/*.fastq
+```
+* ```--db``` - This option points to the location of the database you want kraken to use for classifcation
+* ```--threads 4```-This option indicates that we want to use four processors for each kraken2 job
+* ```--output``` - This argument points to the file name we want to output our classifications to.
+* ```--report``` - This argument points to the file name we want to output the reports for each sample to
+* ```--use-names``` - This indicates we want the classifier to output the taxon names rather than their NCBI IDs. 
+
+** Question 3: What does the text ```{/.}.kraken.txt``` and ```{/.}.kreport``` do in the above command? (Hint look at our above discussion of parallel).
+
+Check to make sure the command you are running is the one you expected using the --dry-run flag. Once you are sure remove the flag and run the command.
+
+Some summary information will be output to the console when you run this command including the number of sequences that were classified versus unclassified.
+
