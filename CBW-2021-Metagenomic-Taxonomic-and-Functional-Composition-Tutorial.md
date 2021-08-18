@@ -30,7 +30,7 @@ Properly citing bioinformatic tools is important to ensure that developers are g
 * **MinPath** ([website](http://omics.informatics.indiana.edu/MinPath/), [paper](http://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1000465))
 * **Kraken2** ([website](https://ccb.jhu.edu/software/kraken2/), [paper](https://genomebiology.biomedcentral.com/articles/10.1186/s13059-019-1891-0)
 * **Bracken** ([website](https://ccb.jhu.edu/software/bracken/), [paper](https://peerj.com/articles/cs-104/)
-* MMseqs2** ([website](https://github.com/soedinglab/mmseqs2), [paper](https://www.nature.com/articles/nbt.3988)
+* **MMseqs2** ([website](https://github.com/soedinglab/mmseqs2), [paper](https://www.nature.com/articles/nbt.3988)
 
 ### Activate conda environment
 [Anaconda] or for short conda is a power tool used to managed different environments within your computer. Many bioinformatic tools can be installed using conda as it can significantly reduce the amount of leg work required when setting up the proper dependencies and versioning of tools. As such in this tutorial we have included a conda environment that contains all of the required bioinformatic tools for this tutorial!
@@ -38,5 +38,64 @@ Properly citing bioinformatic tools is important to ensure that developers are g
 You can activate this environment using the following command:
 
 ```
-conda activate X
+source activate CBW_2021_MGS
 ```
+When you are finished this tutorial you can deactivate the conda environment using:
+
+```
+conda deactivate
+```
+
+### Introducing GNU Parallel
+Often in bioinformatics research we need to run files corresponding to different samples through the same pipeline. You might be thinking that you can easily copy and paste commands and change the filenames by hand, but this is problematic for two reasons. Firstly, if you have a large sample size this approach will simply be unfeasible. Secondly, sooner or later you will make a typo! Fortunately, [GNU Parallel](https://www.gnu.org/software/parallel/) provides a straight-forward way to loop over multiple files. This tool provides an enormous number of options: some of the key features will be highlighted below.
+
+First we will need to download the zip folder containing our test data:
+
+```
+wget 
+unzip
+cd gnu_parallel_examples
+```
+
+Firstly, whenever you're using ```parallel``` it's a good idea to use the ```--dry-run``` option, which will print the commands to screen, **but will not run them**.
+
+This command is a basic example of how to use ```parallel```:
+
+```
+parallel --dry-run -j 2 'gzip {}' ::: example_files/fastqs/*fastq
+```
+
+This command will run ```gzip``` (compression) on the test files that are in ```example_files/fastqs/```. There are 3 parts to this command:
+
+1. The options passed to GNU Parallel: ```--dry-run -j 2```.
+    The ```-j``` option specifies how many jobs should be run at a time, which is 2 in this case. Again, ```--dry-run``` will just print the commands to be run to the screen; this option needs to be removed when you actually want to run the commands!
+2. The commands to be run: ```'gzip {}'```. The syntax ```{}``` stands for the input filename that is the last part of the command.
+3. The files to loop over: ```::: example_files/fastqs/*fastq```. Everything after ```:::``` is interpreted as the files to read in!
+
+Remove ```--dry-run``` from the above command and try running it again.
+
+Sometimes multiple files need to be in given to the same command you're trying to run in parallel. As an example of how to do this, take a look at the paired-end FASTQ files in this example folder:
+
+```
+ls example_files/paired_fastqs/*fastq
+```
+
+The "R1" and "R2" in the filenames specify forward and reverse reads respectively. If we wanted to concatenate the forward and reverse files together we could use the below command:
+```
+parallel --dry-run -j 2 --link 'cat {1} {2} > {1/.}_R2_cat.fastq' ::: example_files/paired_fastqs/*R1.fastq ::: example_files/paired_fastqs/*R2.fastq
+```
+
+There are a few additions to this command:
+1. Two different sets of input files are given, which are separated by ```:::``` (the first set is files matching *R1.fastq and the second set is files matching *R2.fastq).
+2. The ```--link``` option will allow files from multiple input sets to be used in the same command in **order**. ```{1}``` and ```{2}``` stand for a input file from the first and second set respectively.
+3. Finally, the output file was specified as ```{1/.}_R2_cat.fastq```. The ```/``` will remove the full path to the file and ```.``` removes the extension.
+
+It's important to check that each samples' files are being linked correctly when the commands are printed to screen with the ```--dry-run``` option. If the commands look ok then try running them without ```--dry-run``` now!
+
+You can return to the higher directory with this command:
+
+```
+cd ..
+```
+
+Finally one thing to keep in mind when running slow command with ```parallel``` is that you can keep track of their progress (e.g. how many are left to run and the average runtime) with the ```--eta``` option.
