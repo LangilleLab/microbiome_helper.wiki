@@ -114,24 +114,25 @@ Finally one thing to keep in mind when running slow command with ```parallel``` 
 
 Alright now let's take a look at the data we'll be using for the main tutorial! The input files are FASTQ files, which contain information on the base-pairs in sequenced reads and the quality scores of each base-pair.
 
-Eventually we'll take a look at 20 samples that are part of the [Inflammatory Bowel Disease Multi'omics database](https://ibdmdb.org/). The basic metadata for these samples is in ```/home/ubuntu/CourseData/metagenomics/Module4/module4_metadata.txt```.
+Eventually we'll take a look at 20 samples that are part of the [Inflammatory Bowel Disease Multi'omics database](https://ibdmdb.org/). The basic metadata for these samples is in the file ```mgs_metadata.txt```.
 
-For now we'll work with two example subsampled FASTQs, which are in this folder: ```/home/ubuntu/CourseData/metagenomics/Module4/raw_data```.
+For now we'll work with two example subsampled FASTQs, which are in the folder: ```raw_data```.
 
 Take a look with ```less``` at the forward ("R1") and reverse ("R2") reads. You'll see that there are 4 lines for each individual read. Also, note that in the forward and reverse FASTQs for each sample that the read ids (the 1st line for each read) are the same and in the same order (except for ```/1``` or ```/2``` at the end).
 
-To find out how many reads are in each forward FASTQ we can simply take the line numbers. Since the files are gzipped we'll need to use ```zcat``` to uncompress them on the fly and pipe (```|```) this as input to the ```wc -l``` command, which will return the number of lines in plaintext files.
+To find out how many reads are in each forward FASTQ we can simply count the number of lines in a file and divide it by 4. Since the files are gzipped we'll need to use ```zcat``` to uncompress them on the fly and pipe (```|```) this as input to the ```wc -l``` command, which will return the number of lines in plaintext files.
 
 ```
-zcat /home/ubuntu/CourseData/metagenomics/Module4/raw_data/CSM79HR8_R1_subsampled.fastq.gz | wc -l
-zcat /home/ubuntu/CourseData/metagenomics/Module4/raw_data/HSM7J4QT_R1_subsampled.fastq.gz | wc -l
+zcat raw_data/CSM79HR8_R1_subsampled.fastq.gz | wc -l
+zcat raw_data/HSM7J4QT_R1_subsampled.fastq.gz | wc -l
 ```
-
+We can see that the files have a similar number of lines and therefore have very similar read depths. However, this is not always the case with MGS data!
+ 
 **Question 1: Based on the above line counts can you tell how many reads should be in the reverse FASTQs?**
 
 ## Pre-processing
 
-Pre-processing is an important step when analyzing sequencing data. When not performed you could be allowing contaminants and/or low-quality reads to introduce noise to downstream analyses.
+Pre-processing is an important step when analyzing sequencing data. When not performed you could be allowing contaminants (such as DNA from the host) and/or low-quality reads to introduce noise to downstream analyses.
 
 ### Visualizing read quality
 
@@ -141,10 +142,14 @@ You can FASTQC on the two test samples with this command (after making the outpu
 
 ```
 mkdir fastqc_out
-fastqc -t 4 /home/ubuntu/CourseData/metagenomics/Module4/raw_data/*fastq.gz -o fastqc_out
+fastqc -t 4 raw_data/*fastq.gz -o fastqc_out
 ```
+This is a fairly simple tool and only has a few arguements.
+* ```-t``` - The number of threads we want to use to process each file
+* ```raw_data/*fastq.gz``` - This indicates we want to run this command on all files that end with ```fastq.gz``` in the folder raw_data
+* ```-o``` - Indicates the name of the folder we want to output the results to. 
 
-If you open one of output HTML files in your browser, you should see something like this under the per-base quality section:
+You can open one of the HTML files in your browser, you should see something like this under the per-base quality section:
 
 [[images/CBW_2018/CSM79HR8_R1_fastqc_qual.png]]
 
