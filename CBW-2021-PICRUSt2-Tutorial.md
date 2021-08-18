@@ -35,8 +35,8 @@ This tutorial was meant for PICRUSt v2.4.1.
 * **iTOL** ([website](https://itol.embl.de/))
  * **MinPath** ([website](http://omics.informatics.indiana.edu/MinPath/), [paper](http://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1000465))
 * **PaPaRa** ([website](https://github.com/sim82/papara_nt), [paper](https://academic.oup.com/bioinformatics/article/27/15/2068/400617))
-* **PICRUSt2** ([website](https://github.com/picrust/picrust2/wiki), [PICRUSt1 paper](https://www.nature.com/articles/nbt.2676))
-* **RStudio** ([website](https://www.rstudio.com/))
+* **PICRUSt2** ([website](https://github.com/picrust/picrust2/wiki), [PICRUSt2 paper](https://www.nature.com/articles/s41587-020-0548-6)
+* **HMMER** ([website](http://hmmer.org/), [paper](https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1002195)
 
 ### Activating the conda environment
 
@@ -89,18 +89,18 @@ There are 100 sequences in this table (the first line is the header!)
 **Question 1: How many samples are in this dataset?**
 
 
-The second file is named ```picrust2_lab_metadata.tsv```. This file contains all the metadata for the samples of interest. 
+The second file is named ```picrust2_lab_metadata.tsv```. This file contains all the metadata for the samples of interest. We will use this file along with some pre-baked Rscripts to visualize how our predictions differ between Rectum and Ileum samples from individuals with CD and nonIBD.
 
 The final file is named ```ASVs.fna```. This file contains all of the representative sequences for the ASVs in our ASV abundance table. You will notice that this file ends in ```.fna``` and not ```.fasta```. You may encounter this on your own but do not worry as ```.fna``` format is just another file identifier for FASTA formatted files.
 
 
-**Question 3: As a sanity check, how could you check how many sequences are in the FASTA file ```input_files/ASVs.fna```?**
+**Question 2: As a sanity check, how could you check how many sequences are in the FASTA file ```input_files/ASVs.fna```?**
 
 ## Read placement
 
-The first step of the workflow involves taking the study sequences and putting them into the pre-existing phylogenetic tree based on the 16S sequences from the reference genomes with the script ```place_seqs.py```. As with all of the scripts in this workflow you can see the arguments and options for this tool by typing ```place_seqs.py --help```. The default reference tree is based on full-length 16S sequences parsed from genomes in the [Integrated Microbial Genomes database](https://img.jgi.doe.gov/). The multiple-sequence alignment (MSA) of these reference 16S sequences is also required as input since it is required for the first placement step (done by _PaPaRa_). However, luckily for us this script automatically points to this MSA file that was included with our PICRUSt2 installation!
+The first step of the workflow involves taking the study sequences and putting them into the pre-existing phylogenetic tree based on the 16S sequences from the reference genomes with the script ```place_seqs.py```. As with all of the scripts in this workflow you can see the arguments and options for this tool by typing ```place_seqs.py --help```. The default reference tree is based on full-length 16S sequences parsed from genomes in the [Integrated Microbial Genomes database](https://img.jgi.doe.gov/). The multiple-sequence alignment (MSA) of these reference 16S sequences is also required as input since it is required for the first placement step (done by _HMMER_). However, luckily for us this script automatically points to this MSA file that was included with our PICRUSt2 installation!
 
-**Question 4: Based on the output of ```place_seqs.py --help``` where are the default reference files and how many sequences are in the reference MSA?**
+**Question 3: Based on the output of ```place_seqs.py --help``` where are the default reference files and how many sequences are in the reference MSA?**
 
 To run the sequence placement algorithm and produce a new phylogenetic tree with our sequences placed within them we can run the following command.
 
