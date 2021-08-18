@@ -188,13 +188,13 @@ gunzip EC_metagenome_out/*
 
 Take a look at the normalized sequence abundance table with ```less EC_metagenome_out/seqtab_norm.tsv```. The abundances in this file are the number of reads divided by the predicted number of marker genes.
 
-**Question 8: What is the abundance of sequence ```132b62bcbd3f280208e314eeab566a4d``` in sample ```HMP.2.206659``` in this normalized table? Given that the unnormalized abundance was 11 how many predicted 16S sequences must there have been?**
+**Question 6: What is the abundance of sequence ```132b62bcbd3f280208e314eeab566a4d``` in sample ```HMP.2.206659``` in this normalized table? Given that the unnormalized abundance was 11 how many predicted 16S sequences must there have been?**
 
 The output weighted NSTI values are also useful to explore. You can check out the option section at the bottom of this page if you have time!
 
 *** EXPLAIN unstrat and contrib TABLES HERE ***
 
-**Question 9: Why would the column sums in the unstratified predictions not be equal even if the input sequence abundance table was rarified so that all samples had the same depth?**
+**Question 7: Why would the column sums in the unstratified predictions not be equal even if the input sequence abundance table was rarified so that all samples had the same depth?**
 
 ## Pathway inference
 
