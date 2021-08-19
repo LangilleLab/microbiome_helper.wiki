@@ -116,7 +116,7 @@ parallel -j 1 'kraken2 --db /scratch/ramdisk/Kraken2.0.8_Bracken150mer_RefSeqCom
 
 ### 3.2 Correct "raw" Kraken2 taxonomy output with Bracken
 
-The raw numbers output by Kraken2 are always supposed to be corrected afterwards with Bracken. Below are the examples for running the genus- and phylum-level corrections, but you can go through all levels by changing the ```-l``` flag (remember to change the output file extension such as ".genus.bracken" each time you change levels or it will overwrite previous files). Note that we are also requiring at least 150 reads to have mapped to any specific taxon (```-r 150```) in order to filter out some of the false-positive noise.
+The raw numbers output by Kraken2 are always supposed to be corrected afterwards with Bracken. Below are the examples for running the genus- and phylum-level corrections, but you can go through all levels by changing the ```-l``` flag (remember to change the output file extension such as ".genus.bracken" each time you change levels or it will overwrite previous files). Note that we are also requiring at least 10 reads to have mapped to any specific taxon (```-t 10```) in order to filter out some of the false-positive noise (Bracken-recommended default).
 
 ```
 parallel -j 4 'bracken -d /scratch/ramdisk/Kraken2.0.8_Bracken150mer_RefSeqCompleteV93/ \
