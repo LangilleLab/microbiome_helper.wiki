@@ -256,7 +256,7 @@ Check to make sure the command you are running is the one you expected using the
 Some summary information will be output to the console when you run this command including the number of sequences that were classified versus unclassified.
 
 #### Correcting raw kraken2 output with bracken
-The raw output files created by Kraken2 should be corrected using Bracken to get more accurate estimations on the abundance of different taxa at various taxonomic levels. While Kraken2 classifies each of our reads to their best locations with a taxonomic tree it does not estimate the abundance of taxa at various different taxonomic lineages.
+The raw output files created by Kraken2 should be corrected using Bracken to get more accurate estimations on the abundance of different taxa at various taxonomic levels. While Kraken2 classifies each of our reads to their best locations with a taxonomic tree 
 
 To apply Bracken to our samples to estimate the species level abundances we can run the following commands:
 
