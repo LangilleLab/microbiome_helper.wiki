@@ -256,11 +256,36 @@ Check to make sure the command you are running is the one you expected using the
 Some summary information will be output to the console when you run this command including the number of sequences that were classified versus unclassified.
 
 #### Correcting raw kraken2 output with bracken
-The raw output files created by Kraken2 should be corrected using Bracken to get more accurate estimations on the abundance of different taxa at various taxonomic levels. While Kraken2 classifies each of our reads to their best locations with a taxonomic tree 
+The raw output files created by Kraken2 should be corrected using Bracken to get more accurate estimations on the abundance of different taxa at various taxonomic levels. While Kraken2 classifies each of our reads to their best locations within a taxonomic tree. In some cases this will result in a read being placed higher up in the tree due to two species or sometimes even genera sharing the exact same sequence (kmer) to which that read matched too. Bracken can be used to solve this issue by taking these reads and mapping them back to the genomes they might belong to. By doing this it generates new abundance estimates that take into account the problem laid out above.
 
 To apply Bracken to our samples to estimate the species level abundances we can run the following commands:
 
-```
+First we will make a directory to output the results too:
 
 ```
+mkdir bracken_out
+```
+Now we will run the bracken command:
+
+```
+parallel -j 2 'bracken -d kraken_db/minikraken2_v2_8GB_201904_UPDATE -i {} -o bracken_out/{/.}.species.bracken -r 100 -l S -t 1' ::: kraken2_kreport/*.kreport
+```
+* ```-i ``` -The input kreport file from kraken2
+* ```-r``` - The length of the reads used for mapping
+* ```-l``` - The level at which to estimate taxon abundance (S indicates species)
+* ```-t``` - The number of reads required for a taxon to be used in the abundance estimate
+
+Note generally you would increase the -t argument to be somewhere between 0.1-1% of the total average read depth however since we are working with files that have already been subset we will not set this option. The reason for this is that kmer based strategies such as kraken2 are notorious for making a large number of low abundance false positives. Check-out this [paper](https://www.cell.com/cell/fulltext/S0092-8674(19)30775-5) for more information.
+
+The final step in in generating our taxonomic profiles is collecting all the results from each sample into a single file. This can be done using a helper script that comes installed with bracken!
+
+```
+mkdir bracken_out_merged
+combine_bracken_outputs.py --files bracken_out/*.species.bracken -o bracken_out_merged/merged_output.species.bracken
+```
+
+Lets take a look at our resulting file with the ```less``` command. You will notice that the file has 7 different columns corresponding to different information about a single taxon. The first few columns indicates the scientific name, ncbi ID, and taxonomic level of that taxon. The next 4 columns indicates two different types of abundance for each sample that we processed. The first ```SAMPLE.species.bracken_num``` is the estimated number of reads that map to that species within the sample. The second ```SAMPLE.species.bracken_frac``` is the proportion of total reads in the sample that belong to that taxon.
+
+***Question X: How would you go about figuring out the total number of species we found within our two different samples?***
+
 
