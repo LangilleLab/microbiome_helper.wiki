@@ -21,7 +21,7 @@ Trained QIIME2 taxonomic classifiers can be found [here](http://kronos.pharmacol
 * PICRUSt2.0: https://github.com/picrust/picrust2/
 * Trimmomatic: https://github.com/usadellab/Trimmomatic
 
-Six compressed (pbz2) mapping files are required and must be **placed in your working directory**; they can be downloaded here [here](http://kronos.pharmacology.dal.ca/public_files/MH/MetaGv3_mappingfiles/).
+Six compressed (pbz2) mapping files are required and must be **placed in your working directory**; they can be downloaded here [here](http://kronos.pharmacology.dal.ca/public_files/MH/MetaGv3_required_files/).
 
 The human (GRCh38) and PhiX bowtie2 index files can be downloaded [here](http://kronos.pharmacology.dal.ca/public_files/MH/GRCh38_PhiX_bowtie2_index.tar.gz).
 
