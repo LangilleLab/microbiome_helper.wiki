@@ -296,5 +296,15 @@ Lets take a look at our resulting file with the ```less``` command. You will not
 
 Now that we have an idea of the taxonomic profiles of our samples we can also look at their functional potential. To do this we will being using [MMseqs2](https://github.com/soedinglab/mmseqs2) along with a few scripts developed by our lab to connect the functional annotations to the taxonomic annotations.
 
+MMseqs2 works by taking sequenced reads translating them into protein and then mapping them against a protein database. In this case we will be using [UniRef90](https://www.uniprot.org/help/uniref). A large protein database clustered at 90% identity. Our lab has developed a set of scripts to run this tool and use the information to assign both a taxonomic ID and functional ID to each read within our samples.
+
+### Job file generation
+
+One way of running a command in terminal is to create a job file. This job file contains a command of interest along with all the needed parameters to run that command. We can use the following command to create a job file for each sample that we would like to process with MMseqs2.
+
+/usr/bin/perl /home/dhwani/MyGit/MH2_test/run_TaxonomyFunctionSearchMegan.pl \
+    --mapmethod mmseqs --db /home/dhwani/databases/mmseqsUniref90DB -p 4 \
+    -o mmseqs_U90_out cat_reads/*.fastq
+
 
 
