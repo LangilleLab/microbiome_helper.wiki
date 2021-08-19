@@ -288,4 +288,13 @@ Lets take a look at our resulting file with the ```less``` command. You will not
 
 ***Question X: How would you go about figuring out the total number of species we found within our two different samples?***
 
+### Taxonomic profile visualizations
+
+***Figure out what we are going to put here...  prebaked rscripts vs. trying to import the files into QIIME2***
+
+## Determining functional profiles using MMseqs2
+
+Now that we have an idea of the taxonomic profiles of our samples we can also look at their functional potential. To do this we will being using [MMseqs2](https://github.com/soedinglab/mmseqs2) along with a few scripts developed by our lab to connect the functional annotations to the taxonomic annotations.
+
+
 
