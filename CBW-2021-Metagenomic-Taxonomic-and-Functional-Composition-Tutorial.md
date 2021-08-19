@@ -300,11 +300,52 @@ MMseqs2 works by taking sequenced reads translating them into protein and then m
 
 ### Job file generation
 
-One way of running a command in terminal is to create a job file. This job file contains a command of interest along with all the needed parameters to run that command. We can use the following command to create a job file for each sample that we would like to process with MMseqs2.
+One way of running mutliple commands in terminal one after another is to create a job file. This job file contains all of the commands of interest along with all the needed parameters to run those commands. We can use the following command to create a job file for each sample that we would like to process with MMseqs2.
 
-/usr/bin/perl /home/dhwani/MyGit/MH2_test/run_TaxonomyFunctionSearchMegan.pl \
-    --mapmethod mmseqs --db /home/dhwani/databases/mmseqsUniref90DB -p 4 \
-    -o mmseqs_U90_out cat_reads/*.fastq
+```
+/usr/bin/perl Functional_Helper_Scripts/run_TaxonomyFunctionSearchMegan.pl --mapmethod mmseqs \
+--db MMSeqs2_db/mmseqsUniref90DB -p 4 -o mmseqs_U90_out cat_reads/*fastq
+```
+
+*** Not clear what MEGAN is used for ask Dhwani***
+
+This should create two separate job files one for each sample. Well you don't need to look in these files its always a good idea to understand what your bioinformatic programs are doing! Lets take take a look at one of the job files using the ```less``` command. You should see three lines each containing a separate command.
+
+```
+mmseqs createdb cat_reads/CSM79HR8.fastq mmseqs_U90_out/mmseqs-CSM79HR8queryDB
+```
+
+This command creates an mmseqs database from the the input fastq file. The creation of this database is necessary for mmseqs as it vastly increases the speed at which translated DNA sequences can be mapped against a protein database.
+
+```
+mmseqs search mmseqs_U90_out/mmseqs-CSM79HR8queryDB MMSeqs2_db/mmseqsUniref90DB mmseqs_U90_out/mmseqs-CSM79HR8resultDB tmp --db-load-mode 3 --threads 4 --max-seqs 25 -s 1 -a -e 1e-5 > /dev/null 2>&1
+```
+
+This command is the real meat of the job file and runs the freshly created sample database against the provided UniRef90 protien database. There are a number of parameters in this command.
+* ```--db-load-mode 3``` - This parameter tells mmseqs how to deal with loading the database into memory. For more information you can check out this [page]. However, setting this parameter to 3 helps when running mmseqs on a cluster environment. 
+* ```--threads``` - The number of processors we want mmseqs to use during the search
+* ```--max-seqs 25``` - This indicates that we want mmseqs to output at maximum 25 hits for each sequence
+* ```-s 1``` - This indicates the sensitivity that we want mmseqs to run at. Increasing this number will lower the speed at which mmseqs runs but will increase its sensitivity. For well explored environments a setting of 1 should suffice.
+* ```-a``` - Adds indicates that we want our results to output backtraces for each sequence match. These are needed to convert the resulting mmseqs file into a usable file format. 
+* ```-e 1e-5``` - This indicates that we only want to keep matches that are below an E-value of 1e-5 (E-values are a measure of how well two sequences match one another).
+* ```> /dev/null 2>&1``` This final part of the command allows us to run the command without having too much text printed to our screen.
+
+The final command allows us to convert the resulting file from the MMSeqs2 format into one that is more usable.
+
+```
+mmseqs convertalis mmseqs_U90_out/mmseqs-CSM79HR8queryDB MMSeqs2_db/mmseqsUniref90DB mmseqs_U90_out/mmseqs-CSM79HR8resultDB mmseqs_U90_out/mmseqs-CSM79HR8-s1.m8 --db-load-mode 2 > /dev/null 2>&1
+```
+
+This command is similar and takes as input the query database we made from our first command, the UniRef90 database we searched against and the resulting file from our search command. It will output the file ```mmseqs_U90_out/mmseqs-CSM79HR8-s1.m8```. 
+
+All of these commands made a lot of files that we are actually not interested in! We will go ahead and remove all of the files except for those that end in .m8. This will help us save significantly on the amount of hard drive space that is being taken up by these files.
+
+```
+mkdir mmseqs_m8_files
+mv mmseqs_U90_out/*.m8 mmseqs_m8_files/
+rm -r mmseqs_U90_out
+```
+
 
 
 
