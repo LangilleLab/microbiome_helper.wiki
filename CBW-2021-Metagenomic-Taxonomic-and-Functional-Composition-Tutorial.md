@@ -87,7 +87,7 @@ Remove ```--dry-run``` from the above command and try running it again. This sho
 Sometimes multiple files need to be in given to the same command you're trying to run in parallel. As an example of how to do this, take a look at the paired-end FASTQ files in this example folder:
 
 ```
-ls example_files/paired_fastqs/*fastq
+ls example_files/paired_fastqs
 ```
 
 The "R1" and "R2" in the filenames specify forward and reverse reads respectively. If we wanted to concatenate the forward and reverse files together (paste them one after another into a single file for each pair) we could use the below command:
@@ -101,6 +101,16 @@ There are a few additions to this command:
 3. Finally, the output file was specified as ```{1/.}_R2_cat.fastq```. The ```/``` will remove the full path to the file and ```.``` removes the extension.
 
 It's important to check that each samples' files are being linked correctly when the commands are printed to screen with the ```--dry-run``` option. If the commands look ok then try running them without ```--dry-run``` now!
+
+You should now have two files in your directory named ```test[1-2]_R1_R2_cat.fastq```. Lets see how many lines these files contain with the following command:
+
+```
+wc -l test*
+```
+
+***Question X: How many lines should there be in the file ```example_files/paired_fastqs/test1_R1.fastq?***
+
+
 
 You can return to the higher directory with this command:
 
