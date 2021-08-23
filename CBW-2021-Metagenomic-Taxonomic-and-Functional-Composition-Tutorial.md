@@ -38,7 +38,7 @@ Properly citing bioinformatic tools is important to ensure that developers are g
 You can activate this environment using the following command:
 
 ```
-source activate CBW_2021_MGS
+source activate CBW_2021_KMER
 ```
 When you are finished this tutorial you can deactivate the conda environment using:
 
