@@ -108,7 +108,7 @@ You should now have two files in your directory named ```test[1-2]_R1_R2_cat.fas
 wc -l test*
 ```
 
-***Question X: How many lines should there be in the file ```example_files/paired_fastqs/test1_R1.fastq?***
+***Question X: How many lines should there be in the file ```example_files/paired_fastqs/test1_R1.fastq?```***
 
 
 
