@@ -25,8 +25,7 @@ This tutorial was meant for PICRUSt v2.4.1.
 ### Teaching objectives
 
 1. Run and understand major steps of PICRUSt2 workflow.
-2. Understand how to assess the prediction quality based on NSTI values.
-3. Understand what files PICRUSt2 outputs and what the abundances in each one refer to.
+2. Understand what files PICRUSt2 outputs and what the abundances in each one refer to.
 
 ### Bioinformatic tool citations
 * **castor** ([website](https://cran.r-project.org/web/packages/castor/index.html), [paper](https://academic.oup.com/bioinformatics/article-abstract/34/6/1053/4582279?redirectedFrom=fulltext), 
