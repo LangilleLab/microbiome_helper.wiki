@@ -1,4 +1,4 @@
-This tutorial is for the 2021 Canadian Bioinformatics Workshop running from X - X.
+This tutorial is for the 2021 Canadian Bioinformatics Workshop running from Sept. 1st -Sept. 3rd.
 
 **Authors**: Jacob Nearing and Morgan Langille
 
