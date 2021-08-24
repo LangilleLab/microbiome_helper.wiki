@@ -110,7 +110,7 @@ These are the inputs to this tool (besides changing the default reference files 
 * ```-o TREEFILE```: Output tree with placed study sequences.
 * ```-p INT```: Number of threads to use.
 * ```--intermediate```: Option to specify a folder where intermediate files will be written (otherwise they will not be kept).
-* ```--print_cmds```: Option to specify that wrapped commands will be printed to screen (useful for troubleshooting!).
+* ```--verbose```: Option to specify that wrapped commands will be printed to screen (useful for troubleshooting!).
 
 The output of this tool is the tree ```tutorial.tre```. Take a look at this file with ```less```. The tree is in [newick format](http://evolution.genetics.washington.edu/phylip/newicktree.html), which captures how individual tips on the tree are related topologically and also the branch-length distances between them. Importantly, ```place_seqs.py``` takes the **most likely** placement for each input sequence, but that doesn't mean it's correct!
 
