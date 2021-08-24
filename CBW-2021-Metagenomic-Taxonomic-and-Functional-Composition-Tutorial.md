@@ -175,8 +175,8 @@ The below command will pass the read pairs to the same command, similar to how w
 
 ```
 parallel --eta -j 1 --link 'kneaddata -i {1} -i {2} -o kneaddata_out/ \
--db ~/CourseData/MIC_data/Module4/Data/bowtie2_db/GRCh38_PhiX \
--t 4 --bypass-trim --trf ~/CourseData/MIC_data/Module4/trf409.linux64' \
+-db /home/ubuntu/CourseData/MIC_data/Module4/Data/bowtie2db/GRCh38_PhiX \
+-t 4 --bypass-trim ' \
  ::: raw_data/*_R1_subsampled.fastq.gz ::: raw_data/*_R2_subsampled.fastq.gz
 ```
 
@@ -250,10 +250,7 @@ mkdir kraken2_kreport
 
 
 ```
-parallel --dry-run -j 1 'kraken2 --db  kraken_db/minikraken2_v2_8GB_201904_UPDATE \
-    --threads 4 --output kraken2_outraw/{/.}.kraken.txt --report kraken2_kreport/{/.}.kreport \
-    --use-names {}' \
-    ::: cat_reads/*.fastq
+parallel --dry-run -j 1 'kraken2 --db  ~/CourseData/MIC_data/Module4/Data/kraken_db/minikraken2_v2_8GB_201904_UPDATE/ --threads 4 --output kraken2_outraw/{/.}.kraken.txt --report kraken2_kreport/{/.}.kreport --use-names {}' ::: cat_reads/*.fastq
 ```
 * ```--db``` - This option points to the location of the database you want kraken to use for classifcation
 * ```--threads 4```-This option indicates that we want to use four processors for each kraken2 job
