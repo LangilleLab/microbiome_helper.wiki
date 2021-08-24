@@ -2,7 +2,7 @@ This tutorial is part of the 2021 Canadian Bioinformatic Workshop.
 
 **Authors**: Jacob Nearing and Morgan Langille
 
-This tutorial is an updated version of the [2018 CBW Picrust2 tutorial](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2018-PICRUSt2-Tutorial/_edit) original written by Gavin Douglas and Morgan Langille.
+This tutorial is an updated version of the [2018 CBW Picrust2 tutorial](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2018-PICRUSt2-Tutorial/) original written by Gavin Douglas and Morgan Langille.
 
 ### Table of Contents
 * [**Introduction**](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2018-PICRUSt2-Tutorial#introduction)
