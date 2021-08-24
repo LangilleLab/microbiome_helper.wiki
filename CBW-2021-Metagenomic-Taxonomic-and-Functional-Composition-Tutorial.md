@@ -171,11 +171,13 @@ Even though these reads have already been through one round of quality filtering
 
 We'll use ```kneaddata```, which is a wrapper script for multiple pre-processing tools, to check for contaminant sequences. Contaminant sequences are identified by this tool by mapping reads to the human and PhiX reference genomes with Bowtie2. You would also typically trim trailing low-quality bases from the reads at this step with Trimmomatic, which kneaddata will do automatically if you didn't use ```skip-trim``` option below.
 
-The below command will pass the read pairs to the same command, similar to how we ran them above. Note that in this case we're running 1 job at a time (```-j 1```) and each job is being run over 4 threads (```-t 4```). This means we are using 4 processors at a time while running this program (the maximum number on your workstation!) The Bowtie2 index files have already been made and are passed to the tool with this option: ```-db bowtie2_db/GRCh38_PhiX```.
+The below command will pass the read pairs to the same command, similar to how we ran them above. Note that in this case we're running 1 job at a time (```-j 1```) and each job is being run over 4 threads (```-t 4```). This means we are using 4 processors at a time while running this program (the maximum number on your workstation!) The Bowtie2 index files have already been made and are passed to the tool with this option: ```-db ~/CourseData/MIC_data/Module4/Data/bowtie2_db/GRCh38_PhiX
+```.
 
 ```
 parallel --eta -j 1 --link 'kneaddata -i {1} -i {2} -o kneaddata_out/ \
--db bowtie2_db/GRCh38_PhiX -t 4 --bypass-trim' ::: raw_data/*_R1_subsampled.fastq.gz ::: raw_data/*_R2_subsampled.fastq.gz
+-db ~/CourseData/MIC_data/Module4/Data/bowtie2_db/GRCh38_PhiX \
+-t 4 --bypass-trim' ::: raw_data/*_R1_subsampled.fastq.gz ::: raw_data/*_R2_subsampled.fastq.gz
 ```
 
 If you take a peek in ```kneaddata_out``` you'll see that a number of output files have been created! The key information we want to know is how many reads were removed. This command will generate a simple count table:
