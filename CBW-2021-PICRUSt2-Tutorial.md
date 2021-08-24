@@ -43,7 +43,7 @@ PICRUSt2 is already installed on each of the students instances in a [conda](htt
 
 You can activate the environment for this tutorial with this command:
 ```
-conda activate picrust2.4.1
+conda activate picrust2
 ```
 
 When you're **finished** this tutorial you can deactivate the environment with this command:
@@ -60,8 +60,8 @@ Two input files are required to run PICRUSt2: (1) a FASTA file of each study seq
 
 The first step will be to make a new directory for this tutorial so that we can keep all of our files organized. We will also download the required files for this tutorial using the wget command.
 ```
-mkdir ~/Picrust2_tut
-cd ~/Picrust2_tut
+mkdir ~/workspace/picrust2_tut
+cd ~/workspace/picrust2_tut
 mkdir input_files
 wget https://www.dropbox.com/s/cjqy61z4g1pylbz/ASV_abun.tsv?dl=1 -O input_files/ASV_abun.tsv
 wget https://www.dropbox.com/s/j865g782dc3t96g/ASVs.fna?dl=1 -O input_files/ASVs.fna
