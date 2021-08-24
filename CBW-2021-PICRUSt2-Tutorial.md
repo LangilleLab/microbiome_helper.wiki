@@ -86,13 +86,12 @@ wc -l input_files/ASV_abun.tsv
 
 There are 100 sequences in this table (the first line is the header!)
 
-**Question 1: How many samples are in this dataset?**
 
-
-The second file is named ```picrust2_lab_metadata.tsv```. This file contains all the metadata for the samples of interest. We will use this file along with some pre-baked Rscripts to visualize how our predictions differ between Rectum and Ileum samples from individuals with CD and nonIBD.
+The second file is named ```picrust2_lab_metadata.tsv```. This file contains all the metadata for the samples of interest. We will use this file along with some pre-made Rscripts to visualize how our predictions differ between Rectum and Ileum samples from individuals with CD and nonIBD.
 
 The final file is named ```ASVs.fna```. This file contains all of the representative sequences for the ASVs in our ASV abundance table. You will notice that this file ends in ```.fna``` and not ```.fasta```. You may encounter this on your own but do not worry as ```.fna``` format is just another file identifier for FASTA formatted files.
 
+**Question 1: How many samples are in this dataset?**
 
 **Question 2: As a sanity check, how could you check how many sequences are in the FASTA file ```input_files/ASVs.fna```?**
 
