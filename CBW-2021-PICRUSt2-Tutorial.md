@@ -92,7 +92,7 @@ The final file is named ```ASVs.fna```. This file contains all of the representa
 
 **Question 1: How many samples are in this dataset?**
 
-**Question 2: As a sanity check, how could you check how many sequences are in the FASTA file ```input_files/ASVs.fna```?**
+**Question 2: How could you check how many sequences are in the FASTA file ```input_files/ASVs.fna```?**
 
 ## Read placement
 
