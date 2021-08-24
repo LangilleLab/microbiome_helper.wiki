@@ -98,7 +98,6 @@ The final file is named ```ASVs.fna```. This file contains all of the representa
 
 The first step of the workflow involves taking the study sequences and putting them into the pre-existing phylogenetic tree based on the 16S sequences from the reference genomes with the script ```place_seqs.py```. As with all of the scripts in this workflow you can see the arguments and options for this tool by typing ```place_seqs.py --help```. The default reference tree is based on full-length 16S sequences parsed from genomes in the [Integrated Microbial Genomes database](https://img.jgi.doe.gov/). The multiple-sequence alignment (MSA) of these reference 16S sequences is also required as input since it is required for the first placement step (done by _HMMER_). However, luckily for us this script automatically points to this MSA file that was included with our PICRUSt2 installation!
 
-**Question 3: Based on the output of ```place_seqs.py --help``` where are the default reference files and how many sequences are in the reference MSA? THIS NEEDS TO BE FIXED AND TESTED ON THE DELPOYED INSTANCES**
 
 To run the sequence placement algorithm and produce a new phylogenetic tree with our sequences placed within them we can run the following command.
 
