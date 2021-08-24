@@ -28,7 +28,7 @@ This tutorial was meant for PICRUSt v2.4.1.
 2. Understand what files PICRUSt2 outputs and what the abundances in each one refer to.
 
 ### Bioinformatic tool citations
-* **castor** ([website](https://cran.r-project.org/web/packages/castor/index.html), [paper](https://academic.oup.com/bioinformatics/article-abstract/34/6/1053/4582279?redirectedFrom=fulltext), 
+* **castor** ([website](https://cran.r-project.org/web/packages/castor/index.html), [paper](https://academic.oup.com/bioinformatics/article-abstract/34/6/1053/4582279?redirectedFrom=fulltext)) 
 * **EPA-NG** ([website](https://github.com/Pbdas/epa-ng), [pre-print](https://www.biorxiv.org/content/early/2018/03/29/291658))
 * **gappa** ([website](https://github.com/lczech/gappa)) - wrapper for the [genesis library](https://github.com/lczech/genesis).
 * **iTOL** ([website](https://itol.embl.de/))
