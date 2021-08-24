@@ -10,8 +10,6 @@ Answers for the [CBW 2021 PICRUSt2 tutorial](https://github.com/LangilleLab/micr
     grep -c ">" input_files/ASVs.fna
     ```
 
-1. The default input MSA and tree are ```/usr/local/picrust2/default_files/prokaryotic/img_centroid_16S_aligned.fna``` and ```/usr/local/picrust2/default_files/prokaryotic/img_centroid_16S_aligned.tree```, respectively. There are 16444 sequences in the MSA.
-
 1. The lowest NSTI value is 0.00010, which you can figure out with this R command: ```min(hsp_16S_nsti$metadata_NSTI)```.
 
 1. The genome represented by sequence `3bc9d66614c8c98d398ace7483422449` is predicted to have 6 copies of the 16S rRNA gene.
