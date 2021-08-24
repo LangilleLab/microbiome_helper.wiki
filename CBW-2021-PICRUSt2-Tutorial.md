@@ -102,7 +102,7 @@ The first step of the workflow involves taking the study sequences and putting t
 To run the sequence placement algorithm and produce a new phylogenetic tree with our sequences placed within them we can run the following command.
 
 ```
-place_seqs.py -s input_files/ASVs.fna -o tutorial.tre -p 3 --intermediate place_seqs_working
+place_seqs.py -s input_files/ASVs.fna -o tutorial.tre -p 3 --intermediate place_seqs_working --verbose
 ```
 
 These are the inputs to this tool (besides changing the default reference files we talked about eariler):
