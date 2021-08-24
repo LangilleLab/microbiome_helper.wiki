@@ -176,7 +176,8 @@ The below command will pass the read pairs to the same command, similar to how w
 ```
 parallel --eta -j 1 --link 'kneaddata -i {1} -i {2} -o kneaddata_out/ \
 -db ~/CourseData/MIC_data/Module4/Data/bowtie2_db/GRCh38_PhiX \
--t 4 --bypass-trim' ::: raw_data/*_R1_subsampled.fastq.gz ::: raw_data/*_R2_subsampled.fastq.gz
+-t 4 --bypass-trim --trf ~/CourseData/MIC_data/Module4/trf409.linux64' \
+ ::: raw_data/*_R1_subsampled.fastq.gz ::: raw_data/*_R2_subsampled.fastq.gz
 ```
 
 If you take a peek in ```kneaddata_out``` you'll see that a number of output files have been created! The key information we want to know is how many reads were removed. This command will generate a simple count table:
