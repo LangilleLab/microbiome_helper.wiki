@@ -224,7 +224,7 @@ Instead of dealing with the issue of stitching we will instead concatenate (comb
 
 We can do this by running the command:
 ```
-./helper_scripts/concat_paired_end.pl -p 4 --no_R_match -o cat_reads kneaddata_out/*_paired_*.fastq
+perl helper_scripts/concat_paired_end.pl -p 4 --no_R_match -o cat_reads kneaddata_out/*_paired_*.fastq
 ```
 
 ** Always double check the output to make sure the correct files are being concatenated together **
@@ -277,7 +277,9 @@ mkdir bracken_out
 Now we will run the bracken command:
 
 ```
-parallel -j 2 'bracken -d kraken_db/minikraken2_v2_8GB_201904_UPDATE -i {} -o bracken_out/{/.}.species.bracken -r 100 -l S -t 1' ::: kraken2_kreport/*.kreport
+source activate CBW_2021_MARKER
+parallel --dry-run -j 2 'bracken -d ~/CourseData/MIC_data/Module4/Data/kraken_db/minikraken2_v2_8GB_201904_UPDATE/ -i {} -o bracken_out/{/.}.species.bracken -r 100 -l S -t 1' ::: kraken2_kreport/*.kreport
+source activate CBW_2021_KMER
 ```
 * ```-i ``` -The input kreport file from kraken2
 * ```-r``` - The length of the reads used for mapping
@@ -290,16 +292,12 @@ The final step in in generating our taxonomic profiles is collecting all the res
 
 ```
 mkdir bracken_out_merged
-combine_bracken_outputs.py --files bracken_out/*.species.bracken -o bracken_out_merged/merged_output.species.bracken
+python helper_scripts/combine_bracken_outputs.py --files bracken_out/*.species.bracken -o bracken_out_merged/merged_output.species.bracken
 ```
 
 Lets take a look at our resulting file with the ```less``` command. You will notice that the file has 7 different columns corresponding to different information about a single taxon. The first few columns indicates the scientific name, ncbi ID, and taxonomic level of that taxon. The next 4 columns indicates two different types of abundance for each sample that we processed. The first ```SAMPLE.species.bracken_num``` is the estimated number of reads that map to that species within the sample. The second ```SAMPLE.species.bracken_frac``` is the proportion of total reads in the sample that belong to that taxon.
 
 ***Question X: How would you go about figuring out the total number of species we found within our two different samples?***
-
-### Taxonomic profile visualizations
-
-***Figure out what we are going to put here...  prebaked rscripts vs. trying to import the files into QIIME2***
 
 ## Determining functional profiles using MMseqs2
 
@@ -315,8 +313,6 @@ One way of running mutliple commands in terminal one after another is to create 
 /usr/bin/perl Functional_Helper_Scripts/run_TaxonomyFunctionSearchMegan.pl --mapmethod mmseqs \
 --db MMSeqs2_db/mmseqsUniref90DB -p 4 -o mmseqs_U90_out cat_reads/*fastq
 ```
-
-*** Not clear what MEGAN is used for ask Dhwani***
 
 This should create two separate job files one for each sample. Well you don't need to look in these files its always a good idea to understand what your bioinformatic programs are doing! Lets take take a look at one of the job files using the ```less``` command. You should see three lines each containing a separate command.
 
