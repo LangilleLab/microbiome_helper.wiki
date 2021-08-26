@@ -124,7 +124,7 @@ Now that we have the study sequences placed in the reference tree we can proceed
 
 We will also need to predict how many 16S copies are expected to be in the genome corresponding to each study sequence. Predicting how many 16S copies there are is important since this will be used in the next step to normalize the abundance of each sequence. We will also calculate the nearest-sequenced taxon index (NSTI), which is the measure of how distant each study sequence from the nearest reference sequence in the tree.
 
-This command will run HSP using maximum parsimony to predict the number 16S genes per predicted genome and will calculate NSTI values for each study sequence:
+This command will run HSP using maximum parsimony to predict the number of 16S genes per predicted genome and will calculate NSTI values for each study sequence:
 
 ```
 hsp.py -i 16S -t tutorial.tre -o 16S_predicted.tsv -m mp -p 3 -n
