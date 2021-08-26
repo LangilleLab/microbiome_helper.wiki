@@ -20,6 +20,6 @@ Answers for the [CBW 2021 PICRUSt2 tutorial](https://github.com/LangilleLab/micr
 
 1. Statement #2 is correct: "The stratified pathway abundances represent the abundances of the community-wide pathway levels contributed by an individual predicted genome." This is important to remember - due to how PICRUSt2 outputs the stratified pathway abundances you can't know whether all the genes necessary for expressing a pathway are present in an individual predicted genome. **The pathway inference is done at the community level**.
 
-1. There are 6 possible placement positions in the tree for ASV ```d3d5bc15a5f947217d626ad4a99c5757```.
+1. There are 25 possible placement positions in the tree for ASV ```d3d5bc15a5f947217d626ad4a99c5757```.
 
 1. Since these are human-associated microbial communities they have been well characterized (the majority of reference genomes are from human-associated species).
