@@ -234,7 +234,7 @@ Then click on "Upload" at the top of the page.
 
 Choose the JPLACE file output to the intermediate output folder produced at the sequence placement step: ```place_seqs_working/epa_out/epa_result.jplace```. This file contains the possible placement positions for each ASV onto the reference tree along with each placements likelihood.
 
-After a minute or so you should see a circular tree! Any long branches you see are outlier reference 16S sequences that will likely be pruned out in a later release of PICRUSt2.
+After a minute or so you should see a circular tree!
 
 * Under the "Basic" tab change the "Branch lengths" option to "Ignore". 
 * Click on the switch beside "Phylogenetic Placements"
