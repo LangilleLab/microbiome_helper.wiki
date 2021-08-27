@@ -201,9 +201,9 @@ gunzip EC_metagenome_out/*
 
 Take a look at the normalized sequence abundance table with ```less - S EC_metagenome_out/seqtab_norm.tsv```. The abundances in this file are the number of reads divided by the predicted number of marker genes.
 
-**Question 6: What is the abundance of sequence ```132b62bcbd3f280208e314eeab566a4d``` in sample ```HMP.2.206659``` in this normalized table? Given that the unnormalized abundance was 11 how many predicted 16S sequences must there have been?**
+**Question 5: What is the abundance of sequence ```132b62bcbd3f280208e314eeab566a4d``` in sample ```HMP.2.206659``` in this normalized table? Given that the unnormalized abundance was 11 how many predicted 16S sequences must there have been?**
 
-The output weighted NSTI values are also useful to explore. You can check out the option section at the bottom of this page if you have time!
+The output weighted NSTI values are also useful to explore.
 
 You will also notice that this part of the pipeline output two different predicted metagenome files. The first file ```pred_metagenome_unstart.tsv``` represents a table similar to what we saw with the ASV_abun.tsv file. On columns we have each different sample and on the rows we have the predicted normalized abundance for each enzyme classification ID.
 
