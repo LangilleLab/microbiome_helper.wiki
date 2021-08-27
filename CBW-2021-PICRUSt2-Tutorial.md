@@ -138,7 +138,7 @@ hsp.py -i EC -t tutorial.tre -o EC_predicted.tsv -p 6 -m mp
 
 The input arguments and options are:
 * ```-t TREEFILE```: Newick tree with study sequences placed amongst reference sequences.
-* ```-i TRAIT_OPTION```: Which default pre-calculated count table to use (one of '16S', 'COG', 'EC', 'KO', 'PFAM', 'TIGRFAM')
+* ```-i TRAIT_OPTION```: Which default pre-calculated count table to use (one of '16S', 'COG', 'EC', 'KO', 'PFAM', 'TIGRFAM', 'PHENO')
 * ```-o FILENAME```: Named of output file containing predicted counts.
 * ```-m METHOD```: Hidden-state prediction method to use.
 * ```-p INT```: Number of processes to run in parallel.
