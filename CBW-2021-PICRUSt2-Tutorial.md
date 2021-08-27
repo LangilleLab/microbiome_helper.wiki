@@ -14,6 +14,7 @@ This tutorial is an updated version of the [2018 CBW Picrust2 tutorial](https://
 * [**Hidden-state prediction**](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2021-PICRUSt2-Tutorial#hidden-state-prediction)
 * [**Metagenome prediction**](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2021-PICRUSt2-Tutorial#metagenome-pipeline)
 * [**Pathway-level inference**](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2021-PICRUSt2-Tutorial#pathway-inference)
+* [**Add Descriptions**](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2021-PICRUSt2-Tutorial#add-descriptions)
 * [**Explore JPLACE file with iTOL (optional)**](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2021-PICRUSt2-Tutorial#explore-jplace-file-with-itol-optional)
 
 ## Introduction
@@ -256,7 +257,7 @@ Arguments/options:
 * ```-o: Output function abundance table with added description column.``` - Will be compressed if .gz is given
 * ```-m: Default mapping table to use``` - Options are METACYC,COG,EC,KO,PFAM,TIGRFAM
 
-**Question 7: What is the description for the pathway id PWY-6317**
+**Question 7: What is the description for the pathway id PWY-6317?**
 
 ## Visualizing pathway abundances
 
