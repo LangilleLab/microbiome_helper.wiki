@@ -102,7 +102,7 @@ The first step of the workflow involves taking the study sequences and putting t
 To run the sequence placement algorithm and produce a new phylogenetic tree with our sequences placed within them we can run the following command.
 
 ```
-place_seqs.py -s input_files/ASVs.fna -o tutorial.tre -p 6 --intermediate place_seqs_working --verbose
+place_seqs.py -s input_files/ASVs.fna -o tutorial.tre -p 4 --intermediate place_seqs_working --verbose
 ```
 
 These are the inputs to this tool (besides changing the default reference files we talked about eariler):
@@ -127,13 +127,13 @@ We will also need to predict how many 16S copies are expected to be in the genom
 This command will run HSP using maximum parsimony to predict the number of 16S genes per predicted genome and will calculate NSTI values for each study sequence:
 
 ```
-hsp.py -i 16S -t tutorial.tre -o 16S_predicted.tsv -m mp -p 6 -n
+hsp.py -i 16S -t tutorial.tre -o 16S_predicted.tsv -m mp -p 4 -n
 ```
 
 Similarly, this command will generate predictions on how many copies of each gene family are found in each predicted genome. We wont bother calculating NSTI values again since it would be the same as above.
 
 ```
-hsp.py -i EC -t tutorial.tre -o EC_predicted.tsv -p 6 -m mp
+hsp.py -i EC -t tutorial.tre -o EC_predicted.tsv -p 4 -m mp
 ```
 
 The input arguments and options are:
@@ -221,14 +221,14 @@ The final step in the PICRUSt2 pipeline is to infer pathway abundances based on 
 You can run this step on the Stratified table using this command:
 
 ```
-pathway_pipeline.py -i EC_metagenome_out/pred_metagenome_strat.tsv -o pathways_out -p 3 --wide_table
+pathway_pipeline.py -i EC_metagenome_out/pred_metagenome_contrib.tsv -o pathways_out -p 4
 ```
 
 The inputs to this tool are:
-* ```-i EC_metagenome_out/pred_metagenome_contrib.tsv``` - Stratified output of ```metagenome_pipeline.py``` step. (Note you can also input the unstratified table, however if a stratified table is input then it will generate both stratified and unstratifeid pathway tables)
+* ```-i EC_metagenome_out/pred_metagenome_contrib.tsv``` - Stratified output of ```metagenome_pipeline.py``` step. (Note you can also input the unstratified table, however if a stratified table is input then it will generate both stratified and unstratified pathway tables)
 * ```-o pathways_out``` - The name of the folder to output files into.
 * ```-p INT``` - Number of processes to run simultaneously.
-* ```--wide_table``` - Indicates we are inputting stratified abundances that are in wide format.
+
 
 Once again both stratified and unstratified output files are created: ```pathways_out/path_abun_strat.tsv.gz``` and ```pathways_out/path_abun_unstrat.tsv.gz``` respectively.
 
