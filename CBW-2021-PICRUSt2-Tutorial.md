@@ -230,11 +230,13 @@ The inputs to this tool are:
 * ```-p INT``` - Number of processes to run simultaneously.
 
 
-Once again both stratified and unstratified output files are created: ```pathways_out/path_abun_strat.tsv.gz``` and ```pathways_out/path_abun_unstrat.tsv.gz``` respectively.
+Once again both stratified and unstratified output files are created: ```pathways_out/path_abun_contrib.tsv.gz``` and ```pathways_out/path_abun_unstrat.tsv.gz``` respectively.
 
 The abundance of pathways in these files is based on the mean abundance of the required gene families.
 
-**Question 8: Given the above, which one of the two following statements is correct?**
+You can decompress these files and view them using previously used commands (e.g. ```gunzip``` and ```less```)
+
+**Question 7: Given the above, which one of the two following statements is correct?**
   
 **1. The stratified pathway abundances represent the abundances expressed by predicted genomes independently**  
 **2. The stratified pathway abundances represent the abundances of the community-wide pathway levels contributed by an individual predicted genome.**
