@@ -18,7 +18,7 @@ Answers for the [CBW 2021 PICRUSt2 tutorial](https://github.com/LangilleLab/micr
 
 1. The column sums wouldn't typically be equal since there are different numbers of gene families for each predicted genome. Remember that each predicted genome is based on each input ASV, which will be at variable relative abundances across your samples!
 
-1. Statement #2 is correct: "The stratified pathway abundances represent the abundances of the community-wide pathway levels contributed by an individual predicted genome." This is important to remember - due to how PICRUSt2 outputs the stratified pathway abundances you can't know whether all the genes necessary for expressing a pathway are present in an individual predicted genome. **The pathway inference is done at the community level**.
+1. PWY-6317 is galactose degradation I (Leloir pathway).
 
 1. There are 25 possible placement positions in the tree for ASV ```d3d5bc15a5f947217d626ad4a99c5757```.
 
