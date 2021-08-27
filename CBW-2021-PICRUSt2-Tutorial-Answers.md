@@ -20,5 +20,4 @@ Answers for the [CBW 2021 PICRUSt2 tutorial](https://github.com/LangilleLab/micr
 
 1. PWY-6317 is galactose degradation I (Leloir pathway).
 
-1. There are 25 possible placement positions in the tree for ASV ```d3d5bc15a5f947217d626ad4a99c5757```.
 
