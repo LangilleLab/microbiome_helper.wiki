@@ -10,7 +10,7 @@ Answers for the [CBW 2021 PICRUSt2 tutorial](https://github.com/LangilleLab/micr
     grep -c ">" input_files/ASVs.fna
     ```
 
-1. The lowest NSTI value is 0.00010, which you can figure out with this R command: ```min(hsp_16S_nsti$metadata_NSTI)```.
+1. The sequence `70334369bb15777be95200a4edaa90be` has the highest NSTI value.
 
 1. The genome represented by sequence `3bc9d66614c8c98d398ace7483422449` is predicted to have 6 copies of the 16S rRNA gene.
  
