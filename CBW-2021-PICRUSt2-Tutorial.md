@@ -259,9 +259,8 @@ Arguments/options:
 
 **Question 7: What is the description for the pathway id PWY-6317?**
 
-## Visualizing pathway abundances
+These tables can then be loaded into various visualization and statistical programs for further analysis. Basic browsing and visualization could be done in a spreadsheet program like Excel, while more advanced statistical and visualization could be conducted in R. 
 
-*** Small section on how they will visiual the pathway abundances ***
 
 ## Explore JPLACE file with iTOL (optional)
 
