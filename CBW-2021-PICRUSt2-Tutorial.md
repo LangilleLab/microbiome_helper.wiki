@@ -186,7 +186,6 @@ The input arguments/options are:
 * ```--max_nsti INT``` - Max NSTI values per study sequence (sequences with values above this cut-off will be removed). Default: 2.
 * ```-o OUTPUT_DIR``` - Output directory.
 * ```--strat_out``` - Indicates we would like to generate an additional file with the functional contributions from each individual ASV.
-* ```--wide_table``` - Indicates we would like the stratified abundance predictions to be in a wide format rather than a long format.
 
 The above command output the predicted metagenomes to the folder ```EC_metagenome_out``` by default. There are 4 output files in this directory:
 * ```pred_metagenome_strat.tsv.gz```: Predicted functional contribution to the metagenome from each individual ASV
@@ -213,7 +212,7 @@ less -S EC_metagenome_out/pred_metagenome_unstrat.tsv
 
 **Question 6: Why would the column sums (total predicted abundance in each sample) in the unstratified predictions not be equal even if the input sequence abundance table was rarified so that all samples had the same depth?**
 
-The second predicted metagenome file ```pred_metagenome_strat.tsv``` is similar to the first file however it contains an additional column named sequence which breaks down the predicted EC abundance contributed to each sample per sequence (taxon) in our dataset.
+The second predicted metagenome file ```pred_metagenome_strat.tsv``` outputs the breakdown of which taxa are contributing to each predicted function (e.g. EC number). This is useful to determine which taxa are causing the shift in a particular function.
 
 ## Pathway inference
 
