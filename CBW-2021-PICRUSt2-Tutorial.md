@@ -216,7 +216,7 @@ The second predicted metagenome file ```pred_metagenome_strat.tsv``` outputs the
 
 ## Pathway inference
 
-The final step in the PICRUSt2 pipeline is to infer pathway abundances based on the presence of gene families. This step is done by wrapping [MinPath](http://omics.informatics.indiana.edu/MinPath/), which determines the minimum number of pathways that can be explained given the presence of gene families.
+The final step in the PICRUSt2 pipeline is to infer pathway abundances based on the presence of gene families. This step is done by wrapping [MinPath](http://omics.informatics.indiana.edu/MinPath/), which determines the minimum number of pathways that can be explained given the presence of gene families. The default is to map the EC numbers to Metacyc reactions and then to Metacyc Pathways.
 
 You can run this step on the Stratified table using this command:
 
@@ -236,10 +236,29 @@ The abundance of pathways in these files is based on the mean abundance of the r
 
 You can decompress these files and view them using previously used commands (e.g. ```gunzip``` and ```less```)
 
-**Question 7: Given the above, which one of the two following statements is correct?**
-  
-**1. The stratified pathway abundances represent the abundances expressed by predicted genomes independently**  
-**2. The stratified pathway abundances represent the abundances of the community-wide pathway levels contributed by an individual predicted genome.**
+## Add Descriptions
+
+add_descriptions.py is a convenience script that will add a column to your table of gene family or pathway abundances corresponding to a quick description of each functional category. These descriptions are in picrust2/default_files/description_mapfiles. You can also use custom mapping files.
+
+To add a description column to E.C. number, KO, and MetaCyc pathway abundance tables respectively:
+
+```
+add_descriptions.py -i EC_metagenome_out/pred_metagenome_unstrat.tsv.gz -m EC -o EC_metagenome_out/pred_metagenome_unstrat_descrip.tsv.gz
+```
+
+```
+add_descriptions.py -i pathways_out/path_abun_unstrat.tsv.gz -m METACYC -o pathways_out/path_abun_unstrat_descrip.tsv.gz
+```
+
+Arguments/options:
+
+-i: Input function abundance table.
+-o: Output function abundance table with added description column.
+-m: Mapping table to use (if one of the default tables should be used).
+--custom_map_table: Custom mapfile to use if using a non-default function database.
+
+**Question 7: **
+
 ## Visualizing pathway abundances
 
 *** Small section on how they will visiual the pathway abundances ***
