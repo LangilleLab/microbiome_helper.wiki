@@ -282,7 +282,6 @@ You should now see red dots where the placements are located within the tree. We
 
 * To search for individual placements, click on the "show query form" button within the "Datasets" tab. A search box opens up on the left which can be used to search by ASV ids. 
 
-**Question 11: Search for the ASV ```d3d5bc15a5f947217d626ad4a99c5757``` - how many possible placements are there for this sequence?**
+**Question 8: Search for the ASV ```d3d5bc15a5f947217d626ad4a99c5757``` - how many possible placements are there for this sequence?**
 
-## Weighted NSTI exploration
 
