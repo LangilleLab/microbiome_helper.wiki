@@ -148,14 +148,21 @@ There are a few other options which you can look at using the command ```hsp.py 
 
 Next, it's a good idea to check whether any of your input sequences have very high NSTI values. It's possible that sequences with high NSTI values (e.g. > 1) could be uncharacterized taxa, but often they are simply garbage sequences.
 
-Lets first inspect the ```16S_predicted.tsv``` file using the ```less``` command. By doing this you will notice that there are three columns within the file: sequence, 16S_rRNA_Count and metadata_NSTI. 
+Lets first inspect the ```16S_predicted.tsv``` file using the ```less``` command.
 
-WHATS THE BEST WAY TO GO ABOUT THIS??? Need thoughts from Morgan here.
+```
+less 16S_predicted.tsv
+```
 
+By doing this you will notice that there are three columns within the file: sequence, 16S_rRNA_Count and metadata_NSTI. You could sort this table by the NSTI values in the 3rd column using the sort command:
 
-**Question 4: Using a similar approach as above how could you figure out what the lowest NSTI value is?**
+```
+sort -k 3 16S_predicted.tsv
+```
 
-**Question 5: In the `16S_predicted.tsv` file, which sequence is predicted to have the most copies of the 16S gene? How many copies does it have?**
+**Question 4: What sequence has the highest NSTI value?**
+
+**Question 5: Which sequence is predicted to have the most copies of the 16S gene? How many copies does it have?**
 
 ## Metagenome pipeline
 Now that we have the predicted _genomes_ for each study sequence we can predict the _metagenomes_ for each sample. The basic approach here is to multiply the predicted number of genes by the abundance of each corresponding "genome" (i.e. the abundance of the study sequence). However, before predicting the metagenomes the sequence abundances are normalized by the number of marker gene copies in each predicted genome (i.e. how many 16S copies they have).
