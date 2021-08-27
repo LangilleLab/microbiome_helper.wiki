@@ -15,7 +15,7 @@ This tutorial is an updated version of the [2018 CBW Picrust2 tutorial](https://
 * [**Metagenome prediction**](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2021-PICRUSt2-Tutorial#metagenome-pipeline)
 * [**Pathway-level inference**](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2021-PICRUSt2-Tutorial#pathway-inference)
 * [**Add Descriptions**](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2021-PICRUSt2-Tutorial#add-descriptions)
-* [**Explore JPLACE file with iTOL (optional)**](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2021-PICRUSt2-Tutorial#explore-jplace-file-with-itol-optional)
+
 
 ## Introduction
 PICRUSt2 is a tool that predicts the abundance of gene families and higher-level pathways present in a microbial community based on amplicon sequencing data. This tutorial will demonstrate each major step in the PICRUSt2 pipeline. Throughout the tutorial there will be questions that are meant to aid understanding. [The answers are on this page](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2021-PICRUSt2-Tutorial-Answers), which you might want to open in a different tab.
@@ -32,8 +32,7 @@ This tutorial was meant for PICRUSt v2.4.1.
 * **castor** ([website](https://cran.r-project.org/web/packages/castor/index.html), [paper](https://academic.oup.com/bioinformatics/article-abstract/34/6/1053/4582279?redirectedFrom=fulltext)) 
 * **EPA-NG** ([website](https://github.com/Pbdas/epa-ng), [pre-print](https://www.biorxiv.org/content/early/2018/03/29/291658))
 * **gappa** ([website](https://github.com/lczech/gappa)) - wrapper for the [genesis library](https://github.com/lczech/genesis).
-* **iTOL** ([website](https://itol.embl.de/))
- * **MinPath** ([website](http://omics.informatics.indiana.edu/MinPath/), [paper](http://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1000465))
+* **MinPath** ([website](http://omics.informatics.indiana.edu/MinPath/), [paper](http://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1000465))
 * **PaPaRa** ([website](https://github.com/sim82/papara_nt), [paper](https://academic.oup.com/bioinformatics/article/27/15/2068/400617))
 * **PICRUSt2** ([website](https://github.com/picrust/picrust2/wiki), [PICRUSt2 paper](https://www.nature.com/articles/s41587-020-0548-6))
 * **HMMER** ([website](http://hmmer.org/), [paper](https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1002195))
@@ -103,21 +102,16 @@ The first step of the workflow involves taking the study sequences and putting t
 To run the sequence placement algorithm and produce a new phylogenetic tree with our sequences placed within them we can run the following command.
 
 ```
-place_seqs.py -s input_files/ASVs.fna -o tutorial.tre -p 4 --intermediate place_seqs_working --verbose
+place_seqs.py -s input_files/ASVs.fna -o tutorial.tre -p 4 --verbose
 ```
 
 These are the inputs to this tool (besides changing the default reference files we talked about eariler):
 * ```-s FASTA```: your study sequences (i.e. FASTA of amplicon sequence variants or operational taxonomic units)
 * ```-o TREEFILE```: Output tree with placed study sequences.
 * ```-p INT```: Number of threads to use.
-* ```--intermediate```: Option to specify a folder where intermediate files will be written (otherwise they will not be kept).
 * ```--verbose```: Option to specify that wrapped commands will be printed to screen (useful for troubleshooting!).
 
 The output of this tool is the tree ```tutorial.tre```. Take a look at this file with ```less```. The tree is in [newick format](http://evolution.genetics.washington.edu/phylip/newicktree.html), which captures how individual tips on the tree are related topologically and also the branch-length distances between them. Importantly, ```place_seqs.py``` takes the **most likely** placement for each input sequence, but that doesn't mean it's correct!
-
-Note that we set the option ```--intermediate place_seqs_working``` above. In this folder you can find the intermediate output files from the placement pipeline. One particularly useful file is the JPLACE file (```place_seqs_working/epa_out/epa_result.jplace```). This file contains information on where each sequence was placed in the reference tree: often there will be multiple placement positions. The JPLACE file is in JSON format and contains the reference tree followed by each placed sequence. The name of each placed sequence is in the field starting with ```"n:"``` and the placement locations is in the preceeding ```"p":``` field. 
-
-Visualizing this output can be very informative. If you have time you can optionally view the placements using the interactive tree of life (iTol) website as [described below](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2021-PICRUSt2-Tutorial#explore-jplace-file-with-itol-optional).
 
 ## Hidden-state prediction
 
@@ -261,26 +255,5 @@ Arguments/options:
 
 These tables can then be loaded into various visualization and statistical programs for further analysis. Basic browsing and visualization could be done in a spreadsheet program like Excel, while more advanced statistical and visualization could be conducted in R. 
 
-
-## Explore JPLACE file with iTOL (optional)
-
-If there is time remaining you can try reading in the JPLACE file containing placed reads into the interactive Tree of Life website.
-
-First, go to this website: https://itol.embl.de/
-
-Then click on "Upload" at the top of the page.
-
-Choose the JPLACE file output to the intermediate output folder produced at the sequence placement step: ```place_seqs_working/epa_out/epa_result.jplace```. This file contains the possible placement positions for each ASV onto the reference tree along with each placements likelihood.
-
-After a minute or so you should see a circular tree!
-
-* Under the "Basic" tab change the "Branch lengths" option to "Ignore". 
-* Click on the switch beside "Phylogenetic Placements"
-
-You should now see red dots where the placements are located within the tree. We hope to improve this functionality in the future (e.g. add taxonomic labels on the tips, colour clades, etc.). 
-
-* To search for individual placements, click on the "show query form" button within the "Datasets" tab. A search box opens up on the left which can be used to search by ASV ids. 
-
-**Question 8: Search for the ASV ```d3d5bc15a5f947217d626ad4a99c5757``` - how many possible placements are there for this sequence?**
 
 
