@@ -256,7 +256,7 @@ Arguments/options:
 * ```-o: Output function abundance table with added description column.``` - Will be compressed if .gz is given
 * ```-m: Default mapping table to use``` - Options are METACYC,COG,EC,KO,PFAM,TIGRFAM
 
-**Question 7: **
+**Question 7: What is the description for the pathway id PWY-6317**
 
 ## Visualizing pathway abundances
 
