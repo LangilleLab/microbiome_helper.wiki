@@ -193,9 +193,17 @@ We'll use ```kneaddata```, which is a wrapper script for multiple pre-processing
 
 The below command will pass the read pairs to the same command, similar to how we ran them above. If you want to run quality processing as well checkout the command in our [metagenomics SOP](https://github.com/LangilleLab/microbiome_helper/wiki/Metagenomics-Standard-Operating-Procedure-v3). Note that in this case we're running 1 job at a time (```-j 1```) and each job is being run over 4 threads (```-t 4```). This means we are using 4 processors (CPUs) at a time while running this program (the maximum number on your workstation!) The Bowtie2 index files have already been made and are passed to the tool with this option: ```-db ~/CourseData/MIC_data/Module4/Data/bowtie2_db/GRCh38_PhiX```.
 
+First we must download the bowtie2 database and extract it.
+
+```
+wget https://www.dropbox.com/s/9mi8jgjtjqnoath/bowtie2db.tar?dl=0
+mv bowtie2db.tar\?dl\=0 bowtie2db.tar
+tar -xvf bowtie2db.tar
+```
+
 ```
 parallel --eta -j 1 --link 'kneaddata -i {1} -i {2} -o kneaddata_out/ \
--db /home/ubuntu/CourseData/MIC_data/Module4/Data/bowtie2db/GRCh38_PhiX \
+-db bowtie2db/GRCh38_PhiX \
 -t 4 --bypass-trim ' \
  ::: raw_data/*_R1_subsampled.fastq.gz ::: raw_data/*_R2_subsampled.fastq.gz
 ```
@@ -245,26 +253,32 @@ If you would like to read more about how you might go about the stitching proces
 Instead of dealing with the issue of stitching we will instead concatenate (combined) the forward and reverse reads into a single file. This is why its important during our filtering steps to only keep reads that both pairs passed all filtering parameters. If not we might end up with unaccounted for bias due to more forward reads being included in our concatenated reads than reverse. 
 
 We can do this by running the command:
+
+
 ```
+ln -s ~/CourseData/MIC_data/Module4/Data/helper_scripts/ .
 perl helper_scripts/concat_paired_end.pl -p 4 --no_R_match -o cat_reads kneaddata_out/*_paired_*.fastq
 ```
+
+Note the first command is simply linking the folder that contains the script for running this command to the current directory we are working in. 
+
 
 ** Always double check the output to make sure the correct files are being concatenated together **
 
 ## Generating Taxonomic Profiles with Kraken2 + Bracken
 
-Now that we have processed all of our reads the next step is to user [Kraken2](https://ccb.jhu.edu/software/kraken2/) to classify them with taxonomic labels. Kraken2 is one of many popular tools for classifying metagenomic reads into taxonomic profiles. In this case Kraken2 uses a kmer approach to assign reads to specific taxonomic lineages (look back at the lecture slides to remind urself how kmers are used to classify reads). 
+Now that we have processed all of our reads the next step is to use [Kraken2](https://ccb.jhu.edu/software/kraken2/) to classify them with taxonomic labels. Kraken2 is one of many popular tools for classifying metagenomic reads into taxonomic profiles. In this case Kraken2 uses a kmer approach to assign reads to specific taxonomic lineages (look back at the lecture slides to remind yourself how kmers are used to classify reads). 
 
 ### Databases
-Unlike metagenomic assembly we will be classify our sequenced reads based on how similar they are to reads we have already classified in a reference database. Kraken2 comes with a default database that is 32Gb much to large to be run on our instances that only have 16Gb of RAM. Therefore we will have to use the a secondary database supplied by the Kraken2 develops called the [minikraken2](http://ccb.jhu.edu/software/kraken2/index.shtml?t=downloads). This database is only 8Gb in size which allow you to run it on workstations with a lower amount of RAM. Note that by default kraken uses NCBI taxonomy, however, there are a number of other databases that users have made using different styles of taxonomy such as the [Genome Taxonomy Database](https://gtdb.ecogenomic.org/)
+Unlike metagenomic assembly we will be classify our sequenced reads based on how similar they are to reads we have already classified in a reference database. Kraken2 comes with a default database that is 32Gb, much to large to be run on our instances that only have 16Gb of RAM/memory. Therefore we will have to use the a secondary database supplied by the Kraken2 develops called [minikraken2](http://ccb.jhu.edu/software/kraken2/index.shtml?t=downloads). This database is only 8Gb in size which will allow you to run it on workstations with a lower amount of RAM at the cost of reduced performance. Note that by default kraken uses NCBI taxonomy, however, there are a number of other databases that users have made using different styles of taxonomy such as the [Genome Taxonomy Database](https://gtdb.ecogenomic.org/)
 
-In fact we would not normally recommend the use of these smaller databases such as minikraken2 unless the users cannot get access to a workstation with a large amount of RAM. This is because these smaller databases can suffer from lower levels of classification especially if you increase the confidence threshold used by kraken2. 
+We would not normally recommend the use of these smaller databases such as minikraken2 unless the users cannot get access to a workstation with a large amount of RAM. This is because these smaller databases can suffer from lower levels of classification especially if you increase the confidence threshold used by kraken2. 
 
 
 ### Running Kraken2 + Bracken
 We are going to use our knowledge about parallel from above to process both of our samples through kraken2 one after another!
 
-We will make directories to hold our results
+We will first make directories to hold our results
 ```
 mkdir kraken2_outraw
 mkdir kraken2_kreport
@@ -274,13 +288,13 @@ mkdir kraken2_kreport
 ```
 parallel --dry-run -j 1 'kraken2 --db  ~/CourseData/MIC_data/Module4/Data/kraken_db/minikraken2_v2_8GB_201904_UPDATE/ --threads 4 --output kraken2_outraw/{/.}.kraken.txt --report kraken2_kreport/{/.}.kreport --use-names {}' ::: cat_reads/*.fastq
 ```
-* ```--db``` - This option points to the location of the database you want kraken to use for classifcation
-* ```--threads 4```-This option indicates that we want to use four processors for each kraken2 job
+* ```--db``` - This option points to the location of the database you want Kraken2 to use for classification. We have already set this AWS instance with the minikraken database.
+* ```--threads 4```-This option indicates that we want to use four processors for each Kraken2 job
 * ```--output``` - This argument points to the file name we want to output our classifications to.
-* ```--report``` - This argument points to the file name we want to output the reports for each sample to
+* ```--report``` - This argument points to the file name we want to output a more detailed classifcation report for each sample. These more in-depth classification reports are required to correct abundance estimates using bracken. 
 * ```--use-names``` - This indicates we want the classifier to output the taxon names rather than their NCBI IDs. 
 
-** Question 3: What does the text ```{/.}.kraken.txt``` and ```{/.}.kreport``` do in the above command? (Hint look at our above discussion of parallel). **
+** Question 4: What does the text ```{/.}.kraken.txt``` and ```{/.}.kreport``` do in the above command? (Hint look at our above discussion of parallel). **
 
 Check to make sure the command you are running is the one you expected using the --dry-run flag. Once you are sure remove the flag and run the command.
 
