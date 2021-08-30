@@ -49,7 +49,15 @@ conda deactivate
 ### Introducing GNU Parallel
 Often in bioinformatics research we need to run files corresponding to different samples through the same pipeline. You might be thinking that you can easily copy and paste commands and change the filenames by hand, but this is problematic for two reasons. Firstly, if you have a large sample size this approach will simply be unfeasible. Secondly, sooner or later you will make a typo! Fortunately, [GNU Parallel](https://www.gnu.org/software/parallel/) provides a straight-forward way to loop over multiple files. This tool provides an enormous number of options: some of the key features will be highlighted below.
 
-First we will need to download the zip folder containing our test data:
+The first step will be to create a directory that we will be working in.
+
+```
+cd workspace
+mkdir Module4
+cd Module4
+```
+
+Next we will need to download the zip folder containing our test data using the command ```wget```:
 
 ```
 wget https://www.dropbox.com/s/58grzx1ir7o8d3k/gnu_parallel_examples.zip?dl=1 -O gnu_parallel_examples.zip
@@ -73,16 +81,16 @@ parallel --dry-run -j 2 'gzip {}' ::: example_files/fastqs/*fastq
 This command will run ```gzip``` (compression) on the test files that are in ```example_files/fastqs/```. There are 3 parts to this command:
 
 1. The options passed to GNU Parallel: ```--dry-run -j 2```.
-    The ```-j``` option specifies how many jobs should be run at a time, which is 2 in this case. This means that both of the commands printed out will be run at the same time. This is what makes parallel so powerful as it allows you to manipulate multiple files at the same time. 
+    The ```-j``` option specifies how many jobs should be run at a time, which is 2 in this case. This means that both of the commands printed out will be run at the same time. This is what makes parallel so powerful as it allows you to run multiple commands on different files at the same time. 
 
 **NOTE you should avoid trying to run more jobs at once than there are available processors on your workstation**
-The workstations that we are working on have a total of 4 CPUs! This will vary depending on the hardware you are working on. 
+The workstations that we are working on have a total of 4 CPUs! As such we should not run parallel commands with more than 4 jobs at a time. This will vary depending on the hardware you are working on. 
 
-2. The commands to be run: ```'gzip {}'```. The syntax ```{}``` stands for the input filename that is the last part of the command.
+2. The commands to be run: ```'gzip {}'```. The syntax ```{}``` stands for the input filename that is the last part of the command. In parallel the command you want to run should always be surrounded by the character ```'```
 
 3. The files to loop over: ```::: example_files/fastqs/*fastq```. Everything after ```:::``` is interpreted as the files to read in!
 
-Remove ```--dry-run``` from the above command and try running it again. This should result in both fastq files located in ```example_files/fastqs/``` to be compressed in gzip format. You can recognize this compression type as the files will always end in ```.gz```.
+Remove ```--dry-run``` from the above command and try running it again. This should result in both fastq files located in ```example_files/fastqs/``` to be compressed in gzip format. You can recognise this compression type as the files will always end in ```.gz```.
 
 Sometimes multiple files need to be in given to the same command you're trying to run in parallel. As an example of how to do this, take a look at the paired-end FASTQ files in this example folder:
 
@@ -108,10 +116,6 @@ You should now have two files in your directory named ```test[1-2]_R1_R2_cat.fas
 wc -l test*
 ```
 
-***Question X: How many lines should there be in the file ```example_files/paired_fastqs/test1_R1.fastq?```***
-
-
-
 You can return to the higher directory with this command:
 
 ```
@@ -124,11 +128,27 @@ Finally one thing to keep in mind when running slow command with ```parallel``` 
 
 Alright now let's take a look at the data we'll be using for the main tutorial! The input files are FASTQ files, which contain information on the base-pairs in sequenced reads and the quality scores of each base-pair.
 
-Eventually we'll take a look at 20 samples that are part of the [Inflammatory Bowel Disease Multi'omics database](https://ibdmdb.org/). The basic metadata for these samples is in the file ```mgs_metadata.txt```.
+One thing we should be aware of when dealing with metagenomic data is that many tools will require a large amount of computational resources in order to run. As such they can either take awhile to run or in some cases fail to run at all due to issues such as insufficient memory. In many cases it is unlikely that metagenomic analysis of microbiome samples can be completed on a standard laptop in a timely manner.  
 
-For now we'll work with two example subsampled FASTQs, which are in the folder: ```raw_data```.
+For now we'll work with two example sub-sampled FASTQs, that were downloaded from the [HMP2 database that examined individuals with and without inflammatory bowel disease](https://www.hmpdacc.org/ihmp/). These files are much smaller than normal metagenomic sequencing files but will speed up our data processing during this tutorial!
 
-Take a look with ```less``` at the forward ("R1") and reverse ("R2") reads. You'll see that there are 4 lines for each individual read. Also, note that in the forward and reverse FASTQs for each sample that the read ids (the 1st line for each read) are the same and in the same order (except for ```/1``` or ```/2``` at the end).
+First we will need to copy the files from the storage section of our machine into our workspace.
+
+```
+cp -r ~/CourseData/MIC_data/Module4/Data/raw_data/ .
+```
+Note the -r flag on the copy command indicates that we want to copy a directory and not an individual file.
+
+
+
+Take a look with ```less``` at the forward ("R1") and reverse ("R2") reads. 
+
+```
+less raw_data/CSM79HR8_R1_subsampled.fastq.gz
+less raw_data/CSM79HR8_R2_subsampled.fastq.gz
+```
+
+You'll see that there are 4 lines for each individual read. Also, note that in the forward and reverse FASTQs for each sample that the read ids (the 1st line for each read) are the same and in the same order (except for ```/1``` or ```/2``` at the end).
 
 To find out how many reads are in each forward FASTQ we can simply count the number of lines in a file and divide it by 4. Since the files are gzipped we'll need to use ```zcat``` to uncompress them on the fly and pipe (```|```) this as input to the ```wc -l``` command, which will return the number of lines in plaintext files.
 
@@ -138,7 +158,7 @@ zcat raw_data/HSM7J4QT_R1_subsampled.fastq.gz | wc -l
 ```
 We can see that the files have a similar number of lines and therefore have very similar read depths. However, this is not always the case with MGS data!
  
-**Question 1: Based on the above line counts can you tell how many reads should be in the reverse FASTQs?**
+**Question 1: Based on the above line counts can you tell how many reads should be in the reverse FASTQs? Remeber that a standard convention is to mark the reverse FASTQs with the characters ```R2```**
 
 ## Pre-processing
 
@@ -148,7 +168,7 @@ Pre-processing is an important step when analyzing sequencing data. When not per
 
 A standard first step with pre-processing sequence data is to visualize the base-qualities over the reads along with other helpful statistics. FASTQC is a simple program that will allow you to explore this information!
 
-You can FASTQC on the two test samples with this command (after making the output directory):
+You can run FASTQC on the two test samples with this command (after making the output directory):
 
 ```
 mkdir fastqc_out
@@ -159,11 +179,11 @@ This is a fairly simple tool and only has a few arguements.
 * ```raw_data/*fastq.gz``` - This indicates we want to run this command on all files that end with ```fastq.gz``` in the folder raw_data
 * ```-o``` - Indicates the name of the folder we want to output the results to. 
 
-You can open one of the HTML files in your browser, you should see something like this under the per-base quality section:
+You can open one of the HTML files in your browser by entering the same address you used to connect to your AWS instance into your favourite web browsers. You should see something like this under the per-base quality section:
 
 [[images/CBW_2018/CSM79HR8_R1_fastqc_qual.png]]
 
-These base qualities are **not** typical! Usually you would see the quality scores drop off near the end of the reads (and this tends to be even worse for reverse reads). However, it turns out that these reads have already been filtered! Importantly, this wouldn't have been obvious without visualizing the quality scores.
+These base qualities are **not** typical! Usually you would see the quality scores drop off near the end of the reads (and this tends to be even worse for reverse reads). However, it turns out that these reads have already been filtered! Importantly, this wouldn't have been obvious without visualising the quality scores.
 
 ### Filtering out low-quality reads
 
@@ -171,7 +191,7 @@ Even though these reads have already been through one round of quality filtering
 
 We'll use ```kneaddata```, which is a wrapper script for multiple pre-processing tools, to check for contaminant sequences. Contaminant sequences are identified by this tool by mapping reads to the human and PhiX reference genomes with Bowtie2. You would also typically trim trailing low-quality bases from the reads at this step with Trimmomatic, which kneaddata will do automatically if you didn't use ```skip-trim``` option below.
 
-The below command will pass the read pairs to the same command, similar to how we ran them above. Note that in this case we're running 1 job at a time (```-j 1```) and each job is being run over 4 threads (```-t 4```). This means we are using 4 processors at a time while running this program (the maximum number on your workstation!) The Bowtie2 index files have already been made and are passed to the tool with this option: ```-db ~/CourseData/MIC_data/Module4/Data/bowtie2_db/GRCh38_PhiX```.
+The below command will pass the read pairs to the same command, similar to how we ran them above. If you want to run quality processing as well checkout the command in our [metagenomics SOP](https://github.com/LangilleLab/microbiome_helper/wiki/Metagenomics-Standard-Operating-Procedure-v3). Note that in this case we're running 1 job at a time (```-j 1```) and each job is being run over 4 threads (```-t 4```). This means we are using 4 processors (CPUs) at a time while running this program (the maximum number on your workstation!) The Bowtie2 index files have already been made and are passed to the tool with this option: ```-db ~/CourseData/MIC_data/Module4/Data/bowtie2_db/GRCh38_PhiX```.
 
 ```
 parallel --eta -j 1 --link 'kneaddata -i {1} -i {2} -o kneaddata_out/ \
@@ -179,6 +199,8 @@ parallel --eta -j 1 --link 'kneaddata -i {1} -i {2} -o kneaddata_out/ \
 -t 4 --bypass-trim ' \
  ::: raw_data/*_R1_subsampled.fastq.gz ::: raw_data/*_R2_subsampled.fastq.gz
 ```
+
+***This command will take ~6 minutes or so to run***
 
 If you take a peek in ```kneaddata_out``` you'll see that a number of output files have been created! The key information we want to know is how many reads were removed. This command will generate a simple count table:
 
@@ -215,9 +237,9 @@ We have one last step before we are ready to begin generating taxonomic profiles
 
 The process of stitching involves taking the forward read and combining it with the reverse complement of the reverse read based on where the reads would overlap in the middle.
 
-*** PHOTO for concept***
+This process can result in the majority of your reads being thrown out during the stitching process as many metagenomic reads will have little to no overlap. This is because in many cases during library preparation the DNA fragments are to large for the forward and reverse reads to completely traverse them. Remember that the forward and reverse reads only cover 100-150bp depending on platform and DNA fragments from many metagenomic library preps average in size between 300-500bp. This means there is not sufficient overlap to bring the forward and reverse reads together. As such I would suggest skipping this step to avoid losing a majority of reads.
 
-This process can result in the majority of your reads being thrown out during the stitching process as many metagenomic reads will have little to no overlap. This is because in many cases during library preparation the DNA fragments are to large for the forward and reverse reads to completely traverse them. Remember that the forward and reverse reads only cover 100-300bp depending on platform and DNA fragments can be larger than 1Kb. As such I would suggest skipping this step to avoid losing a majority of reads. If you would like to read more about how you might go about the stitching process using the program [PEAR](https://academic.oup.com/bioinformatics/article/30/5/614/247231) check out this page [here](https://github.com/LangilleLab/microbiome_helper/wiki/Metagenomics-standard-operating-procedure-v2#1-first-steps).
+If you would like to read more about how you might go about the stitching process using the program [PEAR (https://academic.oup.com/bioinformatics/article/30/5/614/247231) check out this page [here](https://github.com/LangilleLab/microbiome_helper/wiki/Metagenomics-standard-operating-procedure-v2#1-first-steps).
 
 #### Concatenating reads
 Instead of dealing with the issue of stitching we will instead concatenate (combined) the forward and reverse reads into a single file. This is why its important during our filtering steps to only keep reads that both pairs passed all filtering parameters. If not we might end up with unaccounted for bias due to more forward reads being included in our concatenated reads than reverse. 
