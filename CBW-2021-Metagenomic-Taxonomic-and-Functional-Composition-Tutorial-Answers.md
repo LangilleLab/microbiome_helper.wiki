@@ -11,3 +11,10 @@ These are the answers for the [Metagenomic Taxonomic and Functional Composition 
 1. The sequence ```HKWJVBCXY170606:2:2116:8029:10262/1``` aligned with 25 protein sequences (the maximum number we allowed in our mmseqs command). There are four protein sequences that share the highest bitscore/lowest E-value with this sequence. ```UniRef90_A7LXV1``` ```UniRef90_A7LXV1``` ```UniRef90_A0A174F8K1``` ```UniRef90_A0A1F0I3S4```.
 
 1. The RPKM of EC 2.1.2.9 (Methionyl-tRNA formyltransferase) contributed by Bacteroides vulgatus is 985.117.
+
+1. We can get the total number of pathways identified by examining the total number of entries into the unstratified table using this command: 
+```zcat pathways_out/path_abun_unstrat.tsv.gz | wc -l```
+
+Remember that we need to remove 1 (for the header line). Therefore in total there are 4 pathways identified.
+
+1. Inspecting the stratified pathway abundances using ```less pathways_out/path_abun_strat.tsv.gz```. We will see that there are two taxa that contribute the the ```PANTO-PWY``` pathway. 
