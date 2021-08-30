@@ -193,22 +193,13 @@ We'll use ```kneaddata```, which is a wrapper script for multiple pre-processing
 
 The below command will pass the read pairs to the same command, similar to how we ran them above. If you want to run quality processing as well checkout the command in our [metagenomics SOP](https://github.com/LangilleLab/microbiome_helper/wiki/Metagenomics-Standard-Operating-Procedure-v3). Note that in this case we're running 1 job at a time (```-j 1```) and each job is being run over 4 threads (```-t 4```). This means we are using 4 processors (CPUs) at a time while running this program (the maximum number on your workstation!) The Bowtie2 index files have already been made and are passed to the tool with this option: ```-db ~/CourseData/MIC_data/Module4/Data/bowtie2_db/GRCh38_PhiX```.
 
-First we must download the bowtie2 database and extract it.
-
-```
-wget https://www.dropbox.com/s/9mi8jgjtjqnoath/bowtie2db.tar?dl=0
-mv bowtie2db.tar\?dl\=0 bowtie2db.tar
-tar -xvf bowtie2db.tar
-```
 
 ```
 parallel --eta -j 1 --link 'kneaddata -i {1} -i {2} -o kneaddata_out/ \
--db bowtie2db/GRCh38_PhiX \
+-db  /home/ubuntu/CourseData/MIC_data/Module4/Data/bowtie2db/GRCh38_PhiX \
 -t 4 --bypass-trim ' \
  ::: raw_data/*_R1_subsampled.fastq.gz ::: raw_data/*_R2_subsampled.fastq.gz
 ```
-
-***This command will take ~6 minutes or so to run***
 
 If you take a peek in ```kneaddata_out``` you'll see that a number of output files have been created! The key information we want to know is how many reads were removed. This command will generate a simple count table:
 
@@ -284,6 +275,7 @@ mkdir kraken2_outraw
 mkdir kraken2_kreport
 ```
 
+Next we will run the Kraken2 command using parallel.
 
 ```
 parallel --dry-run -j 1 'kraken2 --db  ~/CourseData/MIC_data/Module4/Data/kraken_db/minikraken2_v2_8GB_201904_UPDATE/ --threads 4 --output kraken2_outraw/{/.}.kraken.txt --report kraken2_kreport/{/.}.kreport --use-names {}' ::: cat_reads/*.fastq
