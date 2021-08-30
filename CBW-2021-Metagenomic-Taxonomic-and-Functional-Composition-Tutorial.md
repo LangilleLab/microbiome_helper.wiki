@@ -338,6 +338,7 @@ MMseqs2 works by taking sequenced reads translating them into protein and then m
 One way of running mutliple commands in terminal one after another is to create a job file. This job file contains all of the commands of interest along with all the needed parameters to run those commands. We can use the following command to create a job file for each sample that we would like to process with MMseqs2.
 
 ```
+ln -s ~/CourseData/MIC_data/Module4/Data/Functional_Helper_Scripts/ .
 /usr/bin/perl Functional_Helper_Scripts/run_TaxonomyFunctionSearchMegan.pl --mapmethod mmseqs \
 --db MMSeqs2_db/mmseqsUniref90DB -p 4 -o mmseqs_U90_out cat_reads/*fastq
 ```
@@ -379,6 +380,71 @@ mv mmseqs_U90_out/*.m8 mmseqs_m8_files/
 rm -r mmseqs_U90_out
 ```
 
+Lets take a quick look at one of the files we just moved into the directory ```mmseqs_m8_files``` using the less command.
+
+```
+less mmseqs_m8_files/mmseqs-CSM79HR8-s1.m8
+```
+
+We you will see is a file in BLAST tabular format.
+
+| Column Number       | Data Type     |
+| :------------- | :----------: |
+| 0 |  query sequence ID  |
+| 1 | Subject (database) sequence ID |
+| 2 | 	Percent Identity |
+| 3 | Alignment Length |
+| 4 | Number of gaps |
+| 5 | 	Number of mismatches |
+| 6 | Start on the query sequence |
+| 7 | End on the query sequence |
+| 8 | Start on the database sequence |
+| 9 | 	End on the database sequence |
+| 10 | 	E value - the expectation that this alignment is random given the length of the sequence and length of the database |
+| 11 | bit score - the score of the alignment itself |
 
 
+*** Question 5: How many the protein sequences did the sequence ```HKWJVBCXY170606:2:2116:8029:10262/1``` align with in the sample CSM79HR8? What alignment/alignments have the lowest E-value/highest bitscore?***
 
+
+The next step we need to take is to get the name of the protein sequence that had the best alignmnet for each sequence read in our samples. We can achieve this by running the command:
+
+
+```
+mkdir mmseqs_U90_out_tophit
+python Functional_Helper_Scripts/pick_uniref_top_hit.py --unirefm8Dir mmseqs_m8_files --output_path mmseqs_U90_out_tophit
+```
+Now that we have the best protein sequence that matches best with each of the sequences in our samples we can begin creating our final data table containing the stratified abundance of each function in our samples.
+
+First we need to generate an input file that contains information about where all of the results we have generated are located. We can generate this table using the following commands:
+
+* The 1st step is to generate the sample tags; we can use either the concatenated fastq files or the kraken output for extracting the sample tag IDs
+
+```ls -1 kraken2_outraw/*kraken.txt |sed -e 's/.*\///g'|sed -e 's/\.kraken\.txt//g' > sample-tags.txt```
+
+* Next we need the paths to the uniref funtional files (parsed to get only the tophit) and the filetype (refseq, uniref or COG)
+
+```ls -1 mmseqs_U80_out_tophit/* | sed -e 's/$/\tuniref/g' > uniref-hits-list.txt```
+
+* Similarly, we would need the paths to the kraken2 classification files and the corresponding filetypes
+
+ls -1 kraken2_outraw/*.kraken.txt | sed -e 's/$/\tkraken2/g' > kraken2-results-list.txt
+
+* Finally, we need the list of the m8 output files for each sample
+ls -1 mmseqs_m8_files/* > m8-list.txt
+
+* The last step is to paste put all of these files together
+paste sample-tags.txt kraken2-results-list.txt uniref-hits-list.txt m8-list.txt > multi-sample-outfiles-w-m8.txt
+
+Now that we have this master file we can pass this information into the 
+```
+python Functional_Helper_scripts/parse_TaxonomyFunction.py --multisample multi-sample-outfiles-w-m8.txt --outputf Workshop_strat_matrix_RPKM.txt --stratified Y --map2EC Y
+```
+This will generate a final stratified data matrix that shows the abundance of each EC number stratified by the different taxonomic classifications within the sample. This script also normalises the abundances of each of these ECS into reads per kilobase per million (RPKM). This abundance metric is the number of reads that mapped to that EC number per million reads mapped within the sample divided by the gene length of that EC. Its important that the abundances are normalised by gene length or there would be an unfair bias toward longer genes due to the higher chance of them being sequenced.
+
+Lets take a look at this file with the less command:
+
+```
+less Workshop_strat-matrix-RPKM.txt
+```
+*** Question 6: What is RPKM contributed to the sample CSM79HR8 for the EC 2.1.2.9 contributed by Bacteroides vulgatus? ***
