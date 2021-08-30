@@ -8,4 +8,6 @@ These are the answers for the [Metagenomic Taxonomic and Functional Composition 
 
 1. The text ```{/.}.kraken.txt``` and ```{/.}.kreport``` is what is used to indicate the name of the output files from our kraken2 command. Remember that the text ```{}``` is replaced by the input file read by the argument at the end of our command ```::: cat_reads/*.fastq```. By including a ```/.``` within ```{}``` it means we want to remove the full address of the input file and only keep the file name rather than its whole PATH. 
 
+1. The sequnece ```HKWJVBCXY170606:2:2116:8029:10262/1``` aligned with 25 protein sequences (the maximum number we allowed in our mmseqs command). There are four protein sequences that share the highest bitscore/lowest E-value with this sequence. ```UniRef90_A7LXV1`` ```UniRef90_A7LXV1``` ```UniRef90_A0A174F8K1``` ```UniRef90_A0A1F0I3S4```.
+
 
