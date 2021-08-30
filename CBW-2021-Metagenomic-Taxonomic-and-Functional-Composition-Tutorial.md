@@ -323,9 +323,20 @@ mkdir bracken_out_merged
 python helper_scripts/combine_bracken_outputs.py --files bracken_out/*.species.bracken -o bracken_out_merged/merged_output.species.bracken
 ```
 
-Lets take a look at our resulting file with the ```less``` command. You will notice that the file has 7 different columns corresponding to different information about a single taxon. The first few columns indicates the scientific name, ncbi ID, and taxonomic level of that taxon. The next 4 columns indicates two different types of abundance for each sample that we processed. The first ```SAMPLE.species.bracken_num``` is the estimated number of reads that map to that species within the sample. The second ```SAMPLE.species.bracken_frac``` is the proportion of total reads in the sample that belong to that taxon.
+Lets take a look at our resulting file with the ```less``` command. You will notice that the file has 7 different columns corresponding to different information about a single taxon.
 
-***Question X: How would you go about figuring out the total number of species we found within our two different samples?***
+| Column Name      | Data Type     |
+| :------------- | :----------: |
+| name |  Taxonomic ID  |
+| taxonomy_id | NCBI taxonomic ID |
+| taxonomy lvl | Character representing the level of taxonomy |
+| SAMPLE.species.bracken_num | Number of reads that aligned to this classifcation for this SAMPLE|
+| SAMPLE.species.bracken_frac | Proportion of reads that aligned to this classification for this SAMPLE |
+| SAMPLE2.species.bracken_num | Number of reads that aligned to this classifcation for this SAMPLE2 |
+| SAMPLE2.species.bracken_frac | Proportion of reads that aligned to this classification for this SAMPLE2 |
+
+
+***Question 5: How would you go about figuring out the total number of species we found within our two different samples?***
 
 ## Determining functional profiles using MMseqs2
 
@@ -404,7 +415,7 @@ We you will see is a file in BLAST tabular format.
 | 11 | bit score - the score of the alignment itself |
 
 
-*** Question 5: How many the protein sequences did the sequence ```HKWJVBCXY170606:2:2116:8029:10262/1``` align with in the sample CSM79HR8? What alignment/alignments have the lowest E-value/highest bitscore?***
+*** Question 6: How many protein sequences did the sequence ```HKWJVBCXY170606:2:2116:8029:10262/1``` align with in the sample CSM79HR8? What alignment/alignments have the lowest E-value/highest bitscore?***
 
 
 The next step we need to take is to get the name of the protein sequence that had the best alignmnet for each sequence read in our samples. We can achieve this by running the command:
@@ -447,7 +458,7 @@ Lets take a look at this file with the less command:
 ```
 less Workshop_strat-matrix-RPKM.txt
 ```
-*** Question 6: What is RPKM contributed to the sample CSM79HR8 for the EC 2.1.2.9 contributed by Bacteroides vulgatus? ***
+*** Question 7: What is RPKM contributed to the sample CSM79HR8 for the EC 2.1.2.9 contributed by Bacteroides vulgatus? ***
 
 Using scripts from PICRUSt2 we can add descriptions (i.e.e the names for each EC number) or generate stratified pathway abundances. Before we can do this we need to make some minor formatting adjustments.
 
@@ -476,5 +487,5 @@ pathway_pipeline.py -i Workshop_strat_matrix_RPKM_fixed_final.txt -p 4 -o pathwa
 
 The results of this command will be in the pathways_out folder. Just like in the picrust2 tutorial! 
 
-*** Question 7: How many total pathways were identified?***
-*** Question 8: how many taxa contribute to the pathway ```PANTO-PWY```?***
+*** Question 8: How many total pathways were identified?***
+*** Question 9: how many taxa contribute to the pathway ```PANTO-PWY```?***
