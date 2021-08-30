@@ -448,3 +448,33 @@ Lets take a look at this file with the less command:
 less Workshop_strat-matrix-RPKM.txt
 ```
 *** Question 6: What is RPKM contributed to the sample CSM79HR8 for the EC 2.1.2.9 contributed by Bacteroides vulgatus? ***
+
+Using scripts from PICRUSt2 we can add descriptions (i.e.e the names for each EC number) or generate stratified pathway abundances. Before we can do this we need to make some minor formatting adjustments.
+
+```
+sed -e "s/|/\t/g" Workshop_strat_matrix_RPKM.txt > Workshop_strat_matrix_RPKM_fixed.txt
+sed -e "s/taxonomy/sequence/g" Workshop_strat_matrix_RPKM_fixed.txt > Workshop_strat_matrix_RPKM_fixed_final.txt
+```
+
+Now we will activate the picrust2 conda environment.
+
+```
+source activate picrust2
+```
+
+We can add descriptions using the following command: 
+
+```
+add_descriptions.py -i Workshop_strat_matrix_RPKM_fixed_final.txt -m EC -o Workshop_strat_matrix_RPKM_fixed_des.txt
+```
+
+We can generate stratified pathway abundances using the following command:
+
+```
+pathway_pipeline.py -i Workshop_strat_matrix_RPKM_fixed_final.txt -p 4 -o pathways_out --wide_table
+```
+
+The results of this command will be in the pathways_out folder. Just like in the picrust2 tutorial! 
+
+*** Question 7: How many total pathways were identified?***
+*** Question 8: how many taxa contribute to the pathway ```PANTO-PWY```?***
