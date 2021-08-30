@@ -1,8 +1,8 @@
 These are the answers for the [Metagenomic Taxonomic and Functional Composition Tutorial](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2021-Metagenomic-Taxonomic-and-Functional-Composition-Tutorial) created for the 2021 microbiome data analysis Canadian Bioinformatics Workshop.
 
-1. Yes, there should be the same number of reads in the reverse FASTQ for each sample. So there should be 100000/4 = **25000** for sample CSM79HR8 and 100400/4 = **25100** for sample HSM7J4QT.
+1. There should be the same number of reads in the reverse FASTQ for each sample. So there should be 100000/4 = **25000** for sample CSM79HR8 and 100400/4 = **25100** for sample HSM7J4QT.
 
-1. Only 4 reads were removed due to matching the human and/or PhiX genomes, which again highlights that this data has already been stringently filtered.
+1. Only 119 reads were removed due to matching the human and/or PhiX genomes, which again highlights that this data has already been stringently filtered.
 
 1. Researchers have different preferences and opinions about how raw data should be pre-processed. It's important to upload all the raw data so that your work can be fully reproducible and so different pipelines could be used.
 
