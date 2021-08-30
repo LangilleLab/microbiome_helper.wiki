@@ -14,7 +14,6 @@ These are the answers for the [Metagenomic Taxonomic and Functional Composition 
 
 1. We can get the total number of pathways identified by examining the total number of entries into the unstratified table using this command: 
 ```zcat pathways_out/path_abun_unstrat.tsv.gz | wc -l```
-
 Remember that we need to remove 1 (for the header line). Therefore in total there are 4 pathways identified.
 
 1. Inspecting the stratified pathway abundances using ```less pathways_out/path_abun_strat.tsv.gz```. We will see that there are two taxa that contribute the the ```PANTO-PWY``` pathway. 
