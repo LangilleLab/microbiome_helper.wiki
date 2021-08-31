@@ -550,7 +550,7 @@ You can download and run this script using the following commands:
 ```
 wget https://www.dropbox.com/s/ccc3a8tiqi9xcnj/Bracken_Stacked_Barcharts.R?dl=0
 mv Bracken_Stacked_Barcharts.R\?dl\=0 Bracken_Stacked_Barcharts.R
-Rscript 
+Rscript Bracken_Stacked_Barcharts.R
 ```
 
 You can now open your instance in your browser and open up the PDF ```Taxa_barplots.pdf``` that was generated from running this script. If you have time I would also suggest inspecting the Rscript for an example of how you might load bracken data into R and create visualizations such as stacked barcharts. 
