@@ -14,6 +14,8 @@ These are the answers for the [Metagenomic Taxonomic and Functional Composition 
 
 1. The RPKM of EC 2.1.2.9 (Methionyl-tRNA formyltransferase) contributed by Bacteroides vulgatus is 985.117.
 
+1. The enzyme with EC number 6.1.1.4 is named Leucine--tRNA ligase.
+
 1. We can get the total number of pathways identified by examining the total number of entries into the unstratified table using this command: 
 ```zcat pathways_out/path_abun_unstrat.tsv.gz | wc -l```
 Remember that we need to remove 1 (for the header line). Therefore in total there are 4 pathways identified.
