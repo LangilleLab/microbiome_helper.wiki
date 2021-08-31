@@ -189,7 +189,7 @@ These base qualities are **not** typical! Usually you would see the quality scor
 
 Even though these reads have already been through one round of quality filtering, we'll check them for contaminant sequences. Since these are human stool samples it's possible that there could be some human DNA that was sequenced (and could be high quality!). Also, sometimes PhiX sequences (a common sequencing control) aren't properly removed from output files. We'll want to remove both these types of sequences before proceeding.
 
-We'll use ```kneaddata```, which is a wrapper script for multiple pre-processing tools, to check for contaminant sequences. Contaminant sequences are identified by this tool by mapping reads to the human and PhiX reference genomes with Bowtie2. You would also typically trim trailing low-quality bases from the reads at this step with Trimmomatic, which kneaddata will do automatically if you didn't use ```skip-trim``` option below.
+We'll use ```kneaddata```, which is a wrapper script for multiple pre-processing tools, to check for contaminant sequences. Contaminant sequences are identified by this tool by mapping reads to the human and PhiX reference genomes with Bowtie2. You would also typically trim trailing low-quality bases from the reads at this step with Trimmomatic, which kneaddata will do automatically if you didn't use the ```skip-trim``` option below.
 
 The below command will pass the read pairs to the same command, similar to how we ran them above. If you want to run quality processing as well checkout the command in our [metagenomics SOP](https://github.com/LangilleLab/microbiome_helper/wiki/Metagenomics-Standard-Operating-Procedure-v3). Note that in this case we're running 1 job at a time (```-j 1```) and each job is being run over 4 threads (```-t 4```). This means we are using 4 processors (CPUs) at a time while running this program (the maximum number on your workstation!) The Bowtie2 index files have already been made and are passed to the tool with this option: ```-db ~/CourseData/MIC_data/Module4/Data/bowtie2_db/GRCh38_PhiX```.
 
@@ -236,9 +236,9 @@ We have one last step before we are ready to begin generating taxonomic profiles
 
 The process of stitching involves taking the forward read and combining it with the reverse complement of the reverse read based on where the reads would overlap in the middle.
 
-This process can result in the majority of your reads being thrown out during the stitching process as many metagenomic reads will have little to no overlap. This is because in many cases during library preparation the DNA fragments are to large for the forward and reverse reads to completely traverse them. Remember that the forward and reverse reads only cover 100-150bp depending on platform and DNA fragments from many metagenomic library preps average in size between 300-500bp. This means there is not sufficient overlap to bring the forward and reverse reads together. As such I would suggest skipping this step to avoid losing a majority of reads.
+This process can result in the majority of your reads being thrown out during the stitching process as many metagenomic reads will have little to no overlap. This is because in many cases during library preparation the DNA fragments are too large for the forward and reverse reads to completely traverse them. Remember that the forward and reverse reads only cover 100-150bp depending on platform and DNA fragments from many metagenomic library preps average in size between 300-500bp. This means there is not sufficient overlap to bring the forward and reverse reads together. As such I would suggest skipping this step to avoid losing a majority of reads.
 
-If you would like to read more about how you might go about the stitching process using the program [PEAR (https://academic.oup.com/bioinformatics/article/30/5/614/247231) check out this page [here](https://github.com/LangilleLab/microbiome_helper/wiki/Metagenomics-standard-operating-procedure-v2#1-first-steps).
+If you would like to read more about how you might go about the stitching process using the program [PEAR](https://academic.oup.com/bioinformatics/article/30/5/614/247231) check out this page [here](https://github.com/LangilleLab/microbiome_helper/wiki/Metagenomics-standard-operating-procedure-v2#1-first-steps).
 
 #### Concatenating reads
 Instead of dealing with the issue of stitching we will instead concatenate (combined) the forward and reverse reads into a single file. This is why its important during our filtering steps to only keep reads that both pairs passed all filtering parameters. If not we might end up with unaccounted for bias due to more forward reads being included in our concatenated reads than reverse. 
@@ -254,14 +254,14 @@ perl helper_scripts/concat_paired_end.pl -p 4 --no_R_match -o cat_reads kneaddat
 Note the first command is simply linking the folder that contains the script for running this command to the current directory we are working in. 
 
 
-** Always double check the output to make sure the correct files are being concatenated together **
+***Always double check the output to make sure the correct files are being concatenated together***
 
 ## Generating Taxonomic Profiles with Kraken2 + Bracken
 
 Now that we have processed all of our reads the next step is to use [Kraken2](https://ccb.jhu.edu/software/kraken2/) to classify them with taxonomic labels. Kraken2 is one of many popular tools for classifying metagenomic reads into taxonomic profiles. In this case Kraken2 uses a kmer approach to assign reads to specific taxonomic lineages (look back at the lecture slides to remind yourself how kmers are used to classify reads). 
 
 ### Databases
-Unlike metagenomic assembly we will be classify our sequenced reads based on how similar they are to reads we have already classified in a reference database. Kraken2 comes with a default database that is 32Gb, much to large to be run on our instances that only have 16Gb of RAM/memory. Therefore we will have to use the a secondary database supplied by the Kraken2 develops called [minikraken2](http://ccb.jhu.edu/software/kraken2/index.shtml?t=downloads). This database is only 8Gb in size which will allow you to run it on workstations with a lower amount of RAM at the cost of reduced performance. Note that by default kraken uses NCBI taxonomy, however, there are a number of other databases that users have made using different styles of taxonomy such as the [Genome Taxonomy Database](https://gtdb.ecogenomic.org/)
+Unlike metagenomic assembly we will be classify our sequenced reads based on how similar they are to reads we have already classified in a reference database. Kraken2 comes with a default database that is 32Gb, much too large to be run on our instances that only have 16Gb of RAM/memory. Therefore we will have to use the a secondary database supplied by the Kraken2 develops called [minikraken2](http://ccb.jhu.edu/software/kraken2/index.shtml?t=downloads). This database is only 8Gb in size which will allow you to run it on workstations with a lower amount of RAM at the cost of reduced performance. Note that by default kraken uses NCBI taxonomy, however, there are a number of other databases that users have made using different styles of taxonomy such as the [Genome Taxonomy Database](https://gtdb.ecogenomic.org/)
 
 We would not normally recommend the use of these smaller databases such as minikraken2 unless the users cannot get access to a workstation with a large amount of RAM. This is because these smaller databases can suffer from lower levels of classification especially if you increase the confidence threshold used by kraken2. 
 
@@ -286,14 +286,14 @@ parallel --dry-run -j 1 'kraken2 --db  ~/CourseData/MIC_data/Module4/Data/kraken
 * ```--report``` - This argument points to the file name we want to output a more detailed classifcation report for each sample. These more in-depth classification reports are required to correct abundance estimates using bracken. 
 * ```--use-names``` - This indicates we want the classifier to output the taxon names rather than their NCBI IDs. 
 
-** Question 4: What does the text ```{/.}.kraken.txt``` and ```{/.}.kreport``` do in the above command? (Hint look at our above discussion of parallel). **
+**Question 4: What does the text ```{/.}.kraken.txt``` and ```{/.}.kreport``` do in the above command? (Hint look at our above discussion of parallel).**
 
 Check to make sure the command you are running is the one you expected using the --dry-run flag. Once you are sure remove the flag and run the command.
 
 Some summary information will be output to the console when you run this command including the number of sequences that were classified versus unclassified.
 
 #### Correcting raw kraken2 output with bracken
-The raw output files created by Kraken2 should be corrected using Bracken to get more accurate estimations on the abundance of different taxa at various taxonomic levels. While Kraken2 classifies each of our reads to their best locations within a taxonomic tree. In some cases this will result in a read being placed higher up in the tree due to two species or sometimes even genera sharing the exact same sequence (kmer) to which that read matched too. Bracken can be used to solve this issue by taking these reads and mapping them back to the genomes they might belong to. By doing this it generates new abundance estimates that take into account the problem laid out above.
+The raw output files created by Kraken2 should be corrected using Bracken to get more accurate estimations on the abundance of different taxa at various taxonomic levels. While Kraken2 classifies each of our reads to their best locations within a taxonomic tree. In some cases this will result in a read being placed higher up in the tree due to two species or sometimes even genera sharing the exact same sequence (kmer) to which that read matched. Bracken can be used to solve this issue by taking these reads and mapping them back to the genomes they might belong to. By doing this it generates new abundance estimates that take into account the problem laid out above.
 
 To apply Bracken to our samples to estimate the species level abundances we can run the following commands:
 
@@ -316,7 +316,7 @@ source activate CBW_2021_KMER
 
 Note generally you would increase the -t argument to be somewhere between 0.1-1% of the total average read depth however since we are working with files that have already been subset we will not set this option. The reason for this is that kmer based strategies such as kraken2 are notorious for making a large number of low abundance false positives. Check-out this [paper](https://www.cell.com/cell/fulltext/S0092-8674(19)30775-5) for more information.
 
-The final step in in generating our taxonomic profiles is collecting all the results from each sample into a single file. This can be done using a helper script that comes installed with bracken!
+The final step in generating our taxonomic profiles is collecting all the results from each sample into a single file. This can be done using a helper script that comes installed with bracken!
 
 ```
 mkdir bracken_out_merged
@@ -383,6 +383,13 @@ mmseqs convertalis mmseqs_U90_out/mmseqs-CSM79HR8queryDB MMSeqs2_db/mmseqsUniref
 
 This command is similar and takes as input the query database we made from our first command, the UniRef90 database we searched against and the resulting file from our search command. It will output the file ```mmseqs_U90_out/mmseqs-CSM79HR8-s1.m8```. 
 
+**Unfortunately the AWS instances we are using do not have enough memory to run the above three commands in a timely manner (they over an hour on this AWS configuration). As such I already provided the expected output from the above commands. You can copy them to your working directory using the following commands:**
+
+```
+cp -r ~/CourseData/MIC_data/Module4/Intermediate_Results/Module4/mmseqs_U90_out .
+cp -r ~/CourseData/MIC_data/Module4/Intermediate_Results/Module4/mmseqs_m8_files .
+```
+
 All of these commands made a lot of files that we are actually not interested in! We will go ahead and remove all of the files except for those that end in .m8. This will help us save significantly on the amount of hard drive space that is being taken up by these files.
 
 ```
@@ -390,6 +397,8 @@ mkdir mmseqs_m8_files
 mv mmseqs_U90_out/*.m8 mmseqs_m8_files/
 rm -r mmseqs_U90_out
 ```
+
+**The above 3 commands have already been run for you.**
 
 Lets take a quick look at one of the files we just moved into the directory ```mmseqs_m8_files``` using the less command.
 
@@ -415,7 +424,7 @@ We you will see is a file in BLAST tabular format.
 | 11 | bit score - the score of the alignment itself |
 
 
-*** Question 6: How many protein sequences did the sequence ```HKWJVBCXY170606:2:2116:8029:10262/1``` align with in the sample CSM79HR8? What alignment/alignments have the lowest E-value/highest bitscore?***
+**Question 6: How many protein sequences did the sequence ```HKWJVBCXY170606:2:2116:8029:10262/1``` align with in the sample CSM79HR8? What alignment/alignments have the lowest E-value/highest bitscore?**
 
 
 The next step we need to take is to get the name of the protein sequence that had the best alignmnet for each sequence read in our samples. We can achieve this by running the command:
@@ -435,32 +444,51 @@ First we need to generate an input file that contains information about where al
 
 * Next we need the paths to the uniref funtional files (parsed to get only the tophit) and the filetype (refseq, uniref or COG)
 
-```ls -1 mmseqs_U80_out_tophit/* | sed -e 's/$/\tuniref/g' > uniref-hits-list.txt```
+```ls -1 mmseqs_U90_out_tophit/* | sed -e 's/$/\tuniref/g' > uniref-hits-list.txt```
 
 * Similarly, we would need the paths to the kraken2 classification files and the corresponding filetypes
 
-ls -1 kraken2_outraw/*.kraken.txt | sed -e 's/$/\tkraken2/g' > kraken2-results-list.txt
+```ls -1 kraken2_outraw/*.kraken.txt | sed -e 's/$/\tkraken2/g' > kraken2-results-list.txt```
 
 * Finally, we need the list of the m8 output files for each sample
-ls -1 mmseqs_m8_files/* > m8-list.txt
+
+```ls -1 mmseqs_m8_files/* > m8-list.txt```
 
 * The last step is to paste put all of these files together
-paste sample-tags.txt kraken2-results-list.txt uniref-hits-list.txt m8-list.txt > multi-sample-outfiles-w-m8.txt
+
+```paste sample-tags.txt kraken2-results-list.txt uniref-hits-list.txt m8-list.txt > multi-sample-outfiles-w-m8.txt```
 
 Now that we have this master file we can pass this information into the 
+
 ```
-python Functional_Helper_scripts/parse_TaxonomyFunction.py --multisample multi-sample-outfiles-w-m8.txt --outputf Workshop_strat_matrix_RPKM.txt --stratified Y --map2EC Y
+ln -s ~/CourseData/MIC_data/Module4/Data/MMSeqs2_db/*.pbz2 .
+python Functional_Helper_Scripts/parse_TaxonomyFunction.py --multisample multi-sample-outfiles-w-m8.txt --outputf Workshop_strat_matrix_RPKM.txt --stratified Y --map2EC Y
 ```
-This will generate a final stratified data matrix that shows the abundance of each EC number stratified by the different taxonomic classifications within the sample. This script also normalises the abundances of each of these ECS into reads per kilobase per million (RPKM). This abundance metric is the number of reads that mapped to that EC number per million reads mapped within the sample divided by the gene length of that EC. Its important that the abundances are normalised by gene length or there would be an unfair bias toward longer genes due to the higher chance of them being sequenced.
+
+The first link command will grab all the databases that contain information about the length of each gene in our UniRef protein database. This will be important to normalize the abundance of each functional classification. 
+
+The second command will generate a final stratified data matrix that shows the abundance of each EC number stratified by the different taxonomic classifications within the sample. This script also normalises the abundances of each of these ECS into reads per kilobase per million (RPKM). This abundance metric is the number of reads that mapped to that EC number per million reads mapped within the sample divided by the gene length of that EC. Its important that the abundances are normalized by gene length or there would be an unfair bias toward longer genes due to the higher chance of them being sequenced.
+
+**Wait a minute my command ended with the output ```Killed```!**
+
+Do not panic this was expected as the AWS instance we are running on does not have enough memory to load the database that contains the lengths of each gene in our UniRef90 database. However I have already generated the expected output from this command and we can copy it over to our working directory!
+
+```
+cp ~/CourseData/MIC_data/Module4/Intermediate_Results/Module4/Workshop_strat_matrix_RPKM.txt .
+```
 
 Lets take a look at this file with the less command:
 
 ```
-less Workshop_strat-matrix-RPKM.txt
+less Workshop_strat-matrix_RPKM.txt
 ```
 *** Question 7: What is RPKM contributed to the sample CSM79HR8 for the EC 2.1.2.9 contributed by Bacteroides vulgatus? ***
 
-Using scripts from PICRUSt2 we can add descriptions (i.e.e the names for each EC number) or generate stratified pathway abundances. Before we can do this we need to make some minor formatting adjustments.
+
+### Adding descriptions and calculating pathway abundances using PICRUSt2
+
+
+Using scripts from PICRUSt2 we can add descriptions (i.e the names for each EC number) or generate stratified pathway abundances. Before we can do this we need to make some minor formatting adjustments.
 
 ```
 sed -e "s/|/\t/g" Workshop_strat_matrix_RPKM.txt > Workshop_strat_matrix_RPKM_fixed.txt
@@ -479,6 +507,8 @@ We can add descriptions using the following command:
 add_descriptions.py -i Workshop_strat_matrix_RPKM_fixed_final.txt -m EC -o Workshop_strat_matrix_RPKM_fixed_des.txt
 ```
 
+**Question 8: What is the name of the enzyme with the EC number 6.1.1.4?**
+
 We can generate stratified pathway abundances using the following command:
 
 ```
@@ -487,5 +517,6 @@ pathway_pipeline.py -i Workshop_strat_matrix_RPKM_fixed_final.txt -p 4 -o pathwa
 
 The results of this command will be in the pathways_out folder. Just like in the picrust2 tutorial! 
 
-*** Question 8: How many total pathways were identified?***
-*** Question 9: how many taxa contribute to the pathway ```PANTO-PWY```?***
+**Question 9: How many total pathways were identified?**
+
+**Question 10: how many taxa contribute to the pathway ```PANTO-PWY```?**
