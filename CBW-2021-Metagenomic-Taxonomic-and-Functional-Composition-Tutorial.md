@@ -521,6 +521,5 @@ The results of this command will be in the pathways_out folder. Just like in the
 
 **Question 10: how many taxa contribute to the pathway ```PANTO-PWY```?**
 
-## Next Steps
 
-The data tables we generated using Kraken2+Bracken can now be examined using a number of methods. As the file ```bracken_out_merged/merged_output.species.bracken``` is a tab delimited file it can be loaded into R our Excel fairly simply. 
+ 
