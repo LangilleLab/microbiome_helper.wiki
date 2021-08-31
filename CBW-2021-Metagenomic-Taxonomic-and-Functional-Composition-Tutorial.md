@@ -521,5 +521,36 @@ The results of this command will be in the pathways_out folder. Just like in the
 
 **Question 10: how many taxa contribute to the pathway ```PANTO-PWY```?**
 
+## Next Steps to try if we have time!
 
- 
+Now that we have generated data tables that include the taxonomic breakdowns of samples using Kraken2+Bracken and the stratified functional contributions using MMseqs2 and Kraken2 we can now use various tools to analysis the data. Tools that you might be interested in using to view the stratified functional contributions include [BURRITO](http://borenstein-lab.github.io/burrito/) or making use of the pathway tables using [Metacyc's Omics Dashboard](https://www.metacyc.org/dashboard/dashboard-intro.shtml).
+
+If your interesting in playing around with these tools and would like more than two samples you can download processed taxonomic and functional tables for 18 additional samples using the following commands.
+
+Bracken genus level profiles:
+```
+wget https://www.dropbox.com/s/dqhgnydrnyrugy7/merged_output.genus.bracken?dl=0
+```
+
+Stratified functional contributions:
+```
+wget https://www.dropbox.com/s/oe898c7uqn0lrpy/FULLDATA_strat_matrix_RPKM_fixed.txt?dl=0
+```
+
+The metadata from these samples can be moved into your working directory using these commands.
+
+
+```
+cp ~/CourseData/MIC_data/Module4/Data/mgs_metadata.txt .
+```
+
+If you have time I have prepared an additional R script that you can run to create a stacked bar chart out of the taxonomic profiles we just downloaded.
+You can download and run this script using the following commands:
+
+```
+wget https://www.dropbox.com/s/ccc3a8tiqi9xcnj/Bracken_Stacked_Barcharts.R?dl=0
+mv Bracken_Stacked_Barcharts.R\?dl\=0 Bracken_Stacked_Barcharts.R
+Rscript 
+```
+
+You can now open your instance in your browser and open up the PDF ```Taxa_barplots.pdf``` that was generated from running this script. If you have time I would also suggest inspecting the Rscript for an example of how you might load bracken data into R and create visualizations such as stacked barcharts. 
