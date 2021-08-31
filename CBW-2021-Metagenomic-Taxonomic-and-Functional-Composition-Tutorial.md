@@ -467,7 +467,7 @@ python Functional_Helper_Scripts/parse_TaxonomyFunction.py --multisample multi-s
 
 The first link command will grab all the databases that contain information about the length of each gene in our UniRef protein database. This will be important to normalize the abundance of each functional classification. 
 
-The second command will generate a final stratified data matrix that shows the abundance of each EC number stratified by the different taxonomic classifications within the sample. This script also normalises the abundances of each of these ECS into reads per kilobase per million (RPKM). This abundance metric is the number of reads that mapped to that EC number per million reads mapped within the sample divided by the gene length of that EC. Its important that the abundances are normalized by gene length or there would be an unfair bias toward longer genes due to the higher chance of them being sequenced.
+The second command will generate a final stratified data matrix that shows the abundance of each EC number stratified by the different taxonomic classifications within the sample. This script also normalizes the abundances of each of these ECS into reads per kilobase per million (RPKM). This abundance metric is the number of reads that mapped to that EC number per million reads mapped within the sample divided by the gene length of that EC. Its important that the abundances are normalized by gene length or there would be an unfair bias toward longer genes due to the higher chance of them being sequenced. We can also run the same command as above without the ```--stratified Y``` option to generate functional profiles that are not broken down by the contributing taxa. 
 
 **Wait a minute my command ended with the output ```Killed```!**
 
@@ -520,3 +520,7 @@ The results of this command will be in the pathways_out folder. Just like in the
 **Question 9: How many total pathways were identified?**
 
 **Question 10: how many taxa contribute to the pathway ```PANTO-PWY```?**
+
+## Next Steps
+
+Now that we have generated corrected taxonomic profiles using Kraken2+Bracken and stratified functional profiles using MMseqs2 we can use a number of different tools to explore the data. 
