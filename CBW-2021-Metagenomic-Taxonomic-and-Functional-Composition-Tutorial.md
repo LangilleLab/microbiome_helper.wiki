@@ -523,4 +523,4 @@ The results of this command will be in the pathways_out folder. Just like in the
 
 ## Next Steps
 
-Now that we have generated corrected taxonomic profiles using Kraken2+Bracken and stratified functional profiles using MMseqs2 we can use a number of different tools to explore the data. 
+The data tables we generated using Kraken2+Bracken can now be examined using a number of methods. As the file ```bracken_out_merged/merged_output.species.bracken``` is a tab delimited file it can be loaded into R our Excel fairly simply. 
