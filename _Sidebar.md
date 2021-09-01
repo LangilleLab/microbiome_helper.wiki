@@ -21,8 +21,10 @@
 **[Old SOPs](https://github.com/LangilleLab/microbiome_helper/wiki/Old-SOPs)**
 
 **Tutorials**
-   * [Metagenomics Tutorial](https://github.com/LangilleLab/microbiome_helper/wiki/Metagenomics-Tutorial-(Humann2))
+   * [PICRUSt2 (CBW 2021)](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2021-PICRUSt2-Tutorial)
+   * [Metagenomics (CBW 2021)](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2021-PICRUSt2-Tutorial)
    * [Intro to GNU Parallel](https://github.com/LangilleLab/microbiome_helper/wiki/Quick-Introduction-to-GNU-Parallel) 
+   * [Metagenomics Tutorial (Humann2 based)](https://github.com/LangilleLab/microbiome_helper/wiki/Metagenomics-Tutorial-(Humann2))
    * [Download From SRA](https://github.com/LangilleLab/microbiome_helper/wiki/Download_From_SRA)
    * [Random Forest Tutorial in R](https://github.com/LangilleLab/microbiome_helper/wiki/Random-Forest-Tutorial)  
    * [Other Tutorials](https://github.com/LangilleLab/microbiome_helper/wiki/other-tutorials)
