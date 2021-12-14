@@ -4,7 +4,8 @@ First steps are running PEAR and cleaning up intermediary files so that they can
 
 ```
 run_pear.pl -g -p 4 -o stitched_reads/ raw_data/*
-
+```
+```
 rename 's/.assembled/_R1_001/' stitched_reads/*.assembled*
 rm stitched_reads/*discarded*
 rm stitched_reads/*unassembled*
@@ -50,7 +51,8 @@ qiime quality-filter q-score \
    --i-demux reads_qza/reads_trimmed_joined.qza \
    --o-filter-stats filt_stats.qza \
    --o-filtered-sequences reads_qza/reads_trimmed_joined_filt.qza
-
+```
+```
 qiime demux summarize \
    --i-data reads_qza/reads_trimmed_joined_filt.qza \
    --o-visualization reads_qza/reads_trimmed_joined_filt_summary.qzv
