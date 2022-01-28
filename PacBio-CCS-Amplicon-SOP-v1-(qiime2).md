@@ -68,7 +68,7 @@ If you see substantial losses of read numbers after this step (ie: your file-siz
 
 ### 1.7 Import FASTQs as QIIME 2 artifact
 
-The trimmed reads can now be imported into the QIIME 2 "artifact" file format (with the extension QZA). The slight difference here compared to standard Illumina file importing is that you **need to use a "manifest" file** - consult the [QIIME2 documentation][4] about preparing it, but essentially it is just a tab-delimited text file containing the sample names + absolute path to each file.
+The trimmed reads can now be imported into the QIIME 2 "artifact" file format (with the extension QZA). The slight difference here compared to standard Illumina file importing is that you **need to use a "manifest" file** - consult the [QIIME2 documentation][4] about preparing it, but essentially it is just a tab-delimited text file containing the sample names + absolute path to **each file in the trimmed_reads/ folder** we just made above.
 
 ```
 mkdir reads_qza
