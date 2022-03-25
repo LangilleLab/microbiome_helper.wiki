@@ -1,6 +1,7 @@
-This standard operating procedure (SOP) is based on the [QIIME 2 tutorials][1] and is meant for users who want to quickly run their amplicon data through the Microbiome Helper virtual box image and for internal use. **There are more detailed descriptions and tutorials on the QIIME 2 website, which we recommend you check out!**
+This is a 16S tutorial based on the use of QIIME 2 and our Amplicon SOP v2 (see sidebar). It is meant as a self guided walk through that shows how to analyze a typical 16S dataset along with questions to ensure you understand the commands you are running.This tutorial was created for the class BIOC4010: Bioinformatics at Dalhousie University, but can be used by anyone. 
 
-If you use this workflow make sure to keep track of the commands you use locally as this page will be updated over time (see "revisions" above for earlier versions).
+
+
 
 * [Requirements](#requirements)
 * [1. First steps](#1-first-steps)
@@ -37,16 +38,51 @@ If you use this workflow make sure to keep track of the commands you use locally
 
 ## Requirements
 
-This workflow assumes that you have QIIME 2 (version 2020.8) installed in a conda environment and that you also have [FASTQC][15] and [MultiQC][16] installed in this environment.
+This tutorial assumes that you have QIIME 2 (version 2022.2) installed in a conda environment. Make sure to install it before starting the tutorial.
 
-This workflow also assumes that the input is raw paired-end MiSeq data in demultiplexed FASTQ format located within a folder called `raw_data`. The filenames are expected to look like this: `105CHE6WT_S325_L001_R1_001.fastq.gz`, where each field separated by an `_` character corresponds to:
-1. The sample name (_105CHE6WT_)
-2. The sample number on the run (_S325_)
-3. The lane number (_L001_)
-4. The read number (_R1_ for forward and _R2_ for reverse)
-5. The set number (_001_)
+### Background
+Amplicon sequencing is a common method of identifying which taxa are present in a sample based on amplified marker genes. This approach contrasts with shotgun metagenomics where all the DNA in a sample is sequenced. The most common marker gene used for prokaryotes is the 16S ribosomal RNA gene. It features regions that are conserved among these organisms, as well as variable regions that allow distinction among organisms. These characteristics make this gene useful for analyzing microbial communities at reduced cost compared to shotgun metagenomics approaches. Only a subset of variable regions are generally sequenced for amplicon studies and you will see them referred to using syntax like "V3-V4" (i.e. variable regions 3 to 4) in scientific papers. For this tutorial we will process V6-V8 amplified sequences.
 
-Often you will need to re-name your files to match this syntax. However, QIIME 2 accepts many different formats so if your files are not already in this format (e.g. not demultiplexed) you would just need to use slightly different commands for importing your data.
+This tutorial dataset was originally used in a project to determine whether knocking out the protein [chemerin](https://en.wikipedia.org/wiki/Chemerin) affects gut microbial composition. Originally 116 mouse samples acquired from two different facilities were used for this project (**only a subset of samples were used in this tutorial dataset, for simplicity**). Metadata associated with each sample is indicated in the mapping file (map.txt). In this mapping file the genotypes of interest can be seen: wildtype (WT), chemerin knockout (chemerin_KO) and chemerin receptor knockout (CMKLR1_KO). Also of importance are the two source facilities: "BZ" and "CJS". It is generally a good idea to include as much metadata as possible, since this data can easily be explored later on.
+
+## Getting set up
+
+Open your terminal window and ensure that you are on the machine that has QIIME2 installed (this may mean ssh'ing to a remote server). 
+
+Activate your QIMME2 conda environment
+conda activate qiime2-2022.2
+
+*Note: If you get an error than you do not have QIIME2 installed properly, or are not logged into the correct server*
+
+*Note2: You will need to run the above command every time you restart your terminal*
+
+ You can copy the zipped folder to the Desktop, unzip it, and enter the folder to get started.
+```
+cd ~/Desktop
+cp ~/Documents/16S_chemerin_tutorial.zip ~/Desktop
+unzip 16S_chemerin_tutorial.zip
+cd 16S_chemerin_tutorial
+```
+
+Otherwise you can download the tutorial files by replacing the ```cp``` command above with the below ```wget``` command.
+
+```
+wget http://kronos.pharmacology.dal.ca/public_files/tutorial_datasets/16S_chemerin_tutorial.zip
+```
+
+## Activate anaconda environment
+
+Before going any further we will need to specify the anaconda environment to work in. Using different anaconda environments is convenient on systems where there could be different versions of programs used for different projects. In this case we will be using the ```qiime1``` environment, which is already set-up.
+
+```
+source ~/anaconda2/bin/activate qiime1
+```
+
+Note when you want to deactivate this environment you can type:
+
+```
+source /anaconda2/bin/deactivate
+```
 
 ## 1. First steps
 
