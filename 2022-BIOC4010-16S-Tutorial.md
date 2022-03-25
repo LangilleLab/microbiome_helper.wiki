@@ -243,9 +243,6 @@ This approach requires that a classifier be trained in advance on a reference da
 
 The full-length 16S/18S classifier can be downloaded from the [QIIME 2 website][27] (```silva-138-99-nb-classifier.qza``` for the latest classifier).
 
-Custom classifiers for the ITS region that we have generated are available as well ([see downloads][18] and [commands used to create these files](https://github.com/LangilleLab/microbiome_helper/wiki/Creating-QIIME-2-Taxonomic-Classifiers)):
-* Full ITS - fungi only (```classifier_sh_refs_qiime_ver8_99_s_04.02.2020_ITS.qza```)
-* Full ITS - all eukaryotes (```classifier_sh_refs_qiime_ver8_99_s_all_04.02.2020_ITS.qza```)
 
 ### 3.2 Run taxonomic classification
 
@@ -254,7 +251,7 @@ You can run the taxonomic classification with this command, which is one of the 
 ```
 qiime feature-classifier classify-sklearn \
    --i-reads deblur_output/representative_sequences.qza \
-   --i-classifier /home/shared/taxa_classifiers/qiime2-2020.8_classifiers/silva-138-99-nb-classifier.qza \
+   --i-classifier /home/shared/taxa_classifiers/qiime2-2022.2_classifiers/silva-138-99-nb-classifier.qza \
    --p-n-jobs $NCORES \
    --output-dir taxa
 ```
@@ -266,83 +263,14 @@ qiime tools export \
    --input-path taxa/classification.qza --output-path taxa
 ```
 
-### 3.3 Assess subset of taxonomic assignments with BLAST
-
-The performance of the taxonomic classification is difficult to assess without a gold-standard reference, but nonetheless one basic sanity check is to compare the taxonomic assignments with the top BLASTn hits for certain ASVs.
-
-It is simple to do this with QIIME 2 by running:
-
-```
-qiime feature-table tabulate-seqs --i-data deblur_output/representative_sequences.qza \
-                                  --o-visualization deblur_output/representative_sequences.qzv
-```
-
-The file `deblur_output/representative_sequences.qzv` is a QIIME 2 visualization file that you can open in the [QIIME 2 viewer][3]. The format makes it easy to BLAST certain ASVs against the NCBI nt database. By comparing these BLAST hits with the taxonomic assignment of ASVs generated above you can reassure yourself that the taxonomic assignments overall worked correctly. It's a good idea to select ~5 ASVs to BLAST for this validation, which should be from taxonomically different groups, such as different phyla, according to the taxonomic classifier.
-
-
 ## 4. Filtering resultant table
 
-Filtering the denoised table is an important step of microbiome data analysis. You can see more details on this process in the [QIIME 2 filtering tutorial][14].
-
-### 4.1 Filter out rare ASVs
-
-Based on the summary visualization created in step 2.4 above you can choose a cut-off for how frequent a variant needs to be (and optionally how many samples need to have the variant) for it to be retained. One possible choice would be to remove all ASVs that have a frequency of less than 0.1% of the mean sample depth. This cut-off excludes ASVs that are likely due to MiSeq bleed-through between runs (reported by Illumina to be 0.1% of reads). To calculate this cut-off you would identify the mean sample depth in the visualization created in step 2.4, multiply it by 0.001, and round to the nearest integer.
-
-Once you've determined how you would like to filter your table you can do so with this command (X is a placeholder for your choice):
+Filtering the denoised table is an important step of microbiome data analysis. You can see more details on this process in the [QIIME 2 filtering tutorial][14]. However, for this tutorial we are simply going to skip over any filtering steps and copy our table to the final filtered copy.
 
 ```
-qiime feature-table filter-features \
-   --i-table deblur_output/table.qza \
-   --p-min-frequency X \
-   --p-min-samples 1 \
-   --o-filtered-table deblur_output/deblur_table_filt.qza
+cp deblur_output/table.qza deblur_output/deblur_table_final.qza
 ```
 
-### 4.2 Filter out contaminant and unclassified ASVs
-
-Now that we have assigned taxonomy to our ASVs we can use that information to remove ASVs which are likely contaminants or noise based on the taxonomic labels. Two common contaminants in 16S sequencing data are mitochondrial and chloroplast 16S sequences, which can be removed by excluding any ASV which contains those terms in its taxonomic label. It can also be useful to exclude any ASV that is unclassified at the phylum level since these sequences are more likely to be noise (e.g. possible chimeric sequences). Note that if your data has not been classified against the default database you may need to change `p__` to be a string that enables phylum-level assignments to be identified or simply omit that line. Also, you may also want to omit that line if you are studying a poorly characterized environment where you have a good chance of identifying novel phyla.
-
-```
-qiime taxa filter-table \
-   --i-table deblur_output/deblur_table_filt.qza \
-   --i-taxonomy taxa/classification.qza \
-   --p-include p__ \
-   --p-exclude mitochondria,chloroplast \
-   --o-filtered-table deblur_output/deblur_table_filt_contam.qza
-```
-
-### 4.3 Exclude low-depth samples
-
-Often certain samples will have quite low depth after these filtering steps, which can be excluded from downstream analyses since they will largely add noise. There is no single cut-off that works best for all datasets, but researchers often use minimum cut-offs within the range of 1000 to 4000 reads. You can also use a cut-off much lower than this if you want to retain all samples except those that failed entirely (e.g. depth < 50 reads). Ideally you would choose this cut-off after visualizing rarefaction curves to determine at what read depth the richness of your samples plateaus and choose a cut-off as close to this plateau as possible while retaining sufficient sample size for your analyses.
-
-To perform this rarefaction curve analysis you would first need to summarize the filtered table we produced in the last step:
-```
-qiime feature-table summarize \
-   --i-table deblur_output/deblur_table_filt_contam.qza \
-   --o-visualization deblur_output/deblur_table_filt_contam_summary.qzv
-```
-
-From this table you need to determine the maximum depth across your samples. You can then generate the rarefaction curves with this command (where `X` is a placeholder for the max depth across samples).
-
-```
-qiime diversity alpha-rarefaction \
-   --i-table deblur_output/deblur_table_filt_contam.qza \
-   --p-max-depth X \
-   --p-steps 20 \
-   --p-metrics 'observed_features' \
-   --o-visualization rarefaction_curves_test.qzv
-```
-
-Take a look at these curves to help decide on a minimum depth cut-off for retaining samples. Once you decide on a hard cut-off you can exclude samples below this cut-off with this command (where `SET_CUTOFF` is a placeholder for the minimum depth you select):
-
-```
-qiime feature-table filter-samples \
-   --i-table deblur_output/deblur_table_filt_contam.qza \
-   --p-min-frequency SET_CUTOFF \
-   --o-filtered-table deblur_output/deblur_table_final.qza
-```
-
-**Alternatively, if you do not wish to exclude any samples** then you can simply make a copy of the QZA file with the final table filename (i.e. `cp deblur_output/deblur_table_filt_contam.qza deblur_output/deblur_table_final.qza`), since this is the filename used for the remaining commands below.
 
 ### 4.4 Subset and summarize filtered table
 
