@@ -75,6 +75,38 @@ cd 16S_chemerin_tutorial
 ```
 
 
+## Browse data
+
+You can see what is in this directory with the _ls_ command:
+
+    ls  
+    
+You should see two names: "fastq" is the directory containing all the sequencing files, which we are going to process. "map.txt" contains metadata about the samples. We can look at it with the _less_ command (hit "q" to exit):
+
+    less -S map.txt
+
+You can see the first column is the sample IDs, the next 2 are blank (note the file is tab-delimited, meaning each column is separated by a tab, not just whitespace) and the 4th column contains FASTA filenames (these filenames are based on what _we will_ produce in this pipeline). The rest of the columns are metadata about the samples.
+
+Here is what the first 4 lines should look like:
+
+    #SampleID       BarcodeSequence LinkerPrimerSequence    FileInput       Source  Mouse#  Cage#   genotype        SamplingWeek
+    105CHE6WT                       105CHE6WT_S325_L001.assembled_filtered.nonchimera.fasta BZ      BZ25    7       WT      wk6
+    106CHE6WT                       106CHE6WT_S336_L001.assembled_filtered.nonchimera.fasta BZ      BZ26    7       WT      wk6
+    107CHE6KO                       107CHE6KO_S347_L001.assembled_filtered.nonchimera.fasta BZ      BZ27    7       chemerin_KO     wk6
+
+**Q1)** Based on the _Source_ column, how many samples are from each of the "BZ" and "CJS" source facilities?
+
+Now list the filenames in the fastq folder. You can get the number of lines in a file with this command (where "FILENAME" should a file):
+
+    wc -l FILENAME 
+
+**Q2)** How many reads are in each file? Note that the raw reads are in [FASTQ format](https://en.wikipedia.org/wiki/FASTQ_format). 
+
+You can get the number of FASTQ files in the directory with this command:
+
+    ls *fastq | wc -l
+
+**Q3)** Why isn't the number of FASTQ files equal to the number of samples?
 
 
 ## 1. First steps
