@@ -161,30 +161,6 @@ qiime cutadapt trim-paired \
 If you received the error `--p-cores option requires an argument` make sure that you set the `NCORES` bash variable as described above.
 
 
-If using 16S V4/V5 primers, use these options in the above command: 
-```
-   --p-front-f GTGYCAGCMGCCGCGGTAA \
-   --p-front-r CCGYCAATTYMTTTRAGTTT \
-```
-
-If using 16S V6/V8 Archaeal primers, use these options in the above command: 
-```
-   --p-front-f TYAATYGGANTCAACRCC \
-   --p-front-r CRGTGWGTRCAAGGRGCA \
-```
-
-If using 18S V4 primers, use these options in the above command: 
-```
-   --p-front-f CYGCGGTAATTCCAGCTC \
-   --p-front-r AYGGTATCTRATCRTCTTYG \
-```
-
-If using Fungal ITS2 primers, use these options in the above command: 
-```
-   --p-front-f GTGAATCATCGAATCTTTGAA \
-   --p-front-r TCCTCCGCTTATTGATATGC \
-```
-
 ### 1.7 Summarize trimmed FASTQs
 
 You can run the `demux summarize` command after trimming the reads to get a report of the number of reads per sample and quality distribution across the reads. This generates a more basic output compared to FASTQC/MultiQC, but is sufficient for this step.
