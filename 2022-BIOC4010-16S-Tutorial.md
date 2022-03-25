@@ -67,18 +67,13 @@ cd ~/<your_name>_16S_tutorial/
 
 Download the tutorial data:
 ```
-wget 
-cd ~/Desktop
-cp ~/Documents/16S_chemerin_tutorial.zip ~/Desktop
+wget http://kronos.pharmacology.dal.ca/public_files/MH/tutorial_datasets/16S_chemerin_tutorial.zip
+
 unzip 16S_chemerin_tutorial.zip
+
 cd 16S_chemerin_tutorial
 ```
 
-Otherwise you can download the tutorial files by replacing the ```cp``` command above with the below ```wget``` command.
-
-```
-wget http://kronos.pharmacology.dal.ca/public_files/tutorial_datasets/16S_chemerin_tutorial.zip
-```
 
 ## Activate anaconda environment
 
