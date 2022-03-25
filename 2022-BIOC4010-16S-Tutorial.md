@@ -163,7 +163,7 @@ If you received the error `--p-cores option requires an argument` make sure that
 
 ### 1.7 Summarize trimmed FASTQs
 
-You can run the `demux summarize` command after trimming the reads to get a report of the number of reads per sample and quality distribution across the reads. This generates a more basic output compared to FASTQC/MultiQC, but is sufficient for this step.
+You can run the `demux summarize` command after trimming the reads to get a report of the number of reads per sample and quality distribution across the reads.
 
 ```
 qiime demux summarize \
@@ -178,7 +178,7 @@ Note that we gave the output file above the extension `.qzv` since this a specia
 At this stage the main 2 pipelines you can use are based on either [deblur][5] or [DADA2][6]. Below we will describe the commands for running deblur. See [here][17] if you are interested in running DADA2. 
 
 ### 2.1 Join paired-end reads
-Currently deblur doesn't support unjoined paired-end reads. Forward and reverse reads can be joined with [VSEARCH][7] as shown below. Note that this command is more stringent than other approaches like [PEAR][28] when joining reads. If a low proportion of reads are joined at this step then one solution would be to export the data from QIIME2, run PEAR (see the `run_pear.pl` script that is part of this repository), and then re-import your data. In order to avoid those extra export/import manipulations, another solution is to restart from the raw reads, replacing the initial steps here until the Deblur/DADA2 step below - see our instructions for [Alternative Processing of Reads with PEAR][30].
+Currently deblur doesn't support unjoined paired-end reads. Forward and reverse reads can be joined with [VSEARCH][7] as shown below. 
 
 ```
 qiime vsearch join-pairs \
