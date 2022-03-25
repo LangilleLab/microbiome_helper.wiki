@@ -1,6 +1,6 @@
 This is a list of additional tutorials along with past workshop material. Note that some of these tutorials are outdated (especially the 16S tutorials based on QIIME1).
 
-* [2022 BIOC4010 16S Tutorial]
+* [2022 BIOC4010 16S Tutorial](2022_BIOC4010_16S_Tutorial)
 * [2018 CBW Metagenomics Tutorial](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2018-Metagenomic-Taxonomic-and-Functional-Composition-Tutorial)
 * [2018 CBW PICRUSt2 Tutorial](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2018-PICRUSt2-Tutorial)
 * [2017 Summer School Materials](https://github.com/LangilleLab/microbiome_helper/wiki/2017-Summer-School)
