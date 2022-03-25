@@ -49,15 +49,25 @@ This tutorial dataset was originally used in a project to determine whether knoc
 
 Open your terminal window and ensure that you are on the machine that has QIIME2 installed (this may mean ssh'ing to a remote server). 
 
-Activate your QIMME2 conda environment
-conda activate qiime2-2022.2
+Activate your QIIME2 conda environment
+
+```conda activate qiime2-2022.2```
 
 *Note: If you get an error than you do not have QIIME2 installed properly, or are not logged into the correct server*
 
 *Note2: You will need to run the above command every time you restart your terminal*
 
- You can copy the zipped folder to the Desktop, unzip it, and enter the folder to get started.
+Create your tutorial directory, replace "<your_name>" with your actual first name (no spaces allowed):
 ```
+mkdir ~/<your_name>_16S_tutorial/
+
+cd ~/<your_name>_16S_tutorial/
+
+```
+
+Download the tutorial data:
+```
+wget 
 cd ~/Desktop
 cp ~/Documents/16S_chemerin_tutorial.zip ~/Desktop
 unzip 16S_chemerin_tutorial.zip
