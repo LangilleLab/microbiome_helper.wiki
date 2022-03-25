@@ -59,9 +59,9 @@ Activate your QIIME2 conda environment
 
 Create your tutorial directory, replace "<your_name>" with your actual first name (no spaces allowed):
 ```
-mkdir ~/<your_name>_16S_tutorial/
+mkdir ~/<your_name>_lab/
 
-cd ~/<your_name>_16S_tutorial/
+cd ~/<your_name>_lab/
 
 ```
 
