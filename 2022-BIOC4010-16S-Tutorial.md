@@ -367,7 +367,7 @@ qiime diversity beta-group-significance  \
 
 **Q11)** Is the weighted unifrac beta-diversity significantly different between the "source" groups (e.g. p-value < 0.05)?
 
-**Q12)** Is the weighted unifrac beta-diversity significantly different between the "genotype" groups (e.g. p-value < 0.05)? (Hint: you need to run the above command again but slightly changed.)
+**Q12)** Is the weighted unifrac beta-diversity significantly different between the "genotype" groups (e.g. p-value < 0.05)? (Hint: change the command above to answer this question.)
 
 
 ## Other resources
