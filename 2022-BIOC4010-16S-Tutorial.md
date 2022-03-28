@@ -1,41 +1,5 @@
 This is a 16S tutorial based on the use of QIIME 2 and our Amplicon SOP v2 (see sidebar). It is meant as a self guided walk through that shows how to analyze a typical 16S dataset along with questions to ensure you understand the commands you are running.This tutorial was created for the class BIOC4010: Bioinformatics at Dalhousie University, but can be used by anyone. 
 
-
-
-
-* [Requirements](#requirements)
-* [1. First steps](#1-first-steps)
-    * [1.1 Format metadata file](#11-format-metadata-file)
-    * [1.2 Set number of cores](#12-set-number-of-cores)
-    * [1.3 Inspect read quality](#13-inspect-read-quality)
-    * [1.4 Activate QIIME 2 conda environment](#14-activate-qiime-2-conda-environment)
-    * [1.5 Import FASTQs as QIIME 2 artifact](#15-import-fastqs-as-qiime-2-artifact)
-    * [1.6 Trim primers with cutadapt](#16-trim-primers-with-cutadapt)
-    * [1.7 Summarize trimmed FASTQs](#17-summarize-trimmed-fastqs)
-* [2. Denoising the reads into amplicon sequence variants](#2-denoising-the-reads-into-amplicon-sequence-variants)
-    * [2.1 Join paired-end reads](#21-join-paired-end-reads)
-    * [2.2 Filter out low-quality reads](#22-filter-out-low-quality-reads)
-    * [2.3 Running deblur](#23-running-deblur)
-    * [2.4 Summarizing deblur output](#24-summarizing-deblur-output)
-* [3. Assign taxonomy to ASVs](#3-assign-taxonomy-to-asvs)
-    * [3.1 Build or acquire taxonomic classifier](https://github.com/LangilleLab/microbiome_helper/wiki/Amplicon-SOP-v2-(qiime2-2020.8)#31-build-or-acquire-taxonomic-classifier)
-    * [3.2 Run taxonomic classification](https://github.com/LangilleLab/microbiome_helper/wiki/Amplicon-SOP-v2-(qiime2-2020.8)#32-run-taxonomic-classification)
-    * [3.3 Assess subset of taxonomic assignments with BLAST](https://github.com/LangilleLab/microbiome_helper/wiki/Amplicon-SOP-v2-(qiime2-2020.8)#33-assess-subset-of-taxonomic-assignments-with-blast
-)
-* [4. Filtering resultant table](#4-filtering-resultant-table)
-    * [4.1 Filter out rare ASVs](#41-filter-out-rare-asvs)
-    * [4.2 Filter out contaminant and unclassified ASVs](#42-filter-out-contaminant-and-unclassified-asvs)
-    * [4.3 Exclude low-depth samples](#43-exclude-low-depth-samples)
-    * [4.4 Subset and summarize filtered table](#44-subset-and-summarize-filtered-table)
-* [5. Build tree with SEPP QIIME 2 plugin](#5-build-tree-with-sepp-qiime-2-plugin)
-* [6. Generate rarefaction curves](#6-generate-rarefaction-curves)
-* [7. Generate stacked barchart of taxa relative abundances](#7-generate-stacked-barchart-of-taxa-relative-abundances)
-* [8. Calculating diversity metrics and generating ordination plots](#8-calculating-diversity-metrics-and-generating-ordination-plots)
-* [9. Identifying differentially abundant features with ANCOM](#9-identifying-differentially-abundant-features-with-ancom)
-* [10. Exporting the final abundance, profile and sequence files](#10-exporting-the-final-abundance-profile-and-sequence-files)
-* [Other resources](#other-resources)
-* [Changelog](#changelog)
-
 ## Requirements
 
 This tutorial assumes that you have QIIME 2 (version 2022.2) installed in a conda environment. Make sure to install it before starting the tutorial.
@@ -89,10 +53,11 @@ You can see the first column is the sample IDs, the next 2 are blank (note the f
 
 Here is what the first 4 lines should look like:
 
-    #SampleID       BarcodeSequence LinkerPrimerSequence    FileInput       Source  Mouse#  Cage#   genotype        SamplingWeek
-    105CHE6WT                       105CHE6WT_S325_L001.assembled_filtered.nonchimera.fasta BZ      BZ25    7       WT      wk6
-    106CHE6WT                       106CHE6WT_S336_L001.assembled_filtered.nonchimera.fasta BZ      BZ26    7       WT      wk6
-    107CHE6KO                       107CHE6KO_S347_L001.assembled_filtered.nonchimera.fasta BZ      BZ27    7       chemerin_KO     wk6
+#SampleID	Source	Cage#	genotype
+105CHE6WT	BZ	7	WT
+106CHE6WT	BZ	7	WT
+107CHE6KO	BZ	7	chemerin_KO
+108CHE6KO	BZ	7	chemerin_KO
 
 **Q1)** Based on the _Source_ column, how many samples are from each of the "BZ" and "CJS" source facilities?
 
@@ -117,7 +82,7 @@ You can format the metadata file (which is in a compatible format to the QIIME 1
 This can be done like so (for example if your file is called `metadata.txt` and is found in the folder `/home/user`):
 
 ```
-METADATA="/home/user/metadata.txt"
+METADATA="/home/student/<yourname_lab>/16S_chemerin_tutorial/map.txt"
 ```
 
 ### 1.2 Set number of cores
@@ -125,7 +90,7 @@ METADATA="/home/user/metadata.txt"
 Several commands throughout this workflow can run on multiple cores in parallel. How many cores to use in these cases will be saved to the `NCORES` variable defined below. We set this variable to 1 below, but you can change this to be however many cores you would like to use.
 
 ```
-NCORES=1
+NCORES=2
 ```
 
 ### 1.5 Import FASTQs as QIIME 2 artifact
