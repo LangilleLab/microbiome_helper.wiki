@@ -331,40 +331,8 @@ Then ANCOM can be run with this command; note that CATEGORY is a placeholder for
 qiime composition ancom \
    --i-table deblur_output/deblur_table_final_pseudocount.qza \
    --m-metadata-file $METADATA \
-   --m-metadata-column CATEGORY \
+   --m-metadata-column Source \
    --output-dir ancom_output
-```
-
-## 10. Exporting the final abundance, profile and sequence files
-
-Lastly, to get the BIOM file (with associated taxonomy) and FASTA file (one per ASV) for your dataset to plug into other programs you can use the commands below.
-
-To export the FASTA:
-```
-qiime tools export \
-   --input-path deblur_output/rep_seqs_final.qza \
-   --output-path deblur_output_exported
-```
-
-To export the BIOM table (with taxonomy added as metadata):
-```
-sed -i -e '1 s/Feature/#Feature/' -e '1 s/Taxon/taxonomy/' taxa/taxonomy.tsv
-
-qiime tools export \
-   --input-path deblur_output/deblur_table_final.qza \
-   --output-path deblur_output_exported
-
-biom add-metadata \
-   -i deblur_output_exported/feature-table.biom \
-   -o deblur_output_exported/feature-table_w_tax.biom \
-   --observation-metadata-fp taxa/taxonomy.tsv \
-   --sc-separated taxonomy
-
-biom convert \
-   -i deblur_output_exported/feature-table_w_tax.biom \
-   -o deblur_output_exported/feature-table_w_tax.txt \
-   --to-tsv \
-   --header-key taxonomy
 ```
 
 ## Other resources
@@ -378,8 +346,6 @@ There are many other possible QIIME 2 analyses that we recommend you look into. 
 * [STAMP][13] for straight-forward visualization (see [workflow here][20])
 
 ## Changelog
-* **v2020.8** (2020/10/30): Changed qiime ```quality-filter q-score-joined``` to be ```qiime quality-filter q-score```.
-* **v2020.8** (2020/10/30): Updated taxa classifiers, but no longer output classifiers for individual 16S/18S variable regions.
 
 [1]: https://docs.qiime2.org/2020.8/tutorials/
 [2]: https://docs.qiime2.org/2020.8/tutorials/metadata/#metadata-formatting-requirements
