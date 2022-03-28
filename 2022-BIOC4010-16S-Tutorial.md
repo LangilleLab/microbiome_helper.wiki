@@ -313,27 +313,19 @@ qiime diversity core-metrics-phylogenetic \
    --output-dir diversity
 ```
 
-
-## 9. Identifying differentially abundant features with ANCOM
-
-[ANCOM][12] is one method to test for differences in the relative abundance of features between sample groupings. It is a compositional approach that makes no assumptions about feature distributions. However, it requires that all features have non-zero abundances so a pseudocount first needs to be added (1 is a typical pseudocount choice):
+You can then produce boxplots comparing the different categories in your metadata file. For example, to create boxplots comparing the Shannon alpha-diversity metric you can use this command:
 
 ```
-qiime composition add-pseudocount \
-   --i-table deblur_output/deblur_table_final.qza \
-   --p-pseudocount 1 \
-   --o-composition-table deblur_output/deblur_table_final_pseudocount.qza
-```
-
-Then ANCOM can be run with this command; note that CATEGORY is a placeholder for the text label of your category of interest from the metadata file:
-
-```
-qiime composition ancom \
-   --i-table deblur_output/deblur_table_final_pseudocount.qza \
+qiime diversity alpha-group-significance \
+   --i-alpha-diversity diversity/shannon_vector.qza \
    --m-metadata-file $METADATA \
-   --m-metadata-column Source \
-   --output-dir ancom_output
+   --o-visualization diversity/shannon_compare_groups.qzv
 ```
+
+```
+qiime diversity beta-group-significance    --i-distance-matrix diversity/weighted_unifrac_distance_matrix.qza    --m-metadata-file $METADATA --m-metadata-column Source   --o-visualization diversity/unifrac_source_compare_groups.qzv
+```
+
 
 ## Other resources
 
