@@ -347,9 +347,25 @@ qiime diversity alpha-group-significance \
    --o-visualization diversity/shannon_compare_groups.qzv
 ```
 
+**Q9)** Is the Shannon diversity significantly different (e.g. p<0.05) between the genotype groups?
+
+Browse the file diversity/weighted_unifrac_emperor.qzv using QIIME Viewer. This will create a PCoA plot.
+Using the "Select a Colour Category" choose source. 
+Rotate the viewer (by clicking and dragging) to show the separation between the red and blue points. 
+
+**Q10)** Save the PCoA plot and include it in your report. 
+
+Lastly, lets see if that separation is statistically significant using a PERMANOVA test:
+ 
 ```
-qiime diversity beta-group-significance    --i-distance-matrix diversity/weighted_unifrac_distance_matrix.qza    --m-metadata-file $METADATA --m-metadata-column Source   --o-visualization diversity/unifrac_source_compare_groups.qzv
+qiime diversity beta-group-significance  \
+  --i-distance-matrix diversity/weighted_unifrac_distance_matrix.qza  \
+  --m-metadata-file $METADATA \
+  --m-metadata-column source \ 
+  --o-visualization diversity/unifrac_source_compare_groups.qzv
 ```
+
+**Q11)**
 
 
 ## Other resources
