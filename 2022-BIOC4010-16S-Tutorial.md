@@ -361,11 +361,13 @@ Lastly, lets see if that separation is statistically significant using a PERMANO
 qiime diversity beta-group-significance  \
   --i-distance-matrix diversity/weighted_unifrac_distance_matrix.qza  \
   --m-metadata-file $METADATA  \
-  --m-metadata-column source  \ 
+  --m-metadata-column source  \
   --o-visualization diversity/unifrac_source_compare_groups.qzv
 ```
 
-**Q11)**
+**Q11)** Is the weighted unifrac beta-diversity significantly different between the "source" groups (e.g. p-value < 0.05)?
+
+**Q12)** Is the weighted unifrac beta-diversity significantly different between the "genotype" groups (e.g. p-value < 0.05)? (Hint: you need to run the above command again but slightly changed.)
 
 
 ## Other resources
@@ -378,7 +380,7 @@ There are many other possible QIIME 2 analyses that we recommend you look into. 
 * [PICRUSt2][23] for metagenome prediction based on amplicon sequences
 * [STAMP][13] for straight-forward visualization (see [workflow here][20])
 
-## Changelog
+## References
 
 [1]: https://docs.qiime2.org/2020.8/tutorials/
 [2]: https://docs.qiime2.org/2020.8/tutorials/metadata/#metadata-formatting-requirements
