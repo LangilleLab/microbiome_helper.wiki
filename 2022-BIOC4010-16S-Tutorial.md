@@ -21,7 +21,8 @@ Activate your QIIME2 conda environment
 
 *Note2: You will need to run the above command every time you restart your terminal*
 
-Create your tutorial directory, replace "<your_name>" with your actual first name (no spaces allowed):
+Create your tutorial directory, replace "<your_name>" with your actual first name (no spaces allowed). For example, for me I would call it "morgan_lab":
+
 ```
 mkdir ~/<your_name>_lab/
 
@@ -38,7 +39,6 @@ unzip 16S_chemerin_tutorial.zip
 cd 16S_chemerin_tutorial
 ```
 
-
 ## Browse data
 
 You can see what is in this directory with the _ls_ command:
@@ -53,28 +53,22 @@ You can see the first column is the sample IDs, the next 2 are blank (note the f
 
 Here is what the first 5 lines should look like:
 
-    #SampleID	Source	Cage#	genotype
+    #SampleID	source	Cage#	genotype
     105CHE6WT	BZ	7	WT
     106CHE6WT	BZ	7	WT
     107CHE6KO	BZ	7	chemerin_KO
     108CHE6KO	BZ	7	chemerin_KO
 
-**Q1)** Based on the _Source_ column, how many samples are from each of the "BZ" and "CJS" source facilities?
-
-Now list the filenames in the fastq folder. You can get the number of lines in a file with this command (where "FILENAME" should a file):
-
-    wc -l FILENAME 
-
-**Q2)** How many reads are in each file? Note that the raw reads are in [FASTQ format](https://en.wikipedia.org/wiki/FASTQ_format). 
+**Q1)** Based on the _source_ column, how many samples are from each of the "BZ" and "CJS" source facilities?
 
 You can get the number of FASTQ files in the directory with this command:
 
     ls *fastq | wc -l
 
-**Q3)** Why isn't the number of FASTQ files equal to the number of samples?
+**Q2)** Why isn't the number of FASTQ files equal to the number of samples?
 
 
-## 1. First steps
+## 1. First steps in QIIME pipeline
 
 ### Set up variables that point to NCORES and METADATA
 
@@ -137,7 +131,21 @@ qiime demux summarize \
    --o-visualization reads_qza/reads_trimmed_summary.qzv
 ```
 
-Note that we gave the output file above the extension `.qzv` since this a special type of artifact file - a **visualization**. You can look at the visualization by uploading the file to the [QIIME2 view website][3] and clicking on the `Interactive Quality Plot` tab at the top of the page
+Note that we gave the output file above the extension `.qzv` since this a special type of artifact file - a **visualization**. You can look at the visualization by uploading the file to the [QIIME2 view website][3] and clicking on the `Interactive Quality Plot` tab at the top of the page.
+
+If you are working on a remote server via ssh (which we are in BIOC4010), then you need to download these .qzv files before uploading to QIIME Viewer. There are many ways to do this, but to simply this lab you can browse and download any of your files by clicking on the following link and choosing your working directory:
+
+http://kronos.pharmacology.dal.ca/public_files/bioc4010/
+
+Download the "reads_trimmed_summary.qzv" file you just made. Then upload it on the QIIME2 Viewer webpage: https://view.qiime2.org/
+
+**Q3)** What is the median number of sequences in the forward reads?
+
+Choose the "Interactive Quality Plot" tab on the top left of the viewer. 
+
+
+**Q4)** Are the forward reads or the reverse reads higher quality?
+
 
 ## 2. Denoising the reads into amplicon sequence variants
 
