@@ -291,7 +291,7 @@ cp ~/asvs-tree.qza ~/insertion-placements.qza ./
 
 ## 6. Generate rarefaction curves
 
-A key quality control step is to plot rarefaction curves for all of your samples to determine if you performed sufficient sequencing. The below command will generate these plots. Normally you would set the --p-max-depth to sample with the highest sequencing depth. For this tutorial that should be 69 Also note that the `$METADATA` bash variable was defined at the first step of this SOP and simply points to the metadata table.
+A key quality control step is to plot rarefaction curves for all of your samples to determine if you performed sufficient sequencing. The below command will generate these plots. Normally you would set the --p-max-depth to sample with the highest sequencing depth. For this tutorial that should be 69. Also note that the `$METADATA` bash variable was defined at the first step of this SOP and simply points to the metadata file (e.g. map.txt).
 
 ```
 qiime diversity alpha-rarefaction \
@@ -302,6 +302,10 @@ qiime diversity alpha-rarefaction \
    --m-metadata-file $METADATA \
    --o-visualization rarefaction_curves.qzv
 ```
+
+Using the file you just created and the QIIME Viewer, answer the following question. You can change the "Sample Metadata Column" dropdown to analyze different groupings of the samples.
+
+**Q7)** What genotype has the highest shannon diversity?
 
 ## 7. Generate stacked barchart of taxa relative abundances
 
@@ -314,6 +318,10 @@ qiime taxa barplot \
    --m-metadata-file $METADATA \
    --o-visualization taxa/taxa_barplot.qzv
 ```
+
+Use this file and the QIIME viewer to make a stacked bar chart. Set the Taxonomic Level at 6 (which is genus), and sort the samples by genotype. 
+
+Q**8)** Download the stacked bar chart and legend and include it in your report.
 
 
 ## 8. Calculating diversity metrics and generating ordination plots
