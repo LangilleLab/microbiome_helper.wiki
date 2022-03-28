@@ -210,17 +210,15 @@ qiime feature-table summarize \
    --o-visualization deblur_output/deblur_table_summary.qzv
 ```
 
-We will use this visualization later to determine the the cut-offs for filtering the table below, but for now you should mainly take a look at the visualization to **ensure that sufficient reads have been retained after running deblur**. This denoising tool filters out reads that either do match to known noise or that do not match with low similarity to the expected amplicon region. If your samples have very low depth after running deblur (compared to the input read depth) this could be a red flag that either you ran the tool incorrectly, you have a lot of noise in your data, or that deblur is inappropriate for your dataset.
-
 ## 3. Assign taxonomy to ASVs
 
 You can assign taxonomy to your ASVs using a Naive-Bayes approach implemented in the [scikit learn][10] Python library and the [SILVA][11] database.
 
 ### 3.1 Build or acquire taxonomic classifier
 
-This approach requires that a classifier be trained in advance on a reference database. We recommend users use a widely used classifier to help ensure there are no unexpected issues with the Naive-Bayes model. We previously maintained primer-specific classifiers, which theoretically can provide more accurate classifications, but we no longer do this due to concerns regarding issues with the trained models that are difficult to catch if only a couple people are running them. No matter what approach you use, it's a good idea to run a few sanity checks on the output to make sure it worked correctly for your data (see below).
+This approach requires that a classifier be trained in advance on a reference database. We recommend users use a widely used classifier to help ensure there are no unexpected issues with the Naive-Bayes model. 
 
-The full-length 16S/18S classifier can be downloaded from the [QIIME 2 website][27] (```silva-138-99-nb-classifier.qza``` for the latest classifier).
+The full-length 16S/18S classifier can be downloaded from the [QIIME 2 website][27] (```silva-138-99-nb-classifier.qza``` for the latest classifier). This file has already been downloaded and placed on the server. 
 
 
 ### 3.2 Run taxonomic classification
@@ -283,7 +281,13 @@ qiime fragment-insertion sepp \
    --p-threads $NCORES
 ```
 
-Note that if you do not already have this file locally you will need to download `sepp-refs-gg-13-8.qza` as specified in the [fragment-insertion instructions][29]. You can specify custom reference files to place other amplicons, but the easiest approach for **18S and ITS data** is to instead create a [_de novo_ tree][22].
+Note that if you do not already have this file locally you will need to download `sepp-refs-gg-13-8.qza` as specified in the [fragment-insertion instructions][29]. 
+
+If this step takes too long you can simply copy the files I already ran using the following command:
+
+```
+cp ~/asvs-tree.qza ~/insertion-placements.qza ./
+```
 
 ## 6. Generate rarefaction curves
 
