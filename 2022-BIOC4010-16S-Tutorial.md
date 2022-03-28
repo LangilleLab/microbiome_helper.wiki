@@ -313,16 +313,6 @@ qiime diversity core-metrics-phylogenetic \
    --output-dir diversity
 ```
 
-You can then produce boxplots comparing the different categories in your metadata file. For example, to create boxplots comparing the Shannon alpha-diversity metric you can use this command:
-
-```
-qiime diversity alpha-group-significance \
-   --i-alpha-diversity diversity/shannon_vector.qza \
-   --m-metadata-file $METADATA \
-   --o-visualization diversity/shannon_compare_groups.qzv
-```
-
-Note that you can also export (see below) this or any other diversity metric file (ending in _.qza_) and analyze them with a different program.
 
 ## 9. Identifying differentially abundant features with ANCOM
 
