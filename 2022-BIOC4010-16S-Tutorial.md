@@ -360,8 +360,8 @@ Lastly, lets see if that separation is statistically significant using a PERMANO
 ```
 qiime diversity beta-group-significance  \
   --i-distance-matrix diversity/weighted_unifrac_distance_matrix.qza  \
-  --m-metadata-file $METADATA \
-  --m-metadata-column source \ 
+  --m-metadata-file $METADATA  \
+  --m-metadata-column source  \ 
   --o-visualization diversity/unifrac_source_compare_groups.qzv
 ```
 
