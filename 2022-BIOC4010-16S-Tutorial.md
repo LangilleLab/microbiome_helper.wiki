@@ -51,7 +51,7 @@ You should see two names: "fastq" is the directory containing all the sequencing
 
 You can see the first column is the sample IDs, the next 2 are blank (note the file is tab-delimited, meaning each column is separated by a tab, not just whitespace) and the 4th column contains FASTA filenames (these filenames are based on what _we will_ produce in this pipeline). The rest of the columns are metadata about the samples.
 
-Here is what the first 4 lines should look like:
+Here is what the first 5 lines should look like:
 
     #SampleID	Source	Cage#	genotype
     105CHE6WT	BZ	7	WT
@@ -76,24 +76,25 @@ You can get the number of FASTQ files in the directory with this command:
 
 ## 1. First steps
 
-### 1.1 Format metadata file
-You can format the metadata file (which is in a compatible format to the QIIME 1 mapping files) in a spreadsheet and validate the format using a google spreadsheet plugin as described [on the QIIME 2 website][2]. The only required column is the sample id column, which should be first. All other columns should correspond to sample metadata. Below, we assume that your metadata filename has been assigned to a bash variable called "$METADATA".
+### Set up variables that point to NCORES and METADATA
 
-This can be done like so (for example if your file is called `metadata.txt` and is found in the folder `/home/user`):
+Below we will have commands that rely on our metadata file (e.g "map.txt"). We are going to simply save it now to a convenient name so the commands below will work for all users.
+
+*Be sure to replace "<your_name>" with the same name you used above*
 
 ```
-METADATA="/home/student/<yourname_lab>/16S_chemerin_tutorial/map.txt"
+METADATA="/home/student/<yourname>_lab/16S_chemerin_tutorial/map.txt"
 ```
 
-### 1.2 Set number of cores
-
-Several commands throughout this workflow can run on multiple cores in parallel. How many cores to use in these cases will be saved to the `NCORES` variable defined below. We set this variable to 1 below, but you can change this to be however many cores you would like to use.
+Several commands throughout this workflow can run on multiple cores in parallel. How many cores to use in these cases will be saved to the `NCORES` variable defined below. We set this variable to 2 below.
 
 ```
 NCORES=2
 ```
 
-### 1.5 Import FASTQs as QIIME 2 artifact
+*Note that both of these commands will need to be run again if you log out and log back in later. In other words these variables are removed when you are disconnected* 
+
+### Import FASTQs as QIIME 2 artifact
 
 To standardize QIIME 2 analyses and to keep track of provenance (i.e. a list of what commands were previously run to produce a file) a special format is used for all QIIME 2 input and output files called an "artifact" (with the extension QZA). The first step is to import the raw reads as a QZA file.
 
@@ -109,7 +110,7 @@ qiime tools import \
 
 All of the FASTQs are now in the single artifact file `reads_qza/reads.qza`. This file format can be a little confusing at first, but it is actually just a zipped folder. You can manipulate and explore these files better with the `qiime tools` utilities (e.g. `peek` and `view`).
 
-### 1.6 Trim primers with cutadapt
+### Trim primers with cutadapt
 Screen out reads that do not begin with primer sequence and remove primer sequence from reads using the [cutadapt][4] QIIME 2 plugin. The below primers correspond to the 16S V6-V8 region (Bacteria-specific primer set).
 
 ```
@@ -126,7 +127,7 @@ qiime cutadapt trim-paired \
 If you received the error `--p-cores option requires an argument` make sure that you set the `NCORES` bash variable as described above.
 
 
-### 1.7 Summarize trimmed FASTQs
+### Summarize trimmed FASTQs
 
 You can run the `demux summarize` command after trimming the reads to get a report of the number of reads per sample and quality distribution across the reads.
 
@@ -273,27 +274,16 @@ Note that if you do not already have this file locally you will need to download
 
 ## 6. Generate rarefaction curves
 
-A key quality control step is to plot rarefaction curves for all of your samples to determine if you performed sufficient sequencing. The below command will generate these plots (X is a placeholder for the maximum depth in your dataset, which you can determine by running the summarize command above). Depending on if you decided to exclude any samples you may not want to re-create rarefaction curves. Note however that the below command will output rarefaction curves for a range of alpha-diversity metrics (including phylogenetic metrics), whereas above the curves were based on richness (referred to as `observed_features`) only. Also note that the `$METADATA` bash variable was defined at the first step of this SOP and simply points to the metadata table.
+A key quality control step is to plot rarefaction curves for all of your samples to determine if you performed sufficient sequencing. The below command will generate these plots. Normally you would set the --p-max-depth to sample with the highest sequencing depth. For this tutorial that should be 69 Also note that the `$METADATA` bash variable was defined at the first step of this SOP and simply points to the metadata table.
 
 ```
 qiime diversity alpha-rarefaction \
    --i-table deblur_output/deblur_table_final.qza \
-   --p-max-depth X \
+   --p-max-depth 69 \
    --p-steps 20 \
    --i-phylogeny asvs-tree.qza \
    --m-metadata-file $METADATA \
    --o-visualization rarefaction_curves.qzv
-```
-
-For some reason, the QIIME 2 default in the above curves with the metadata file (which you can see in the visualization) is to not give you the option of seeing each sample's rarefaction curve individually (even though this is the default later on in stacked barplots!), only the "grouped" curves by each metadata type. As it can be quite important in data QC to see if you have inconsistent samples, we need to rerun the above command, but this time omitting the metadata file (use the same X for the maximum depth, as above).
-
-```
-qiime diversity alpha-rarefaction \
-   --i-table deblur_output/deblur_table_final.qza \
-   --p-max-depth X \
-   --p-steps 20 \
-   --i-phylogeny asvs-tree.qza \
-   --o-visualization rarefaction_curves_eachsample.qzv
 ```
 
 ## 7. Generate stacked barchart of taxa relative abundances
@@ -308,7 +298,9 @@ qiime taxa barplot \
    --o-visualization taxa/taxa_barplot.qzv
 ```
 
-Now the QIIME 2 default in the above barplots is to plot each sample individually. However, in the visualizer you can label the samples according to their metadata types, but the plots are not summed together according to their metadata (as we could do in QIIME1 using the `summarize_taxa_through_plots.py` script), so we have to rerun the above command after running a new command first to group the samples by metadata - this creates a new feature table (you have to do this for each metadata category) which becomes the new input for the above same taxa barplot command (again, run each time for each metadata category). Note that CATEGORY here below is a placeholder for the text label of your category of interest from the metadata file. Also you will need to create a new metadata file (called `CATEGORY_METADATA` below) to make a barplot of this grouped data.
+Now the QIIME 2 default in the above barplots is to plot each sample individually. However, in the visualizer you can label the samples according to their metadata types, but the plots are not summed together according to their metadata, so we have to rerun the above command after running a new command first to group the samples by metadata - this creates a new feature table (you have to do this for each metadata category) which becomes the new input for the above same taxa barplot command (again, run each time for each metadata category). 
+
+Let's do this for the category, "genotype". First, 
 
 ```
 qiime feature-table group \
@@ -316,14 +308,22 @@ qiime feature-table group \
    --p-axis sample \
    --p-mode sum \
    --m-metadata-file $METADATA \
-   --m-metadata-column CATEGORY \
-   --o-grouped-table deblur_output/deblur_table_final_CATEGORY.qza
+   --m-metadata-column genotype \
+   --o-grouped-table deblur_output/deblur_table_final_genotype.qza
+```
 
+We also need to make a new metadata file with only the genotype information. There is a handy unix command called `cut` which lets you specify what columns you want to cut out of a file. We will save the new file as `genotype_map.txt`
+
+```
+cut -f 1,4 map.txt > genotype_map.txt
+```
+
+```
 qiime taxa barplot \
-   --i-table deblur_output/deblur_table_final_CATEGORY.qza \
+   --i-table deblur_output/deblur_table_final_genotype.qza \
    --i-taxonomy taxa/classification.qza \
    --m-metadata-file CATEGORY_METADATA \
-   --o-visualization taxa/taxa_barplot_CATEGORY.qzv
+   --o-visualization taxa/taxa_barplot_genotype.qzv
 ```
 
 ## 8. Calculating diversity metrics and generating ordination plots
