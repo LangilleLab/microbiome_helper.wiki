@@ -280,7 +280,7 @@ A key quality control step is to plot rarefaction curves for all of your samples
 qiime diversity alpha-rarefaction \
    --i-table deblur_output/deblur_table_final.qza \
    --p-max-depth 69 \
-   --p-steps 20 \
+   --p-steps 10 \
    --i-phylogeny asvs-tree.qza \
    --m-metadata-file $METADATA \
    --o-visualization rarefaction_curves.qzv
@@ -298,45 +298,18 @@ qiime taxa barplot \
    --o-visualization taxa/taxa_barplot.qzv
 ```
 
-Now the QIIME 2 default in the above barplots is to plot each sample individually. However, in the visualizer you can label the samples according to their metadata types, but the plots are not summed together according to their metadata, so we have to rerun the above command after running a new command first to group the samples by metadata - this creates a new feature table (you have to do this for each metadata category) which becomes the new input for the above same taxa barplot command (again, run each time for each metadata category). 
-
-Let's do this for the category, "genotype". First, 
-
-```
-qiime feature-table group \
-   --i-table deblur_output/deblur_table_final.qza \
-   --p-axis sample \
-   --p-mode sum \
-   --m-metadata-file $METADATA \
-   --m-metadata-column genotype \
-   --o-grouped-table deblur_output/deblur_table_final_genotype.qza
-```
-
-We also need to make a new metadata file with only the genotype information. There is a handy unix command called `cut` which lets you specify what columns you want to cut out of a file. We will save the new file as `genotype_map.txt`
-
-```
-cut -f 1,4 map.txt > genotype_map.txt
-```
-
-```
-qiime taxa barplot \
-   --i-table deblur_output/deblur_table_final_genotype.qza \
-   --i-taxonomy taxa/classification.qza \
-   --m-metadata-file CATEGORY_METADATA \
-   --o-visualization taxa/taxa_barplot_genotype.qzv
-```
 
 ## 8. Calculating diversity metrics and generating ordination plots
 
-Common alpha and beta-diversity metrics can be calculated with a single command in QIIME 2. In addition, ordination plots (such as PCoA plots for weighted UniFrac distances) will be generated automatically as well. This command will also rarefy all samples to the sample sequencing depth before calculating these metrics (X is a placeholder for the lowest _reasonable_ sample depth; samples with depth below this cut-off will be excluded).
+Common alpha and beta-diversity metrics can be calculated with a single command in QIIME 2. In addition, ordination plots (such as PCoA plots for weighted UniFrac distances) will be generated automatically as well. This command will also rarefy all samples to the sample sequencing depth before calculating these metrics. Normally you would use the lowest _reasonable_ sample depth; samples with depth below this cut-off will be excluded. For this simple tutorial we will use the low cutoff of 10. 
 
 ```
 qiime diversity core-metrics-phylogenetic \
    --i-table deblur_output/deblur_table_final.qza \
    --i-phylogeny asvs-tree.qza \
-   --p-sampling-depth X \
+   --p-sampling-depth 10 \
    --m-metadata-file $METADATA \
-   --p-n-jobs $NCORES \
+   --p-n-jobs-or-threads $NCORES \
    --output-dir diversity
 ```
 
