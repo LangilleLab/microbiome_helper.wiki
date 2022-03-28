@@ -70,7 +70,7 @@ You can get the number of FASTQ files in the directory with this command:
 
 ## 1. First steps in QIIME pipeline
 
-### Set up variables that point to NCORES and METADATA
+### 1.1 Set up variables that point to NCORES and METADATA
 
 Below we will have commands that rely on our metadata file (e.g "map.txt"). We are going to simply save it now to a convenient name so the commands below will work for all users.
 
@@ -88,7 +88,7 @@ NCORES=2
 
 *Note that both of these commands will need to be run again if you log out and log back in later. In other words these variables are removed when you are disconnected* 
 
-### Import FASTQs as QIIME 2 artifact
+### 1.2 Import FASTQs as QIIME 2 artifact
 
 To standardize QIIME 2 analyses and to keep track of provenance (i.e. a list of what commands were previously run to produce a file) a special format is used for all QIIME 2 input and output files called an "artifact" (with the extension QZA). The first step is to import the raw reads as a QZA file.
 
@@ -104,7 +104,7 @@ qiime tools import \
 
 All of the FASTQs are now in the single artifact file `reads_qza/reads.qza`. This file format can be a little confusing at first, but it is actually just a zipped folder. You can manipulate and explore these files better with the `qiime tools` utilities (e.g. `peek` and `view`).
 
-### Trim primers with cutadapt
+### 1.3 Trim primers with cutadapt
 Screen out reads that do not begin with primer sequence and remove primer sequence from reads using the [cutadapt][4] QIIME 2 plugin. The below primers correspond to the 16S V6-V8 region (Bacteria-specific primer set).
 
 ```
@@ -178,6 +178,11 @@ qiime demux summarize \
    --i-data reads_qza/reads_trimmed_joined_filt.qza \
    --o-visualization reads_qza/reads_trimmed_joined_filt_summary.qzv
 ```
+
+Using the file you just created and the QIIME Viewer answer the following two questions.
+
+**Q5)** What sample has the most remaining reads  after filtering and how many reads are in that sample?
+**Q6)** What sample has the least remaining reads after filtering and how many reads are in that sample?
 
 ### 2.3 Running deblur
 
