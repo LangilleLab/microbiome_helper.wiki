@@ -53,11 +53,11 @@ You can see the first column is the sample IDs, the next 2 are blank (note the f
 
 Here is what the first 4 lines should look like:
 
-#SampleID	Source	Cage#	genotype
-105CHE6WT	BZ	7	WT
-106CHE6WT	BZ	7	WT
-107CHE6KO	BZ	7	chemerin_KO
-108CHE6KO	BZ	7	chemerin_KO
+    #SampleID	Source	Cage#	genotype
+    105CHE6WT	BZ	7	WT
+    106CHE6WT	BZ	7	WT
+    107CHE6KO	BZ	7	chemerin_KO
+    108CHE6KO	BZ	7	chemerin_KO
 
 **Q1)** Based on the _Source_ column, how many samples are from each of the "BZ" and "CJS" source facilities?
 
