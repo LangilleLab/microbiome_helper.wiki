@@ -63,7 +63,7 @@ Here is what the first 5 lines should look like:
 
 You can get the number of FASTQ files in the directory with this command:
 
-    ls *fastq | wc -l
+    ls raw_data/*fastq.gz | wc -l
 
 **Q2)** Why isn't the number of FASTQ files equal to the number of samples?
 
