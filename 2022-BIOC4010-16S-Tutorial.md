@@ -137,7 +137,7 @@ Note that we gave the output file above the extension `.qzv` since this a specia
 
 If you are working on a remote server via ssh (which we are in BIOC4010), then you need to download these .qzv files before uploading to QIIME Viewer. There are many ways to do this, but to simply this lab you can browse and download any of your files by clicking on the following link and updating the url with your name. 
 
-http://kronos.pharmacology.dal.ca/public_files/bioc4010/<your_name>_lab
+http://kronos.pharmacology.dal.ca/public_files/bioc4010/yourname_lab
 
 Then browse this directory until you find the file "reads_trimmed_summary.qzv". Download the file locally. Then upload it on the QIIME2 Viewer webpage: https://view.qiime2.org/
 
