@@ -259,3 +259,5 @@ pathway_pipeline.py -i PROJECT-unstrat-matrix-RPKM-withEC.txt -o pathways_out --
 ### 5.5 Format taxa and/or functional files for use in downstream visualization
 
 **Under development!** We are currently working on various analysis/visualization workflows based upon [BURRITO](http://borenstein-lab.github.io/burrito/), [Metacoder](https://rpubs.com/dhwanikdesai/736732) and our own new visualization tool currently under development (due to the lack of a comprehensive tool able to handle stratified output tables).
+
+We are currently developing an R shiny app for visualizing the stratified output.
