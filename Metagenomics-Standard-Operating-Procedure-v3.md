@@ -260,4 +260,7 @@ pathway_pipeline.py -i PROJECT-unstrat-matrix-RPKM-withEC.txt -o pathways_out --
 
 **Under development!** We are currently working on various analysis/visualization workflows based upon [BURRITO](http://borenstein-lab.github.io/burrito/), [Metacoder](https://rpubs.com/dhwanikdesai/736732) and our own new visualization tool currently under development (due to the lack of a comprehensive tool able to handle stratified output tables).
 
-We are currently developing an R shiny app for visualizing the stratified output.
+We are currently developing an R shiny app for visualizing the stratified output. The beta version of the app is available as a github gist at https://gist.github.com/dhwanidesai/943ff5fdbd94815cc27f302d9f56ff0b
+
+The following section will describe the steps required to process the stratified RPKM output generated in the above steps to convert it into input for the Visualizer app:
+* 
