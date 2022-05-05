@@ -263,4 +263,7 @@ pathway_pipeline.py -i PROJECT-unstrat-matrix-RPKM-withEC.txt -o pathways_out --
 We are currently developing an R shiny app for visualizing the stratified output. The beta version of the app is available as a github gist at https://gist.github.com/dhwanidesai/943ff5fdbd94815cc27f302d9f56ff0b
 
 The following section will describe the steps required to process the stratified RPKM output generated in the above steps to convert it into input for the Visualizer app:
-* 
+#### Example: Stratified EC number rpkm visualisation
+* Convert to 4 column format
+```
+``` 
