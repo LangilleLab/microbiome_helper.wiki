@@ -1,0 +1,71 @@
+# Microbiome for beginners
+
+This section is currently under construction, and we hope to collect resources (recommended reading, helpful tutorials, etc.) that are useful to those just starting out in microbiome research. This is aimed at new members of the lab group, but we think it may be useful for others, too. If there are resources that you have found helpful and we haven't included here, we'd love to hear about them. 
+
+If you are at Dalhousie, we would encourage you to join our [Dalhousie Microbiome User Group](http://dalmug.org/) [DalMUG] -  we hold a journal club every two weeks where we discuss a new microbiome paper. You can find summaries of previous papers on the site, and also join the Google group where we send out details of the next meetings and sometimes other useful things like upcoming conferences. Throughout the pandemic, these meetings have mainly been virtual. We are mainly meeting in person now with the loosening of restrictions, but are trying to hold these in a hybrid way so as others can attend. These are informal meetings where one person will usually lead the discussion on a paper, but anyone should feel welcome to jump in with questions or comments. 
+
+## Descriptions of work flows
+
+- Amplicon sequencing
+- Amplicon sequencing taxonomic analysis
+- Amplicon sequencing functional prediction
+- Shotgun metagenomic sequencing
+- Taxonomic analysis of shotgun metagenomic sequencing
+- Functional analysis of shotgun metagenomic sequencing
+- Construction of Metagenome Assembled Genomes (MAGs) from shotgun metagenomic sequencing data
+
+## Recommended tutorials to work through
+
+- [Patrick Schloss](http://www.schlosslab.org/) posts a weekly code club YouTube tutorial. These are aimed at some general topics in using R for data analysis, but are taught by a microbiome researcher and we think many are very useful. There are quite a lot available so we think it would be worth you working through at least some of them that seem like they would be of interest to you. Find a full list of them [here](https://riffomonas.org/code_club/)
+
+## Recommended reading
+
+Here we have some papers that we think give a great overview of microbiome research and what a typical analysis workflow might look like as well as some papers that give a deeper dive on a particular topic. It is worth noting that as microbiome research is still a relatively new field (as we know it now, at least - leaning heavily on nucleic acid sequencing and bioinformatics for analysis). There are therefore several topics that are a bit contentious and many researchers disagree on the correct, or best, way to deal with them. In several cases, there are multiple methods/tools that are all designed for the same task. Researchers will also often have particular tools that they like using and may feel strongly about the use of different tools - or there may be tools that are possibly able to perform "better" than those, but if development isn't continued then these can often become very difficult to actually use (particularly for someone for which bioinformatics is only a small part of the methods that they use). My personal take on this is that the most important thing is that you should understand the methods you use, know why you are using those methods and also be aware of what the limitations of those methods are. 
+
+### General overview
+
+- Gavin M. Douglas & Morgan G.I. Langille (2021) [A primer and discussion on DNA-based microbiome data and related bioinformatics analyses](https://peercommunityjournal.org/item/10.24072/pcjournal.2.pdf)
+- Rob Knight, Alison Vrbanac, Bryn C. Taylor, et al. (2018) [Best practices for analysing microbiomes](https://doi.org/10.1038/s41579-018-0029-9)
+
+### Amplicon sequencing methods
+
+- [QIIME2](https://qiime2.org/): Evan Bolyen, Jai R. Rideout, Matthew R. Dillon, et al. (2019) [Reproducible, interactive, scalable and extensible microbiome data science using QIIME 2](https://doi.org/10.1038/s41587-019-0209-9)
+- [mothur](https://mothur.org/): Patrick D. Schloss, Sarah L. Westcott, Thomas Ryabin, et al. (2009) [Introducing mothur: Open-Source, Platform-Independent, Community-Supported Software for Describing and Comparing Microbial Communities](https://doi.org/10.1128/AEM.01541-09)
+- Patrick D. Schloss (2020) [Reintroducing mothur: 10 Years Later](https://doi.org/10.1128/AEM.02343-19)
+- Benjamin J. Callahan, Paul J. McMurdie, Michael J. Rosen, et al. (2016) [DADA2: High-resolution sample inference from Illumina amplicon data](https://doi.org/10.1038/nmeth.3869)
+- Amnon Amir, Daniel McDonald, Jose A. Navas-Molina, et al. (2017) [Deblur Rapidly Resolves Single-Nucleotide Community Sequence Patterns](https://doi.org/10.1128/mSystems.00191-16)
+- Jacob T. Nearing, Gavin M. Douglas, André M. Comeau & Morgan G.I. Langille (2018) [Denoising the Denoisers: an independent evaluation of microbiome sequence error-correction approaches](https://peerj.com/articles/5364/)
+- [PICRUSt2](https://github.com/picrust/picrust2): Gavin M. Douglas, Vincent J. Maffei, Jesse R. Zaneveld, et al. (2020) [PICRUSt2 for prediction of metagenome functions](https://doi.org/10.1038/s41587-020-0548-6)
+- Morgan G.I. Langille, Jesse Zaneveld, J. Gregory Caporaso, et al. (2013) [Predictive functional profiling of microbial communities using 16S rRNA marker gene sequences](https://doi.org/10.1038/nbt.2676)
+
+### Metagenomic methods
+
+- [Kraken](https://ccb.jhu.edu/software/kraken/): Derrick E. Wood & Steven L. Salzberg (2014) [Kraken: ultrafast metagenomic sequence classification using exact alignments](https://doi.org/10.1186/gb-2014-15-3-r46)
+- [Kraken2](https://ccb.jhu.edu/software/kraken2/): Derrick E. Wood, Jennifer Lu & Ben Langmead (2019) [Improved metagenomic analysis with Kraken 2](https://doi.org/10.1186/s13059-019-1891-0)
+- [MetaPhlAn](http://huttenhower.sph.harvard.edu/metaphlan/): Nicola Segata, Levi Waldron, Annalisa Ballarini, et al. (2012) [Metagenomic microbial community profiling using unique clade-specific marker genes](https://doi.org/10.1038/nmeth.2066)
+- [BioBakery 3](): Francesco Beghini, Lauren J. McIver, Aitor Blanco-Míguez, et al. (2021) [Integrating taxonomic, functional, and strain-level profiling of diverse microbial communities with bioBakery 3](https://elifesciences.org/articles/65088)
+- [Anvi'o](https://anvio.org/): A. Murat Eren, Evan Kiefl, Alon Shaiber, et al. (2020) [Community-led, integrated, reproducible multi-omics with anvi’o](https://doi.org/10.1038/s41564-020-00834-3)
+- [POMs](https://github.com/gavinmdouglas/POMS): Gavin M. Douglas, Molly G. Hayes, Morgan G.I. Langille, et al. (preprint) [Integrating phylogenetic and functional data in microbiome studies](https://doi.org/10.1101/2022.02.21.480893)
+
+### Biases
+
+- Jacob T. Nearing, André M. Comeau & Morgan G.I. Langille (2021) [Identifying biases and their potential solutions in human microbiome studies](https://microbiomejournal.biomedcentral.com/articles/10.1186/s40168-021-01059-0)
+
+### Compositional data analysis
+
+- Gregory B. Gloor, Jean M. Macklaim, Vera Pawlowsky-Glahn & Juan J. Egozcue (2017) [Microbiome Datasets Are Compositional: And This Is Not Optional](https://doi.org/10.3389/fmicb.2017.02224)
+
+### Rarefying
+
+- Paul J. McMurdie & Susan P. Holmes (2014) [Waste Not, Want Not: Why Rarefying Microbiome Data Is Inadmissible](https://doi.org/10.1371/journal.pcbi.1003531)
+
+### Differential abundance analysis
+
+- Jacob T. Nearing, Gavin M. Douglas, Molly G. Hayes, et al. (2022) [Microbiome differential abundance methods produce different results across 38 datasets](https://doi.org/10.1038/s41467-022-28034-z)
+- Sophie Weiss, Zhenjiang Zech Xu, Shyamal Peddada, et al. (2017) [Normalization and microbial differential abundance strategies depend upon data characteristics](https://doi.org/10.1186/s40168-017-0237-y)
+
+### Additional considerations for metagenomic analyses
+
+- Robyn J. Wright, André M. Comeau & Morgan G.I. Langille (preprint) [From defaults to databases: parameter and database choice dramatically impact the performance of metagenomic taxonomic classification tools](https://doi.org/10.1101/2022.04.27.489753)
+- Alexander Sczyrba, Peter Hofmann, Peter Belmann et al. (2017) [Critical Assessment of Metagenome Interpretation—a benchmark of metagenomics software](https://doi.org/10.1038/nmeth.4458)
+- Fernando Meyer, Adrian Fritz, Zhi-Luo Deng, et al. (2022) [Critical Assessment of Metagenome Interpretation: the second round of challenges](https://doi.org/10.1038/s41592-022-01431-4) - you can read a summary of the discussion our DalMUG journal club had about the preprint of this paper [here](http://dalmug.org/CAMI2_preprint/).
