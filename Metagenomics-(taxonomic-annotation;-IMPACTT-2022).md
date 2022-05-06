@@ -1,0 +1,1 @@
+This page is currently under development for the [2022 IMPACTT bioinformatics workshop](https://www.impactt-microbiome.ca/bioinformatics-workshop/) being held between May 30th to June 1st in Calgary. 
