@@ -6,16 +6,16 @@ If you are at Dalhousie, we would encourage you to join our [Dalhousie Microbiom
 
 ## Descriptions of work flows
 
-(I'm working on these)
+These are all YouTube videos giving an overview of some aspect of microbiome sequencing or data analysis.
 
 - Amplicon sequencing - [16S rRNA gene sequencing](https://www.youtube.com/watch?v=cRLlrzh7lRI), [Illumina YouTube webinar](https://www.youtube.com/watch?v=Gj1fGbVGPn0), [What is 16S sequencing?](https://www.youtube.com/watch?v=U75SSJRzu3g)
 - Amplicon sequencing taxonomic analysis - [Bioinformatic analysis of 16S rRNA sequencing data](https://www.youtube.com/watch?v=bdyfS4HMWQc)
 - Amplicon sequencing functional prediction
-- Shotgun metagenomic sequencing
+- Shotgun metagenomic sequencing - [Introduction to metagenomics](https://www.youtube.com/watch?v=TnWeVUx5ERU)
 - Taxonomic analysis of shotgun metagenomic sequencing
 - Functional analysis of shotgun metagenomic sequencing
-- Construction of Metagenome Assembled Genomes (MAGs) from shotgun metagenomic sequencing data
-- Other - [16S sequencing vs shotgun metagenomics](https://www.youtube.com/watch?v=kXYJ_Dc9qcc), 
+- Construction of Metagenome Assembled Genomes (MAGs) from shotgun metagenomic sequencing data - [Metagenome Analysis, Binning and Extracting Genomes](https://www.youtube.com/watch?v=BC9sxqAEs2s)
+- Other - [16S sequencing vs shotgun metagenomics](https://www.youtube.com/watch?v=kXYJ_Dc9qcc), [Canadian Bioinformatics Workshops](https://www.youtube.com/channel/UCKbkfKk65PZyRCzUwXOJung) (series of tutorials from different years that the workshops were run)
 
 ## Recommended tutorials to work through
 
