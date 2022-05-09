@@ -2,11 +2,13 @@
 
 This section is currently under construction, and we hope to collect resources (recommended reading, helpful tutorials, etc.) that are useful to those just starting out in microbiome research. This is aimed at new members of the lab group, but we think it may be useful for others, too. If there are resources that you have found helpful and we haven't included here, we'd love to hear about them. 
 
-If you are at Dalhousie, we would encourage you to join our [Dalhousie Microbiome User Group](http://dalmug.org/) [DalMUG] -  we hold a journal club every two weeks where we discuss a new microbiome paper. You can find summaries of previous papers on the site, and also join the Google group where we send out details of the next meetings and sometimes other useful things like upcoming conferences. Throughout the pandemic, these meetings have mainly been virtual. We are mainly meeting in person now with the loosening of restrictions, but are trying to hold these in a hybrid way so as others can attend. These are informal meetings where one person will usually lead the discussion on a paper, but anyone should feel welcome to jump in with questions or comments. 
+If you are at Dalhousie, we would encourage you to join our [Dalhousie Microbiome User Group](http://dalmug.org/) (DalMUG) -  we hold a journal club every two weeks where we discuss a new microbiome paper. You can find summaries of previous papers on the site, and also join the Google group where we send out details of the next meetings and sometimes other useful things like upcoming conferences. Throughout the pandemic, these meetings have mainly been virtual. We are mainly meeting in person now with the loosening of restrictions, but are trying to hold these in a hybrid way so as others can attend. These are informal meetings where one person will usually lead the discussion on a paper, but anyone should feel welcome to jump in with questions or comments. 
 
 ## Descriptions of work flows
 
-- Amplicon sequencing
+(I'm working on these)
+
+- Amplicon sequencing - [Illumina YouTube](https://www.youtube.com/watch?v=Gj1fGbVGPn0)
 - Amplicon sequencing taxonomic analysis
 - Amplicon sequencing functional prediction
 - Shotgun metagenomic sequencing
@@ -17,6 +19,8 @@ If you are at Dalhousie, we would encourage you to join our [Dalhousie Microbiom
 ## Recommended tutorials to work through
 
 - [Patrick Schloss](http://www.schlosslab.org/) posts a weekly code club YouTube tutorial. These are aimed at some general topics in using R for data analysis, but are taught by a microbiome researcher and we think many are very useful. There are quite a lot available so we think it would be worth you working through at least some of them that seem like they would be of interest to you. Find a full list of them [here](https://riffomonas.org/code_club/)
+- [Microbiome Helper Amplicon sequencing](https://github.com/LangilleLab/microbiome_helper/wiki/Amplicon-SOP-v2-(qiime2-2020.8)) - this is the standard amplicon sequencing workflow that we use in the lab.
+- [QIIME2 tutorials](https://docs.qiime2.org/2022.2/tutorials/) - there are several different tutorials that you can work through on the QIIME2 website, with some toy data to use. 
 
 ## Recommended reading
 
@@ -26,6 +30,7 @@ Here we have some papers that we think give a great overview of microbiome resea
 
 - Gavin M. Douglas & Morgan G.I. Langille (2021) [A primer and discussion on DNA-based microbiome data and related bioinformatics analyses](https://peercommunityjournal.org/item/10.24072/pcjournal.2.pdf)
 - Rob Knight, Alison Vrbanac, Bryn C. Taylor, et al. (2018) [Best practices for analysing microbiomes](https://doi.org/10.1038/s41579-018-0029-9)
+- André M. Comeau, Gavin M. Douglas & Morgan G. I. Langille (2017) [Microbiome Helper: a Custom and Streamlined Workflow for Microbiome Research](https://doi.org/10.1128/mSystems.00127-16)
 
 ### Amplicon sequencing methods
 
