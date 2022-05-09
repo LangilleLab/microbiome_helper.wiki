@@ -8,13 +8,14 @@ If you are at Dalhousie, we would encourage you to join our [Dalhousie Microbiom
 
 (I'm working on these)
 
-- Amplicon sequencing - [Illumina YouTube](https://www.youtube.com/watch?v=Gj1fGbVGPn0)
-- Amplicon sequencing taxonomic analysis
+- Amplicon sequencing - [16S rRNA gene sequencing](https://www.youtube.com/watch?v=cRLlrzh7lRI), [Illumina YouTube webinar](https://www.youtube.com/watch?v=Gj1fGbVGPn0), [What is 16S sequencing?](https://www.youtube.com/watch?v=U75SSJRzu3g)
+- Amplicon sequencing taxonomic analysis - [Bioinformatic analysis of 16S rRNA sequencing data](https://www.youtube.com/watch?v=bdyfS4HMWQc)
 - Amplicon sequencing functional prediction
 - Shotgun metagenomic sequencing
 - Taxonomic analysis of shotgun metagenomic sequencing
 - Functional analysis of shotgun metagenomic sequencing
 - Construction of Metagenome Assembled Genomes (MAGs) from shotgun metagenomic sequencing data
+- Other - [16S sequencing vs shotgun metagenomics](https://www.youtube.com/watch?v=kXYJ_Dc9qcc), 
 
 ## Recommended tutorials to work through
 
