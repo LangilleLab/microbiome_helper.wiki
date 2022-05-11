@@ -280,7 +280,9 @@ Sample	Genus	Gene	Contribution
 31D	p__Actinobacteria;c__Actinobacteria;o__Corynebacteriales;f__Corynebacteriaceae;g__Corynebacterium;s__Corynebacterium durum	EC:4.1.1.31	0.4697140517147269
 ``` 
 ***
-Following is a sample of the metadata file format required as input by the Visualizer. NOTE:- you can have multiple columns or categories (tab-delimited) of the samples in the metadata file
+Following is a sample of the metadata file format required as input by the Visualizer. 
+
+NOTE:- you can have multiple columns or categories (tab-delimited) of the samples in the metadata file
 ***
 ```
 sample_id	type
@@ -294,6 +296,8 @@ C18	B
 C19	B
 C22	B
 ```
+***
+
 * Convert stratified output to 4 column format
 For this, we first need to convert the Kraken2 output files for each of the metagenomes into an abundance (counts) matrix. This file also be useful for the Metacoder visalization (https://rpubs.com/dhwanikdesai/736732)
 
