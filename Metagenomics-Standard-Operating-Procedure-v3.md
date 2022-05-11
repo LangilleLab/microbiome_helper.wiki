@@ -265,7 +265,9 @@ We are currently developing an R shiny app for visualizing the stratified output
 The following section will describe the steps required to process the stratified RPKM output generated in the above steps to convert it into input for the Visualizer app:
 #### Example: Stratified EC number rpkm visualisation
 * Convert to 4 column format
-Example:
+Following is a sample of the 4-column input file required
+***
+:
 
 
 ```
