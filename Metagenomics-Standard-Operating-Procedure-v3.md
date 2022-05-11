@@ -329,13 +329,13 @@ paste sample_tags.txt kraken2_results.txt > input_for_taxonomy_abundance_script.
 ```
 Once this input file is ready run the add_6levelsTaxonomy_to_Kraken2Results.py python script (You would need the ete3 package installed):
 ```
-python add_6levelsTaxonomy_to_Kraken2Results.py --taxafilelist input_for_taxonomy_abundance_script.txt --outfile PROJECT-kraken2_abundance_matrix-6level-tax.txt
+python /home/dhwani/MyGit/MH2_test/add_6levelsTaxonomy_to_Kraken2Results.py --taxafilelist input_for_taxonomy_abundance_script.txt --outfile PROJECT-kraken2_abundance_matrix-6level-tax.txt
 ```
 
 Finally, run the following script to convert the stratified RPKM output file generated in step 5.2 to the 4-column format required by the Visualizer app
 
 ```
-python convert_stratifiedRpkm_to_SankeyFormat.py --StratFileName PROJECT-stratified-matrix-RPKM.txt --taxaAbundFile PROJECT-kraken2-abundance-matrix-6level-tax.txt --outfile PROJECT-rpkm-stratified-SankeyFormat.txt
+python /home/dhwani/MyGit/MH2_test/convert_stratifiedRpkm_to_SankeyFormat.py --StratFileName PROJECT-stratified-matrix-RPKM.txt --taxaAbundFile PROJECT-kraken2-abundance-matrix-6level-tax.txt --outfile PROJECT-rpkm-stratified-SankeyFormat.txt
 ```
 
 * Run the visualizer app from Github Gist
