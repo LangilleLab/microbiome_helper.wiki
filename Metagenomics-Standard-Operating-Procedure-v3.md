@@ -266,6 +266,8 @@ The following section will describe the steps required to process the stratified
 #### Example: Stratified EC number rpkm visualisation
 * Convert to 4 column format
 Example:
+
+
 ```
 Sample	Genus	Gene	Contribution
 31D	p__Chordata;c__Mammalia;o__NA;f__NA;g__NA;s__NA	EC:5.6.1.7	0.8095988800249774
