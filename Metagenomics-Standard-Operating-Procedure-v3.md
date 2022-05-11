@@ -264,7 +264,6 @@ We are currently developing an R shiny app for visualizing the stratified output
 
 The following section will describe the steps required to process the stratified RPKM output generated in the above steps to convert it into input for the Visualizer app:
 #### Example: Stratified EC number rpkm visualisation
-* Convert to 4 column format
 ***
 Following is a sample of the 4-column input file required:
 ***
@@ -280,3 +279,75 @@ Sample	Genus	Gene	Contribution
 31D	p__Firmicutes;c__Bacilli;o__Lactobacillales;f__Streptococcaceae;g__Streptococcus;s__Streptococcus gordonii	EC:4.1.1.31	0.3053339527728727
 31D	p__Actinobacteria;c__Actinobacteria;o__Corynebacteriales;f__Corynebacteriaceae;g__Corynebacterium;s__Corynebacterium durum	EC:4.1.1.31	0.4697140517147269
 ``` 
+***
+Following is a sample of the metadata file format required as input by the Visualizer. NOTE:- you can have multiple columns or categories (tab-delimited) of the samples in the metadata file
+***
+```
+sample_id	type
+31D	A
+32Da	A
+34D	A
+35Da	A
+36Da	A
+C16	B
+C18	B
+C19	B
+C22	B
+```
+* Convert stratified output to 4 column format
+For this, we first need to convert the Kraken2 output files for each of the metagenomes into an abundance (counts) matrix. This file also be useful for the Metacoder visalization (https://rpubs.com/dhwanikdesai/736732)
+
+First we need to get a list of the sample tags and the corresponding kraken2 output files (such as in the example below)
+```
+31D	kraken2_outraw_0.05/31D.kraken.txt
+32Da	kraken2_outraw_0.05/32Da.kraken.txt
+34D	kraken2_outraw_0.05/34D.kraken.txt
+35Da	kraken2_outraw_0.05/35Da.kraken.txt
+36Da	kraken2_outraw_0.05/36Da.kraken.txt
+C16	kraken2_outraw_0.05/C16.kraken.txt
+C18	kraken2_outraw_0.05/C18.kraken.txt
+C19	kraken2_outraw_0.05/C19.kraken.txt
+C22	kraken2_outraw_0.05/C22.kraken.txt
+C23	kraken2_outraw_0.05/C23.kraken.txt
+
+```
+
+This can be done by cutting the sample_id column from the metadata file.
+
+Next, make a list of the Kraken2 output files for each sample (generated in step 3.1), and then paste the two together
+
+```
+cut -f 1 <project>_metadata.txt > sample_tags.txt
+
+ls -1 kraken2_outraw/* > kraken2_results.txt
+
+paste sample_tags.txt kraken2_results.txt > input_for_taxonomy_abundance_script.txt
+```
+Once this input file is ready run the add_6levelsTaxonomy_to_Kraken2Results.py python script (You would need the ete3 package installed):
+```
+python add_6levelsTaxonomy_to_Kraken2Results.py --taxafilelist input_for_taxonomy_abundance_script.txt --outfile PROJECT-kraken2_abundance_matrix-6level-tax.txt
+```
+
+Finally, run the following script to convert the stratified RPKM output file generated in step 5.2 to the 4-column format required by the Visualizer app
+
+```
+python convert_stratifiedRpkm_to_SankeyFormat.py --StratFileName PROJECT-stratified-matrix-RPKM.txt --taxaAbundFile PROJECT-kraken2-abundance-matrix-6level-tax.txt --outfile PROJECT-rpkm-stratified-SankeyFormat.txt
+```
+
+* Run the visualizer app from Github Gist
+The visualizer app Jarrvis (Just Another stRatified Rpkm VISualizer) is available to run locally from the github gist at https://gist.github.com/dhwanidesai/943ff5fdbd94815cc27f302d9f56ff0b.
+
+To run this app you would require a local install of Rstudio (R version 3.6) with the shiny package (required). Once Rstudio is installed, open it and run the following commands
+```
+library(shiny)
+runGist("943ff5fdbd94815cc27f302d9f56ff0b")
+```
+
+This should bring up the app interface. Here you can upload the stratified Rpkm file (in the 4-column format that we generated above) and the metadata file. 
+
+The app has options for collapsing the RPKM table at the desired level of taxonomy and the desired RPKM threshold for visualization.
+
+Clicking on the Sample group nodes will highlight the linkages to the taxonomy nodes and the corresponding function nodes. Hovering over nodes or links will display the underlying rpkm value.
+
+You can also select the format to download the resulting plot (png, pdf or jpeg).
+
