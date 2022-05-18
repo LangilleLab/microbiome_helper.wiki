@@ -97,18 +97,18 @@ You should check over the commands that are printed to screen to make sure the c
 
 ### 3.1 Use Kraken2 to obtain "raw" taxonomy profiles
 
-Use Kraken2 with memory-/time-saving parameters to create the taxonomic profiles using the NCBI RefSeq Complete database for identification. Kraken2 assigns taxonomy to all reads (vs. marker-gene approaches such as MetaPhlAn) and so we use that information here and for later constructing the stratified functional output. Note that here we are using a very large (~800 GB) reference database that will be prohibitive for most users (since requires ~1 TB of RAM). This can be substituted for one of the smaller [pre-compiled Kraken2 databases](https://benlangmead.github.io/aws-indexes/k2) or you can follow our instructions for creating your own custom database (link coming soon).
+Use Kraken2 with memory-/time-saving parameters to create the taxonomic profiles using the NCBI RefSeq Complete database for identification. Kraken2 assigns taxonomy to all reads (vs. marker-gene approaches such as MetaPhlAn) and so we use that information here and for later constructing the stratified functional output. Note that here we are using a very large (~1.2 TB) reference database that will be prohibitive for most users (since it requires >1.2 TB of RAM). This can be substituted for one of the smaller [pre-compiled Kraken2 databases](https://benlangmead.github.io/aws-indexes/k2), or one of the other databases that we have provided [on Dropbox here](https://www.dropbox.com/sh/lvlz2wpsssvsrad/AAC-BkJja8LvlDoNDB4qgnHNa?dl=0) or you can follow our instructions for creating your own custom database (link coming soon). You can read some further discussion on choosing the best database that you are able to given any computational restraints in our [preprint](https://www.biorxiv.org/content/10.1101/2022.04.27.489753v1).
 
 First, copy the Kraken2 database to the mounted **ramdisk** in your **scratch** location (on SSD drive) to put the database directly into RAM, which speeds up processing enormously as the database normally has to be read for each sample:
 
 ```
-cp -r /home/shared/Kraken2.0.8_Bracken150mer_RefSeqCompleteV93/ /scratch/ramdisk/
+cp -r /home/shared/Kraken2_RefSeqCompleteV205/ /scratch/ramdisk/
 ```
 
-Then run Kraken2 with the ```--memory-mapping``` mode which looks for the database in memory instead of loading it from the disk. Note that, aside from the underlying database used, the most important parameter which determines the quality of your results is the **confidence threshold** and we are using a value of 0.5 - we have done extensive testing and this value seems the most appropriate (eventual link to upcoming pre-print), but you may have to adjust it if you are missing key organisms that you know to be in your samples (and that you have for sure in the reference database).
+Then run Kraken2 with the ```--memory-mapping``` mode which looks for the database in memory instead of loading it from the disk. Note that, aside from the underlying database used, the most important parameter which determines the quality of your results is the **confidence threshold** and we are using a value of 0.5 - there are several considerations when choosing a confidence threshold to use, such as whether you are more concerned with ensuring that you don't miss any taxa (no false negatives) or that you don't identify taxa that weren't actually there (no false positives), and the best confidence threshold to use also depends on which database you are using. We provide guidance on choosing an appropriate threshold in our [preprint](https://www.biorxiv.org/content/10.1101/2022.04.27.489753v1). We recommend initially choosing a representative subset of your samples and running them with a few different confidence thresholds - this will allow you to see at what point the proportion of reads classified really starts to drop off, as well as whether there is a point at which you no longer see taxa that you know to be in your samples. 
 
 ```
-parallel -j 1 'kraken2 --db /scratch/ramdisk/Kraken2.0.8_Bracken150mer_RefSeqCompleteV93/ \
+parallel -j 1 'kraken2 --db /scratch/ramdisk/Kraken2_RefSeqCompleteV205/ \
     --threads 4 --output kraken2_outraw/{/.}.kraken.txt --report kraken2_kreport/{/.}.kreport \
     --use-names --memory-mapping --confidence 0.5 {}' \
     ::: cat_reads/*.fastq
@@ -119,12 +119,12 @@ parallel -j 1 'kraken2 --db /scratch/ramdisk/Kraken2.0.8_Bracken150mer_RefSeqCom
 The raw numbers output by Kraken2 are always supposed to be corrected afterwards with Bracken. Below are the examples for running the genus- and phylum-level corrections, but you can go through all levels by changing the ```-l``` flag (remember to change the output file extension such as ".genus.bracken" each time you change levels or it will overwrite previous files). Note that we are also requiring at least 10 reads to have mapped to any specific taxon (```-t 10```) in order to filter out some of the false-positive noise (Bracken-recommended default).
 
 ```
-parallel -j 4 'bracken -d /scratch/ramdisk/Kraken2.0.8_Bracken150mer_RefSeqCompleteV93/ \
+parallel -j 4 'bracken -d /scratch/ramdisk/Kraken2_RefSeqCompleteV205/ \
     -i {} -o bracken_out/{/.}.genus.bracken \
     -r 150 -l G -t 10' \
     ::: kraken2_kreport/*.kreport
 
-parallel -j 4 'bracken -d /scratch/ramdisk/Kraken2.0.8_Bracken150mer_RefSeqCompleteV93/ \
+parallel -j 4 'bracken -d /scratch/ramdisk/Kraken2_RefSeqCompleteV205/ \
     -i {} -o bracken_out/{/.}.phylum.bracken \
     -r 150 -l P -t 10' \
     ::: kraken2_kreport/*.kreport
