@@ -419,6 +419,11 @@ Lets take a look at our resulting file with the ```less``` command. You will not
 | SAMPLE2.species.bracken_num | Number of reads that aligned to this classifcation for this SAMPLE2 |
 | SAMPLE2.species.bracken_frac | Proportion of reads that aligned to this classification for this SAMPLE2 |
 
+We can also copy across the bracken files for the RefSeqCompleteV205 database:
+```
+cp ~/CourseData/Module4/Intermediate_Results/bracken_out/*RefSeqCompleteV205* bracken_out/
+cp ~/CourseData/Module4/Intermediate_Results/bracken_out_merged/*RefSeqCompleteV205* bracken_out_merged/
+```
 
 ***Question 8: How would you go about figuring out the total number of species we found within our two different samples?***
 
