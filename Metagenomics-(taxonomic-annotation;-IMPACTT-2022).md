@@ -341,7 +341,7 @@ Now we will take a look at some of the output files from Kraken2. First take a l
   0.00  2       2       S1      1379690                       Bacteroides ovatus V975
 ```
 
-The columns here are (from the [Kraken2 manual](https://github.com/DerrickWood/kraken2/wiki/Manual):
+The columns here are (from the [Kraken2 manual](https://github.com/DerrickWood/kraken2/wiki/Manual)):
 1. The percentage of sequences covered by the clade rooted at this taxon
 2. The number of sequences covered by the clade rooted at this taxon
 3. The number of sequences assigned directly to this taxon
