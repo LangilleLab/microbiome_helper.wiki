@@ -141,6 +141,10 @@ combine_bracken_outputs.py --files bracken_out/*.genus.bracken -o bracken_out_me
 combine_bracken_outputs.py --files bracken_out/*.phylum.bracken -o bracken_out_merged/merged_output.phylum.bracken
 ```
 
+Note that if you are using Python 3.x.x then you may get an error here of something like ```TypeError: 'dict_keys' object is not subscriptable```. If you do, then you can simply edit some of the lines in the ```combine_bracken_outputs.py``` as such:
+Line 113: ```sys.exit("Taxonomy IDs not matching for species %s: (%s\t%s)" % (name, taxid, sample_counts[name].keys()[0]))``` -> ```sys.exit("Taxonomy IDs not matching for species %s: (%s\t%s)" % (name, taxid, list(sample_counts[name].keys())[0]))```
+Line 133: ```taxid = sample_counts[name].keys()[0]``` -> ```taxid = list(sample_counts[name].keys())[0]```
+
 ## 4. Determine Function with MMseqs2
 
 We will now use the MMseqs2 program to map reads to the UniRef90 protein database (other options are/will eventually be the RefSeqComplete or COG). This is accomplished in multiple steps below where jobfiles are generated to run all samples together and top hits are selected to later combine taxa+function.
