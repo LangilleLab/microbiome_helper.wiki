@@ -1,4 +1,4 @@
-This tutorial is for the 2022 IMPACTT Workshop running from May 30th - June 1st.
+This tutorial is for the [2022 IMPACTT bioinformatics workshop](https://www.impactt-microbiome.ca/bioinformatics-workshop/) running from May 30th - June 1st.
 
 **Authors**: Robyn Wright and Morgan Langille
 
