@@ -250,10 +250,10 @@ CSM79HR8        p__Bacteroidetes;c__Bacteroidia;o__Bacteroidales;f__Bacteroidace
 
 We'll just copy across the metadata file to our directory:
 ```
-cp ~/CourseData/Module4/Data/mgs_metadata_final.txt .
+cp ~/CourseData/Module4/Data/mgs_metadata.txt .
 ```
 
-You can now download both the ```mgs_metadata_final.txt``` and the ```pathways-stratified-SankeyFormat.txt``` files to your computer. You can right click them and select "Save link as..." (or similar) to download them. 
+You can now download both the ```mgs_metadata.txt``` and the ```pathways-stratified-SankeyFormat.txt``` files to your computer. You can right click them and select "Save link as..." (or similar) to download them. 
 
 Open RStudio on the server and run:
 ```
@@ -261,13 +261,7 @@ library(shiny)
 runGist("943ff5fdbd94815cc27f302d9f56ff0b")
 ```
 
-Copy the metadata file into your directory:
-
-```
-cp ~/CourseData/Module4/Data/mgs_metadata_final.txt .
-```
-
-You can now select the ```pathways-stratified-SankeyFormat.txt``` file for the first box and the ```mgs_metadata_final.txt``` file for the second box. On the "Metadata categories" dropdown you should choose "disease_state", and after a few seconds, it should automatically come up with a plot. 
+You can now select the ```pathways-stratified-SankeyFormat.txt``` file for the first box and the ```mgs_metadata.txt``` file for the second box. On the "Metadata categories" dropdown you should choose "disease_state", and after a few seconds, it should automatically come up with a plot. 
 
 You should now see "CD" (Crohn's disease) and "nonIBD" on the left hand side, taxa names in the middle and pathway names on the right. You can move the boxes around to be able to see everything more easily, and hovering over the lines will highlight them and give you information on what they connect. 
 
