@@ -197,7 +197,7 @@ We can add descriptions using the following command:
 add_descriptions.py -i Workshop_strat_matrix_RPKM_fixed_final.txt -m EC -o Workshop_strat_matrix_RPKM_fixed_des.txt
 ```
 
-**Question 3: What is the name of the enzyme with the EC number EC:6.1.1.19?**
+**Question 3: What is the name of the enzyme with the EC number EC:6.3.5.2?**
 
 Next we will generate stratified pathway abundances using the following command:
 ```
