@@ -6,6 +6,12 @@ This tutorial has been adapted from the previous 2021 version written for the 20
 
 ### Table of Contents
 
+[1. Determining functional profiles using MMseqs2](https://github.com/LangilleLab/microbiome_helper/wiki/Metagenomics-(functional-annotation;-IMPACTT-2022)#1-determining-functional-profiles-using-mmseqs2)
+
+[2. Adding descriptions and calculating pathway abundances using PICRUSt2](https://github.com/LangilleLab/microbiome_helper/wiki/Metagenomics-(functional-annotation;-IMPACTT-2022)#2-adding-descriptions-and-calculating-pathway-abundances-using-picrust2)
+
+[3. Visualising with JARRVIS](https://github.com/LangilleLab/microbiome_helper/wiki/Metagenomics-(functional-annotation;-IMPACTT-2022)#3-visualising-with-jarrvis)
+
 ## Introduction
 
 The main goal of this tutorial is to introduce students to functional profiling of taxonomic reads using MMSeqs and to visualise the results of both the taxonomic and functional annotations. This assumes that you have already been through the [IMPACTT taxonomic composition tutorial](https://github.com/LangilleLab/microbiome_helper/wiki/Metagenomics-(taxonomic-annotation;-IMPACTT-2022)). As in the taxonomic composition workshop, we wand to emphasize that there is not a one-size-fits-all pipeline for analyzing MGS data, and another commonly used functional profiling tool is [HUMAnN 3](https://huttenhower.sph.harvard.edu/humann/).
