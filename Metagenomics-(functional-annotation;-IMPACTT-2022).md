@@ -12,6 +12,8 @@ The main goal of this tutorial is to introduce students to functional profiling 
 
 Throughout this tutorial there will be questions are aimed at helping students understand the various steps in reference based metagenomic profiling. [The answers are found on this page](https://github.com/LangilleLab/microbiome_helper/wiki/Metagenomics-(answers;-IMPACTT-2022)).
 
+This tutorial is based on our [Metagenomics SOP](https://github.com/LangilleLab/microbiome_helper/wiki/Metagenomics-Standard-Operating-Procedure-v3) and we are also working on a list of resources and papers that may be useful for beginners (or those that are not beginners!) in the microbiome field [here](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-for-beginners).
+
 ### Teaching Objectives
 
 1. Learn how to generate functional profiles using MMseqs2 in combination with Kraken2.
