@@ -1,4 +1,4 @@
-This tutorial is for the  [2022 IMPACTT bioinformatics workshop](https://www.impactt-microbiome.ca/bioinformatics-workshop/) running from May 30th - June 1st.
+This tutorial is for the  [2022 IMPACTT bioinformatics workshop](https://www.impactt-microbiome.ca/bioinformatics-workshop/) running from May 30th - June 1st. It has later been adapted to work for others that don't have access to the AWS server instance that was used for the workshop.
 
 **Authors**: Robyn Wright and Morgan Langille
 
@@ -58,6 +58,11 @@ ln -s ~/CourseData/Module4/Data/Functional_Helper_Scripts/ .
 /usr/bin/perl Functional_Helper_Scripts/run_TaxonomyFunctionSearchMegan.pl --mapmethod mmseqs \
 --db ~/CourseData/Module4/Data/MMSeqs2_db/mmseqsUniref90DB -p 4 -o mmseqs_U90_out cat_reads/*fastq
 ```
+*If you are not in the IMPACTT workshop, run this command instead:*
+```
+/usr/bin/perl Functional_Helper_Scripts/run_TaxonomyFunctionSearchMegan.pl --mapmethod mmseqs \
+--db MMSeqs2_db/mmseqsUniref90DB -p 4 -o mmseqs_U90_out cat_reads/*fastq
+```
 
 This will give a warning about not having given a MEGAN path, but that's fine because we don't want to run MEGAN!
 
@@ -99,6 +104,7 @@ The ```*``` here is saying that we want to run all of the files that start with 
 ```
 cp -r ~/CourseData/Module4/Intermediate_Results/mmseqs_U90_out .
 ```
+*If you are not in the IMPACTT workshop, you should already have a folder called mmseqs_U90_out in your current directory, so you don't need to run the above command*
 
 (If you already started running the MMSeqs commands then you can stop it by pressing ctrl+C together).
 
@@ -168,6 +174,11 @@ Now that we have this master file we can pass this information into the helper s
 ln -s ~/CourseData/Module4/Data/MMSeqs2_db/*.pbz2 .
 python Functional_Helper_Scripts/parse_TaxonomyFunction.py --multisample multi-sample-outfiles-w-m8.txt --outputf Workshop_strat_matrix_RPKM.txt --stratified Y --map2EC Y
 ```
+*If you are not in the IMPACTT workshop then you should instead run the following:*
+```
+ln -s MMSeqs2_db/*.pbz2 .
+python Functional_Helper_Scripts/parse_TaxonomyFunction.py --multisample multi-sample-outfiles-w-m8.txt --outputf Workshop_strat_matrix_RPKM.txt --stratified Y --map2EC Y
+```
 
 The first link command will grab all the databases that contain information about the length of each gene in our UniRef protein database. This will be important to normalize the abundance of each functional classification. 
 
@@ -178,6 +189,10 @@ The second command will generate a final stratified data matrix that shows the a
 Do not panic this was expected as the AWS instance we are running on does not have enough memory to load the database that contains the lengths of each gene in our UniRef90 database. However I have already generated the expected output from this command and we can copy it over to our working directory:
 ```
 cp ~/CourseData/Module4/Intermediate_Results/Workshop_strat_matrix_RPKM.txt .
+```
+*If you are not in the IMPACTT workshop, the server you are using may well have run this command. If you already have a file called Workshop_strat_matrix_RPKM.txt in your current directory, then continue to the next command. If not, run this command first:*
+```
+cp other_files/Workshop_strat_matrix_RPKM.txt .
 ```
 
 Lets take a look at this file with the less command:
@@ -197,7 +212,7 @@ sed -e "s/function/function\tsequence/g" Workshop_strat_matrix_RPKM_fixed.txt > 
 
 Now we will activate the PICRUSt2 conda environment:
 ```
-source activate picrust2
+conda activate picrust2
 ```
 
 We can add descriptions using the following command: 
@@ -232,7 +247,7 @@ cut -d$'\t' -f1-2 input_for_taxonomy_abundance_script_int.txt > input_for_taxono
 
 Now we can run the script to get all of the taxonomy levels for our output:
 ```
-source activate functional
+conda activate functional
 python Functional_Helper_Scripts/add_6levelsTaxonomy_to_Kraken2Results.py --taxafilelist input_for_taxonomy_abundance_script.txt --outfile kraken2_abundance_matrix-6level-tax.txt
 ```
 
@@ -264,6 +279,7 @@ We'll just copy across the metadata file to our directory:
 ```
 cp ~/CourseData/Module4/Data/mgs_metadata.txt .
 ```
+*If you are not in the IMPACTT workshop then this should already be in your current directory. You will need to either download these files to your computer (local) and follow the instructions below for installing RStudio, or you will need to have RStudio installed on your server. Even if you have RStudio installed on your server, you will need to download the files to your computer.*
 
 You can now download both the ```mgs_metadata.txt``` and the ```pathways-stratified-SankeyFormat.txt``` files to your computer. You can right click them and select "Save link as..." (or similar) to download them. 
 
@@ -272,6 +288,11 @@ Open RStudio on the server and run:
 library(shiny)
 runGist("943ff5fdbd94815cc27f302d9f56ff0b")
 ```
+*If you are not in the IMPACTT workshop then you will need RStudio for this part. You can download it from [here](https://www.rstudio.com/products/rstudio/download/) (the free version) and you can run the same code as above in the console within RStudio, but you will first need to run the following in the console:*
+```
+install.packages('shiny')
+```
+*A window should pop up and you can continue with the tutorial*
 
 You can now select the ```pathways-stratified-SankeyFormat.txt``` file for the first box and the ```mgs_metadata.txt``` file for the second box. On the "Metadata categories" dropdown you should choose "disease_state", and after a few seconds, it should automatically come up with a plot. If it initially looks like you have an error message, don't panic - you just need to choose the disease_state category before the tool can visualise the data.
 
