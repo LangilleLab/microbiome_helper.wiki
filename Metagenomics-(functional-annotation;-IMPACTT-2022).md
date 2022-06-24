@@ -34,7 +34,7 @@ Properly citing bioinformatic tools is important to ensure that developers are g
 * **Kraken2** ([website](https://ccb.jhu.edu/software/kraken2/), [paper](https://genomebiology.biomedcentral.com/articles/10.1186/s13059-019-1891-0))
 * **MMseqs2** ([website](https://github.com/soedinglab/mmseqs2), [paper](https://www.nature.com/articles/nbt.3988))
 * **PICRUSt2** ([website](https://github.com/picrust/picrust2/wiki), [paper](https://www.nature.com/articles/s41587-020-0548-6))
-* **JARRVIS** (this is currently being developed, and a link will be available at some point! For now, there are some other instructions on this Microbiome Helper [page](https://github.com/LangilleLab/microbiome_helper/wiki/Metagenomics-Standard-Operating-Procedure-v3))
+* **JARRVIS** ([website](https://github.com/dhwanidesai/JarrVis))
 
 
 ## 1. Determining functional profiles using MMseqs2
