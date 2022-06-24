@@ -1,6 +1,6 @@
-This tutorial is for the [2022 IMPACTT bioinformatics workshop](https://www.impactt-microbiome.ca/bioinformatics-workshop/) running from May 30th - June 1st.
+This tutorial is for the [2022 IMPACTT bioinformatics workshop](https://www.impactt-microbiome.ca/bioinformatics-workshop/) running from May 30th - June 1st. It has later been adapted to work for others that don't have access to the AWS server instance that was used for the workshop.
 
-**Authors**: Robyn Wright and Morgan Langille
+**Authors**: [Robyn Wright](mailto:robyn.wright@dal.ca) and Morgan Langille
 
 This tutorial has been adapted from the previous 2021 version written for the 2021 Canadian Bioinformatics Workshop by Jacob Nearing and Morgan Langille.
 
@@ -54,11 +54,72 @@ When you are finished this tutorial you can deactivate the conda environment usi
 conda deactivate
 ```
 
+If you are following this tutorial and are not in the IMPACTT workshop then you will need to setup the environments for yourself. You can do this by following these instructions for Linux (they will need slight modification if you are using a Windows computer, and I don't have a Windows computer to try them on - feel free to reach out if you have questions):
+1. Get and install Anaconda or Miniconda (this link was current at the time I made the tutorial, you can find the latest links [here](https://docs.conda.io/en/latest/miniconda.html)):
+```
+wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh
+```
+2. Run the installation scripts:
+```
+bash Miniconda3-latest-Linux-x86_64.sh
+```
+Follow the prompts on the screen and then once it is installed, close and reopen your terminal. 
+3. Make the environments (I was using Python version 3.7.6 at the time, so I know that this works - you don't have to, but you may need to fix some errors if there are any incompatibilities in the package versions):
+```
+conda config --add channels bioconda
+conda config --add channels conda-forge
+conda create --name taxonomic python=3.7.6
+conda create --name functional python=3.7.6
+```
+4. Activate the taxonomic environment and install the packages that we will need:
+```
+conda activate taxonomic
+conda install -c bioconda fastqc
+conda install -c conda-forge parallel
+conda install -c bioconda kneaddata
+conda install -c bioconda kraken2
+conda install -c bioconda bracken
+conda deactivate
+```
+Follow any prompts that might come up on screen, usually you will just need to type y and press enter/return.
+5. Activate the functional environment and install the packages that we will need:
+```
+conda activate functional
+conda install -c bioconda mmseqs2
+conda install numpy
+conda install pandas
+conda install ete3
+conda deactivate
+```
+6. Make and activate the Picrust2 environment (following the install from source instructions [here](https://github.com/picrust/picrust2/wiki/Installation):
+```
+wget https://github.com/picrust/picrust2/archive/v2.5.0.tar.gz
+tar xvzf  v2.5.0.tar.gz
+cd picrust2-2.5.0/
+conda env create -f picrust2-env.yaml
+conda activate picrust2
+pip install --editable .
+pytest
+cd ..
+conda deactivate
+```
+7. Activate the taxonomic environment again, that we will need for this part of the tutorial, and download the data that we will need:
+```
+conda activate taxonomic
+wget -O metagenome_tutorial.tar.gz https://www.dropbox.com/sh/cn06suaq77di9sf/AADpERJGxme7xfON-rLoOE2Oa/metagenome_tutorial.tar.gz?dl=1
+tar -xvf metagenome_tutorial.tar.gz
+rm metagenome_tutorial.tar.gz
+cd metagenome_tutorial
+tar -xvf *.tar.gz
+rm *.tar.gz
+```
+
 ## 1. Introducing GNU Parallel
 
 Often in bioinformatics research we need to run files corresponding to different samples through the same pipeline. You might be thinking that you can easily copy and paste commands and change the filenames by hand, but this is problematic for two reasons. Firstly, if you have a large sample size this approach will simply be unfeasible (in bioinformatics we are frequently working with hundreds or thousands of samples). Secondly, sooner or later you will make a typo! Fortunately, [GNU Parallel](https://www.gnu.org/software/parallel/) provides a straight-forward way to loop over multiple files. This tool provides an enormous number of options: some of the key features will be highlighted below. We like using this handy [cheatsheet](https://www.gnu.org/software/parallel/parallel_cheat.pdf) with a range frequently used commands, or you can check out all of the options [here](https://www.gnu.org/software/parallel/parallel_tutorial.html).
 
 The first step will be to create a directory that we will be working in.
+*If you aren't in the IMPACTT workshop then you don't need to do this first part*
 ```
 cd workspace
 mkdir Module4
@@ -150,6 +211,7 @@ One thing we should be aware of when dealing with metagenomic data is that many 
 For now we'll work with ten example sub-sampled FASTQs, that were downloaded from the [HMP2 database that examined individuals with and without inflammatory bowel disease](https://www.hmpdacc.org/ihmp/). These files are much smaller than normal metagenomic sequencing files but will speed up our data processing during this tutorial!
 
 First we will need to copy the files from the storage section of our machine into our workspace.
+*If you aren't in the IMPACTT workshop then you don't need to run this command*
 ```
 cp -r ~/CourseData/Module4/Data/raw_data/ .
 ```
@@ -200,6 +262,11 @@ You can open one of the HTML files in your browser by entering the same address 
 
 [[images/CBW_2018/CSM79HR8_R1_fastqc_qual.png]]
 
+*If you are not in the IMPACTT workshop then you will probably need to download this folder in order to view the files. The command should look something like this:*
+```
+scp -r robyn@vulcan.pharmacology.dal.ca:/home/robyn/metagenome_tutorial/fastqc_out/ .
+```
+
 These base qualities are **not** typical! Usually you would see the quality scores drop off near the end of the reads (and this tends to be even worse for reverse reads). However, it turns out that these reads have already been filtered! Importantly, this wouldn't have been obvious without visualizing the quality scores.
 
 ### Filtering out low-quality reads
@@ -213,6 +280,12 @@ The below command will pass the read pairs to the same command, similar to how w
 parallel --eta -j 1 --link 'kneaddata -i {1} -i {2} -o kneaddata_out/ \
 -db  /home/ubuntu/CourseData/Module4/Data/bowtie2db/GRCh38_PhiX \
 -t 4 --bypass-trim ' \
+ ::: raw_data/*_R1_subsampled.fastq.gz ::: raw_data/*_R2_subsampled.fastq.gz
+```
+If you are not in the IMPACTT workshop then your command should look like this:
+```
+parallel --eta -j 1 --link 'kneaddata -i {1} -i {2} -o kneaddata_out/ \
+-db  bowtie2db/GRCh38_PhiX -t 4 --bypass-trim ' \
  ::: raw_data/*_R1_subsampled.fastq.gz ::: raw_data/*_R2_subsampled.fastq.gz
 ```
 
@@ -259,8 +332,7 @@ If you would like to read more about how you might go about the stitching proces
 Instead of dealing with the issue of stitching we will instead concatenate (combined) the forward and reverse reads into a single file. This is why its important during our filtering steps to only keep reads that both pairs passed all filtering parameters. If not we might end up with unaccounted for bias due to more forward reads being included in our concatenated reads than reverse. 
 
 We can do this by running the command:
-
-
+*If you are not in the IMPACTT tutorial then you can skip the second line of this*
 ```
 conda deactivate
 ln -s ~/CourseData/Module4/Data/helper_scripts/ .
@@ -295,6 +367,10 @@ When you're running Kraken2 you should always be careful that you've created the
 Next we will run the Kraken2 command using parallel. Notice here that we now have two arguments going into parallel with ```:::``` at the end, so they are named ```{1}``` and ```{2}``` inside the command, as we discussed above. 
 ```
 parallel --dry-run -j 1 --eta 'kraken2 --db  ~/CourseData/Module4/Data/kraken_db/k2_standard_8gb_20210517/ --threads 4 --output kraken2_outraw/{1/.}_{2}_minikraken.kraken.txt --report kraken2_kreport/{1/.}_{2}_minikraken.kreport --use-names {1} --confidence {2}' ::: cat_reads/*.fastq ::: 0.0 0.1
+```
+*If you are not in the IMPACTT workshop, run this command instead:*
+```
+parallel --dry-run -j 1 --eta 'kraken2 --db  k2_standard_8gb_20210517/ --threads 4 --output kraken2_outraw/{1/.}_{2}_minikraken.kraken.txt --report kraken2_kreport/{1/.}_{2}_minikraken.kreport --use-names {1} --confidence {2}' ::: cat_reads/*.fastq ::: 0.0 0.1
 ```
 
 * ```--db``` - This option points to the location of the database you want Kraken2 to use for classification. We have already set this AWS instance with the minikraken database.
@@ -363,6 +439,11 @@ Because the full RefSeq database (RefSeqCompleteV205) is far too big to use on t
 cp ~/CourseData/Module4/Intermediate_Results/kraken2_kreport/*RefSeqCompleteV205.kreport kraken2_kreport/
 cp ~/CourseData/Module4/Intermediate_Results/kraken2_outraw/*RefSeqCompleteV205* kraken2_outraw/
 ```
+*If you are not in the IMPACTT workshop then you can run this command instead:*
+```
+cp kraken2_kreport_RefSeqCompleteV205/*RefSeqCompleteV205.kreport kraken2_kreport/
+cp kraken2_outraw_RefSeqCompleteV205/*RefSeqCompleteV205* kraken2_outraw/
+```
 
 You can see that these samples have ```RefSeqCompleteV205``` (which includes the version of the NCBI RefSeq database that we used to make the Kraken2 database) in the file names rather than ```minikraken```. 
 
@@ -409,6 +490,10 @@ Now we will run the bracken command:
 ```
 parallel --dry-run -j 2 'bracken -d ~/CourseData/Module4/Data/kraken_db/k2_standard_8gb_20210517/ -i {} -o bracken_out/{/.}.species.bracken -r 100 -l S -t 1' ::: kraken2_kreport/*minikraken.kreport
 ```
+*If you are not in the IMPACTT workshop, run this command instead:*
+```
+parallel --dry-run -j 2 'bracken -d k2_standard_8gb_20210517/ -i {} -o bracken_out/{/.}.species.bracken -r 100 -l S -t 1' ::: kraken2_kreport/*minikraken.kreport
+```
 
 * ```-i ``` -The input kreport file from kraken2
 * ```-r``` - The length of the reads used for mapping
@@ -441,6 +526,11 @@ We can also copy across the bracken files for the RefSeqCompleteV205 database:
 ```
 cp ~/CourseData/Module4/Intermediate_Results/bracken_out/*RefSeqCompleteV205* bracken_out/
 cp ~/CourseData/Module4/Intermediate_Results/bracken_out_merged/*RefSeqCompleteV205* bracken_out_merged/
+```
+*If you are not in the IMPACTT workshop, use this command instead:*
+```
+cp bracken_out_RefSeqCompleteV205/*RefSeqCompleteV205* bracken_out/
+cp bracken_out_merged_RefSeqCompleteV205/*RefSeqCompleteV205* bracken_out_merged/
 ```
 
 **Question 8: How would you go about figuring out the total number of species we found within our ten different samples?**
