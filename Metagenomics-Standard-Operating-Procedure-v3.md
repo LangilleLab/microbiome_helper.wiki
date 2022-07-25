@@ -108,8 +108,8 @@ cp -r /home/shared/Kraken2_RefSeqCompleteV205/ /scratch/ramdisk/
 Second, create the output directories:
 
 ```
-mkdir kraken_outraw
-mkdir kraken_kreport
+mkdir kraken2_outraw
+mkdir kraken2_kreport
 ```
 
 Then run Kraken2 with the ```--memory-mapping``` mode which looks for the database in memory instead of loading it from the disk. Note that, aside from the underlying database used, the most important parameter which determines the quality of your results is the **confidence threshold** and we are using a value of 0.5 - there are several considerations when choosing a confidence threshold to use, such as whether you are more concerned with ensuring that you don't miss any taxa (no false negatives) or that you don't identify taxa that weren't actually there (no false positives), and the best confidence threshold to use also depends on which database you are using. We provide guidance on choosing an appropriate threshold in our [preprint](https://www.biorxiv.org/content/10.1101/2022.04.27.489753v1). We recommend initially choosing a representative subset of your samples and running them with a few different confidence thresholds - this will allow you to see at what point the proportion of reads classified really starts to drop off, as well as whether there is a point at which you no longer see taxa that you know to be in your samples. 
