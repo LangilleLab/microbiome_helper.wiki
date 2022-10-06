@@ -94,7 +94,7 @@ The full report is found within `multiqc_report.html` in the FASTQC output direc
 You should run the rest of the workflow in a conda environment, which makes sure the correct version of the Python packages required by QIIME 2 are being used. You can activate this conda environment with this command (you may need to swap in `source` for `conda` if you get an error):
   
 ```
-conda activate qiime2-2020.8
+conda activate qiime2-2022.2
 ```
 
 ### 1.5 Import FASTQs as QIIME 2 artifact
