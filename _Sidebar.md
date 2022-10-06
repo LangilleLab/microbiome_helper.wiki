@@ -10,8 +10,6 @@
 
 **[Amplicon SOP v2 (virtual box workflow)](https://github.com/LangilleLab/microbiome_helper/wiki/Amplicon-SOP-v2-(qiime2-2018.6))**
 
-**[Amplicon SOP v2 (qiime2-2020.8)](https://github.com/LangilleLab/microbiome_helper/wiki/Amplicon-SOP-v2-(qiime2-2020.8))**
-
 **[Amplicon SOP v2 (qiime2-2022.2)](https://github.com/LangilleLab/microbiome_helper/wiki/Amplicon-SOP-v2-(qiime2-2022.2))**
 
 **[PacBio Amplicon SOP v1](https://github.com/LangilleLab/microbiome_helper/wiki/PacBio-CCS-Amplicon-SOP-v1-(qiime2))** 
