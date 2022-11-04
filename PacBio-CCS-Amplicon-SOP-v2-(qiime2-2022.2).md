@@ -125,13 +125,6 @@ qiime feature-table summarize \
    --o-visualization dada2_output/dada2_table_summary.qzv
 ```
 
-You should also take a look at the read count table to see how many reads were retained at each step of the DADA2 pipeline:
-
-```
-qiime tools export --input-path dada2_output/denoising_stats.qza --output-path dada2_output
-mv dada2_output/stats.tsv dada2_output/dada2_stats.tsv
-```
-
 ## Steps 3 and Onward
 
 Continue on with the standard Illumina amplicon SOP, keeping in mind the following notes:
