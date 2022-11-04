@@ -10,9 +10,13 @@ This workflow also assumes that the input is raw Circular Consensus Sequencing (
 
 ## 1. First steps
 
-### Steps 1.1 to 1.4
+### Steps 1.1 to 1.3
 
 As per the Illumina amplicon SOP.
+
+### 1.4 Activate QIIME 2 conda environment
+
+You should run the rest of the workflow in a conda environment, which makes sure the correct version of the Python packages required by QIIME 2 are being used. You can activate this conda environment with this command (you may need to swap in ```source``` for ```conda``` if you get an error):
 
 ### 1.5 Resolve orientation problems
 
