@@ -56,17 +56,39 @@ At this stage, the main 2 pipelines you can use are based on either [deblur][5] 
 
 ### 2.1 Running DADA2
 
-Run the [DADA2][6] workflow to correct reads and get amplicon sequence variants (ASVs). Note that we are not doing any form of initial quality filtering (unlike our Illumina SOP) or truncation in the below command due to the fact the CCS reads are already of very high quality when produced (99.9% consensus accuracy). You will probably also want to increase the number of threads used below to the maximum your system has available. If your PacBio data is not CCS in nature or you have used a lower consensus threshold (ie: <99%), then we would suggest you add in a quality-filter step.
+Run the [DADA2][6] workflow to remove primers, correct reads and get amplicon sequence variants (ASVs). Note that we are not doing any form of initial quality filtering (unlike our Illumina SOP) or truncation in the below command due to the fact the CCS reads are already of very high quality when produced (99.9% consensus accuracy). You will probably also want to increase the number of threads used below to the maximum your system has available. If your PacBio data is not CCS in nature or you have used a lower consensus threshold (ie: <99%), then we would suggest you add in a quality-filter step. The below primers correspond to the full-length 16S (Bacteria-specific primer set).
 
 ```
-qiime dada2 denoise-single \
-   --i-demultiplexed-seqs reads_qza/trimmed_reads.qza \
-   --p-trunc-len 0 \
-   --p-max-ee 3 \
-   --p-n-threads 4 \
-   --p-n-reads-learn 100000 \
-   --output-dir dada2_output
+mkdir dada2_output
+
+qiime dada2 denoise-ccs --i-demultiplexed-seqs reads_qza/raw_reads.qza \
+ --p-min-len 1200 --p-max-len 1800 \
+ --p-front AGRGTTYGATYMTGGCTCAG --p-adapter RGYTACCTTGTTACGACTT \
+ --p-n-threads 10 \
+ --o-table dada2_ccs_output/table.qza \
+ --o-representative-sequences dada2_ccs_output/representative_sequences.qza \
+ --o-denoising-stats dada2_ccs_output/stats.qza \
+ --verbose
 ```
+Note we are using linked anchored adapters here to ensure only reads having the primers at the extremities are retained and a size-range of 1300-1800 nt to allow some indels (there should be relatively few in actuality), but prevent amplicon dimers (we've observed ~1% in PacBio CCS data) from passing through, since the size of the 16S amplicon here is ~1500 nt.
+
+If using our full-length 16S Archaea-specific primers (currently in testing), use the following command:
+
+```
+```
+
+If using our full-length 18S primers, use the following command (note a much wider size-range, around the ~1800 nt normal size, due to the fact some species of Eukaryotes have much larger indels in their rRNA than Bacteria do):
+
+```
+```
+
+If using our full-length fungal ITS primers, use the following command (again, size-range is modified for the proper range to keep variation, but hopefully remove larger dimers; ~600 nt average size):
+
+```
+```
+
+If you see substantial losses of read numbers after this step (ie: your file-sizes are now much smaller than the original "raw" CCS files), then make absolutely certain you are using the correct primer sequences (in the correct linked orientations) and have not filtered out most of your reads due to the size-range restrictions - this would indicate a problem in matching your fragment with the correct parameters (especially important if using custom primers and adjusting all the above values).
+
 
 ### 2.2 Summarizing DADA2 output
 
