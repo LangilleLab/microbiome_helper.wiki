@@ -75,16 +75,41 @@ Note we are using linked anchored adapters here to ensure only reads having the 
 If using our full-length 16S Archaea-specific primers (currently in testing), use the following command:
 
 ```
+qiime dada2 denoise-ccs --i-demultiplexed-seqs reads_qza/raw_reads.qza \
+ --p-min-len 1200 --p-max-len 1800 \
+ --p-front TCCGGTTGATCCYGCCGG --p-adapter CRGTGWGTRCAAGGRGCA \
+ --p-n-threads 10 \
+ --o-table dada2_ccs_output/table.qza \
+ --o-representative-sequences dada2_ccs_output/representative_sequences.qza \
+ --o-denoising-stats dada2_ccs_output/stats.qza \
+ --verbose
+
 ```
 
 If using our full-length 18S primers, use the following command (note a much wider size-range, around the ~1800 nt normal size, due to the fact some species of Eukaryotes have much larger indels in their rRNA than Bacteria do):
 
 ```
+qiime dada2 denoise-ccs --i-demultiplexed-seqs reads_qza/raw_reads.qza \
+ --p-min-len 1000 --p-max-len 3000 \
+ --p-front CTGGTTGATYCTGCCAGT --p-adapter TGATCCTTCTGCAGGTTCACCTAC \
+ --p-n-threads 10 \
+ --o-table dada2_ccs_output/table.qza \
+ --o-representative-sequences dada2_ccs_output/representative_sequences.qza \
+ --o-denoising-stats dada2_ccs_output/stats.qza \
+ --verbose
 ```
 
 If using our full-length fungal ITS primers, use the following command (again, size-range is modified for the proper range to keep variation, but hopefully remove larger dimers; ~600 nt average size):
 
 ```
+qiime dada2 denoise-ccs --i-demultiplexed-seqs reads_qza/raw_reads.qza \
+ --p-min-len 300 --p-max-len 900 \
+ --p-front TAGAGGAAGTAAAAGTCGTAA --p-adapter TCCTCCGCTTWTTGWTWTGC \
+ --p-n-threads 10 \
+ --o-table dada2_ccs_output/table.qza \
+ --o-representative-sequences dada2_ccs_output/representative_sequences.qza \
+ --o-denoising-stats dada2_ccs_output/stats.qza \
+ --verbose
 ```
 
 If you see substantial losses of read numbers after this step (ie: your file-sizes are now much smaller than the original "raw" CCS files), then make absolutely certain you are using the correct primer sequences (in the correct linked orientations) and have not filtered out most of your reads due to the size-range restrictions - this would indicate a problem in matching your fragment with the correct parameters (especially important if using custom primers and adjusting all the above values).
