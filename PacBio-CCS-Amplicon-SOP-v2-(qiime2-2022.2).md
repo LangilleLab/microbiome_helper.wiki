@@ -22,81 +22,32 @@ You should run the rest of the workflow in a conda environment, which makes sure
 conda activate qiime2-2022.2
 ```
 
-### 1.5 Resolve orientation problems
+### 1.5 Import FASTQs as QIIME 2 artifact
 
-As PacBio sequencing does not produce reads in a consistent F or R direction, unlike Illumina, the resulting raw FASTQ files have reads in both the 5'-3' plus 3'-5' directions...these "mixed orientation" files then break most pipelines in that many tools cannot read both orientations at the same time (ie: some tools can search the other orientation, but would assume **all** reads would be reversed if it found any). The easiest way to resolve this problem, without resorting to complex scripting, is to simply make a copy of the raw files, reverse complement them, concatenate them together (so now 2x the original size/content), then run this "doubled" file through cutadapt below.
-
-```
-gzip -d raw_data/*.gz
-mkdir raw_data_rc/
-mkdir raw_data_cat/
-parallel -j 4 'seqtk seq -r {} > raw_data_rc/{/.}_rc.fastq' ::: raw_data/*.fastq
-parallel -j 4 --link 'cat {1} {2} > raw_data_cat/{1/.}_cat.fastq' ::: raw_data/*.fastq ::: raw_data_rc/*_rc.fastq
-```
-
-### 1.6 Trim primers with cutadapt
-
-We now do the standard screening out of reads that do not begin+end with the correct primer sequences and remove those sequences from reads using [cutadapt][3]. As we specify just the "proper" 5'-3' orientation here, all the extra reads of the above "doubled-up" files are now removed and we are left with only the same orientation for all reads. The below primers correspond to the full-length 16S (Bacteria-specific primer set).
+The raw reads will be imported into the QIIME 2 "artifact" file format (with the extension QZA). The slight difference here compared to standard Illumina file importing is that you **need to use a "manifest" file** - consult the [QIIME2 documentation][4] about preparing it, but essentially it is just a tab-delimited text file containing the sample names + absolute path to **each file in the raw_data/ folder** we just made above.
 
 ```
-mkdir trimmed_reads/
+cd raw_reads
+gzip -d raw_data/*.fastq.gz
+cd ..
 
-parallel -j 4 'cutadapt -g AGRGTTYGATYMTGGCTCAG...AAGTCGTAACAAGGTARCY \
-               --discard-untrimmed --no-indels -j 1 -m 1200 -M 1800 \
-               -o trimmed_reads/{/.}_trim.fastq {}' \
-              ::: raw_data_cat/*_cat.fastq
-```
-
-Note we are using **linked anchored adapters** here to ensure only reads having the primers at the extremities are retained and a size-range of 1300-1800 nt to allow some indels (there should be relatively few in actuality), but prevent amplicon dimers (we've observed ~1% in PacBio CCS data) from passing through, since the size of the 16S amplicon here is ~1500 nt.
-
-If using our full-length 16S Archaea-specific primers (currently in testing), use the following command:
-```
-parallel -j 4 'cutadapt -g TCCGGTTGATCCYGCCGG...TGCYCCTTGYACWCACYG \
-               --discard-untrimmed --no-indels -j 1 -m 1200 -M 1800 \
-               -o trimmed_reads/{/.}_trim.fastq {}' \
-              ::: raw_data_cat/*_cat.fastq
-```
-
-If using our full-length 18S primers, use the following command (note a much wider size-range, around the ~1800 nt normal size, due to the fact some species of Eukaryotes have much larger indels in their rRNA than Bacteria do):
-```
-parallel -j 4 'cutadapt -g CTGGTTGATYCTGCCAGT...GTAGGTGAACCTGCAGAAGGATCA \
-               --discard-untrimmed --no-indels -j 1 -m 1000 -M 3000 \
-               -o trimmed_reads/{/.}_trim.fastq {}' \
-              ::: raw_data_cat/*_cat.fastq
-```
-
-If using our full-length fungal ITS primers, use the following command (again, size-range is modified for the proper range to keep variation, but hopefully remove larger dimers; ~600 nt average size):
-```
-parallel -j 4 'cutadapt -g TAGAGGAAGTAAAAGTCGTAA...GCAWAWCAAWAAGCGGAGGA \
-                --discard-untrimmed --no-indels -j 1 -m 300 -M 900 \
-                -o trimmed_reads/{/.}_trim.fastq {}' \
-               ::: raw_data_cat/*_cat.fastq
-```
-
-If you see substantial losses of read numbers after this step (ie: your file-sizes are now much smaller than the original "raw" CCS files), then make absolutely certain you are using the correct primer sequences (in the correct linked orientations) and have not filtered out most of your reads due to the size-range restrictions - this would indicate a problem in matching your fragment with the correct parameters (especially important if using custom primers and adjusting all the above values).
-
-### 1.7 Import FASTQs as QIIME 2 artifact
-
-The trimmed reads can now be imported into the QIIME 2 "artifact" file format (with the extension QZA). The slight difference here compared to standard Illumina file importing is that you **need to use a "manifest" file** - consult the [QIIME2 documentation][4] about preparing it, but essentially it is just a tab-delimited text file containing the sample names + absolute path to **each file in the trimmed_reads/ folder** we just made above.
-
-```
 mkdir reads_qza
 
 qiime tools import \
     --type SampleData[SequencesWithQuality] \
     --input-path PacBioCCSmanifest.tsv \
-    --output-path reads_qza/trimmed_reads.qza \
+    --output-path reads_qza/raw_reads.qza \
     --input-format SingleEndFastqManifestPhred33V2
 ```
 
-### 1.8 Summarize trimmed FASTQs
+### 1.6 Summarize trimmed FASTQs
 
 You can run the `demux summarize` command after trimming the reads to get a report of the number of reads per sample and quality distribution across the reads. This generates a more basic output compared to FASTQC/MultiQC, but is sufficient for this step.
 
 ```
 qiime demux summarize \
-   --i-data reads_qza/trimmed_reads.qza \
-   --o-visualization reads_qza/trimmed_reads_summary.qzv
+   --i-data reads_qza/raw_reads.qza \
+   --o-visualization reads_qza/raw_reads_summary.qzv
 ```
 
 ## 2. Denoising the reads into amplicon sequence variants
