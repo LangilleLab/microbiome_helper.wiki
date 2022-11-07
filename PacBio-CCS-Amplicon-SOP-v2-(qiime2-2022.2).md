@@ -63,9 +63,9 @@ qiime dada2 denoise-ccs --i-demultiplexed-seqs reads_qza/raw_reads.qza \
  --p-min-len 1200 --p-max-len 1800 \
  --p-front AGRGTTYGATYMTGGCTCAG --p-adapter RGYTACCTTGTTACGACTT \
  --p-n-threads 10 \
- --o-table dada2_ccs_output/table.qza \
- --o-representative-sequences dada2_ccs_output/representative_sequences.qza \
- --o-denoising-stats dada2_ccs_output/stats.qza \
+ --o-table dada2_output/table.qza \
+ --o-representative-sequences dada2_output/representative_sequences.qza \
+ --o-denoising-stats dada2_output/stats.qza \
  --verbose
 ```
 Note we are using linked anchored adapters here to ensure only reads having the primers at the extremities are retained and a size-range of 1300-1800 nt to allow some indels (there should be relatively few in actuality), but prevent amplicon dimers (we've observed ~1% in PacBio CCS data) from passing through, since the size of the 16S amplicon here is ~1500 nt.
@@ -77,9 +77,9 @@ qiime dada2 denoise-ccs --i-demultiplexed-seqs reads_qza/raw_reads.qza \
  --p-min-len 1200 --p-max-len 1800 \
  --p-front TCCGGTTGATCCYGCCGG --p-adapter CRGTGWGTRCAAGGRGCA \
  --p-n-threads 10 \
- --o-table dada2_ccs_output/table.qza \
- --o-representative-sequences dada2_ccs_output/representative_sequences.qza \
- --o-denoising-stats dada2_ccs_output/stats.qza \
+ --o-table dada2_output/table.qza \
+ --o-representative-sequences dada2_output/representative_sequences.qza \
+ --o-denoising-stats dada2_output/stats.qza \
  --verbose
 
 ```
@@ -91,9 +91,9 @@ qiime dada2 denoise-ccs --i-demultiplexed-seqs reads_qza/raw_reads.qza \
  --p-min-len 1000 --p-max-len 3000 \
  --p-front CTGGTTGATYCTGCCAGT --p-adapter TGATCCTTCTGCAGGTTCACCTAC \
  --p-n-threads 10 \
- --o-table dada2_ccs_output/table.qza \
- --o-representative-sequences dada2_ccs_output/representative_sequences.qza \
- --o-denoising-stats dada2_ccs_output/stats.qza \
+ --o-table dada2_output/table.qza \
+ --o-representative-sequences dada2_output/representative_sequences.qza \
+ --o-denoising-stats dada2_output/stats.qza \
  --verbose
 ```
 
@@ -104,9 +104,9 @@ qiime dada2 denoise-ccs --i-demultiplexed-seqs reads_qza/raw_reads.qza \
  --p-min-len 300 --p-max-len 900 \
  --p-front TAGAGGAAGTAAAAGTCGTAA --p-adapter TCCTCCGCTTWTTGWTWTGC \
  --p-n-threads 10 \
- --o-table dada2_ccs_output/table.qza \
- --o-representative-sequences dada2_ccs_output/representative_sequences.qza \
- --o-denoising-stats dada2_ccs_output/stats.qza \
+ --o-table dada2_output/table.qza \
+ --o-representative-sequences dada2_output/representative_sequences.qza \
+ --o-denoising-stats dada2_output/stats.qza \
  --verbose
 ```
 
