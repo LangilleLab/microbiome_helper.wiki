@@ -27,9 +27,7 @@ conda activate qiime2-2022.2
 The raw reads will be imported into the QIIME 2 "artifact" file format (with the extension QZA). The slight difference here compared to standard Illumina file importing is that you **need to use a "manifest" file** - consult the [QIIME2 documentation][4] about preparing it, but essentially it is just a tab-delimited text file containing the sample names + absolute path to **each file in the raw_data/ folder** we just made above.
 
 ```
-cd raw_reads
 gzip -d raw_data/*.fastq.gz
-cd ..
 
 mkdir reads_qza
 
