@@ -567,6 +567,7 @@ There are many other possible QIIME 2 analyses that we recommend you look into. 
 ## Changelog
 * **v2020.8** (2020/10/30): Changed qiime ```quality-filter q-score-joined``` to be ```qiime quality-filter q-score```.
 * **v2020.8** (2020/10/30): Updated taxa classifiers, but no longer output classifiers for individual 16S/18S variable regions.
+* **v2022.2** (2022/11/09): Changed to state removing unclassified ASVs is not the recommended default when filtering out "contaminants".
 
 [1]: https://docs.qiime2.org/2020.8/tutorials/
 [2]: https://docs.qiime2.org/2020.8/tutorials/metadata/#metadata-formatting-requirements
