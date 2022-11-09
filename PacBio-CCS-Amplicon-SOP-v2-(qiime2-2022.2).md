@@ -167,7 +167,7 @@ You can assign taxonomy to your ASVs using a Naive-Bayes approach implemented in
 
 This approach requires that a classifier be trained in advance on a reference database. We recommend users use a widely used classifier to help ensure there are no unexpected issues with the Naive-Bayes model. We previously maintained primer-specific classifiers, which theoretically can provide more accurate classifications, but we no longer do this due to concerns regarding issues with the trained models that are difficult to catch if only a couple people are running them. No matter what approach you use, it's a good idea to run a few sanity checks on the output to make sure it worked correctly for your data (see below).
 
-The full-length 16S/18S classifier can be downloaded from the [QIIME 2 website][8] (```silva-138-99-nb-classifier.qza``` for the latest classifier).
+Remember to use the full-length versions of the taxonomic reference files when identifying ASVs. The full-length 16S/18S classifier can be downloaded from the [QIIME 2 website][8] (```silva-138-99-nb-classifier.qza``` for the latest classifier).
 
 Custom classifiers for the ITS region that we have generated are available as well ([see downloads][9] and [commands used to create these files](https://github.com/LangilleLab/microbiome_helper/wiki/Creating-QIIME-2-Taxonomic-Classifiers)):
 * Full ITS - fungi only (```classifier_sh_refs_qiime_ver9_99_s_27.10.2022_ITS.qza```)
@@ -212,7 +212,7 @@ Filtering the denoised table is an important step of microbiome data analysis. Y
 
 ### 4.1 Filter out rare ASVs
 
-Based on the summary visualization created in step 2.4 above you can choose a cut-off for how frequent a variant needs to be (and optionally how many samples need to have the variant) for it to be retained. One possible choice would be to remove all ASVs that have a frequency of less than 0.1% of the mean sample depth. This cut-off excludes ASVs that are likely due to MiSeq bleed-through between runs (reported by Illumina to be 0.1% of reads). To calculate this cut-off you would identify the mean sample depth in the visualization created in step 2.4, multiply it by 0.001, and round to the nearest integer.
+Based on the summary visualization created in step 2.4 above you can choose a cut-off for how frequent a variant needs to be (and optionally how many samples need to have the variant) for it to be retained. For Illumina sequencing, we recommend removing all ASVs that have a frequency of less than 0.1% of the mean sample depth. This cut-off excludes ASVs that are likely due to MiSeq bleed-through between runs (reported by Illumina to be 0.1% of reads). To calculate this cut-off you would identify the mean sample depth in the visualization created in step 2.4, multiply it by 0.001, and round to the nearest integer. There is no "bleed-through" phenomenon in PacBio sequencing and depth is much shallower than Illumina, therefore you may have to adjust the levels to which you filter out rare sequences (although some filtering to remove noise/singletons is probably still recommended).
 
 Once you've determined how you would like to filter your table you can do so with this command (X is a placeholder for your choice):
 
