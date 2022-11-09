@@ -113,7 +113,7 @@ If using our full-length 16S Archaea-specific primers (currently in testing), us
 qiime dada2 denoise-ccs --i-demultiplexed-seqs reads_qza/raw_reads.qza \
  --p-min-len 1200 --p-max-len 1800 \
  --p-front TCCGGTTGATCCYGCCGG --p-adapter CRGTGWGTRCAAGGRGCA \
- --p-n-threads 10 \
+ --p-n-threads $NCORES \
  --o-table dada2_output/table.qza \
  --o-representative-sequences dada2_output/representative_sequences.qza \
  --o-denoising-stats dada2_output/stats.qza \
@@ -127,7 +127,7 @@ If using our full-length 18S primers, use the following command (note a much wid
 qiime dada2 denoise-ccs --i-demultiplexed-seqs reads_qza/raw_reads.qza \
  --p-min-len 1000 --p-max-len 3000 \
  --p-front CTGGTTGATYCTGCCAGT --p-adapter TGATCCTTCTGCAGGTTCACCTAC \
- --p-n-threads 10 \
+ --p-n-threads $NCORES \
  --o-table dada2_output/table.qza \
  --o-representative-sequences dada2_output/representative_sequences.qza \
  --o-denoising-stats dada2_output/stats.qza \
@@ -140,7 +140,7 @@ If using our full-length fungal ITS primers, use the following command (again, s
 qiime dada2 denoise-ccs --i-demultiplexed-seqs reads_qza/raw_reads.qza \
  --p-min-len 300 --p-max-len 900 \
  --p-front TAGAGGAAGTAAAAGTCGTAA --p-adapter TCCTCCGCTTWTTGWTWTGC \
- --p-n-threads 10 \
+ --p-n-threads $NCORES \
  --o-table dada2_output/table.qza \
  --o-representative-sequences dada2_output/representative_sequences.qza \
  --o-denoising-stats dada2_output/stats.qza \
