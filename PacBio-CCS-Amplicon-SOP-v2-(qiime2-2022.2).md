@@ -28,7 +28,7 @@ NCORES=1
 ```
 
 ### 1.3 Inspect read quality
-Visualize sequence quality across raw reads. This is important as a sanity check that your reads are of reasonable quality and to determine how your reads should be trimmed in downstream steps. QIIME 2 comes with a plugin for visualizing read quality, which we will use at a later step. However, when dealing with raw reads the easiest method to use is a combination of [FASTQC][22] and [MultiQC][23]. Note that these tools are not packaged with QIIME 2 so you will need to install them separately.
+Visualize sequence quality across raw reads. This is important as a sanity check that your reads are of good quality. QIIME 2 comes with a plugin for visualizing read quality, which we will use at a later step. However, when dealing with raw reads the easiest method to use is a combination of [FASTQC][22] and [MultiQC][23]. Note that these tools are not packaged with QIIME 2 so you will need to install them separately.
 
 This is an important step for identifying outlier samples with especially low quality, read sizes, read depth, and other metrics.
 
@@ -58,7 +58,7 @@ conda activate qiime2-2022.2
 
 ### 1.5 Import FASTQs as QIIME 2 artifact
 
-The raw reads will be imported into the QIIME 2 "artifact" file format (with the extension QZA). The slight difference here compared to standard Illumina file importing is that you **need to use a "manifest" file** - consult the [QIIME2 documentation][4] about preparing it, but essentially it is just a tab-delimited text file containing the sample names + absolute path to **each file in the raw_data/ folder** .
+The raw reads will be imported into the QIIME 2 "artifact" file format (with the extension QZA). The slight difference here compared to standard Illumina file importing is that you **need to use a "manifest" file** - consult the [QIIME2 documentation][25] about preparing it, but essentially it is just a tab-delimited text file containing the sample names + absolute path to **each file in the raw_data/ folder** .
 
 ```
 gzip -d raw_data/*.fastq.gz
@@ -74,7 +74,7 @@ qiime tools import \
 
 ### 1.6 Summarize trimmed FASTQs
 
-You can run the `demux summarize` command after trimming the reads to get a report of the number of reads per sample and quality distribution across the reads. This generates a more basic output compared to FASTQC/MultiQC, but is sufficient for this step.
+You can run the `demux summarize` command after trimming the reads to get a report of the number of reads per sample and quality distribution across the reads. This generates a more basic output compared to FASTQC/MultiQC, but is sufficient for this step. 
 
 ```
 qiime demux summarize \
@@ -82,13 +82,16 @@ qiime demux summarize \
    --o-visualization reads_qza/raw_reads_summary.qzv
 ```
 
+Note that we gave the output file above the extension .qzv since this a special type of artifact file - a visualization. You can look at the visualization by uploading the file to the [QIIME2 view website](https://view.qiime2.org/) and clicking on the Interactive Quality Plot tab at the top of the page.
+
+
 ## 2. Denoising the reads into amplicon sequence variants
 
 At this stage, the main 2 pipelines you can use are based on either [deblur][4] or [DADA2][5]. We recommend running DADA2, which now supports PacBio reads, as Deblur may not work correctly since it does not currently have a PacBio mode.
 
 ### 2.1 Running DADA2
 
-Run the [DADA2][5] workflow to remove primers, correct reads and get amplicon sequence variants (ASVs). Note that the previous version of the PacBio CCS Amplicon SOP included two steps ("Resolve orientation problems" and "Trim primers with cutadapt") prior to running DADA2. Those steps are now included as part of DADA2's "denoise-ccs" described below. Also, note that we are not doing any form of initial quality filtering (unlike our Illumina SOP) or truncation in the below command due to the fact the CCS reads are already of very high quality when produced (99.9% consensus accuracy). You will probably also want to increase the number of threads used below to the maximum your system has available. If your PacBio data is not CCS in nature or you have used a lower consensus threshold (ie: <99%), then we would suggest you add in a quality-filter step. The below primers correspond to the full-length 16S (Bacteria-specific primer set).
+Run the [DADA2][5] workflow to remove primers, correct reads and get amplicon sequence variants (ASVs). Note that the previous version of the PacBio CCS Amplicon SOP included two steps ("Resolve orientation problems" and "Trim primers with cutadapt") prior to running DADA2. Those steps are now included as part of DADA2's "denoise-ccs" mode described below. Also, note that we are not doing any form of initial quality filtering (unlike our Illumina SOP) or truncation in the below command due to the fact the CCS reads are already of very high quality when produced (99.9% consensus accuracy). You will probably also want to increase the number of threads used below to the maximum your system has available. If your PacBio data is not CCS in nature or you have used a lower consensus threshold (ie: <99%), then we would suggest you add in a quality-filter step. The below primers correspond to the full-length 16S (Bacteria-specific primer set).
 
 ```
 mkdir dada2_output
@@ -369,7 +372,7 @@ qiime diversity core-metrics-phylogenetic \
    --i-phylogeny asvs-tree.qza \
    --p-sampling-depth X \
    --m-metadata-file $METADATA \
-   --p-n-jobs $NCORES \
+   --p-n-jobs-or-threads $NCORES \
    --output-dir diversity
 ```
 
@@ -471,3 +474,4 @@ There are many other possible QIIME 2 analyses that we recommend you look into. 
 [22]: https://www.bioinformatics.babraham.ac.uk/projects/fastqc/
 [23]: https://multiqc.info/
 [24]: https://docs.qiime2.org/2022.2/tutorials/filtering/
+[25]: https://docs.qiime2.org/2022.2/tutorials/importing/#fastq-manifest-formats
