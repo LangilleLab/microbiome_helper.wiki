@@ -304,7 +304,7 @@ qiime feature-table summarize \
    --o-visualization dada2_output/dada2_table_final_summary.qzv
 ```
 
-## 5a. Build tree with [SEPP QIIME 2 plugin][11]
+## 5a. Build tree with [SEPP QIIME 2 plugin][11] (16S data)
 
 [SEPP][12] is one method for placing short sequences into a reference phylogenetic tree. This is a useful way of determining a phylogenetic tree for your ASVs. **For 16S data** you can do this with q2-fragment-insertion using the below command:
 
@@ -319,7 +319,7 @@ qiime fragment-insertion sepp \
 
 Note that if you do not already have this file locally you will need to download `sepp-refs-gg-13-8.qza` as specified in the [fragment-insertion instructions][13]. You can specify custom reference files to place other amplicons, but the easiest approach for **18S and ITS data** is to instead create a _de novo_ tree as outlined below.
 
-## 5b. QIIME 2 de novo tree creation
+## 5b. QIIME 2 de novo tree creation (18S and ITS data)
 
 These commands are based on QIIME 2 tutorials and are on this page simply for convenience.
 
