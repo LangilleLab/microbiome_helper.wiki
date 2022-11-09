@@ -91,7 +91,7 @@ At this stage, the main 2 pipelines you can use are based on either [deblur][4] 
 
 ### 2.1 Running DADA2
 
-Run the [DADA2][5] workflow to remove primers, correct reads and get amplicon sequence variants (ASVs). Note that the previous version of the PacBio CCS Amplicon SOP included two steps ("Resolve orientation problems" and "Trim primers with cutadapt") prior to running DADA2. Those steps are now included as part of DADA2's "denoise-ccs" mode described below. Also, note that we are not doing any form of initial quality filtering (unlike our Illumina SOP) or truncation in the below command due to the fact the CCS reads are already of very high quality when produced (99.9% consensus accuracy). You will probably also want to increase the number of threads used below to the maximum your system has available. If your PacBio data is not CCS in nature or you have used a lower consensus threshold (ie: <99%), then we would suggest you add in a quality-filter step. The below primers correspond to the full-length 16S (Bacteria-specific primer set).
+Run the [DADA2][5] workflow to remove primers, correct reads and get amplicon sequence variants (ASVs). Note that the previous version of the PacBio CCS Amplicon SOP included two steps ("Resolve orientation problems" and "Trim primers with cutadapt") prior to running DADA2. Those steps are now included as part of DADA2's "denoise-ccs" mode described below. Also, note that we are not doing any form of initial quality filtering (unlike our Illumina SOP) or truncation in the below command due to the fact the CCS reads are already of very high quality when produced (HiFi reads are 99% consensus accuracy). You will probably also want to increase the number of threads used below to the maximum your system has available. If your PacBio data is not CCS in nature or you have used a lower consensus threshold (ie: <99%), then we would suggest you add in a quality-filter step. The below primers correspond to the full-length 16S (Bacteria-specific primer set).
 
 ```
 mkdir dada2_output
@@ -99,7 +99,7 @@ mkdir dada2_output
 qiime dada2 denoise-ccs --i-demultiplexed-seqs reads_qza/raw_reads.qza \
  --p-min-len 1200 --p-max-len 1800 \
  --p-front AGRGTTYGATYMTGGCTCAG --p-adapter RGYTACCTTGTTACGACTT \
- --p-n-threads 10 \
+ --p-n-threads $NCORES \
  --o-table dada2_output/table.qza \
  --o-representative-sequences dada2_output/representative_sequences.qza \
  --o-denoising-stats dada2_output/stats.qza \
