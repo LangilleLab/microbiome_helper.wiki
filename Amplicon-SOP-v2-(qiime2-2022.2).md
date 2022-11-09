@@ -274,7 +274,7 @@ This approach requires that a classifier be trained in advance on a reference da
 
 The full-length 16S/18S classifier can be downloaded from the [QIIME 2 website][27] (```silva-138-99-nb-classifier.qza``` for the latest classifier).
 
-Custom classifiers for the ITS region that we have generated are available as well ([see downloads][18] and [commands used to create these files](https://github.com/LangilleLab/microbiome_helper/wiki/Creating-QIIME-2-Taxonomic-Classifiers)):
+Custom classifiers for the ITS region that we have generated from the UNITE database are available as well ([see downloads][18] and [commands used to create these files](https://github.com/LangilleLab/microbiome_helper/wiki/Creating-QIIME-2-Taxonomic-Classifiers)):
 * Full ITS - fungi only (```classifier_sh_refs_qiime_ver9_99_s_27.10.2022_ITS.qza```)
 * Full ITS - all eukaryotes (```classifier_sh_refs_qiime_ver9_99_s_all_27.10.2022_ITS.qza```)
 
