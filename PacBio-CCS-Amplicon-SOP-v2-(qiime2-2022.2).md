@@ -28,7 +28,7 @@ NCORES=1
 ```
 
 ### 1.3 Inspect read quality
-Visualize sequence quality across raw reads. This is important as a sanity check that your reads are of reasonable quality and to determine how your reads should be trimmed in downstream steps. QIIME 2 comes with a plugin for visualizing read quality, which we will use at a later step. However, when dealing with raw reads the easiest method to use is a combination of [FASTQC][15] and [MultiQC][16]. Note that these tools are not packaged with QIIME 2 so you will need to install them separately.
+Visualize sequence quality across raw reads. This is important as a sanity check that your reads are of reasonable quality and to determine how your reads should be trimmed in downstream steps. QIIME 2 comes with a plugin for visualizing read quality, which we will use at a later step. However, when dealing with raw reads the easiest method to use is a combination of [FASTQC][22] and [MultiQC][23]. Note that these tools are not packaged with QIIME 2 so you will need to install them separately.
 
 This is an important step for identifying outlier samples with especially low quality, read sizes, read depth, and other metrics.
 
@@ -84,11 +84,11 @@ qiime demux summarize \
 
 ## 2. Denoising the reads into amplicon sequence variants
 
-At this stage, the main 2 pipelines you can use are based on either [deblur][5] or [DADA2][6]. We recommend running DADA2, which now supports PacBio reads, as Deblur may not work correctly since it does not currently have a PacBio mode.
+At this stage, the main 2 pipelines you can use are based on either [deblur][4] or [DADA2][5]. We recommend running DADA2, which now supports PacBio reads, as Deblur may not work correctly since it does not currently have a PacBio mode.
 
 ### 2.1 Running DADA2
 
-Run the [DADA2][6] workflow to remove primers, correct reads and get amplicon sequence variants (ASVs). Note that the previous version of the PacBio CCS Amplicon SOP included two steps ("Resolve orientation problems" and "Trim primers with cutadapt") prior to running DADA2. Those steps are now included as part of DADA2's "denoise-ccs" described below. Also, note that we are not doing any form of initial quality filtering (unlike our Illumina SOP) or truncation in the below command due to the fact the CCS reads are already of very high quality when produced (99.9% consensus accuracy). You will probably also want to increase the number of threads used below to the maximum your system has available. If your PacBio data is not CCS in nature or you have used a lower consensus threshold (ie: <99%), then we would suggest you add in a quality-filter step. The below primers correspond to the full-length 16S (Bacteria-specific primer set).
+Run the [DADA2][5] workflow to remove primers, correct reads and get amplicon sequence variants (ASVs). Note that the previous version of the PacBio CCS Amplicon SOP included two steps ("Resolve orientation problems" and "Trim primers with cutadapt") prior to running DADA2. Those steps are now included as part of DADA2's "denoise-ccs" described below. Also, note that we are not doing any form of initial quality filtering (unlike our Illumina SOP) or truncation in the below command due to the fact the CCS reads are already of very high quality when produced (99.9% consensus accuracy). You will probably also want to increase the number of threads used below to the maximum your system has available. If your PacBio data is not CCS in nature or you have used a lower consensus threshold (ie: <99%), then we would suggest you add in a quality-filter step. The below primers correspond to the full-length 16S (Bacteria-specific primer set).
 
 ```
 mkdir dada2_output
@@ -161,15 +161,15 @@ We will use this visualization later to determine the the cut-offs for filtering
 
 ## 3. Assign taxonomy to ASVs
 
-You can assign taxonomy to your ASVs using a Naive-Bayes approach implemented in the [scikit learn][10] Python library and the [SILVA][11] database.
+You can assign taxonomy to your ASVs using a Naive-Bayes approach implemented in the [scikit learn][6] Python library and the [SILVA][7] database.
 
 ### 3.1 Build or acquire taxonomic classifier
 
 This approach requires that a classifier be trained in advance on a reference database. We recommend users use a widely used classifier to help ensure there are no unexpected issues with the Naive-Bayes model. We previously maintained primer-specific classifiers, which theoretically can provide more accurate classifications, but we no longer do this due to concerns regarding issues with the trained models that are difficult to catch if only a couple people are running them. No matter what approach you use, it's a good idea to run a few sanity checks on the output to make sure it worked correctly for your data (see below).
 
-The full-length 16S/18S classifier can be downloaded from the [QIIME 2 website][27] (```silva-138-99-nb-classifier.qza``` for the latest classifier).
+The full-length 16S/18S classifier can be downloaded from the [QIIME 2 website][8] (```silva-138-99-nb-classifier.qza``` for the latest classifier).
 
-Custom classifiers for the ITS region that we have generated are available as well ([see downloads][18] and [commands used to create these files](https://github.com/LangilleLab/microbiome_helper/wiki/Creating-QIIME-2-Taxonomic-Classifiers)):
+Custom classifiers for the ITS region that we have generated are available as well ([see downloads][9] and [commands used to create these files](https://github.com/LangilleLab/microbiome_helper/wiki/Creating-QIIME-2-Taxonomic-Classifiers)):
 * Full ITS - fungi only (```classifier_sh_refs_qiime_ver8_99_s_04.02.2020_ITS.qza```)
 * Full ITS - all eukaryotes (```classifier_sh_refs_qiime_ver8_99_s_all_04.02.2020_ITS.qza```)
 
@@ -208,7 +208,7 @@ The file `dada2_output/representative_sequences.qzv` is a QIIME 2 visualization 
 
 ## 4. Filtering resultant table
 
-Filtering the denoised table is an important step of microbiome data analysis. You can see more details on this process in the [QIIME 2 filtering tutorial][14].
+Filtering the denoised table is an important step of microbiome data analysis. You can see more details on this process in the [QIIME 2 filtering tutorial][24].
 
 ### 4.1 Filter out rare ASVs
 
@@ -289,9 +289,9 @@ qiime feature-table summarize \
    --o-visualization dada2_output/dada2_table_final_summary.qzv
 ```
 
-## 5. Build tree with [SEPP QIIME 2 plugin][8]
+## 5. Build tree with [SEPP QIIME 2 plugin][11]
 
-[SEPP][9] is one method for placing short sequences into a reference phylogenetic tree. This is a useful way of determining a phylogenetic tree for your ASVs. **For 16S data** you can do this with q2-fragment-insertion using the below command:
+[SEPP][12] is one method for placing short sequences into a reference phylogenetic tree. This is a useful way of determining a phylogenetic tree for your ASVs. **For 16S data** you can do this with q2-fragment-insertion using the below command:
 
 ```
 qiime fragment-insertion sepp \
@@ -302,7 +302,7 @@ qiime fragment-insertion sepp \
    --p-threads $NCORES
 ```
 
-Note that if you do not already have this file locally you will need to download `sepp-refs-gg-13-8.qza` as specified in the [fragment-insertion instructions][29]. You can specify custom reference files to place other amplicons, but the easiest approach for **18S and ITS data** is to instead create a [_de novo_ tree][22].
+Note that if you do not already have this file locally you will need to download `sepp-refs-gg-13-8.qza` as specified in the [fragment-insertion instructions][13]. You can specify custom reference files to place other amplicons, but the easiest approach for **18S and ITS data** is to instead create a [_de novo_ tree][14].
 
 ## 6. Generate rarefaction curves
 
@@ -386,7 +386,7 @@ Note that you can also export (see below) this or any other diversity metric fil
 
 ## 9. Identifying differentially abundant features with ANCOM
 
-[ANCOM][12] is one method to test for differences in the relative abundance of features between sample groupings. It is a compositional approach that makes no assumptions about feature distributions. However, it requires that all features have non-zero abundances so a pseudocount first needs to be added (1 is a typical pseudocount choice):
+[ANCOM][10] is one method to test for differences in the relative abundance of features between sample groupings. It is a compositional approach that makes no assumptions about feature distributions. However, it requires that all features have non-zero abundances so a pseudocount first needs to be added (1 is a typical pseudocount choice):
 
 ```
 qiime composition add-pseudocount \
@@ -441,37 +441,33 @@ biom convert \
 
 There are many other possible QIIME 2 analyses that we recommend you look into. You may also find these other resources useful:
 
-* [ALDEx2][25] for testing for differential relative abundances in R
-* [corncob][26] for testing for differential relative abundances in R
-* [Building Random Forest Models in R][24]
-* [PICRUSt2][23] for metagenome prediction based on amplicon sequences
-* [STAMP][13] for straight-forward visualization (see [workflow here][20])
+* [ALDEx2][16] for testing for differential relative abundances in R
+* [corncob][17] for testing for differential relative abundances in R
+* [Building Random Forest Models in R][18]
+* [PICRUSt2][19] for metagenome prediction based on amplicon sequences
+* [STAMP][20] for straight-forward visualization (see [workflow here][21])
 
 [1]: https://docs.qiime2.org/2022.2/tutorials/
 [2]: https://docs.qiime2.org/2022.2/tutorials/metadata/#metadata-formatting-requirements
-[3]: https://view.qiime2.org/
+[3]: https://view.qiime2.org/ 
 [4]: https://github.com/biocore/deblur
 [5]: https://benjjneb.github.io/dada2/tutorial.html
-[6]: https://github.com/torognes/vsearch
-[7]: https://github.com/qiime2/q2-fragment-insertion
-[8]: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5904434/
-[9]: http://scikit-learn.org/stable/
-[10]: https://www.arb-silva.de/
-[11]: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4450248/
-[12]: http://kiwi.cs.dal.ca/Software/STAMP
-[13]: https://docs.qiime2.org/2022.2/tutorials/filtering/
-[15]: https://www.bioinformatics.babraham.ac.uk/projects/fastqc/
-[16]: https://multiqc.info/
-[17]: https://github.com/LangilleLab/microbiome_helper/wiki/QIIME2-DADA2-Quick-Reference
-[18]: http://kronos.pharmacology.dal.ca/public_files/MH/taxa_classifiers/qiime2-2022.2_classifiers
-[19]: https://github.com/LangilleLab/microbiome_helper/wiki/STAMP-preparation
-[20]: http://kronos.pharmacology.dal.ca/public_files/MH/deblur_non16S_ref/
-[21]: https://github.com/LangilleLab/microbiome_helper/wiki/QIIME-2-de-novo-tree-creation
-[22]: https://github.com/picrust/picrust2/wiki
-[23]: https://github.com/LangilleLab/microbiome_helper/wiki/Random-Forest-Tutorial
-[24]: https://bioconductor.org/packages/release/bioc/html/ALDEx2.html
-[25]: https://github.com/bryandmartin/corncob
-[26]: https://docs.qiime2.org/2020.8/data-resources/
-[27]: https://cme.h-its.org/exelixis/web/software/pear/
-[28]: https://library.qiime2.org/plugins/q2-fragment-insertion/16/
-[29]: https://github.com/LangilleLab/microbiome_helper/wiki/Alternative-Processing-of-Reads-with-PEAR
+[6]: https://scikit-learn.org/stable/
+[7]: https://www.arb-silva.de/
+[8]: https://docs.qiime2.org/2022.2/data-resources/
+[9]: http://kronos.pharmacology.dal.ca/public_files/MH/taxa_classifiers/qiime2-2022.2_classifiers/
+[10]: https://docs.qiime2.org/2022.2/tutorials/filtering/
+[11]: https://github.com/qiime2/q2-fragment-insertion
+[12]: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5904434/
+[13]: https://library.qiime2.org/plugins/q2-fragment-insertion/16/
+[14]: https://github.com/LangilleLab/microbiome_helper/wiki/QIIME-2-de-novo-tree-creation
+[15]: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4450248/
+[16]: https://bioconductor.org/packages/release/bioc/html/ALDEx2.html
+[17]: https://github.com/bryandmartin/corncob
+[18]: https://github.com/LangilleLab/microbiome_helper/wiki/Random-Forest-Tutorial
+[19]: https://github.com/picrust/picrust2/wiki
+[20]: https://beikolab.cs.dal.ca/software/STAMP
+[21]: https://github.com/LangilleLab/microbiome_helper/wiki/STAMP-preparation
+[22]: https://www.bioinformatics.babraham.ac.uk/projects/fastqc/
+[23]: https://multiqc.info/
+[24]: https://docs.qiime2.org/2022.2/tutorials/filtering/
