@@ -266,7 +266,7 @@ We will use this visualization later to determine the the cut-offs for filtering
 
 ## 3. Assign taxonomy to ASVs
 
-You can assign taxonomy to your ASVs using a Naive-Bayes approach implemented in the [scikit learn][10] Python library and the [SILVA][11] database.
+You can assign taxonomy to your ASVs using a Naive-Bayes approach implemented in the [scikit learn][10] Python library and the [SILVA][11] or [UNITE][31] databases.
 
 ### 3.1 Build or acquire taxonomic classifier
 
@@ -597,3 +597,4 @@ There are many other possible QIIME 2 analyses that we recommend you look into. 
 [28]: https://cme.h-its.org/exelixis/web/software/pear/
 [29]: https://library.qiime2.org/plugins/q2-fragment-insertion/16/
 [30]: https://github.com/LangilleLab/microbiome_helper/wiki/Alternative-Processing-of-Reads-with-PEAR
+[31]: https://unite.ut.ee/
