@@ -164,7 +164,7 @@ We will use this visualization later to determine the the cut-offs for filtering
 
 ## 3. Assign taxonomy to ASVs
 
-You can assign taxonomy to your ASVs using a Naive-Bayes approach implemented in the [scikit learn][6] Python library and the [SILVA][7] database.
+You can assign taxonomy to your ASVs using a Naive-Bayes approach implemented in the [scikit learn][6] Python library and the [SILVA][7] or [UNITE][26] databases.
 
 ### 3.1 Build or acquire taxonomic classifier
 
@@ -172,7 +172,7 @@ This approach requires that a classifier be trained in advance on a reference da
 
 Remember to use the full-length versions of the taxonomic reference files when identifying ASVs. The full-length 16S/18S classifier can be downloaded from the [QIIME 2 website][8] (```silva-138-99-nb-classifier.qza``` for the latest classifier).
 
-Custom classifiers for the ITS region that we have generated are available as well ([see downloads][9] and [commands used to create these files](https://github.com/LangilleLab/microbiome_helper/wiki/Creating-QIIME-2-Taxonomic-Classifiers)):
+Custom classifiers for the ITS region that we have generated from the UNITE database are available as well ([see downloads][9] and [commands used to create these files](https://github.com/LangilleLab/microbiome_helper/wiki/Creating-QIIME-2-Taxonomic-Classifiers)):
 * Full ITS - fungi only (```classifier_sh_refs_qiime_ver9_99_s_27.10.2022_ITS.qza```)
 * Full ITS - all eukaryotes (```classifier_sh_refs_qiime_ver9_99_s_all_27.10.2022_ITS.qza```)
 
@@ -229,15 +229,27 @@ qiime feature-table filter-features \
 
 ### 4.2 Filter out contaminant and unclassified ASVs
 
-Now that we have assigned taxonomy to our ASVs we can use that information to remove ASVs which are likely contaminants or noise based on the taxonomic labels. Two common contaminants in 16S sequencing data are mitochondrial and chloroplast 16S sequences, which can be removed by excluding any ASV which contains those terms in its taxonomic label. It can also be useful to exclude any ASV that is unclassified at the phylum level since these sequences are more likely to be noise (e.g. possible chimeric sequences). Note that if your data has not been classified against the default database you may need to change `p__` to be a string that enables phylum-level assignments to be identified or simply omit that line. Also, you may also want to omit that line if you are studying a poorly characterized environment where you have a good chance of identifying novel phyla.
+Now that we have assigned taxonomy to our ASVs we can use that information to remove ASVs which are likely contaminants or noise based on the taxonomic labels. Two common contaminants in 16S sequencing data are mitochondrial and chloroplast 16S sequences, which can be removed by excluding any ASV which contains those terms in its taxonomic label. It can also be **sometimes** useful to exclude any ASV that is unclassified at the phylum level since these sequences could be noise (e.g. possible chimeric sequences). Note that if your data has not been classified against the default database you may need to change `p__` to be a string that enables phylum-level assignments to be identified or simply omit that line.
+
+In general though, it can be very informative if your sequencing reads are coming back with significant amounts of unclassified ASVs as it can indicate upstream analysis problems or indicate you are studying a poorly characterized environment where you have a good chance of identifying a lot of novel phyla. Therefore, our recommendation is to not filter out the unclassified sequences by default:
 
 ```
 qiime taxa filter-table \
-   --i-table dada2_output/dada2_table_filt.qza \
+   --i-table deblur_output/deblur_table_filt.qza \
+   --i-taxonomy taxa/classification.qza \
+   --p-exclude mitochondria,chloroplast \
+   --o-filtered-table deblur_output/deblur_table_filt_contam.qza
+```
+
+If you do want to exclude all the unclassifieds, then run the following instead (with the above caveat that the line might need to be adapted according to the tax database used):
+
+```
+qiime taxa filter-table \
+   --i-table deblur_output/deblur_table_filt.qza \
    --i-taxonomy taxa/classification.qza \
    --p-include p__ \
    --p-exclude mitochondria,chloroplast \
-   --o-filtered-table dada2_output/dada2_table_filt_contam.qza
+   --o-filtered-table deblur_output/deblur_table_filt_contam.qza
 ```
 
 ### 4.3 Exclude low-depth samples
@@ -475,3 +487,4 @@ There are many other possible QIIME 2 analyses that we recommend you look into. 
 [23]: https://multiqc.info/
 [24]: https://docs.qiime2.org/2022.2/tutorials/filtering/
 [25]: https://docs.qiime2.org/2022.2/tutorials/importing/#fastq-manifest-formats
+[26]: https://unite.ut.ee/
