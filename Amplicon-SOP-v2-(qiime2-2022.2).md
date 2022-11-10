@@ -26,7 +26,7 @@ If you use this workflow make sure to keep track of the commands you use locally
     * [4.2 Filter out contaminant and unclassified ASVs](#42-filter-out-contaminant-and-unclassified-asvs)
     * [4.3 Exclude low-depth samples](#43-exclude-low-depth-samples)
     * [4.4 Subset and summarize filtered table](#44-subset-and-summarize-filtered-table)
-* [5. Build tree with SEPP QIIME 2 plugin](#5-build-tree-with-sepp-qiime-2-plugin)
+* [5A. Build tree with SEPP QIIME 2 plugin](#5-build-tree-with-sepp-qiime-2-plugin)
 * [6. Generate rarefaction curves](#6-generate-rarefaction-curves)
 * [7. Generate stacked barchart of taxa relative abundances](#7-generate-stacked-barchart-of-taxa-relative-abundances)
 * [8. Calculating diversity metrics and generating ordination plots](#8-calculating-diversity-metrics-and-generating-ordination-plots)
