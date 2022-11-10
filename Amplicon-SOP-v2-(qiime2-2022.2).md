@@ -434,7 +434,7 @@ mkdir tree_out
 We'll use [MAFFT](https://mafft.cbrc.jp/alignment/software/) to make a _de novo_ multiple-sequence alignment of the ASVs.
 
 ```
-qiime alignment mafft --i-sequences dada2_output/rep_seqs_final.qza \
+qiime alignment mafft --i-sequences deblur_output/rep_seqs_final.qza \
                       --p-n-threads $NCORES \
                       --o-alignment tree_out/rep_seqs_final_aligned.qza
 ```
