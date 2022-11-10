@@ -417,7 +417,7 @@ qiime fragment-insertion sepp \
    --o-placements insertion-placements.qza \
    --p-threads $NCORES
 ```
-Note that if you do not already have this file locally you will need to download `sepp-refs-gg-13-8.qza` as specified in the [fragment-insertion instructions][13]. You can specify custom reference files to place other amplicons, but the easiest approach for **18S and ITS data** is to instead create a _de novo_ tree as outlined below.
+Note that if you do not already have this file locally you will need to download `sepp-refs-gg-13-8.qza` as specified in the [fragment-insertion instructions][32]. You can specify custom reference files to place other amplicons, but the easiest approach for **18S and ITS data** is to instead create a _de novo_ tree as outlined below.
 
 ## 5B. QIIME 2 de novo tree creation (18S and ITS data)
 
@@ -653,3 +653,4 @@ There are many other possible QIIME 2 analyses that we recommend you look into. 
 [29]: https://library.qiime2.org/plugins/q2-fragment-insertion/16/
 [30]: https://github.com/LangilleLab/microbiome_helper/wiki/Alternative-Processing-of-Reads-with-PEAR
 [31]: https://unite.ut.ee/
+[32]: https://library.qiime2.org/plugins/q2-fragment-insertion/16/
