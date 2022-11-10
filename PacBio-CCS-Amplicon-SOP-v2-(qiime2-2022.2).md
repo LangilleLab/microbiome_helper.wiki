@@ -304,7 +304,7 @@ qiime feature-table summarize \
    --o-visualization dada2_output/dada2_table_final_summary.qzv
 ```
 
-## 5a. Build tree with [SEPP QIIME 2 plugin][11] (16S data)
+## 5A. Build tree with [SEPP QIIME 2 plugin][11] (16S data)
 
 [SEPP][12] is one method for placing short sequences into a reference phylogenetic tree. This is a useful way of determining a phylogenetic tree for your ASVs. **For 16S data** you can do this with q2-fragment-insertion using the below command:
 ```
