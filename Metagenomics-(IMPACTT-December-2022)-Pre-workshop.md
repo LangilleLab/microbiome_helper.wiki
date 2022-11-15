@@ -4,10 +4,10 @@ There are several sections here for you to work through so as you have some fami
 
 Basic knowledge of the unix shell is required for your successful participation in the workshop. If you are not familiar with basic unix commands, please complete one of the following tutorials prior to the workshop:
  
-Tutorial 1 (good for Mac users): [UNIX / Linux Tutorial for Beginners (surrey.ac.uk)](http://www.ee.surrey.ac.uk/Teaching/Unix/)
-Tutorial 2 (interactive, good for Windows users): [Intro to Shell Scripting (datacamp)](https://www.datacamp.com/users/sign_in?redirect=http%3A%2F%2Fapp.datacamp.com%2Flearn%2Fcourses%2Fintroduction-to-shell) *
-Tutorial 3 (good for Mac and Windows users): [Command-line Bootcamp (ucdavis.edu)](http://korflab.ucdavis.edu/bootcamp.html)
- 
+- Tutorial 1 (good for Mac users): [UNIX / Linux Tutorial for Beginners (surrey.ac.uk)](http://www.ee.surrey.ac.uk/Teaching/Unix/)
+- Tutorial 2 (interactive, good for Windows users): [Intro to Shell Scripting (datacamp)](https://www.datacamp.com/users/sign_in?redirect=http%3A%2F%2Fapp.datacamp.com%2Flearn%2Fcourses%2Fintroduction-to-shell) *
+- Tutorial 3 (good for Mac and Windows users): [Command-line Bootcamp (ucdavis.edu)](http://korflab.ucdavis.edu/bootcamp.html)
+
 *Tutorial 2 is free but does require you to create an account
 
 ## 2. Introducing GNU Parallel
