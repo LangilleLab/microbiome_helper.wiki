@@ -1,4 +1,4 @@
-This tutorial is for the December 2022 IMPACTT bioinformatics workshop running from December 6-7th in Montréal. 
+This tutorial is for the [December 2022 IMPACTT bioinformatics workshop](https://www.impactt-microbiome.ca/bioinformatics-workshop/) running from December 6-7th in Montréal. 
 
 Authors: Robyn Wright and Morgan Langille
 
