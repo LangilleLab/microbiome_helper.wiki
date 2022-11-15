@@ -4,4 +4,4 @@ Authors: Robyn Wright and Morgan Langille
 
 ## Workshop sections
 
-1. Pre-workshop homework
+1. [Pre-workshop homework](https://github.com/LangilleLab/microbiome_helper/wiki/Metagenomics-(IMPACTT-December-2022)-1.-Pre-workshop)
