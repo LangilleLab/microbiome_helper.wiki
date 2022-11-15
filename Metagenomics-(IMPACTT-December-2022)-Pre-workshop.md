@@ -1,6 +1,16 @@
 There are several sections here for you to work through so as you have some familiarity with using the command line and some of the tools that we'll use ahead of the workshop. 
 
-## 1. Introducing GNU Parallel
+## 1. Introducing the Unix shell
+
+Basic knowledge of the unix shell is required for your successful participation in the workshop. If you are not familiar with basic unix commands, please complete one of the following tutorials prior to the workshop:
+ 
+Tutorial 1 (good for Mac users): [UNIX / Linux Tutorial for Beginners (surrey.ac.uk)](http://www.ee.surrey.ac.uk/Teaching/Unix/)
+Tutorial 2 (interactive, good for Windows users): [Intro to Shell Scripting (datacamp)](https://www.datacamp.com/users/sign_in?redirect=http%3A%2F%2Fapp.datacamp.com%2Flearn%2Fcourses%2Fintroduction-to-shell) *
+Tutorial 3 (good for Mac and Windows users): [Command-line Bootcamp (ucdavis.edu)](http://korflab.ucdavis.edu/bootcamp.html)
+ 
+*Tutorial 2 is free but does require you to create an account
+
+## 2. Introducing GNU Parallel
 
 Often in bioinformatics research we need to run files corresponding to different samples through the same pipeline. You might be thinking that you can easily copy and paste commands and change the filenames by hand, but this is problematic for two reasons. Firstly, if you have a large sample size this approach will simply be unfeasible (in bioinformatics we are frequently working with hundreds or thousands of samples). Secondly, sooner or later you will make a typo! Fortunately, [GNU Parallel](https://www.gnu.org/software/parallel/) provides a straight-forward way to loop over multiple files. This tool provides an enormous number of options: some of the key features will be highlighted below. We like using this handy [cheatsheet](https://www.gnu.org/software/parallel/parallel_cheat.pdf) with a range frequently used commands, or you can check out all of the options [here](https://www.gnu.org/software/parallel/parallel_tutorial.html).
 
