@@ -14,14 +14,6 @@ Basic knowledge of the unix shell is required for your successful participation 
 
 Often in bioinformatics research we need to run files corresponding to different samples through the same pipeline. You might be thinking that you can easily copy and paste commands and change the filenames by hand, but this is problematic for two reasons. Firstly, if you have a large sample size this approach will simply be unfeasible (in bioinformatics we are frequently working with hundreds or thousands of samples). Secondly, sooner or later you will make a typo! Fortunately, [GNU Parallel](https://www.gnu.org/software/parallel/) provides a straight-forward way to loop over multiple files. This tool provides an enormous number of options: some of the key features will be highlighted below. We like using this handy [cheatsheet](https://www.gnu.org/software/parallel/parallel_cheat.pdf) with a range frequently used commands, or you can check out all of the options [here](https://www.gnu.org/software/parallel/parallel_tutorial.html).
 
-The first step will be to create a directory that we will be working in.
-*If you aren't in the IMPACTT workshop then you don't need to do this first part*
-```
-cd workspace
-mkdir Module4
-cd Module4
-```
-
 Next we will need to download the zip folder containing our test data using the command ```wget```:
 ```
 wget https://www.dropbox.com/s/58grzx1ir7o8d3k/gnu_parallel_examples.zip?dl=1 -O gnu_parallel_examples.zip
@@ -59,7 +51,7 @@ This command will run ```gzip``` (compression) on the test files that are in ```
     The ```-j``` option specifies how many jobs should be run at a time, which is 2 in this case. This means that both of the commands printed out will be run at the same time. This is what makes parallel so powerful as it allows you to run multiple commands on different files at the same time. 
 
 **NOTE you should avoid trying to run more jobs at once than there are available processors on your workstation**
-The workstations that we are working on have a total of 4 CPUs! As such we should not run parallel commands with more than 4 jobs at a time. This will vary depending on the hardware you are working on. 
+This will vary depending on the hardware you are working on, but usually selecting 4 will be a fairly safe bet.
 
 2. The commands to be run: ```'gzip {}'```. The syntax ```{}``` stands for the input filename that is the last part of the command. In parallel the command you want to run should always be surrounded by the character ```'```
 
