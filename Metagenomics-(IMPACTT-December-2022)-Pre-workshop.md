@@ -14,7 +14,7 @@ Basic knowledge of the unix shell is required for your successful participation 
 
 Often in bioinformatics research we need to run files corresponding to different samples through the same pipeline. You might be thinking that you can easily copy and paste commands and change the filenames by hand, but this is problematic for two reasons. Firstly, if you have a large sample size this approach will simply be unfeasible (in bioinformatics we are frequently working with hundreds or thousands of samples). Secondly, sooner or later you will make a typo! Fortunately, [GNU Parallel](https://www.gnu.org/software/parallel/) provides a straight-forward way to loop over multiple files. This tool provides an enormous number of options: some of the key features will be highlighted below. We like using this handy [cheatsheet](https://www.gnu.org/software/parallel/parallel_cheat.pdf) with a range frequently used commands, or you can check out all of the options [here](https://www.gnu.org/software/parallel/parallel_tutorial.html).
 
-Next we will need to download the zip folder containing our test data using the command ```wget```:
+First we will need to download the zip folder containing our test data using the command ```wget```:
 ```
 wget https://www.dropbox.com/s/58grzx1ir7o8d3k/gnu_parallel_examples.zip?dl=1 -O gnu_parallel_examples.zip
 unzip gnu_parallel_examples.zip
