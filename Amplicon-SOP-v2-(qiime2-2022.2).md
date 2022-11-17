@@ -411,7 +411,7 @@ qiime feature-table summarize \
 [SEPP][9] is one method for placing short sequences into a reference phylogenetic tree. This is a useful way of determining a phylogenetic tree for your ASVs. **For 16S data** you can do this with q2-fragment-insertion using the below command:
 ```
 qiime fragment-insertion sepp \
-   --i-representative-sequences dada2_output/rep_seqs_final.qza \
+   --i-representative-sequences deblur_output/rep_seqs_final.qza \
    --i-reference-database /home/shared/rRNA_db/16S/sepp-refs-gg-13-8.qza \
    --o-tree asvs-tree.qza \
    --o-placements insertion-placements.qza \
