@@ -424,7 +424,6 @@ qiime feature-table group \
 qiime taxa barplot \
    --i-table dada2_output/dada2_table_final_CATEGORY.qza \
    --i-taxonomy taxa/classification.qza \
-   --m-metadata-file CATEGORY_METADATA \
    --o-visualization taxa/taxa_barplot_CATEGORY.qzv
 ```
 
