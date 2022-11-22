@@ -10,11 +10,55 @@ Basic knowledge of the unix shell is required for your successful participation 
 
 *Tutorial 2 is free but does require you to create an account
 
-## 2. Introducing GNU Parallel
+## 2. Get or open your Terminal
+
+If you are a Mac user, then you simply need to open the ```Terminal``` program. 
+
+If you are a Windows user ...
+
+## 3. Introducing GNU Parallel
 
 Often in bioinformatics research we need to run files corresponding to different samples through the same pipeline. You might be thinking that you can easily copy and paste commands and change the filenames by hand, but this is problematic for two reasons. Firstly, if you have a large sample size this approach will simply be unfeasible (in bioinformatics we are frequently working with hundreds or thousands of samples). Secondly, sooner or later you will make a typo! Fortunately, [GNU Parallel](https://www.gnu.org/software/parallel/) provides a straight-forward way to loop over multiple files. This tool provides an enormous number of options: some of the key features will be highlighted below. We like using this handy [cheatsheet](https://www.gnu.org/software/parallel/parallel_cheat.pdf) with a range frequently used commands, or you can check out all of the options [here](https://www.gnu.org/software/parallel/parallel_tutorial.html).
 
-First we will need to download the zip folder containing our test data using the command ```wget```:
+First we will need to install GNU Parallel. 
+You can check whether Parallel is already installed on your computer with the ```which``` command:
+```
+which parallel
+```
+If this shows you a file location that looks something like this ```/usr/local/bin/parallel``` then this means that Parallel is already installed and you can skip the install instructions.
+
+If not, download the latest version of Parallel and unzip the downloaded folder:
+```
+wget http://ftp.gnu.org/gnu/parallel/parallel-latest.tar.bz2
+tar xjf parallel-latest.tar.bz2
+```
+
+Change to the directory this will have created:
+```
+cd parallel-20221022
+```
+Note that currently this is ```parallel-20221022```, but this could change in the future. You can type in some of it, and then press the tab button to complete or to see a list of options: ```cd parallel-2022```+tab. Or you could list all files in your current directory like this: ```ls```
+
+Now we will build and install the software:
+```
+sudo ./configure && make
+sudo make install
+```
+Note that the ```sudo``` command requires you to be an administrator of your system to use, and it will prompt you for your password. If you do not have admin access on the computer you are using, you can try removing the sudo, like so:
+```
+./configure && make
+make install
+```
+If this doesn't work, you may need to contact the person that is the administrator of the computer that you are using. 
+
+You can check that parallel is installed as we did to begin with:
+```
+which parallel
+```
+And hopefully this will now give you something like this: ```/usr/local/bin/parallel```
+If you have any issues, feel free to post in the workshop's Slack channel and someone can help you!
+
+Next we will need to download the zip folder containing our test data using the command ```wget```:
 ```
 wget https://www.dropbox.com/s/58grzx1ir7o8d3k/gnu_parallel_examples.zip?dl=1 -O gnu_parallel_examples.zip
 unzip gnu_parallel_examples.zip
