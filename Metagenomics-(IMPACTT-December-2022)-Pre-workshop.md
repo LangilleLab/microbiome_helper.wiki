@@ -12,9 +12,16 @@ Basic knowledge of the unix shell is required for your successful participation 
 
 ## 2. Get or open your Terminal
 
+For the third part of the tutorial, you will need access to a unix shell that you can install things on. 
+
 If you are a Mac user, then you simply need to open the ```Terminal``` program. 
 
-If you are a Windows user ...
+If you are a Windows user, this will be slightly more complicated and there are several options:
+- If you have the latest version of Windows then this has a Terminal already installed, so you just need to open this
+- If you have access to a Mac (in your lab, at your university, etc.) then it will be easier to just do the following on that
+- If you don't have the latest version of Windows and can't find a Mac to use, we recommend either installing [PuTTY](https://www.putty.org/) or [MobaXterm](https://mobaxterm.mobatek.net/). Please post in the Slack group if you have issues with this as you will need one of these for the third part. 
+
+Once you have access to one of these, you can move on to the third part of the pre-workshop tutorial. 
 
 ## 3. Introducing GNU Parallel
 
@@ -35,9 +42,9 @@ tar xjf parallel-latest.tar.bz2
 
 Change to the directory this will have created:
 ```
-cd parallel-20221022
+cd parallel-YYYYMMDD
 ```
-Note that currently this is ```parallel-20221022```, but this could change in the future. You can type in some of it, and then press the tab button to complete or to see a list of options: ```cd parallel-2022```+tab. Or you could list all files in your current directory like this: ```ls```
+Note that currently this is ```parallel-20221122```, but this could change in the future. You can type in some of it, and then press the tab button to complete or to see a list of options: ```cd parallel-2022```+tab. Or you could list all files in your current directory like this: ```ls```
 
 Now we will build and install the software:
 ```
