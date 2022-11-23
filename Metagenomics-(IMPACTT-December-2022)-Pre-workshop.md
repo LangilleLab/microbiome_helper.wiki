@@ -140,3 +140,7 @@ cd ..
 ```
 
 Finally one thing to keep in mind when running commands with ```parallel``` is that you can keep track of their progress (e.g. how many are left to run and the average runtime) with the ```--eta``` option.
+
+## 4. Extras
+
+This is by no means essential for the workshop, but if you'd like to do some more background reading then we are in the process of putting together some resources for those new to the microbiome field [here](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-for-beginners). 
