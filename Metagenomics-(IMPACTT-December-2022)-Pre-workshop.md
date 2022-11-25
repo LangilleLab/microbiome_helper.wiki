@@ -18,7 +18,7 @@ If you are a Mac user, then you simply need to open the ```Terminal``` program.
 
 If you are a Windows user, this will be slightly more complicated and there are several options:
 - If you have the latest version of Windows then this has a Terminal already installed, so you just need to open this
-- If you have access to a Mac (in your lab, at your university, etc.) then it will be easier to just do the following on that
+- If you have access to a Mac/Linux computer (in your lab, at your university, etc.) then it will be easier to just do the following on that
 - If you don't have the latest version of Windows and can't find a Mac to use, we recommend either installing [PuTTY](https://www.putty.org/) or [MobaXterm](https://mobaxterm.mobatek.net/). Please post in the Slack group if you have issues with this as you will need one of these for the third part. 
 
 Once you have access to one of these, you can move on to the third part of the pre-workshop tutorial. 
@@ -141,6 +141,13 @@ cd ..
 
 Finally one thing to keep in mind when running commands with ```parallel``` is that you can keep track of their progress (e.g. how many are left to run and the average runtime) with the ```--eta``` option.
 
-## 4. Extras
+## 4. Cytoscape
+
+Cytoscape will be used for data visualisation during the transcriptomics part of the workshop. Prior to the workshop, you should:
+- Install [Cytoscape](https://github.com/cytoscape/cytoscape/tree/3.7.2). Note that you should install [Cytoscape version 3.7.2](https://github.com/cytoscape/cytoscape/releases/3.7.2/) instead of the latest version.
+- Go through a quick [tour of Cytoscape](https://manual.cytoscape.org/en/stable/Quick_Tour_of_Cytoscape.html) to familiarize yourself with the tool.
+- If possible, go through [this tutorial](https://cytoscape.org/cytoscape-tutorials/protocols/basic-data-visualization/#/) on using Cytoscape for basic data visualization.
+
+## 5. Extras
 
 This is by no means essential for the workshop, but if you'd like to do some more background reading then we are in the process of putting together some resources for those new to the microbiome field [here](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-for-beginners). 
