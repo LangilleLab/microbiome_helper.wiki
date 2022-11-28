@@ -14,19 +14,26 @@ Basic knowledge of the unix shell is required for your successful participation 
 
 For the third part of the tutorial, you will need access to a unix shell that you can install things on. 
 
-If you are a Mac user, then you simply need to open the ```Terminal``` program. 
+If you are a Mac user, then you simply need to open the ```Terminal``` program. You can either follow the instructions in 3A to install parallel on your own computer, or you can log in to our server and do this part of the tutorial there. To do this, type:
+```
+ssh impactt_2022@kronos.pharmacology.dal.ca
+```
+Press enter and you should be asked for a password. Please message Robyn Wright on the slack group for the password. 
 
 If you are a Windows user, this will be slightly more complicated and there are several options:
-- **If you are using a Windows computer please come back later to complete Section 3. We've realised that there is a problem with using Parallel on a Windows computer and are currently working on a fix.**
-- If you have the latest version of Windows then this has a Terminal already installed, so you just need to open this
-- If you have access to a Mac/Linux computer (in your lab, at your university, etc.) then it will be easier to just do the following on that
-- If you don't have the latest version of Windows and can't find a Mac to use, we recommend either installing [PuTTY](https://www.putty.org/) or [MobaXterm](https://mobaxterm.mobatek.net/). Please post in the Slack group if you have issues with this as you will need one of these for the third part. 
+1. Install [PuTTY](https://www.putty.org/) or [MobaXterm](https://mobaxterm.mobatek.net/)
+2. Open PuTTY. In the Host Name (or IP address) box please type: ```impactt_2022@kronos.pharmacology.dal.ca```. Press open.
+It should prompt you for a password. Message Robyn Wright on the slack group for the password.
 
 Once you have access to one of these, you can move on to the third part of the pre-workshop tutorial. 
 
 ## 3. Introducing GNU Parallel
 
 Often in bioinformatics research we need to run files corresponding to different samples through the same pipeline. You might be thinking that you can easily copy and paste commands and change the filenames by hand, but this is problematic for two reasons. Firstly, if you have a large sample size this approach will simply be unfeasible (in bioinformatics we are frequently working with hundreds or thousands of samples). Secondly, sooner or later you will make a typo! Fortunately, [GNU Parallel](https://www.gnu.org/software/parallel/) provides a straight-forward way to loop over multiple files. This tool provides an enormous number of options: some of the key features will be highlighted below. We like using this handy [cheatsheet](https://www.gnu.org/software/parallel/parallel_cheat.pdf) with a range frequently used commands, or you can check out all of the options [here](https://www.gnu.org/software/parallel/parallel_tutorial.html).
+
+If you are a Mac user, you can choose whether you want to install and run this on your own computer, or whether you want to use our server to log in to as above. If you are using our server, please skip straight to part B.
+
+### A)
 
 First we will need to install GNU Parallel. 
 You can check whether Parallel is already installed on your computer with the ```which``` command:
@@ -65,6 +72,19 @@ which parallel
 ```
 And hopefully this will now give you something like this: ```/usr/local/bin/parallel```
 If you have any issues, feel free to post in the workshop's Slack channel and someone can help you!
+
+### B)
+
+First, make a new directory and change to this directory. You should name this after yourself so that it doesn't get mixed up with what other people may be doing.
+```
+mkdir user
+cd user
+```
+Note that in both of these commands, you should change "user" to your name. For example, I would run:
+```
+mkdir robynwright
+cd robynwright
+```
 
 Next we will need to download the zip folder containing our test data using the command ```wget```:
 ```
