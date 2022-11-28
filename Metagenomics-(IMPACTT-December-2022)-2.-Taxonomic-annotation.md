@@ -6,7 +6,7 @@ This tutorial has been adapted from the previous 2021 version written for the 20
 
 ### Table of Contents
 
-[1. Exploring the raw data](https://github.com/LangilleLab/microbiome_helper/wiki/Metagenomics-(taxonomic-annotation;-IMPACTT-2022)#2-exploring-the-raw-data)
+[1. Exploring the raw data](https://github.com/LangilleLab/microbiome_helper/wiki/Metagenomics-(IMPACTT-December-2022)-2.-Taxonomic-annotation#1-exploring-the-raw-data)
 
 [2. Pre-processing](https://github.com/LangilleLab/microbiome_helper/wiki/Metagenomics-(taxonomic-annotation;-IMPACTT-2022)#3-pre-processing)
 
