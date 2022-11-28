@@ -17,6 +17,7 @@ For the third part of the tutorial, you will need access to a unix shell that yo
 If you are a Mac user, then you simply need to open the ```Terminal``` program. 
 
 If you are a Windows user, this will be slightly more complicated and there are several options:
+- **If you are using a Windows computer please come back later to complete Section 3. We've realised that there is a problem with using Parallel on a Windows computer and are currently working on a fix.**
 - If you have the latest version of Windows then this has a Terminal already installed, so you just need to open this
 - If you have access to a Mac/Linux computer (in your lab, at your university, etc.) then it will be easier to just do the following on that
 - If you don't have the latest version of Windows and can't find a Mac to use, we recommend either installing [PuTTY](https://www.putty.org/) or [MobaXterm](https://mobaxterm.mobatek.net/). Please post in the Slack group if you have issues with this as you will need one of these for the third part. 
