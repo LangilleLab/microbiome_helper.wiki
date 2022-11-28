@@ -33,7 +33,7 @@ Often in bioinformatics research we need to run files corresponding to different
 
 If you are a Mac user, you can choose whether you want to install and run this on your own computer, or whether you want to use our server to log in to as above. If you are using our server, please skip straight to part B.
 
-### A)
+### A) (Optional) Install parallel
 
 First we will need to install GNU Parallel. 
 You can check whether Parallel is already installed on your computer with the ```which``` command:
@@ -73,7 +73,7 @@ which parallel
 And hopefully this will now give you something like this: ```/usr/local/bin/parallel```
 If you have any issues, feel free to post in the workshop's Slack channel and someone can help you!
 
-### B)
+### B) Parallel tutorial
 
 First, make a new directory and change to this directory. You should name this after yourself so that it doesn't get mixed up with what other people may be doing.
 ```
