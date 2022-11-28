@@ -20,7 +20,7 @@ ssh impactt_2022@kronos.pharmacology.dal.ca
 ```
 Press enter and you should be asked for a password. Please message Robyn Wright on the slack group for the password. 
 
-If you are a Windows user, this will be slightly more complicated and there are several options:
+If you are a Windows user, you will need to:
 1. Install [PuTTY](https://www.putty.org/)
 2. Open PuTTY. In the Host Name (or IP address) box please type: ```impactt_2022@kronos.pharmacology.dal.ca```. Press open.
 It should prompt you for a password. Message Robyn Wright on the slack group for the password.
