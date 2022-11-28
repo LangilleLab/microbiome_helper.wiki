@@ -14,13 +14,13 @@ Basic knowledge of the unix shell is required for your successful participation 
 
 For the third part of the tutorial, you will need access to a unix shell that you can install things on. 
 
-If you are a Mac user, then you simply need to open the ```Terminal``` program. You can either follow the instructions in 3A to install parallel on your own computer, or you can log in to our server and do this part of the tutorial there. To do this, type:
+If you are a **Mac user**, then you simply need to open the ```Terminal``` program. You can either follow the instructions in 3A to install parallel on your own computer, or you can log in to our server and do this part of the tutorial there. To do this, type:
 ```
 ssh impactt_2022@kronos.pharmacology.dal.ca
 ```
 Press enter and you should be asked for a password. Please message Robyn Wright on the slack group for the password. 
 
-If you are a Windows user, you will need to:
+If you are a **Windows user**, you will need to:
 1. Install [PuTTY](https://www.putty.org/)
 2. Open PuTTY. In the Host Name (or IP address) box please type: ```impactt_2022@kronos.pharmacology.dal.ca```. Press open.
 It should prompt you for a password. Message Robyn Wright on the slack group for the password.
