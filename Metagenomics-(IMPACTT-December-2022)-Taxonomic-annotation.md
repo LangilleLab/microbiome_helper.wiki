@@ -6,11 +6,11 @@ This tutorial has been adapted from the previous 2021 version written for the 20
 
 ### Table of Contents
 
-[1. Exploring the raw data](https://github.com/LangilleLab/microbiome_helper/wiki/Metagenomics-(IMPACTT-December-2022)-2.-Taxonomic-annotation#1-exploring-the-raw-data)
+[1. Exploring the raw data](https://github.com/LangilleLab/microbiome_helper/wiki/Metagenomics-(IMPACTT-December-2022)-Taxonomic-annotation#1-exploring-the-raw-data)
 
-[2. Pre-processing](https://github.com/LangilleLab/microbiome_helper/wiki/Metagenomics-(IMPACTT-December-2022)-2.-Taxonomic-annotation#2-pre-processing)
+[2. Pre-processing](https://github.com/LangilleLab/microbiome_helper/wiki/Metagenomics-(IMPACTT-December-2022)-Taxonomic-annotation#2-pre-processing)
 
-[3. Generating Taxonomic Profiles with Kraken2 + Bracken](https://github.com/LangilleLab/microbiome_helper/wiki/Metagenomics-(IMPACTT-December-2022)-2.-Taxonomic-annotation#3-generating-taxonomic-profiles-with-kraken2--bracken)
+[3. Generating Taxonomic Profiles with Kraken2 + Bracken](https://github.com/LangilleLab/microbiome_helper/wiki/Metagenomics-(IMPACTT-December-2022)-Taxonomic-annotation#3-generating-taxonomic-profiles-with-kraken2--bracken)
 
 ## Introduction
 
