@@ -2,7 +2,7 @@ This tutorial is for the [2022 IMPACTT bioinformatics workshop](https://www.impa
 
 **Authors**: [Robyn Wright](mailto:robyn.wright@dal.ca) and Morgan Langille
 
-This tutorial has been adapted from the previous 2021 version written for the 2021 Canadian Bioinformatics Workshop by Jacob Nearing and Morgan Langille.
+This tutorial has been adapted from the previous versions written for the IMPACTT May 2022 Workshop by Robyn Wright and Morgan Langille and the 2021 Canadian Bioinformatics Workshop by Jacob Nearing and Morgan Langille.
 
 ### Table of Contents
 
