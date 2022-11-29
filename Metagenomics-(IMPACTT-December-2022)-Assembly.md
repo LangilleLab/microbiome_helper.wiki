@@ -6,7 +6,7 @@ This tutorial has been written by Robyn Wright and Morgan Langille for the Decem
 
 ### Table of Contents
 
-[1. Co-assembly of reads into contigs]()
+[1. Co-assembly of reads into contigs](https://github.com/LangilleLab/microbiome_helper/wiki/Metagenomics-(IMPACTT-December-2022)-Assembly#1-co-assembly-of-reads-into-contigs)
 
 [2. Mapping of reads onto contigs]()
 
