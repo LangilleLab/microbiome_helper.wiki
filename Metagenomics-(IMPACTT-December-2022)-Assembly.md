@@ -12,7 +12,7 @@ This tutorial has been written by Robyn Wright and Morgan Langille for the Decem
 
 [3. Binning of contigs](https://github.com/LangilleLab/microbiome_helper/wiki/Metagenomics-(IMPACTT-December-2022)-Assembly#3-binning-of-contigs)
 
-[4. Quality control and assignment of taxonomy to bins]()
+[4. Quality control and assignment of taxonomy to bins](https://github.com/LangilleLab/microbiome_helper/wiki/Metagenomics-(IMPACTT-December-2022)-Assembly#4-quality-control-and-assignment-of-taxonomy-to-bins)
 
 ## Introduction
 
