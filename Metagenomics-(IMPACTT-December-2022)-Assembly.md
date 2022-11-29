@@ -31,13 +31,13 @@ This tutorial is based on our [Metagenomics SOP](https://github.com/LangilleLab/
 ### Bioinformatic tool citations
 Properly citing bioinformatic tools is important to ensure that developers are getting the proper recognition. If you use any of the commands in this tutorial for your own work be sure to cite the relevant tools listed below!
 
-* **Megahit**
+* **Megahit** ([website](https://github.com/voutcn/megahit), [paper](https://doi.org/10.1093/bioinformatics/btv033))
 * **Bowtie2** ([website](http://bowtie-bio.sourceforge.net/bowtie2/index.shtml), [paper](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3322381/))
 * **GNU Parallel** ([website](https://www.gnu.org/software/parallel/), [paper](https://www.usenix.org/system/files/login/articles/105438-Tange.pdf))
-* **Samtools**
-* **Concoct**
-* **CheckM**
-* **GTDB-toolkit**
+* **Samtools** ([website](http://www.htslib.org/), [paper](https://pubmed.ncbi.nlm.nih.gov/33590861/))
+* **Concoct** ([website](https://concoct.readthedocs.io/en/latest/), [paper](https://pubmed.ncbi.nlm.nih.gov/25218180/))
+* **CheckM** ([website](https://ecogenomics.github.io/CheckM/), [paper](https://genome.cshlp.org/content/25/7/1043))
+* **GTDB-toolkit** ([website](https://github.com/Ecogenomics/GTDBTk), [paper](https://doi.org/10.1093/bioinformatics/btac672))
 
 ### Activate conda environment
 As previously, in this tutorial we have included a conda environment that contains all of the required bioinformatic tools!
