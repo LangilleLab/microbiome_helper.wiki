@@ -52,6 +52,8 @@ When you are finished this tutorial you can deactivate the conda environment usi
 conda deactivate
 ```
 
+## 1. Co-assembly of reads into contigs
+
 First make the directory and copy across the reads that we processed in the taxonomic tutorial:
 ```
 mkdir assembly
@@ -72,6 +74,8 @@ megahit -1 $R1 \
         -o megahit_out \
         --verbose
 ```
+
+## 2. Mapping of reads onto contigs
 
 Make a bowtie2 database of the contigs:
 ```
@@ -106,7 +110,7 @@ do
 done
 ```
 
-Cluster the contigs with CONCOCT:
+## 3. Binning of contigs
 
 Cut contigs into smaller parts:
 ```
@@ -133,12 +137,17 @@ Extract the bins as original fasta files:
 ```
 mkdir concoct_output/fasta_bins
 extract_fasta_bins.py megahit_out/final.contigs.fa concoct_output/clustering_merged.csv --output_path concoct_output/fasta_bins
-conda deactivate
 ```
+
+## 4. Quality control and assignment of taxonomy to bins
 
 Get taxonomy and quality information with CheckM:
 ```
-
+checkm lineage_wf concoct_output/fasta_bins/ -x .fa -t 4 MAGs-CHECKM-WF
+checkm tree_qa `pwd`/MAGs-CHECKM-WF -f MAGs-CHECKM.txt
+ln -s ~/CourseData/Module4/Data/helper_scripts/ .
+python helper_scripts/sort_checkm_output.py
+less MAGs-CHECKM-summary.tsv
 ```
 
 
