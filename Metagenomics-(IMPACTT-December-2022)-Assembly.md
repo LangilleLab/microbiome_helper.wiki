@@ -10,7 +10,7 @@ This tutorial has been written by Robyn Wright and Morgan Langille for the Decem
 
 [2. Mapping of reads onto contigs](https://github.com/LangilleLab/microbiome_helper/wiki/Metagenomics-(IMPACTT-December-2022)-Assembly#2-mapping-of-reads-onto-contigs)
 
-[3. Binning of contigs]()
+[3. Binning of contigs](https://github.com/LangilleLab/microbiome_helper/wiki/Metagenomics-(IMPACTT-December-2022)-Assembly#3-binning-of-contigs)
 
 [4. Quality control and assignment of taxonomy to bins]()
 
