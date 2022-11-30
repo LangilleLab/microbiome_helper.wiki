@@ -354,3 +354,14 @@ cp ~/CourseData/Module4/Intermediate_Results/bracken_out_merged/*RefSeqCompleteV
 **Question 8: How would you go about figuring out the total number of species we found within our ten different samples?**
 
 **Question 9: How does the number of species classified by each of the confidence thresholds differ, and how does it differ between the minikraken and the RefSeqCompleteV205 databases?**
+
+Finally, we'll make some figures to show us the abundance of the top 40 most abundant species:
+```
+python helper_scripts/plot_bracken_output.py --file minikraken
+python helper_scripts/plot_bracken_output.py --file RefSeqCompleteV205
+```
+Note that this is just using a script that I made so that we can visualise our results. 
+
+You should see that two files have now been made, ```minikraken.png``` and ```RefSeqCompleteV205.png```. You can use the browser view of your Amazon instance to download and have a look at them. These should show you heatmaps with relative abundance for the top 40 most abundant species for confidence thresholds of 0.0 (left) and 0.1 (right). 
+
+**Question 10: Have a look at the figures and see what differences you notice in the abundance profiles between: (A) the confidence thresholds of 0.0 and 0.1; (B) the CD and nonIBD samples; and (C) the MiniKraken and RefSeq Complete V205 databases.
