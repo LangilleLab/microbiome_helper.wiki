@@ -149,8 +149,25 @@ ln -s ~/CourseData/Module4/Data/helper_scripts/ .
 python helper_scripts/sort_checkm_output.py
 less MAGs-CHECKM-summary.tsv
 ```
+From the output of this, you will see that in the "Marker lineage" column, each of the MAGs (Bins) say "root (UID1)". This means that there CheckM wasn't able to classify them taxonomically. You will also see in the "Completeness" column that they all say "0.00", so we can tell that the MAGs weren't classified taxonomically because they didn't have any of the marker genes that CheckM is looking for. This isn't really too surprising, because we typically need a high sample depth in order to assemble MAGs from our reads and these samples were sub-sampled to only 25,000 reads per sample. We wouldn't have been able to run this tutorial on the full samples on the Amazon instances that we are using, but I already ran through the same steps on the full samples on our lab server, so we'll go ahead and copy the output across to our current directory:
+```
+cp -r /home/ubuntu/CourseData/Module4/Data/full_MAG_output/ .
+```
 
+If you take a look in the ```full_MAG_output``` directory using the ```ls``` command then you should see the same files as you created with the CheckM commands above. If you take a look in the new ```MAGs-CHECKM-summary.tsv``` file with the ```less``` command, can you see some MAGs  that have a taxonomic classification, and that have a completeness of above zero?
 
+In the ```full_MAG_output``` directory you should also see another folder called ```gtdbtk_out```. You might have noticed in the CheckM output that most of the taxonomic classifications were only at the kingdom (k__Bacteria) or the order (e.g. o__Clostridiales) level, and this is because CheckM only contains a limited number of genomes for comparison. Another tool, called the [Genome Taxonomy Database toolkit (gtdbtk)](https://ecogenomics.github.io/GTDBTk/index.html), contains many more genomes and is good for classifying MAGs to the lowest level possible. It requires more memory to run than we have available, but I already ran it on the MAGs made from the full samples like so:
+```
+gtdbtk classify_wf --genome_dir concoct_output/fasta_bins/ --extension fa --out_dir gtdbtk_out --cpus 24
+gtdbtk de_novo_wf --genome_dir concoct_output/fasta_bins/ --bacteria --extension fa --out_dir gtdbtk_out_tree --cpus 24 --outgroup_taxon p__Altarchaeota
+```
+Note that this won't work if you try to run it on the Amazon instances, but the first of these commands classifies all of our MAGs, and the second inserts the MAGs into an existing phylogenetic tree that contains all genomes that are in the [Genome Taxonomy Database](https://gtdb.ecogenomic.org/). 
+
+The main output from ```classify_wf``` is ```gtdbtk_out/gtdbtk.bac120.summary.tsv```, which you can look at with the ```less``` command. You should see that you have some species level classifications for the MAGs here. We'll go ahead and combine this with the CheckM output so that we can compare the two:
+```
+python combine_checkm_gtdb_output.py
+```
+You can either look at the output file, ```summary-CHECKM-gtdbtk.tsv``` using the ```less``` command, or you might like to download it using the file browser. The python script has combined the output for both CheckM and GTDB and has also sorted the MAGs so that the most complete ones are at the top. You should see that the most complete MAG, number 115, has a contamination of 1.45%. Completion and redundancy are both important when we're assessing the quality of the MAGs that we've assembled. Both scores are calculated based on the presence of marker genes - ones that all bacteria are known to possess - and the completion is a prediction of how complete the genome is likely to be, so whether it possesses a copy of all of the marker genes that are expected. The contamination (also called redundancy) is a measure of whether those marker genes that are expected to be present in only a single copy are duplicated. Typically speaking, a MAG that has >50% completeness and <10% contamination/redundancy is considered to be reasonable, although >90% completeness is desirable. There is a good explanation on completeness and redundancy [here](https://merenlab.org/2016/06/09/assessing-completion-and-contamination-of-MAGs/).
 
 
 ### Other approaches and pipelines
