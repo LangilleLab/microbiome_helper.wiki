@@ -58,11 +58,12 @@ The first step in the assembly of MAGs is the assembly of the shorter reads from
 
 Prior to assembling your samples you would usually run quality checks and remove potentially contaminating sequences, but seeing as we already did that during the Taxonomic annotation tutorial, we can just use the same files. 
 
-First make the directory and copy across the reads that we processed in the taxonomic tutorial:
+First make the directory and copy across the reads that we processed in the taxonomic tutorial as well as a file containing all of the sample ID's:
 ```
 mkdir assembly
 cp -r taxonomic/kneaddata_out assembly
 cd assembly
+cp /home/ubuntu/CourseData/Module4/Data/sample_ids.txt .
 ```
 
 Now we'll run MEGAHIT on our samples:
@@ -88,18 +89,26 @@ The arguments here are:
 * ```-o``` - The output folder name
 * ```--verbose``` - MEGAHIT will print out what it is doing
 
+The main output at this point is a fasta file containing the contigs ```megahit_out/final.contigs.fa```. You can take a look at this with the ```less``` command if you like, and we can also count the number of contigs that we have with ```grep -c ">" megahit_out/final.contigs.fa```.
 
+**Question 1: How many contigs are there in the ```megahit_out/final.contigs.fa``` file?**
 
 ## 2. Mapping of reads onto contigs
 
-Make a bowtie2 database of the contigs:
+The next step in the creation of MAGs is to map the reads in our samples onto our contigs. During the taxonomic annotation tutorial, we Bowtie2 was used within Kneaddata to map the reads in our samples to the sequences of known contaminants. Now we'll use Bowtie2 to map the reads onto our contigs so that we can create abundance profiles of the contigs. 
+
+First of all, we'll make a Bowtie2 database with the contigs:
 ```
 bowtie2-build megahit_out/final.contigs.fa megahit_out/final.contigs
+```
+In this command, we simple give Bowtie2 the location of the fasta file that we want to build the database from, as well as the name for the database files (megahit_out/final.contigs).
+
+And we'll make a folder for our mapping files to go in:
+```
 mkdir bam_files
-cp /home/ubuntu/CourseData/Module4/Data/sample_ids.txt .
 ```
 
-Map the contigs to the samples to generate abundance profiles:
+Now we will map the contigs to the samples to generate abundance profiles:
 ```
 for SAMPLE in `awk '{print $1}' sample_ids.txt`
 do
@@ -124,21 +133,32 @@ do
 
 done
 ```
+This command is called a ```for loop```. There are versions of for loops in most computing languages and they are really useful for carrying out multiple operations on the same file. In this case, for each of our samples, we are first using Bowtie2 to map the samples to the contigs and output a SAM file containing this information. Next, the SAM file is converted to a BAM file. This BAM file is then sorted and reindexed, and finally, we remove the intermediate files. While we could probably achieve this using ```parallel```, it starts to get a little more complicated using parallel to carry out multiple commands one after the other, and it is easier to see what we are doing when we have the commands in a for loop, like this. Neither approach is necessarily "wrong" or "right" - they are just two different approaches. 
 
 ## 3. Binning of contigs
 
-Cut contigs into smaller parts:
+Next we will bin - or cluster - the contigs to create genome "bins", or MAGs. To do this, we typically use information on the coverage, or abundance, of contigs within samples (that we generated in step two) and the binning algorithms will usually identify patterns in nucleotide composition or k-mer frequencies in order to group together contigs that they think are likely to have originated from the same genome. We are using ```CONCOCT``` for this, but as with every step of this pipeline, there are multiple tools that are capable of carrying this out and may be better or worse in different circumstances. 
+
+The first step is to cut contigs into smaller parts, with a maximum length of 10,000 base pairs, which is aimed at mitigating the effect of potential local assembly errors:
 ```
 conda activate concoct_env
 cut_up_fasta.py megahit_out/final.contigs.fa -c 10000 -o 0 --merge_last -b contigs_10K.bed > contigs_10K.fa
 ```
+This script takes:
+* The final contigs file
+* ```-c``` - The maximum contig length (10,000) 
+* ```-o``` - The overlap size allowed between contigs
+* ```--merge_last``` - This means that the final part of the contig will be added onto the end of the last contig
+* ```-b``` - The bedfile to be created with the locations of the original contigs in relation to the new contigs
+* The output file for the cut up contigs
 
-Get coverage of these contigs:
+Now we will get the coverage of these new, cut up contigs in our samples:
 ```
 concoct_coverage_table.py contigs_10K.bed bam_files/*.bam > coverage_table.tsv
 ```
+This script takes the mapping information from the BAM files and converts it into abundance values for each contig within each sample.
 
-Run CONCOCT:
+Next we run CONCOCT, which bins these cut up contigs based on the coverage/abundance information and nucleotide frequency mentioned above:
 ```
 concoct --composition_file contigs_10K.fa --coverage_file coverage_table.tsv -b concoct_output/ --threads 4
 ```
