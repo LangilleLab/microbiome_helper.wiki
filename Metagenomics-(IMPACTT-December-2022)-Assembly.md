@@ -54,6 +54,10 @@ conda deactivate
 
 ## 1. Co-assembly of reads into contigs
 
+The first step in the assembly of MAGs is the assembly of the shorter reads from sequencing into contigs. A contig is a contiguous sequence assembled from a set of sequence fragments, and there are different bioinformatic methods for assembling our reads into contigs. For this part of the tutorial we are continuing to use the same samples as we used for taxonomic annotation, and these are all short reads of approximately 100 base pairs each. We are using a tool called ```MEGAHIT``` for this assembly because it allows co-assembly of the reads from multiple samples. This means that rather than the assembly being performed separately for each sample, it is performed on all of the reads from all of the samples at the same time. In this tutorial, we will co-assemble all of the samples together, but in your own analyses you should think about what makes the most sense. Are you expecting microbial taxa to overlap between different samples? Would it make sense to find similar genomes in multiple samples? If you answered "yes" to those questions, then it might be worth thinking about co-assembly. If not, then it is probably worth assembling each sample separately. You may also want to consider assembling the samples from different treatments separately. 
+
+Prior to assembling your samples you would usually run quality checks and remove potentially contaminating sequences, but seeing as we already did that during the Taxonomic annotation tutorial, we can just use the same files. 
+
 First make the directory and copy across the reads that we processed in the taxonomic tutorial:
 ```
 mkdir assembly
@@ -61,7 +65,7 @@ cp -r taxonomic/kneaddata_out assembly
 cd assembly
 ```
 
-Run megahit:
+Now we'll run MEGAHIT on our samples:
 ```
 R1=$( ls kneaddata_out/*_1.fastq | tr '\n' ',' | sed 's/,$//' )
 R2=$( ls kneaddata_out/*_2.fastq | tr '\n' ',' | sed 's/,$//' )
@@ -74,6 +78,17 @@ megahit -1 $R1 \
         -o megahit_out \
         --verbose
 ```
+The arguments here are:
+* ```-1``` - The forward reads
+* ```-2``` - The reverse reads
+* ```--min-contig-len``` - The minimum length in base pairs for contigs that we want to use - 1000 is about the minimum length that you will ever want to use, but sometimes people might increase this to e.g. 2500 or 5000
+* ```--num-cpu-threads``` - The number of threads to use
+* ```--presets``` - This is for a set of parameters needed within MEGAHIT, and meta-large is suggested for large and complex metagenomes
+* ```--memory``` - The amount of available memory that we want to allow MEGAHIT to use - this means it will use up to 80% of the memory available. Keeping this below 100% just means that we would still be able to use the Amazon instance for other things, and could be important if you're sharing a server with other people that might also need to be carrying out some work!
+* ```-o``` - The output folder name
+* ```--verbose``` - MEGAHIT will print out what it is doing
+
+
 
 ## 2. Mapping of reads onto contigs
 
