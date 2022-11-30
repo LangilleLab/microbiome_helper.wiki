@@ -364,4 +364,4 @@ Note that this is just using a script that I made so that we can visualise our r
 
 You should see that two files have now been made, ```minikraken.png``` and ```RefSeqCompleteV205.png```. You can use the browser view of your Amazon instance to download and have a look at them. These should show you heatmaps with relative abundance for the top 40 most abundant species for confidence thresholds of 0.0 (left) and 0.1 (right). 
 
-**Question 10: Have a look at the figures and see what differences you notice in the abundance profiles between: (A) the confidence thresholds of 0.0 and 0.1; (B) the CD and nonIBD samples; and (C) the MiniKraken and RefSeq Complete V205 databases.
+**Question 10: Have a look at the figures and see what differences you notice in the abundance profiles between: (A) the confidence thresholds of 0.0 and 0.1; (B) the CD and nonIBD samples; and (C) the MiniKraken and RefSeq Complete V205 databases.**
