@@ -162,28 +162,49 @@ Next we run CONCOCT, which bins these cut up contigs based on the coverage/abund
 ```
 concoct --composition_file contigs_10K.fa --coverage_file coverage_table.tsv -b concoct_output/ --threads 4
 ```
+This is taking:
+* ```--composition_file``` - The file containing our cut up contigs
+* ```--coverage_file``` - The file containing information on the coverage/abundance of these contigs
+* ```-b``` - A folder to write the results to
+* ```--threads``` - The number of threads to use
 
-Merge sub-contig clustering into original:
+Now that we have information on all of the bins/clusters, we can merge the cut up contig clustering back into the original, potentially longer, contigs:
 ```
 merge_cutup_clustering.py concoct_output/clustering_gt1000.csv > concoct_output/clustering_merged.csv
 ```
+This simply takes the CONCOCT output for our shorter contigs and merges them into a new file
 
-Extract the bins as original fasta files:
+Finally, we can use this clustering information to take the contig sequences and group together those that should be in the same bin/MAG:
 ```
 mkdir concoct_output/fasta_bins
 extract_fasta_bins.py megahit_out/final.contigs.fa concoct_output/clustering_merged.csv --output_path concoct_output/fasta_bins
 ```
+This just takes the original MEGAHIT contig fasta file, the CONCOCT output and writes them to a folder. If we take a look in the ```concoct_output/fasta_bins``` folder then we should see some fasta files. 
+
+**Question XX: How many fasta files are there in the ```fasta_bins``` folder?** 
+
+Have a look at ```concoct_output/fasta_bins/2.fa```. Try using the ```less``` command and the ```grep -c ">" concoct_output/fasta_bins/2.fa```.
+
+**Question XX: How many contigs are there in ```2.fa```?**
 
 ## 4. Quality control and assignment of taxonomy to bins
 
-Get taxonomy and quality information with CheckM:
+Now that we've made our MAGs, we probably want to assess the quality of these MAGs as well as have a look at the taxonomy of them. To do this, we are going to use ```CheckM```. CheckM uses a database of ubiquitous, single-copy genes in order to assess the quality of the MAGs using two main metrics, completeness and contamination. Completeness and contamination (also called redundancy) are both important when we're assessing the quality of the MAGs that we've assembled. Both scores are calculated based on the presence of the ubiquitous, single-copy marker genes - ones that all bacteria are known to possess - and the completion is a prediction of how complete the genome is likely to be, so whether it possesses a copy of all of the marker genes that are expected. The contamination/redundancy is a measure of whether those marker genes that are expected to be present in only a single copy are duplicated. Typically speaking, a MAG that has >50% completeness and <10% contamination/redundancy is considered to be reasonable, although >90% completeness is desirable. There is a good explanation on completeness and redundancy [here](https://merenlab.org/2016/06/09/assessing-completion-and-contamination-of-MAGs/).
+
+First, we'll run CheckM:
 ```
 checkm lineage_wf concoct_output/fasta_bins/ -x .fa -t 4 MAGs-CHECKM-WF
-checkm tree_qa `pwd`/MAGs-CHECKM-WF -f MAGs-CHECKM.txt
+```
+In this command, we're telling CheckM to run it's ```lineage_wf``` on all of the ```.fa``` files within the ```concoct_output/fasta_bins/``` folder. It will do this using 4 threads (```-t 4```) and will write the output to the ```MAGs-CHECKM-WF``` folder. Internally, CheckM will: (1) insert each of the MAGs into a reference genome tree; (2) use the tool ```Prodigal``` to identify genes within each of the fasta bins, and identifies the lineage-specific marker genes for each of the genomes; (3) analyze whether the lineage-specific marker genes are found in each of the genomes; and (4) summarize the quality of each genome bin/MAG.
+
+You can find this output in ```MAGs-CHECKM-WF/storage/bin_stats_ext.tsv```, but we'll just run the following script to get this into a more easily readable format:
+```
 ln -s ~/CourseData/Module4/Data/helper_scripts/ .
 python helper_scripts/sort_checkm_output.py
 less MAGs-CHECKM-summary.tsv
 ```
+You can open this file either using the ```less``` command, or by downloading it via your browser and opening it in Excel, or something similar (which will probably be much easier to visualise). 
+
 From the output of this, you will see that in the "Marker lineage" column, each of the MAGs (Bins) say "root (UID1)". This means that there CheckM wasn't able to classify them taxonomically. You will also see in the "Completeness" column that they all say "0.00", so we can tell that the MAGs weren't classified taxonomically because they didn't have any of the marker genes that CheckM is looking for. This isn't really too surprising, because we typically need a high sample depth in order to assemble MAGs from our reads and these samples were sub-sampled to only 25,000 reads per sample. We wouldn't have been able to run this tutorial on the full samples on the Amazon instances that we are using, but I already ran through the same steps on the full samples on our lab server, so we'll go ahead and copy the output across to our current directory:
 ```
 cp -r /home/ubuntu/CourseData/Module4/Data/full_MAG_output/ .
@@ -202,7 +223,7 @@ The main output from ```classify_wf``` is ```gtdbtk_out/gtdbtk.bac120.summary.ts
 ```
 python combine_checkm_gtdb_output.py
 ```
-You can either look at the output file, ```summary-CHECKM-gtdbtk.tsv``` using the ```less``` command, or you might like to download it using the file browser. The python script has combined the output for both CheckM and GTDB and has also sorted the MAGs so that the most complete ones are at the top. You should see that the most complete MAG, number 115, has a contamination of 1.45%. Completion and redundancy are both important when we're assessing the quality of the MAGs that we've assembled. Both scores are calculated based on the presence of marker genes - ones that all bacteria are known to possess - and the completion is a prediction of how complete the genome is likely to be, so whether it possesses a copy of all of the marker genes that are expected. The contamination (also called redundancy) is a measure of whether those marker genes that are expected to be present in only a single copy are duplicated. Typically speaking, a MAG that has >50% completeness and <10% contamination/redundancy is considered to be reasonable, although >90% completeness is desirable. There is a good explanation on completeness and redundancy [here](https://merenlab.org/2016/06/09/assessing-completion-and-contamination-of-MAGs/).
+You can either look at the output file, ```summary-CHECKM-gtdbtk.tsv``` using the ```less``` command, or you might like to download it using the file browser. The python script has combined the output for both CheckM and GTDB and has also sorted the MAGs so that the most complete ones are at the top. You should see that the most complete MAG, number 115, has a contamination of 1.45%. 
 
 **Question XX: If you were keeping only the MAGs with >90% completeness and <10% contamination/redundancy, how many MAGs would you be left with?** -> 20
 **How about if you kept the MAGs with >50% completeness and <10% contamination/redundancy?** -> 41
