@@ -106,7 +106,7 @@ This is a fairly simple tool and only has a few arguments.
 * ```raw_data/*fastq.gz``` - This indicates we want to run this command on all files that end with ```fastq.gz``` in the folder raw_data
 * ```-o``` - Indicates the name of the folder we want to output the results to. 
 
-You can open one of the HTML files in your browser by entering the same address you used to connect to your AWS instance into your favourite web browsers and navigating to the ```workspace/Module4/fastqc_out/``` folder. You should see something like this under the per-base quality section:
+You can open one of the HTML files in your browser by entering the same address you used to connect to your AWS instance into your favourite web browsers and navigating to the ```workspace/taxonomy/fastqc_out/``` folder. You should see something like this under the per-base quality section:
 
 [[images/CBW_2018/CSM79HR8_R1_fastqc_qual.png]]
 
