@@ -61,7 +61,7 @@ Prior to assembling your samples you would usually run quality checks and remove
 First make the directory and copy across the reads that we processed in the taxonomic tutorial as well as a file containing all of the sample ID's:
 ```
 mkdir assembly
-cp -r taxonomic/kneaddata_out assembly
+cp -r taxonomy/kneaddata_out assembly
 cd assembly
 cp /home/ubuntu/CourseData/Module4/Data/sample_ids.txt .
 ```
