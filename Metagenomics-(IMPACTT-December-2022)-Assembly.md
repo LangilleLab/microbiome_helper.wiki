@@ -200,6 +200,7 @@ In this command, we're telling CheckM to run it's ```lineage_wf``` on all of the
 You can find this output in ```MAGs-CHECKM-WF/storage/bin_stats_ext.tsv```, but we'll just run the following script to get this into a more easily readable format:
 ```
 ln -s ~/CourseData/Module4/Data/helper_scripts/ .
+conda activate assembly
 python helper_scripts/sort_checkm_output.py
 less MAGs-CHECKM-summary.tsv
 ```
@@ -207,7 +208,7 @@ You can open this file either using the ```less``` command, or by downloading it
 
 From the output of this, you will see that in the "Marker lineage" column, each of the MAGs (Bins) say "root (UID1)". This means that there CheckM wasn't able to classify them taxonomically. You will also see in the "Completeness" column that they all say "0.00", so we can tell that the MAGs weren't classified taxonomically because they didn't have any of the marker genes that CheckM is looking for. This isn't really too surprising, because we typically need a high sample depth in order to assemble MAGs from our reads and these samples were sub-sampled to only 25,000 reads per sample. We wouldn't have been able to run this tutorial on the full samples on the Amazon instances that we are using, but I already ran through the same steps on the full samples on our lab server, so we'll go ahead and copy the output across to our current directory:
 ```
-cp -r /home/ubuntu/CourseData/Module4/Data/full_MAG_output/ .
+ln -s ~/CourseData/Module4/Data/full_MAG_output/
 ```
 
 If you take a look in the ```full_MAG_output``` directory using the ```ls``` command then you should see the same files as you created with the CheckM commands above. If you take a look in the new ```MAGs-CHECKM-summary.tsv``` file with the ```less``` command, can you see some MAGs  that have a taxonomic classification, and that have a completeness of above zero?
@@ -230,7 +231,7 @@ You can either look at the output file, ```summary-CHECKM-gtdbtk.tsv``` using th
 
 Finally, we'll visualise the MAGs that are >50% complete with <10% redundancy. We'll use a script that's modified from one that I used for a different project for this:
 ```
-
+python helper_scripts/plot_mag_tree.py 
 ```
 
 
