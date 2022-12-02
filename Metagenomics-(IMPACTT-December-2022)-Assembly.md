@@ -222,7 +222,7 @@ Note that this won't work if you try to run it on the Amazon instances, but the 
 
 The main output from ```classify_wf``` is ```gtdbtk_out/gtdbtk.bac120.summary.tsv```, which you can look at with the ```less``` command. You should see that you have some species level classifications for the MAGs here. We'll go ahead and combine this with the CheckM output so that we can compare the two:
 ```
-python combine_checkm_gtdb_output.py
+python helper_scripts/combine_checkm_gtdb_output.py
 ```
 You can either look at the output file, ```summary-CHECKM-gtdbtk.tsv``` using the ```less``` command, or you might like to download it using the file browser. The python script has combined the output for both CheckM and GTDB and has also sorted the MAGs so that the most complete ones are at the top. You should see that the most complete MAG, number 115, has a contamination of 1.45%. 
 
