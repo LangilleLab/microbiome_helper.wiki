@@ -268,8 +268,8 @@ In the example output above, 31.03% of sequences were unclassified while 68.97% 
 
 Because the full RefSeq database (RefSeqCompleteV205) is far too big to use on these instances, we've run this with these samples for you so that you can see the difference. Go ahead and copy them across to your directory:
 ```
-cp ~/CourseData/Module4/Intermediate_Results/kraken2_kreport/*RefSeqCompleteV205.kreport kraken2_kreport/
-cp ~/CourseData/Module4/Intermediate_Results/kraken2_outraw/*RefSeqCompleteV205* kraken2_outraw/
+cp ~/CourseData/Module4/Intermediate_Results/taxonomy/kraken2_kreport/*RefSeqCompleteV205.kreport kraken2_kreport/
+cp ~/CourseData/Module4/Intermediate_Results/taxonomy/kraken2_outraw/*RefSeqCompleteV205* kraken2_outraw/
 ```
 
 You can see that these samples have ```RefSeqCompleteV205``` (which includes the version of the NCBI RefSeq database that we used to make the Kraken2 database) in the file names rather than ```minikraken```. 
@@ -347,8 +347,8 @@ Lets take a look at our resulting file with the ```less``` command. You will not
 
 We can also copy across the bracken files for the RefSeqCompleteV205 database:
 ```
-cp ~/CourseData/Module4/Intermediate_Results/bracken_out/*RefSeqCompleteV205* bracken_out/
-cp ~/CourseData/Module4/Intermediate_Results/bracken_out_merged/*RefSeqCompleteV205* bracken_out_merged/
+cp ~/CourseData/Module4/Intermediate_Results/taxonomy/bracken_out/*RefSeqCompleteV205* bracken_out/
+cp ~/CourseData/Module4/Intermediate_Results/taxonomy/bracken_out_merged/*RefSeqCompleteV205* bracken_out_merged/
 ```
 
 **Question 8: How would you go about figuring out the total number of species we found within our ten different samples?**
