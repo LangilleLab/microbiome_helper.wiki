@@ -59,6 +59,7 @@ For now we'll work with ten example sub-sampled FASTQs, that were downloaded fro
 
 First we will make a new folder to work from and then we need to copy the files from the storage section of our machine into our workspace.
 ```
+cd workspace
 mkdir taxonomy
 cd taxonomy
 cp -r ~/CourseData/Module4/Data/raw_data/ .
