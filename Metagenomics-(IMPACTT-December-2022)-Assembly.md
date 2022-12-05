@@ -101,7 +101,7 @@ First of all, we'll make a Bowtie2 database with the contigs:
 ```
 bowtie2-build megahit_out/final.contigs.fa megahit_out/final.contigs
 ```
-In this command, we simple give Bowtie2 the location of the fasta file that we want to build the database from, as well as the name for the database files (megahit_out/final.contigs).
+In this command, we simply give Bowtie2 the location of the fasta file that we want to build the database from, as well as the name for the database files (megahit_out/final.contigs).
 
 And we'll make a folder for our mapping files to go in:
 ```
