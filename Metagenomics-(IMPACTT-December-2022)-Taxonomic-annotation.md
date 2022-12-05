@@ -213,8 +213,6 @@ parallel --dry-run -j 1 --eta 'kraken2 --db  ~/CourseData/Module4/Data/kraken_db
 * ```--use-names``` - This indicates we want the classifier to output the taxon names rather than their NCBI IDs. 
 * ```--confidence``` - This allows us to set the confidence threshold so as reads with a low proportion of their k-mers classified as the taxon will be unclassified in the output (see below).
 
-**Question 4: What does the text ```{1/.}.kraken.txt``` and ```{1/.}.kreport``` do in the above command? (Hint look at our above discussion of parallel).**
-
 Check to make sure the command you are running is the one you expected using the --dry-run flag. Once you are sure remove the flag and run the command.
 
 Some summary information will be output to the console when you run this command including the number of sequences that were classified versus unclassified in each sample.
@@ -274,10 +272,10 @@ cp ~/CourseData/Module4/Intermediate_Results/taxonomy/kraken2_outraw/*RefSeqComp
 
 You can see that these samples have ```RefSeqCompleteV205``` (which includes the version of the NCBI RefSeq database that we used to make the Kraken2 database) in the file names rather than ```minikraken```. 
 
-**Question 5: How many more reads in each sample are classified using the full RefSeq database (RefSeqCompleteV205) than with the minikraken database (with no confidence threshold)?**
+**Question 4: How many more reads in each sample are classified using the full RefSeq database (RefSeqCompleteV205) than with the minikraken database (with no confidence threshold)?**
 *Hint: you can use the ```less``` command to look at both the .kreport and the .kraken.txt files. 
 
-**Question 6: How many more reads in each sample are classified using a confidence threshold of 0.0 compared with a confidence threshold of 0.1 for the minikraken database?**
+**Question 5: How many more reads in each sample are classified using a confidence threshold of 0.0 compared with a confidence threshold of 0.1 for the minikraken database?**
 
 We will also take a quick look at the raw output files from Kraken2. Go ahead and look at the file ```kraken2_outraw/CSM7KOMH_0.0_minikraken.kraken.txt``` with the ```less``` command. The first few lines should look something like this:
 
@@ -301,7 +299,7 @@ This "raw" output has a line for each sequence, and the columns here are:
 
 For column 5, in this example, the first 17 minimizers were unclassified (taxid 0), the next four minimizers were classified as Bacteroides (taxid 816), the next 29 minimizers were unclassified, the next four minimizers were classified as Bacteroides, and the last 13 minimizers were unclassified. In this case, almost all of the minimizers were unclassified while only a eight minimizers were classified, so this read would have a confidence of 8/(17+4+29+4+13) = 0.119 that it is Bacteroides.
 
-**Question 7: Take a look at the raw output for the same sample but run with a confidence threshold of 0.1. Was the first read classified? Why or why not?**
+**Question 6: Take a look at the raw output for the same sample but run with a confidence threshold of 0.1. Was the first read classified? Why or why not?**
 
 #### Correcting raw kraken2 output with bracken
 The raw output files created by Kraken2 should be corrected using Bracken to get more accurate estimations on the abundance of different taxa at various taxonomic levels. While Kraken2 classifies each of our reads to their best locations within a taxonomic tree, in some cases this will result in a read being placed higher up in the tree due to two species or sometimes even genera sharing the exact same sequence (k-mer) to which that read matched. Bracken can be used to solve this issue by taking these reads and mapping them back to the genomes they might belong to. By doing this it generates new abundance estimates that take into account the problem laid out above.
@@ -351,9 +349,9 @@ cp ~/CourseData/Module4/Intermediate_Results/taxonomy/bracken_out/*RefSeqComplet
 cp ~/CourseData/Module4/Intermediate_Results/taxonomy/bracken_out_merged/*RefSeqCompleteV205* bracken_out_merged/
 ```
 
-**Question 8: How would you go about figuring out the total number of species we found within our ten different samples?**
+**Question 7: How would you go about figuring out the total number of species we found within our ten different samples?**
 
-**Question 9: How does the number of species classified by each of the confidence thresholds differ, and how does it differ between the minikraken and the RefSeqCompleteV205 databases?**
+**Question 8: How does the number of species classified by each of the confidence thresholds differ, and how does it differ between the minikraken and the RefSeqCompleteV205 databases?**
 
 Finally, we'll make some figures to show us the abundance of the top 40 most abundant species:
 ```
@@ -364,4 +362,4 @@ Note that this is just using a script that I made so that we can visualise our r
 
 You should see that two files have now been made, ```minikraken.png``` and ```RefSeqCompleteV205.png```. You can use the browser view of your Amazon instance to download and have a look at them. These should show you heatmaps with relative abundance for the top 40 most abundant species for confidence thresholds of 0.0 (left) and 0.1 (right). 
 
-**Question 10: Have a look at the figures and see what differences you notice in the abundance profiles between: (A) the confidence thresholds of 0.0 and 0.1; (B) the CD and nonIBD samples; and (C) the MiniKraken and RefSeq Complete V205 databases.**
+**Question 9: Have a look at the figures and see what differences you notice in the abundance profiles between: (A) the confidence thresholds of 0.0 and 0.1; (B) the CD and nonIBD samples; and (C) the MiniKraken and RefSeq Complete V205 databases.**
