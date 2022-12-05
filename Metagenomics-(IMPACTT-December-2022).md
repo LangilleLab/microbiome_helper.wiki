@@ -10,6 +10,4 @@ Authors: [Robyn Wright](mailto:robyn.wright@dal.ca) and Morgan Langille
 
 3. [MAG assembly and binning](https://github.com/LangilleLab/microbiome_helper/wiki/Metagenomics-(IMPACTT-December-2022)-Assembly)
 
-## Answers to questions
-
-[Answers]()
+[Answers to questions](https://github.com/LangilleLab/microbiome_helper/wiki/Metagenomics-(IMPACTT-December-2022)-Answers)
