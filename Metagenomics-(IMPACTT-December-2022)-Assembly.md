@@ -113,6 +113,8 @@ Now we will map the contigs to the samples to generate abundance profiles:
 for SAMPLE in `awk '{print $1}' sample_ids.txt`
 do
 
+    echo "Sample "$SAMPLE
+
     # do the bowtie mapping to get the SAM file:
     bowtie2 --threads 4 \
             -x megahit_out/final.contigs \
@@ -135,7 +137,7 @@ done
 ```
 This command is called a ```for loop```. There are versions of for loops in most computing languages and they are really useful for carrying out multiple operations on the same file. In this case, for each of our samples, we are first using Bowtie2 to map the samples to the contigs and output a SAM file containing this information. Next, the SAM file is converted to a BAM file. This BAM file is then sorted and reindexed, and finally, we remove the intermediate files. While we could probably achieve this using ```parallel```, it starts to get a little more complicated using parallel to carry out multiple commands one after the other, and it is easier to see what we are doing when we have the commands in a for loop, like this. Neither approach is necessarily "wrong" or "right" - they are just two different approaches. 
 
-**Question 2: How many reads from sample XX were mapped to the contigs?**
+**Question 2: What proportion of the reads from sample HSM6XRQY were mapped to the contigs?**
 
 ## 3. Binning of contigs
 
