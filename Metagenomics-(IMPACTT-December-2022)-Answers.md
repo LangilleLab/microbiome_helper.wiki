@@ -80,3 +80,5 @@ wc -l bracken_out/*0.1_RefSeqCompleteV205*
 **How about if you kept the MAGs with >50% completeness and <10% contamination/redundancy?** -> 41
 
 **Question 6: Take a look at the most complete MAGs and the Kraken2/Bracken output. Do the most complete MAGs make sense to you based on the community profiles output by Kraken2/Bracken? Are there any taxa missing? If there are, why do you think this might be?**
+
+**Question 7: Are there any MAGs with unusually small or large genome sizes? How do you think the completion or contamination/redundancy contributes to this?**
