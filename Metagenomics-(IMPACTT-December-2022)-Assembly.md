@@ -18,7 +18,7 @@ This tutorial has been written by Robyn Wright and Morgan Langille for the Decem
 
 The main goal of this tutorial is to introduce students to the assembly of genomes from metagenomic reads (Metagenome Assembled Genomes/MAGs).   As with assigning taxonomy to metagenomic reads, there is not a one-size-fits-all pipeline for assembling MAGs. MAG assembly is incredibly computationally intensive, and the approach that we are taking here is therefore a very "bare bones" approach designed to demonstrate the main steps involved and give you some familiarity with the methods used. At the end of this tutorial we've provided a few other pipelines for MAG assembly that you may wish to look into if you are looking to assemble MAGs with your own metagenome data.
 
-Throughout this tutorial there will be questions that are aimed at helping students understand the various steps in metagenome assembly and binning. [The answers are found on this page](https://github.com/LangilleLab/microbiome_helper/wiki/Metagenomics-(answers;-IMPACTT-2022)).
+Throughout this tutorial there will be questions that are aimed at helping students understand the various steps in metagenome assembly and binning. [The answers are found on this page](https://github.com/LangilleLab/microbiome_helper/wiki/Metagenomics-(IMPACTT-December-2022)-Answers).
 
 This tutorial is based on our [Metagenomics SOP](https://github.com/LangilleLab/microbiome_helper/wiki/Metagenomics-Standard-Operating-Procedure-v3) and we are also working on a list of resources and papers that may be useful for beginners (or those that are not beginners!) in the microbiome field [here](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-for-beginners).
 
@@ -135,6 +135,8 @@ done
 ```
 This command is called a ```for loop```. There are versions of for loops in most computing languages and they are really useful for carrying out multiple operations on the same file. In this case, for each of our samples, we are first using Bowtie2 to map the samples to the contigs and output a SAM file containing this information. Next, the SAM file is converted to a BAM file. This BAM file is then sorted and reindexed, and finally, we remove the intermediate files. While we could probably achieve this using ```parallel```, it starts to get a little more complicated using parallel to carry out multiple commands one after the other, and it is easier to see what we are doing when we have the commands in a for loop, like this. Neither approach is necessarily "wrong" or "right" - they are just two different approaches. 
 
+**Question 2: How many reads from sample XX were mapped to the contigs?**
+
 ## 3. Binning of contigs
 
 Next we will bin - or cluster - the contigs to create genome "bins", or MAGs. To do this, we typically use information on the coverage, or abundance, of contigs within samples (that we generated in step two) and the binning algorithms will usually identify patterns in nucleotide composition or k-mer frequencies in order to group together contigs that they think are likely to have originated from the same genome. We are using ```CONCOCT``` for this, but as with every step of this pipeline, there are multiple tools that are capable of carrying this out and may be better or worse in different circumstances. 
@@ -181,11 +183,11 @@ extract_fasta_bins.py megahit_out/final.contigs.fa concoct_output/clustering_mer
 ```
 This just takes the original MEGAHIT contig fasta file, the CONCOCT output and writes them to a folder. If we take a look in the ```concoct_output/fasta_bins``` folder then we should see some fasta files. 
 
-**Question XX: How many fasta files are there in the ```fasta_bins``` folder?** 
+**Question 3: How many fasta files/bins are there in the ```fasta_bins``` folder?** 
 
-Have a look at ```concoct_output/fasta_bins/2.fa```. Try using the ```less``` command and the ```grep -c ">" concoct_output/fasta_bins/2.fa```.
+Take a look at the ```concoct_output/fasta_bins``` folder with the ```ls -lh``` command. Have a look at the largest file in the folder. Try using the ```less``` command and the ```grep -c ">" path_to_file```.
 
-**Question XX: How many contigs are there in ```2.fa```?**
+**Question 4: How many contigs are there in the largest fasta file?**
 
 ## 4. Quality control and assignment of taxonomy to bins
 
@@ -226,16 +228,28 @@ python helper_scripts/combine_checkm_gtdb_output.py
 ```
 You can either look at the output file, ```summary-CHECKM-gtdbtk.tsv``` using the ```less``` command, or you might like to download it using the file browser. The python script has combined the output for both CheckM and GTDB and has also sorted the MAGs so that the most complete ones are at the top. You should see that the most complete MAG, number 115, has a contamination of 1.45%. 
 
-**Question XX: If you were keeping only the MAGs with >90% completeness and <10% contamination/redundancy, how many MAGs would you be left with?** -> 20
-**How about if you kept the MAGs with >50% completeness and <10% contamination/redundancy?** -> 41
+**Question 5: If you were keeping only the MAGs with >90% completeness and <10% contamination/redundancy, how many MAGs would you be left with?**
+**How about if you kept the MAGs with >50% completeness and <10% contamination/redundancy?**
 
 Finally, we'll visualise the MAGs that are >50% complete with <10% redundancy. We'll use a script that's modified from one that I used for a different project for this:
 ```
 python helper_scripts/plot_mag_tree.py 
 ```
 
+**Question 6: Take a look at the most complete MAGs and the Kraken2/Bracken output. Do the most complete MAGs make sense to you based on the community profiles output by Kraken2/Bracken? Are there any taxa missing? If there are, why do you think this might be?**
+
+There are some other statistics on this plot, which I'll give a brief description of here:
+
+* **GC (%)** - The GC, or Guanine-Cytosine, content is the percentage of bases in the MAG contigs that are either Guanine or Cytosine (nitrogen-containing). This content can vary both between species as well as within individual genomes and a number of factors are expected to contribute to this variation.
+* **Genome size (Mb)** - This is the size of the bin/MAG/genome in megabases (Mb). Typical bacterial genome sizes vary between roughly 0.6 to 8 Mb.
+* **# contigs** / **Longest contig** / **N50 (contigs)** - These metrics will typically be looked at together when assessing the quality of an assembly. The N50 is the sequence length of the shortest contig that makes up 50% of the total assembly length, and the larger this is, the better, as it means that we have fewer gaps within the total sequence of the MAG and that there are typically more overlaps between the contigs. Likewise with the longest contig; the longer the better. When we look at the number of contigs, a smaller number is often better. If we are able to assembly a genome with fewer contigs then they are usually longer and we tend to get better assemblies (higher completeness and lower contamination/redundancy), rather than having lots of short contigs that lead to a fragmented assembly. If you think of the original genome for a bacterium as being like a jigsaw puzzle then it will be much easier to put the puzzle back together if we have fewer, larger pieces without lots of duplicated, smaller parts. 
+
+**Question 7: Are there any MAGs with unusually small or large genome sizes? How do you think the completion or contamination/redundancy contributes to this?**
 
 ### Other approaches and pipelines
 
-Note that we haven't touched on functional analysis of MAGs at all here. There are a bunch of different things that we might be interested in, e.g. general metabolism, antibiotic resistance or virulence genes present in the MAGs, etc. 
+Note that we haven't touched on functional analysis of MAGs at all here. There are a bunch of different things that we might be interested in, e.g. general metabolism, antibiotic resistance or virulence genes present in the MAGs, etc. Also, as mentioned previously, the approach we've used here is very "bare bones" and there are several more comprehensive pipelines and ways that we could refine (remove some of the contigs in order to reduce the contamination/redundancy) the bins/MAGs that we get at the end. These are some other tools that we recommend taking a look at:
 
+* We typically use [Anvi'o](https://anvio.org/) for MAG assembly and binning, and have previously modified [this pipeline](https://merenlab.org/data/tara-oceans-mags/) for our own projects. We're currently working on an Anvi'o Standard Operating Procedure (SOP) for Microbiome Helper and will update this when it is live. 
+* We have found [PathoFact](https://microbiomejournal.biomedcentral.com/articles/10.1186/s40168-020-00993-9) to be useful for identifying AMR genes, toxins and virulence factors in MAGs
+* It is worth noting that a hybrid assembly of long and short metagenomic reads often yields better assembly statistics - in this kind of approach the long reads will often span multiple genomic regions while short reads tend to be more accurate than long reads. This means that the long reads can be used as a "scaffold" for the short reads to be aligned to, and the short reads can be used to correct errors in the long reads. There are multiple bioinformatic methods being developed for this type of assembly, and we are also working on a SOP for this.
