@@ -9,3 +9,7 @@ Authors: [Robyn Wright](mailto:robyn.wright@dal.ca) and Morgan Langille
 2. [Taxonomic annotation of metagenome samples with Kraken2](https://github.com/LangilleLab/microbiome_helper/wiki/Metagenomics-(IMPACTT-December-2022)-Taxonomic-annotation)
 
 3. [MAG assembly and binning](https://github.com/LangilleLab/microbiome_helper/wiki/Metagenomics-(IMPACTT-December-2022)-Assembly)
+
+## Answers to questions
+
+[Answers]()
