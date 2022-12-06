@@ -18,7 +18,7 @@ This tutorial has been written by Robyn Wright and Morgan Langille for the Decem
 
 The main goal of this tutorial is to introduce students to the assembly of genomes from metagenomic reads (Metagenome Assembled Genomes/MAGs).   As with assigning taxonomy to metagenomic reads, there is not a one-size-fits-all pipeline for assembling MAGs. MAG assembly is incredibly computationally intensive, and the approach that we are taking here is therefore a very "bare bones" approach designed to demonstrate the main steps involved and give you some familiarity with the methods used. At the end of this tutorial we've provided a few other pipelines for MAG assembly that you may wish to look into if you are looking to assemble MAGs with your own metagenome data.
 
-Throughout this tutorial there will be questions that are aimed at helping students understand the various steps in metagenome assembly and binning. [The answers are found on this page](https://github.com/LangilleLab/microbiome_helper/wiki/Metagenomics-(IMPACTT-December-2022)-Answers).
+Throughout this tutorial there will be questions that are aimed at helping students understand the various steps in metagenome assembly and binning. [The answers are found on this page](https://github.com/LangilleLab/microbiome_helper/wiki/Metagenomics-(IMPACTT-December-2022)-Answers) (note that we are not marking your answers, they are just to make sure that you understand what you are doing).
 
 This tutorial is based on our [Metagenomics SOP](https://github.com/LangilleLab/microbiome_helper/wiki/Metagenomics-Standard-Operating-Procedure-v3) and we are also working on a list of resources and papers that may be useful for beginners (or those that are not beginners!) in the microbiome field [here](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-for-beginners).
 
@@ -247,6 +247,10 @@ There are some other statistics on this plot, which I'll give a brief descriptio
 * **# contigs** / **Longest contig** / **N50 (contigs)** - These metrics will typically be looked at together when assessing the quality of an assembly. The N50 is the sequence length of the shortest contig that makes up 50% of the total assembly length, and the larger this is, the better, as it means that we have fewer gaps within the total sequence of the MAG and that there are typically more overlaps between the contigs. Likewise with the longest contig; the longer the better. When we look at the number of contigs, a smaller number is often better. If we are able to assembly a genome with fewer contigs then they are usually longer and we tend to get better assemblies (higher completeness and lower contamination/redundancy), rather than having lots of short contigs that lead to a fragmented assembly. If you think of the original genome for a bacterium as being like a jigsaw puzzle then it will be much easier to put the puzzle back together if we have fewer, larger pieces without lots of duplicated, smaller parts. 
 
 **Question 7: Are there any MAGs with unusually small or large genome sizes? How do you think the completion or contamination/redundancy contributes to this?**
+
+## Bonus tutorial
+
+If you've finished working through everything here and would like to do something extra, then we also have a functional annotation tutorial that you can work through *if you would like to*. 
 
 ### Other approaches and pipelines
 
