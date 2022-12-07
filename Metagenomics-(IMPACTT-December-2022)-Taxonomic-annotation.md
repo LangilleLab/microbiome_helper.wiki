@@ -78,6 +78,8 @@ less raw_data/CSM7KOMH_R2_subsampled.fastq.gz
 
 You'll see that there are 4 lines for each individual read. Also, note that in the forward and reverse FASTQs for each sample that the read ids (the 1st line for each read) are the same and in the same order (except for ```/1``` or ```/2``` at the end).
 
+Press "q" to exit the screen showing the sequences.
+
 To find out how many reads are in each forward FASTQ we can simply count the number of lines in a file and divide it by 4. Since the files are gzipped we'll need to use ```zcat``` to uncompress them on the fly and pipe (```|```) this as input to the ```wc -l``` command, which will return the number of lines in plaintext files.
 
 ```
