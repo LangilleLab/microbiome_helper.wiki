@@ -94,7 +94,7 @@ The full report is found within `multiqc_report.html` in the FASTQC output direc
 You should run the rest of the workflow in a conda environment, which makes sure the correct version of the Python packages required by QIIME 2 are being used. You can activate this conda environment with this command (you may need to swap in `source` for `conda` if you get an error):
   
 ```
-conda activate qiime2-2022.2
+conda activate qiime2-2022.11
 ```
 
 ### 1.5 Import FASTQs as QIIME 2 artifact
@@ -621,9 +621,10 @@ There are many other possible QIIME 2 analyses that we recommend you look into. 
 * **v2020.8** (2020/10/30): Changed qiime ```quality-filter q-score-joined``` to be ```qiime quality-filter q-score```.
 * **v2020.8** (2020/10/30): Updated taxa classifiers, but no longer output classifiers for individual 16S/18S variable regions.
 * **v2022.2** (2022/11/09): Changed to state removing unclassified ASVs is not the recommended default when filtering out "contaminants".
+* **v2022.11** (2023/01/04): Changed ```qiime vsearch join-pairs``` to ```qiime vsearch merge-pairs```, and the option ```--o-joined-sequences``` to ```--o-merged-sequences```.
 
-[1]: https://docs.qiime2.org/2020.8/tutorials/
-[2]: https://docs.qiime2.org/2020.8/tutorials/metadata/#metadata-formatting-requirements
+[1]: https://docs.qiime2.org/2022.11/tutorials/
+[2]: https://docs.qiime2.org/2022.11/tutorials/metadata/#metadata-formatting-requirements
 [3]: https://view.qiime2.org/
 [4]: http://cutadapt.readthedocs.io/en/stable/guide.html
 [5]: https://github.com/biocore/deblur
@@ -635,7 +636,7 @@ There are many other possible QIIME 2 analyses that we recommend you look into. 
 [11]: https://www.arb-silva.de/
 [12]: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4450248/
 [13]: http://kiwi.cs.dal.ca/Software/STAMP
-[14]: https://docs.qiime2.org/2020.8/tutorials/filtering/
+[14]: https://docs.qiime2.org/2022.11/tutorials/filtering/
 [15]: https://www.bioinformatics.babraham.ac.uk/projects/fastqc/
 [16]: https://multiqc.info/
 [17]: https://github.com/LangilleLab/microbiome_helper/wiki/QIIME2-DADA2-Quick-Reference
@@ -647,7 +648,7 @@ There are many other possible QIIME 2 analyses that we recommend you look into. 
 [24]: https://github.com/LangilleLab/microbiome_helper/wiki/Random-Forest-Tutorial
 [25]: https://bioconductor.org/packages/release/bioc/html/ALDEx2.html
 [26]: https://github.com/bryandmartin/corncob
-[27]: https://docs.qiime2.org/2020.8/data-resources/
+[27]: https://docs.qiime2.org/2022.11/data-resources/
 [28]: https://cme.h-its.org/exelixis/web/software/pear/
 [29]: https://library.qiime2.org/plugins/q2-fragment-insertion/16/
 [30]: https://github.com/LangilleLab/microbiome_helper/wiki/Alternative-Processing-of-Reads-with-PEAR
