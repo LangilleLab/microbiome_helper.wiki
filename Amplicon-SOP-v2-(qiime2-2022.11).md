@@ -37,7 +37,7 @@ If you use this workflow make sure to keep track of the commands you use locally
 
 ## Requirements
 
-This workflow assumes that you have QIIME 2 (version 2020.8) installed in a conda environment and that you also have [FASTQC][15] and [MultiQC][16] installed in this environment.
+This workflow assumes that you have QIIME 2 (version 2022.11) installed in a conda environment and that you also have [FASTQC][15] and [MultiQC][16] installed in this environment.
 
 This workflow also assumes that the input is raw paired-end MiSeq data in demultiplexed FASTQ format located within a folder called `raw_data`. The filenames are expected to look like this: `105CHE6WT_S325_L001_R1_001.fastq.gz`, where each field separated by an `_` character corresponds to:
 1. The sample name (_105CHE6WT_)
@@ -174,9 +174,9 @@ At this stage the main 2 pipelines you can use are based on either [deblur][5] o
 Currently deblur doesn't support unjoined paired-end reads. Forward and reverse reads can be joined with [VSEARCH][7] as shown below. Note that this command is more stringent than other approaches like [PEAR][28] when joining reads. If a low proportion of reads are joined at this step then one solution would be to export the data from QIIME2, run PEAR (see the `run_pear.pl` script that is part of this repository), and then re-import your data. In order to avoid those extra export/import manipulations, another solution is to restart from the raw reads, replacing the initial steps here until the Deblur/DADA2 step below - see our instructions for [Alternative Processing of Reads with PEAR][30].
 
 ```
-qiime vsearch join-pairs \
+qiime vsearch merge-pairs \
    --i-demultiplexed-seqs reads_qza/reads_trimmed.qza \
-   --o-joined-sequences reads_qza/reads_trimmed_joined.qza
+   --o-merged-sequences reads_qza/reads_trimmed_joined.qza
 ```
 
 ### 2.2 Filter out low-quality reads
@@ -285,7 +285,7 @@ You can run the taxonomic classification with this command, which is one of the 
 ```
 qiime feature-classifier classify-sklearn \
    --i-reads deblur_output/representative_sequences.qza \
-   --i-classifier /home/shared/taxa_classifiers/qiime2-2020.8_classifiers/silva-138-99-nb-classifier.qza \
+   --i-classifier /home/shared/taxa_classifiers/qiime2-2022.11_classifiers/silva-138-99-nb-classifier.qza \
    --p-n-jobs $NCORES \
    --output-dir taxa
 ```
