@@ -23,6 +23,7 @@ These are all YouTube videos giving an overview of some aspect of microbiome seq
 - [Patrick Schloss](http://www.schlosslab.org/) posts a weekly code club YouTube tutorial. These are aimed at some general topics in using R for data analysis, but are taught by a microbiome researcher and we think many are very useful. There are quite a lot available so we think it would be worth you working through at least some of them that seem like they would be of interest to you. Find a full list of them [here](https://riffomonas.org/code_club/)
 - [Microbiome Helper Amplicon sequencing](https://github.com/LangilleLab/microbiome_helper/wiki/Amplicon-SOP-v2-(qiime2-2020.8)) - this is the standard amplicon sequencing workflow that we use in the lab.
 - [QIIME2 tutorials](https://docs.qiime2.org/2022.2/tutorials/) - there are several different tutorials that you can work through on the QIIME2 website, with some toy data to use. 
+- [Metagenome analysis tutorials/workshops](https://github.com/LangilleLab/microbiome_helper/wiki/Metagenomics-(taxonomic-annotation;-IMPACTT-2022))
 - Note that there are some further tutorials in the random section at the bottom of this page.
 
 ## Recommended reading
@@ -78,7 +79,7 @@ Here we have some papers that we think give a great overview of microbiome resea
 - Alexander Sczyrba, Peter Hofmann, Peter Belmann et al. (2017) [Critical Assessment of Metagenome Interpretation—a benchmark of metagenomics software](https://doi.org/10.1038/nmeth.4458)
 - Fernando Meyer, Adrian Fritz, Zhi-Luo Deng, et al. (2022) [Critical Assessment of Metagenome Interpretation: the second round of challenges](https://doi.org/10.1038/s41592-022-01431-4) - you can read a summary of the discussion our DalMUG journal club had about the preprint of this paper [here](http://dalmug.org/CAMI2_preprint/).
 
-## Slightly random resources, mainly taken from Twitter
+# Slightly random resources, mainly taken from Twitter
 
 - [Writing a scientific article for beginners](https://www.sciencedirect.com/science/article/abs/pii/S1878764915001606)
 - [Resources for grad students (Twitter thread)](https://twitter.com/kaitlin_fogg/status/1192917053209899008)
