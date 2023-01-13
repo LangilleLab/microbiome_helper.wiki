@@ -16,12 +16,14 @@ These are all YouTube videos giving an overview of some aspect of microbiome seq
 - Functional analysis of shotgun metagenomic sequencing
 - Construction of Metagenome Assembled Genomes (MAGs) from shotgun metagenomic sequencing data - [Metagenome Analysis, Binning and Extracting Genomes](https://www.youtube.com/watch?v=BC9sxqAEs2s)
 - Other - [16S sequencing vs shotgun metagenomics](https://www.youtube.com/watch?v=kXYJ_Dc9qcc), [Canadian Bioinformatics Workshops](https://www.youtube.com/channel/UCKbkfKk65PZyRCzUwXOJung) (series of tutorials from different years that the workshops were run)
+- Introduction to Microbial 'Omics on the [Meren Lab website](https://merenlab.org/momics/) (not a Youtube video)
 
 ## Recommended tutorials to work through
 
 - [Patrick Schloss](http://www.schlosslab.org/) posts a weekly code club YouTube tutorial. These are aimed at some general topics in using R for data analysis, but are taught by a microbiome researcher and we think many are very useful. There are quite a lot available so we think it would be worth you working through at least some of them that seem like they would be of interest to you. Find a full list of them [here](https://riffomonas.org/code_club/)
 - [Microbiome Helper Amplicon sequencing](https://github.com/LangilleLab/microbiome_helper/wiki/Amplicon-SOP-v2-(qiime2-2020.8)) - this is the standard amplicon sequencing workflow that we use in the lab.
 - [QIIME2 tutorials](https://docs.qiime2.org/2022.2/tutorials/) - there are several different tutorials that you can work through on the QIIME2 website, with some toy data to use. 
+- Note that there are some further tutorials in the random section at the bottom of this page.
 
 ## Recommended reading
 
@@ -75,3 +77,16 @@ Here we have some papers that we think give a great overview of microbiome resea
 - Robyn J. Wright, André M. Comeau & Morgan G.I. Langille (preprint) [From defaults to databases: parameter and database choice dramatically impact the performance of metagenomic taxonomic classification tools](https://doi.org/10.1101/2022.04.27.489753)
 - Alexander Sczyrba, Peter Hofmann, Peter Belmann et al. (2017) [Critical Assessment of Metagenome Interpretation—a benchmark of metagenomics software](https://doi.org/10.1038/nmeth.4458)
 - Fernando Meyer, Adrian Fritz, Zhi-Luo Deng, et al. (2022) [Critical Assessment of Metagenome Interpretation: the second round of challenges](https://doi.org/10.1038/s41592-022-01431-4) - you can read a summary of the discussion our DalMUG journal club had about the preprint of this paper [here](http://dalmug.org/CAMI2_preprint/).
+
+## Slightly random resources, mainly taken from Twitter
+
+- [Writing a scientific article for beginners](https://www.sciencedirect.com/science/article/abs/pii/S1878764915001606)
+- [Resources for grad students (Twitter thread)](https://twitter.com/kaitlin_fogg/status/1192917053209899008)
+- [Coding Club data science for ecologists](https://ourcodingclub.github.io/tutorials.html) and [also here](https://ourcodingclub.github.io/course.html)
+- [Impressive plots made with ggplot (Twitter thread)](https://twitter.com/TrevorABranch/status/1223320448361828352?s=20&t=GMHEHr5FImGLwBCd5raXSA)
+- [Writing a good introduction](https://www.annaclemens.com/blog/introduction-section-scientific-paper-article)
+- [Examples of academic websites (Twitter thread)](https://twitter.com/ameliakwinter/status/1249535083309981697?s=20&t=GMHEHr5FImGLwBCd5raXSA) and [more examples of academic websites (another Twitter thread)](https://twitter.com/Brooke_Criswell/status/1278382925638258690?s=20&t=GMHEHr5FImGLwBCd5raXSA)
+- [Writing the discussion (Twitter thread)](https://twitter.com/Sara_elss/status/1251822072029945858)
+- [Free to read (I think?) Springer textbooks](https://link.springer.com/search?facet-content-type=%22Book%22&package=mat-covid19_textbooks&%23038;facet-language=%22En%22&%23038;sortOrder=newestFirst&%23038;showAll=true)
+- [Matplotlib cheat sheet](https://twitter.com/dr_shlee/status/1282772480046891010?s=20&t=GMHEHr5FImGLwBCd5raXSA)
+- [Practical Python programming course](https://dabeaz-course.github.io/practical-python/)
