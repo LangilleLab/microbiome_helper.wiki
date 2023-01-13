@@ -12,8 +12,8 @@ These are all YouTube videos giving an overview of some aspect of microbiome seq
 - Amplicon sequencing taxonomic analysis - [Bioinformatic analysis of 16S rRNA sequencing data](https://www.youtube.com/watch?v=bdyfS4HMWQc)
 - Amplicon sequencing functional prediction
 - Shotgun metagenomic sequencing - [Introduction to metagenomics](https://www.youtube.com/watch?v=TnWeVUx5ERU)
-- Taxonomic analysis of shotgun metagenomic sequencing
-- Functional analysis of shotgun metagenomic sequencing
+- Taxonomic analysis of shotgun metagenomic sequencing - [IMPACTT 2022](https://www.youtube.com/watch?v=TGtChWlN1vw)
+- Functional analysis of shotgun metagenomic sequencing - [IMPACTT 2022](https://www.youtube.com/watch?v=RDAgdHTRB-I)
 - Construction of Metagenome Assembled Genomes (MAGs) from shotgun metagenomic sequencing data - [Metagenome Analysis, Binning and Extracting Genomes](https://www.youtube.com/watch?v=BC9sxqAEs2s)
 - Other - [16S sequencing vs shotgun metagenomics](https://www.youtube.com/watch?v=kXYJ_Dc9qcc), [Canadian Bioinformatics Workshops](https://www.youtube.com/channel/UCKbkfKk65PZyRCzUwXOJung) (series of tutorials from different years that the workshops were run)
 - Introduction to Microbial 'Omics on the [Meren Lab website](https://merenlab.org/momics/) (not a Youtube video)
