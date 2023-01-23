@@ -72,9 +72,9 @@ qiime tools import \
     --input-format SingleEndFastqManifestPhred33V2
 ```
 
-### 1.6 Summarize trimmed FASTQs
+### 1.6 Summarize raw FASTQs
 
-You can run the `demux summarize` command after trimming the reads to get a report of the number of reads per sample and quality distribution across the reads. This generates a more basic output compared to FASTQC/MultiQC, but is sufficient for this step. 
+You can run the `demux summarize` command after importing the reads to get a report of the number of reads per sample and quality distribution across the reads. This generates a more basic output compared to FASTQC/MultiQC, but is sufficient for this step. 
 
 ```
 qiime demux summarize \
