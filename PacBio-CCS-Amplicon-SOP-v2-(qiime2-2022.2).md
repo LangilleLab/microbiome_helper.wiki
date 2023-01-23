@@ -235,21 +235,21 @@ In general though, it can be very informative if your sequencing reads are comin
 
 ```
 qiime taxa filter-table \
-   --i-table deblur_output/deblur_table_filt.qza \
+   --i-table dada2_output/dada2_table_filt.qza \
    --i-taxonomy taxa/classification.qza \
    --p-exclude mitochondria,chloroplast \
-   --o-filtered-table deblur_output/deblur_table_filt_contam.qza
+   --o-filtered-table dada2_output/dada2_table_filt_contam.qza
 ```
 
 If you do want to exclude all the unclassifieds, then run the following instead (with the above caveat that the line might need to be adapted according to the tax database used):
 
 ```
 qiime taxa filter-table \
-   --i-table deblur_output/deblur_table_filt.qza \
+   --i-table dada2_output/dada2_table_filt.qza \
    --i-taxonomy taxa/classification.qza \
    --p-include p__ \
    --p-exclude mitochondria,chloroplast \
-   --o-filtered-table deblur_output/deblur_table_filt_contam.qza
+   --o-filtered-table dada2_output/dada2_table_filt_contam.qza
 ```
 
 ### 4.3 Exclude low-depth samples
