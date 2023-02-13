@@ -6,8 +6,6 @@
 
 **Main SOPs**
 
-**[Illumina Amplicon Wet-Lab SOP](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Amplicon-Sequencing-Workflow)**
-
 **[Amplicon SOP v2 (virtual box workflow)](https://github.com/LangilleLab/microbiome_helper/wiki/Amplicon-SOP-v2-(qiime2-2018.6))**
 
 **[Amplicon SOP v2 (qiime2-2022.11)](https://github.com/LangilleLab/microbiome_helper/wiki/Amplicon-SOP-v2-(qiime2-2022.11))**
@@ -17,6 +15,8 @@
 **[Metagenomics SOP v2](https://github.com/LangilleLab/microbiome_helper/wiki/Metagenomics-standard-operating-procedure-v2)**
 
 **[Metagenomics SOP v3](https://github.com/LangilleLab/microbiome_helper/wiki/Metagenomics-Standard-Operating-Procedure-v3)**
+
+**[Wet-Lab SOPs on Protocols.io](https://www.protocols.io/workspaces/integrated-microbiome-resource-imr/publications)**
 
 **[Old SOPs](https://github.com/LangilleLab/microbiome_helper/wiki/Old-SOPs)**
 
