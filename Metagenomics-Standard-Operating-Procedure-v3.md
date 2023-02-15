@@ -350,13 +350,13 @@ python /home/dhwani/MyGit/MH2_test/add_6levelsTaxonomy_to_Kraken2Results.py --ta
 Finally, run the following script to convert the stratified RPKM output file generated in step 5.2 to the 4-column format required by the Visualizer app
 
 ```
-python /home/dhwani/MyGit/MH2_test/convert_stratifiedRpkm_to_SankeyFormat.py --StratFileName PROJECT-stratified-matrix-RPKM.txt --taxaAbundFile PROJECT-kraken2-abundance-matrix-6level-tax.txt --outfile PROJECT-rpkm-stratified-SankeyFormat.txt
+python /home/dhwani/MyGit/MH2_test/convert_stratifiedRpkm_to_SankeyFormat.py --StratFileName PROJECT-strat-matrix-RPKM.txt --taxaAbundFile PROJECT-kraken2_abundance_matrix-6level-tax.txt --outfile PROJECT-rpkm-stratified-SankeyFormat.txt
 ```
 
 * Run the visualizer app from Github Gist
 The visualizer app Jarrvis (Just Another stRatified Rpkm VISualizer) is available to run locally from the github gist at https://gist.github.com/dhwanidesai/943ff5fdbd94815cc27f302d9f56ff0b.
 
-To run this app you would require a local install of Rstudio (R version 3.6) with the shiny package (required). Once Rstudio is installed, open it and run the following commands
+To run this app you would require a local install of Rstudio (R version 4) with the shiny package (required). Once Rstudio is installed, open it and run the following commands
 ```
 library(shiny)
 runGist("943ff5fdbd94815cc27f302d9f56ff0b")
@@ -366,7 +366,7 @@ This should bring up the app interface. Here you can upload the stratified Rpkm 
 
 The app has options for collapsing the RPKM table at the desired level of taxonomy and the desired RPKM threshold for visualization.
 
-Clicking on the Sample group nodes will highlight the linkages to the taxonomy nodes and the corresponding function nodes. Hovering over nodes or links will display the underlying rpkm value.
+Clicking on the Sample group nodes will highlight the linkages to the taxonomy nodes and the corresponding function nodes. Hovering over nodes or links will display the underlying RPKM value.
 
 You can also select the format to download the resulting plot (png, pdf or jpeg).
 
