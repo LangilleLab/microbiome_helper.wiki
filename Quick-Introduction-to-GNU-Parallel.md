@@ -1,6 +1,5 @@
 Author: Gavin Douglas  
-First Created: 29 March 2017  
-Last Updated: 3 April 2017  
+First Created: 29 March 2017   
   
 ## Introduction  
   
