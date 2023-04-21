@@ -117,7 +117,7 @@ Then run Kraken2 with the ```--memory-mapping``` mode which looks for the databa
 ```
 parallel -j 1 'kraken2 --db /scratch/ramdisk/Kraken2_RefSeqCompleteV205/ \
     --threads 4 --output kraken2_outraw/{/.}.kraken.txt --report kraken2_kreport/{/.}.kreport \
-    --use-names --memory-mapping --confidence 0.5 {}' \
+    --use-names --confidence 0.5 --memory-mapping {}' \
     ::: cat_reads/*.fastq
 ```
 
