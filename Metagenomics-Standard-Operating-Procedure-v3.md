@@ -18,9 +18,9 @@ This workflow starts with raw paired-end MiSeq or NextSeq data in demultiplexed 
 
 ## 1. First Steps
     
-### 1.1 Join lanes together (all Illumina, except MiSeq)
+### 1.1 Join lanes together (only some Illumina)
 
-Concatenate multiple lanes of sequencing together (e.g. for NextSeq data). If you do **NOT** do this step, remember to change ```cat_lanes``` to ```raw_data``` in the further commands below that have assumed you are working with the most common type of metagenome data.
+Concatenate multiple lanes of sequencing together (e.g. for NextSeq550 data; NS2000 does not need this). If you do **NOT** do this step, remember to change ```cat_lanes``` to ```raw_data``` in the further commands below that have assumed you are working with the most common type of metagenome data.
 
 ```
 concat_lanes.pl raw_data/* -o cat_lanes -p 4
