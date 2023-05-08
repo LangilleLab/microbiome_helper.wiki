@@ -73,8 +73,9 @@ Clean up the output directory (helps downstream commands) by moving the discarde
 
 ```
 mkdir kneaddata_out/contam_seq
-
+mkdir kneaddata_out/unmatched_seq
 mv kneaddata_out/*_contam*.fastq kneaddata_out/contam_seq
+mv kneaddata_out/*_unmatched*.fastq kneaddata_out/unmatched_seq
 ```
 
 You can produce a logfile summarizing the kneadData output with this command:
