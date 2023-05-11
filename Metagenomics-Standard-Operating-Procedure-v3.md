@@ -103,7 +103,7 @@ Use Kraken2 with memory-/time-saving parameters to create the taxonomic profiles
 First, copy the Kraken2 database to the mounted **ramdisk** in your **scratch** location (on SSD drive) to put the database directly into RAM, which speeds up processing enormously as the database normally has to be read for each sample:
 
 ```
-cp -r /home/shared/Kraken2_RefSeqCompleteV205/ /scratch/ramdisk/
+cp -r /home/shared/RefSeqV214_5Oct2022_AllBacArcVir_CompEuk_KrakOther/ /scratch/ramdisk/
 ```
 
 Second, create the output directories:
