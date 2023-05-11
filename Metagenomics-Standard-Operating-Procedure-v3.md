@@ -116,7 +116,7 @@ mkdir kraken2_kreport
 Then run Kraken2 with the ```--memory-mapping``` mode which looks for the database in memory instead of loading it from the disk. Note that, aside from the underlying database used, the most important parameter which determines the quality of your results is the **confidence threshold** and we are using a value of 0.5 - there are several considerations when choosing a confidence threshold to use, such as whether you are more concerned with ensuring that you don't miss any taxa (no false negatives) or that you don't identify taxa that weren't actually there (no false positives), and the best confidence threshold to use also depends on which database you are using. We provide guidance on choosing an appropriate threshold in our [preprint](https://www.biorxiv.org/content/10.1101/2022.04.27.489753v1). We recommend initially choosing a representative subset of your samples and running them with a few different confidence thresholds - this will allow you to see at what point the proportion of reads classified really starts to drop off, as well as whether there is a point at which you no longer see taxa that you know to be in your samples. 
 
 ```
-parallel -j 1 'kraken2 --db /scratch/ramdisk/Kraken2_RefSeqCompleteV205/ \
+parallel -j 1 'kraken2 --db /scratch/ramdisk/RefSeqV214_5Oct2022_AllBacArcVir_CompEuk_KrakOther/ \
     --threads 4 --output kraken2_outraw/{/.}.kraken.txt --report kraken2_kreport/{/.}.kreport \
     --use-names --confidence 0.5 --memory-mapping {}' \
     ::: cat_reads/*.fastq
@@ -131,14 +131,14 @@ The raw numbers output by Kraken2 are always supposed to be corrected afterwards
 ```
 mkdir bracken_out
 
-parallel -j 4 'bracken -d /scratch/ramdisk/Kraken2_RefSeqCompleteV205/ \
+parallel -j 4 'bracken -d /scratch/ramdisk/RefSeqV214_5Oct2022_AllBacArcVir_CompEuk_KrakOther/ \
     -i {} -o bracken_out/{/.}.genus.bracken \
     -r 150 -l G -t 10' \
     ::: kraken2_kreport/*.kreport
 
 rm kraken2_kreport/*_bracken.kreport
 
-parallel -j 4 'bracken -d /scratch/ramdisk/Kraken2_RefSeqCompleteV205/ \
+parallel -j 4 'bracken -d /scratch/ramdisk/RefSeqV214_5Oct2022_AllBacArcVir_CompEuk_KrakOther/ \
     -i {} -o bracken_out/{/.}.phylum.bracken \
     -r 150 -l P -t 10' \
     ::: kraken2_kreport/*.kreport
