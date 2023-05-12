@@ -135,7 +135,8 @@ parallel -j 4 'bracken -d /scratch/ramdisk/RefSeqV214_5Oct2022_AllBacArcVir_Comp
     -i {} -o bracken_out/{/.}.genus.bracken \
     -r 150 -l G -t 10' \
     ::: kraken2_kreport/*.kreport
-
+```
+```
 rm kraken2_kreport/*_bracken.kreport
 
 parallel -j 4 'bracken -d /scratch/ramdisk/RefSeqV214_5Oct2022_AllBacArcVir_CompEuk_KrakOther/ \
