@@ -1,0 +1,5 @@
+For the 2023 ICG/Acenet we are teaching several modules, that you can find links to below.
+
+1. Microbiome analysis using QIIME2 with 16S data
+2. Microbial diversity metrics and data visualization with QIIME2
+3. Metagenome sequence data analysis with Kraken2 and Phyloseq
