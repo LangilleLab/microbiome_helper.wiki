@@ -1,4 +1,4 @@
-This tutorial is for the [2023 ICG bioinformatics workshop](https://www.impactt-microbiome.ca/bioinformatics-workshop/) running from May 24th-25th with access to Acenet servers. It is based on the Amplicon SOP v2 available on the [Microbiome Helper repository](https://github.com/LangilleLab/microbiome_helper/wiki/Amplicon-SOP-v2-(qiime2-2022.11)) and previous workshops designed by Diana Haider and Robert Beiko. 
+This tutorial is for the [2023 ICG bioinformatics workshop](https://github.com/LangilleLab/microbiome_helper/wiki/ICG-workshop-2023) running from May 24th-25th with access to Acenet servers. It is based on the Amplicon SOP v2 available on the [Microbiome Helper repository](https://github.com/LangilleLab/microbiome_helper/wiki/Amplicon-SOP-v2-(qiime2-2022.11)) and previous workshops designed by Diana Haider and Robert Beiko. 
 
 **Authors:** Monica Alvaro Fuss and Morgan Langille
 
