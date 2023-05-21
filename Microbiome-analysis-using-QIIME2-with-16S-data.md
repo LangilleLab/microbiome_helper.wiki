@@ -82,7 +82,7 @@ qiime tools import \
 
 All of the FASTQs are now in the single artifact file reads_qza/reads.qza. This file format can be a little confusing at first, but it is actually just a zipped folder. You can manipulate and explore these files better with the `qiime tools utilities` (e.g. `peek` and `view`).
 
-#### 1.4. Trim primers with cutadapt
+### 1.4. Trim primers with cutadapt
 
 Screen out reads that do not begin with primer sequence and remove primer sequence from reads using the [cutadapt](http://cutadapt.readthedocs.io/en/stable/guide.html) QIIME 2 plugin. The below primers correspond to the 16S V6-V8 region (Bacteria-specific primer set).
 
@@ -163,6 +163,7 @@ qiime deblur denoise-16S \
    --p-min-reads 1 \
    --output-dir deblur_output
 ```
+When running 18S and ITS data with deblur you will need to specify custom reference files, which can be downloaded [here](http://kronos.pharmacology.dal.ca/public_files/MH/deblur_non16S_ref/). Further instructions on denoising 18S and ITS can be found on the [Microbiome Helper repository](https://github.com/LangilleLab/microbiome_helper/wiki/Amplicon-SOP-v2-(qiime2-2022.11))
 
 ### 2.5. Summarizing deblur output
 
