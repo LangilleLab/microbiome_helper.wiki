@@ -4,4 +4,4 @@ For the 2023 ICG/Acenet we are teaching several modules, that you can find links
 2. [Microbial diversity metrics and data visualization with QIIME2](https://github.com/LangilleLab/microbiome_helper/wiki/Microbial-diversity-metrics-and-data-visualization-with-QIIME2)
 3. [Metagenome sequence data analysis with Kraken2 and Phyloseq](https://github.com/LangilleLab/microbiome_helper/wiki/Metagenome-sequence-data-analysis-with-Kraken2-and-Phyloseq)
 
-[Answers to questions]
+[Answers to questions](https://github.com/LangilleLab/microbiome_helper/wiki/Answers-to-questions)
