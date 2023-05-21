@@ -96,9 +96,9 @@ qiime diversity alpha-group-significance \
 
 Note that you can also export (see below) this or any other diversity metric file (ending in _.qza_) and analyze them with a different program.
 
-**Question 11: are there any significant differences in alpha diversity between any of our metadata categories?**
+**Question 2: are there any significant differences in alpha diversity between any of our metadata categories?**
 
-**Question 12: which metadata category appears to provide more separation in the beta diversity PCoA plots?**
+**Question 3: which metadata category appears to provide more separation in the beta diversity PCoA plots?**
 
 ## 4. Generate stacked bar chart of taxa relative abundances
 
@@ -112,7 +112,7 @@ qiime taxa barplot \
    --o-visualization taxa/taxa_barplot.qzv
 ```
 
-**Question 13: can you identify any patterns between the metadata groups?**
+**Question 4: can you identify any patterns between the metadata groups?**
 
 ## 5. Identifying differentially abundant features with ANCOM
 
@@ -135,7 +135,7 @@ qiime composition ancom \
    --output-dir ancom_output
 ```
 
-**Question 14: Does ANCOM identify any differentially abundant taxa between any of the metadata groups? If so, which one(s)?**
+**Question 5: Does ANCOM identify any differentially abundant taxa between any of the metadata groups? If so, which one(s)?**
 
 ## 6. Exporting the final abundance, profile and sequence files
 
