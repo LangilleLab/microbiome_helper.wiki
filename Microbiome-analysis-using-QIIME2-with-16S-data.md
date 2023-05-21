@@ -6,6 +6,12 @@ This tutorial is for the [2023 ICG bioinformatics workshop](https://github.com/L
 
 1. First steps
 
+2. Denoising the reads into amplicon sequence variants
+
+3. Assign taxonomy to ASVs
+
+4. Filtering resultant table
+
 ## Introduction
 
 This lab provides a walkthrough of an end-to-end pipeline using the command line interface for the analysis of high-throughput marker gene data. Commonly used marker genes for microbiome analysis include the 16S ribosomal RNA (rRNA) for prokaryotes, 18S rRNA for eukaryotes, and the internal transcribed spacer (ITS) for fungi. In this tutorial, we will explore a 16S rRNA dataset from wild blueberry (*Vaccinium angustifolium*) soil communities from both bulk and rhizosphere soils associated with either natural or managed habitats. You can read more about the study in these papers:
