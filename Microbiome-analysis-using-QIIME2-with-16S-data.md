@@ -136,7 +136,7 @@ qiime quality-filter q-score \
 
 ### 2.3. Summarize joined and filtered reads
 
-Almost there! This time we actually do need to know a little more about our reads to continue with the next step. Specifically, we need to select a length to trim back to that maintains the largest/acceptable quantity of reads during denoising. To generate a QZV file for your joined and filtered reads, use the following command
+It is a good idea at this point just to verify that there haven't been any substantial losses of reads, before going through the whole ASV process, at either the joining or quality-filtering steps above:
 
 ```
 qiime demux summarize \
