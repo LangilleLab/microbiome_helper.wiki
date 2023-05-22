@@ -79,7 +79,7 @@ Now we can submit this job file:
 ```{bash}
 sbatch kraken.job
 ```
-This should tell us the job number; we can check on the status of this job with ```seff NUM``` or on all jobs with ```squeue```.
+This give us something like ```Submitted batch job 77```; we can check on the status of this job with ```seff 77``` (replacing 77 with whichever number job yours is) or on all jobs with ```squeue```.
 
 While you wait for this job to run you can read a bit more about the kraken2 command below, or carry on to the visualizing the results using Phyloseq section. Once the command has finished you can run Bracken on the output. 
 
