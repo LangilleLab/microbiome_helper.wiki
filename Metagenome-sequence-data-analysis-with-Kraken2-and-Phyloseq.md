@@ -4,15 +4,15 @@ This tutorial is for the [2023 ICG bioinformatics workshop](https://www.impactt-
 
 ## Table of Contents
 
-1. Initial setup
+1. [Initial setup](https://github.com/LangilleLab/microbiome_helper/wiki/Metagenome-sequence-data-analysis-with-Kraken2-and-Phyloseq#initial-setup)
 
-2. Running Kraken2 using batch job submission
+2. [Running Kraken2 using batch job submission](https://github.com/LangilleLab/microbiome_helper/wiki/Metagenome-sequence-data-analysis-with-Kraken2-and-Phyloseq#running-kraken2-using-batch-job-submission)
 
-3. Running Bracken
+3. [Running Bracken](https://github.com/LangilleLab/microbiome_helper/wiki/Metagenome-sequence-data-analysis-with-Kraken2-and-Phyloseq#running-bracken)
 
-4. Visualizing the results using Phyloseq in R
+4. [Visualising the results using Phyloseq in R](https://github.com/LangilleLab/microbiome_helper/wiki/Metagenome-sequence-data-analysis-with-Kraken2-and-Phyloseq#visualizing-the-results-using-phyloseq-in-r)
 
-5. Optional additional material
+5. [Optional additional material](https://github.com/LangilleLab/microbiome_helper/wiki/Metagenome-sequence-data-analysis-with-Kraken2-and-Phyloseq#optional-additional-material)
 
 # Introduction
 
@@ -140,6 +140,39 @@ You should notice first that we have a very large proportion of unclassified rea
 The reason that we have so few reads classified here is because we've used the smallest Kraken2 database. We typically find that as the size of the database increases, so does the proportion of reads that can be classified because there's a higher chance that something similar to each of your reads exists in the database. Unfortunately the full RefSeq database is far too big to use in this workshop (it's ~1.2 TB), but that's what we've used to classify the samples for the data that you're using in the Phyloseq part of the workshop, below. 
 
 # Running Bracken
+
+The raw output files created by Kraken2 should be corrected using Bracken to get more accurate estimations on the abundance of different taxa at various taxonomic levels. While Kraken2 classifies each of our reads to their best locations within a taxonomic tree, in some cases this will result in a read being placed higher up in the tree due to two species or sometimes even genera (or higher ranks) sharing the exact same sequence (k-mer) to which that read matched. Bracken can be used to solve this issue by taking these reads and mapping them back to the genomes they might belong to. By doing this it generates new abundance estimates that take into account the problem laid out above.
+
+Once Kraken2 has finished running, we can run Bracken on these samples. Bracken doesn't require much memory at all so we can each run it at the same time without running into problems. 
+
+First we will make a directory to output the results to:
+```{bash}
+mkdir bracken_out
+```
+
+We have Bracken already pre-installed for you in a conda environment. You can read more about conda/Anaconda [here](https://conda.io/projects/conda/en/latest/user-guide/getting-started.html), but basically we often use it so that we can use e.g. program A requires version 2 of a program Z, that it is dependent on, while program B that we also have installed might require version 1 of program Z and installing version 2 might break program B. Conda makes sure that these separate versions stay separate from each another. It also often makes the installation of new packages very straightforward. 
+
+We have pre-installed Bracken in a conda environment that's available in a shared area and we can activate this environment like so:
+```{bash}
+conda activate ~/projects/def-sponsor00/SHARED/anaconda3/envs/bracken
+```
+We can see that it's worked because now instead of our command prompt saying something like this: ```(base) [user007@smallnode1 ~]$```, we should now see this: ```(bracken) [user007@smallnode1 ~]$```. We can check that we have the program that we want to use by running something like ```which bracken```, which should tell us the location of the program called ```bracken```. 
+
+Now we'll run Bracken:
+```{bash}
+parallel -j 1 'bracken -d k2_pluspf_08gb_20230314/ -i {1} -o bracken_out/{1/.}.{2}.bracken -r 150 -l {2} -t 1' \
+    ::: kraken2_kreport/*.kreport ::: S G P
+```
+In this example, we're using a program called parallel to run bracken on any .kreport files that we might have as well as at three different ranks; S (species), G (genus) and P (phylum). Parallel is a really useful program that can be used to run a program on multiple files at the same time, or, for example, just to loop through and run a program on all of the files in a folder or at different taxonomic ranks. 
+
+Here, we're giving Bracken several options:
+- ```-d``` - The database folder that contains the Bracken files in addition to the Kraken2 database (the e.g. ```database100mers.kmer_distrib``` files)
+- ```-i``` - The input kreport file from kraken2, denoted for parallel by {1} because it's the first option outside of the quoted bracken command after the ```:::```
+- ```-r``` - The length of the reads used for mapping
+- ```-l``` - The level at which to estimate taxon abundance (S indicates species), denoted for parallel by {2} because it's the second option outside of the quoted bracken command
+- ```-t``` - The number of reads required for a taxon to be used in the abundance estimate
+
+Note generally you would increase the -t argument to be somewhere between 0.1-1% of the total average read depth, however, since we are working with files that have already been subset we will not set this option. The reason for this is that k-mer based strategies such as kraken2 are notorious for making a large number of low abundance false positives. Check-out this [paper](https://www.cell.com/cell/fulltext/S0092-8674(19)30775-5) or our [paper](https://www.microbiologyresearch.org/content/journal/mgen/10.1099/mgen.0.000949) for more information.
 
 # Visualizing the results using Phyloseq in R
 
