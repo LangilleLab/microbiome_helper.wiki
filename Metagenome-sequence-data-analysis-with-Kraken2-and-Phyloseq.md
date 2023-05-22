@@ -110,7 +110,7 @@ Again, you can see [our paper](https://www.microbiologyresearch.org/content/jour
 
 Hopefully now that you've read about databases and confidence thresholds, the Kraken2 command has finished running.
 
-Now we will take a look at some of the output files from Kraken2. First take a look at the file in the kraken2_kreport folder with the less command. The first few lines should look something like this:
+Now we will take a look at some of the output files from Kraken2. First take a look at the file in the kraken2_kreport folder with the head -30 command. The first few lines should look something like this:
 ```{bash}
 98.50  98501   98501   U       0       unclassified
   1.50  1499    0       R       1       root
@@ -174,11 +174,24 @@ Here, we're giving Bracken several options:
 
 Note generally you would increase the -t argument to be somewhere between 0.1-1% of the total average read depth, however, since we are working with files that have already been subset we will not set this option. The reason for this is that k-mer based strategies such as kraken2 are notorious for making a large number of low abundance false positives. Check-out this [paper](https://www.cell.com/cell/fulltext/S0092-8674(19)30775-5) or our [paper](https://www.microbiologyresearch.org/content/journal/mgen/10.1099/mgen.0.000949) for more information.
 
+Usually if we had bracken results for multiple samples we would join all of these together (like we did in [this other workshop](https://github.com/LangilleLab/microbiome_helper/wiki/Metagenomics-(taxonomic-annotation;-IMPACTT-2022)#correcting-raw-kraken2-output-with-bracken), but with only one sample this isn't necessary. If you want to look at what this looks like though, take a look at the ```merged_output_0.1.species.bracken``` file with the ```head``` command. You will notice that the file has a number of different columns corresponding to different information about a single taxon.
+
+| Column Name      | Data Type     |
+| :------------- | :----------: |
+| name |  Taxonomic ID  |
+| taxonomy_id | NCBI taxonomic ID |
+| taxonomy lvl | Character representing the level of taxonomy |
+| SAMPLE.species.bracken_num | Number of reads that aligned to this classifcation for this SAMPLE|
+| SAMPLE.species.bracken_frac | Proportion of reads that aligned to this classification for this SAMPLE |
+| SAMPLE2.species.bracken_num | Number of reads that aligned to this classifcation for this SAMPLE2 |
+| SAMPLE2.species.bracken_frac | Proportion of reads that aligned to this classification for this SAMPLE2 |
+| etc.    |     |
+
 # Visualizing the results using Phyloseq in R
 
 Now we're going to explore the results a bit in R. Go to loaded modules (the hexagon) and search Rstudio if it doesn't already appear as an option. Click load and it should appear in the main window. Now launch it.
 
-Import the packages:
+First of all, we'll import the packages that we'll be using:
 ```{R}
 .libPaths("/project/def-sponsor00/R/lib")
 library(phyloseq)
@@ -187,24 +200,25 @@ library(ggplot2)
 library(randomcoloR)
 library(gridExtra)
 ```
+Note that because we've preinstalled these, the first line just tells R where it can find them. 
 
-Import the metadata:
+Next we'll read in the file that contains our metadata and we'll also set the row names to be the SampleID and then remove the first column (so we don't have the row names duplicated):
 ```{R}
-#import metadata and set the row names to be the SampleID
 metadata = read.csv('Blueberry_metadata_reduced.tsv', sep='\t')
 rownames(metadata) = metadata$SampleID
 metadata = metadata[,-1]
 ```
 
-Import the taxonomy information:
+Next we'll read in the taxonomy information about the species in our samples and we'll again change the row names and then remove the first column:
 ```{R}
 #import the taxonomy information and set the row names to be the species name
 tax = read.csv('tax_file_species_reduced_for_bracken.csv')
 rownames(tax) = tax[,1]
 tax <- tax[,-1]
 ```
+Note that this file isn't usually an output from Kraken2/Bracken - I've put it together based on the NCBI taxonomy information (which can be found [here](https://www.ncbi.nlm.nih.gov/taxonomy) for a browsable version or [here](https://ftp.ncbi.nlm.nih.gov/pub/taxonomy/) for a downloadable version. It's not necessary for analysis of our samples, but I find it useful to have information on which e.g. family a given species belongs to and be able to collapse the species at higher ranks. 
 
-Import the bracken output:
+Next we'll import the Bracken output and we'll perform a couple of things with it that you can see described in this chunk of code (note that using ```#``` ahead of some text means that it won't be interpreted as code by R so we can use it to make notes about what we're doing):
 ```{R}
 #import the bracken output at confidence = 0.1 and drop the other columns (we are only keeping the number of reads assigned to each species, not the relative abundance or taxonomy ID and level information)
 bracken = read.csv('merged_output_0.1.species.bracken', sep='\t')
@@ -225,7 +239,7 @@ for (i in 1:length(colnames(bracken_red))) {
 colnames(bracken_red) = new_column_names
 ```
 
-Convert the taxonomy information, metadata and bracken output to a phyloseq object:
+Now we'll convert the taxonomy information, metadata and bracken output to a phyloseq object:
 ```{R}
 #filter the taxonomy table to include only the species that are in the bracken table
 tax_red = subset(tax, rownames(tax) %in% rownames(bracken_red))
@@ -236,39 +250,36 @@ taxa_names(taxonomy) <- rownames(tax_red)
 physeq = phyloseq(otu_table(bracken_red, taxa_are_rows = TRUE), sample_data(metadata), taxonomy)
 ```
 
-First we'll perform all of the normalisations that we will want to use at some point
+Now we'll perform all of the normalisations that we will want to use at some point
 ```{R}
 physeq_rare <- rarefy_even_depth(physeq, sample.size = min(sample_sums(physeq)), replace = TRUE, trimOTUs = TRUE, verbose = TRUE) #rarefy to the lowest sample depth
 physeq_relabun  <- transform_sample_counts(physeq, function(x) (x / sum(x))*100) #convert to relative abundance
 ```
+There are different opinions in the microbiome community about how samples should be normalised to account for biases in sequencing, but for simplicity we're not getting into that today. If you're interested and want to know more, you can find several papers linked in the [microbiome for beginners](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-for-beginners) page.
 
 ## Stacked bar plots
 
 ### Domain
 
-```{R, results='hide', fig.keep='all'}
+```{R}
 palette = distinctColorPalette(30)
 rnk = "ta1"
-ps.rank = tax_glom(physeq_relabun, taxrank=rnk, NArm=FALSE)
-rank.sum = tapply(taxa_sums(ps.rank), tax_table(ps.rank)[, rnk], sum, na.rm=TRUE)
-top30 = names(sort(rank.sum, TRUE))[1:30]
-ps.rank = prune_taxa((tax_table(ps.rank)[, rnk] %in% top30), ps.rank)
-
-plot_bar(ps.rank, fill=rnk) + facet_wrap(c(~Description_1, ~Description_3), scales="free_x", nrow=1) + theme(legend.text=element_text(size=5), legend.key.size = unit(0.3, "cm")) + guides(fill=guide_legend(ncol=1)) + scale_fill_manual(values=palette)
+ps.domain = tax_glom(physeq_relabun, taxrank=rnk, NArm=FALSE)
+plot_bar(ps.domain, fill=rnk) + facet_wrap(c(~Description_1, ~Description_3), scales="free_x", nrow=1) + theme(legend.text=element_text(size=5), legend.key.size = unit(0.3, "cm")) + guides(fill=guide_legend(ncol=1)) + scale_fill_manual(values=palette)
 ```
 
 #### Phylum
 
-```{R, results='hide', fig.keep='all'}
-palette = distinctColorPalette(30)
-rnk = "ta3"
-ps.rank = tax_glom(physeq_relabun, taxrank=rnk, NArm=FALSE)
-rank.sum = tapply(taxa_sums(ps.rank), tax_table(ps.rank)[, rnk], sum, na.rm=TRUE)
+```{R}
+ps.phylum = tax_glom(physeq_relabun, taxrank="ta3", NArm=FALSE)
+rank.sum = tapply(taxa_sums(ps.phylum), tax_table(ps.phylum)[, "ta3"], sum, na.rm=TRUE)
 top30 = names(sort(rank.sum, TRUE))[1:30]
-ps.rank = prune_taxa((tax_table(ps.rank)[, rnk] %in% top30), ps.rank)
+ps.phylum = prune_taxa((tax_table(ps.phylum)[, rnk] %in% top30), ps.phylum)
 
-plot_bar(ps.rank, fill=rnk) + facet_wrap(c(~Description_1, ~Description_3), scales="free_x", nrow=1) + theme(legend.text=element_text(size=5), legend.key.size = unit(0.3, "cm")) + guides(fill=guide_legend(ncol=1)) + scale_fill_manual(values=palette)
+plot_bar(ps.phylum, fill=rnk) + facet_wrap(c(~Description_1, ~Description_3), scales="free_x", nrow=1) + theme(legend.text=element_text(size=5), legend.key.size = unit(0.3, "cm")) + guides(fill=guide_legend(ncol=1)) + scale_fill_manual(values=palette)
 ```
+
+**Can you modify this phylum level code to work at a lower rank?**
 
 ## Alpha diversity
 
