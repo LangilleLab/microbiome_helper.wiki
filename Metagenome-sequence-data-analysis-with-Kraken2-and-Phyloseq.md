@@ -34,7 +34,7 @@ ln -s ~/projects/def-sponsor00/SHARED/microbiome_metagenome/* .
 ```
 If you now list everything that is in this directory (using ```ls```) you should see a number of files and folders showing up in a turquoise colour. We haven't created a copy of these files, but we've created a link to them so that we can see them without typing in the full path to them (like creating a link to a folder on our Desktop). 
 
-If you take a look at the files in the ```subsampled_reads``` directory, you'll see 10 different samples in there that match the 16S samples you were looking at earlier. If you have a look at one of the files using the ```head``` command (you can exit by typing ```q```), you'll see the format is the same as for the 16S files with lines for the sequence name, sequence and quality information for each sequence. These files have also been sub-sampled to have only 100,000 sequences per file. This is not typical for metagenomic reads but helps us be able to process them within the short amount of time we have in this workshop; these samples had XX,XXX,XXX-XX,XXX,XXX reads initially. 
+If you take a look at the files in the ```subsampled_reads``` directory, you'll see 10 different samples in there that match the 16S samples you were looking at earlier. If you have a look at one of the files using the ```head``` command (you can exit by typing ```q```), you'll see the format is the same as for the 16S files with lines for the sequence name, sequence and quality information for each sequence. These files have also been sub-sampled to have only 100,000 sequences per file. This is not typical for metagenomic reads but helps us be able to process them within the short amount of time we have in this workshop; these samples had 10,613,908-43,508,088 reads initially.
 
 # Running Kraken2 using batch job submission
 
@@ -67,15 +67,13 @@ Now copy the following into this:
 #SBATCH --mem=10G
 #SBATCH --time=0-00:30
 #SBATCH --cpus-per-task=4
-SAMPLE=BBXXX
-CONF=0.0
 source /home/userYYY/.bashrc
 conda activate ~/projects/def-sponsor00/SHARED/anaconda3/envs/kraken
-kraken2 --db  k2_pluspf_08gb_20230314/ --threads 4 --output kraken2_outraw/$SAMPLE_$CONF_minikraken.kraken.txt --report kraken2_kreport/$SAMPLE_$CONF_minikraken.kreport --use-names --confidence $CONF subsampled_reads/$SAMPLE.fastq
+kraken2 --db  k2_pluspf_08gb_20230314/ --threads 4 --output /home/userYYY/kraken2_outraw/BBXXX_0.0_minikraken.kraken.txt --report /home/userYYY/kraken2_kreport/BBXXX_0.0_minikraken.kreport --use-names --confidence 0.0 /home/userYYY/subsampled_reads/BBXXX.fastq
 ```
 You should edit all of the instances of "userYYY" to be your user number and you should change the sample name BBXXX to a sample of your choosing. Once you are finished you can type ```esc``` to enter insert mode and then ```:x``` followed by enter to exit this text document while saving the changes you have made. 
 
-In this file we've given a job name, specified file names for the output of the job and for any errors encountered to be written to, set the maximum amount of memory allowed, the maximum time allowed, the maximum number of CPUs or threads and then we've given the sample name (```SAMPLE```), confidence threshold (see below; CONF), set the location that the server can find the installed programs to use (the ```source``` and ```conda activate``` lines) and finally, the kraken2 command to be run. 
+In this file we've given a job name, specified file names for the output of the job and for any errors encountered to be written to, set the maximum amount of memory allowed, the maximum time allowed, the maximum number of CPUs or threads and then we've set the location that the server can find the installed programs to use (the ```source``` and ```conda activate``` lines) and finally, the kraken2 command to be run. 
 
 Now we can submit this job file:
 ```{bash}
@@ -114,21 +112,17 @@ Hopefully now that you've read about databases and confidence thresholds, the Kr
 
 Now we will take a look at some of the output files from Kraken2. First take a look at the file in the kraken2_kreport folder with the less command. The first few lines should look something like this:
 ```{bash}
-99.96  99962   99962   U       0       unclassified
-  0.04  38      0       R       1       root
-  0.04  38      4       R1      131567    cellular organisms
-  0.02  24      3       D       2           Bacteria
-  0.01  11      1       P       1224          Pseudomonadota
-  0.01  6       0       C       28211           Alphaproteobacteria
-  0.01  6       1       O       356               Hyphomicrobiales
-  0.01  5       1       F       41294               Nitrobacteraceae
-  0.00  4       0       G       374                   Bradyrhizobium
-  0.00  1       0       S       44255                   Bradyrhizobium oligotrophicum
-  0.00  1       1       S1      1245469                   Bradyrhizobium oligotrophicum S58
-  0.00  1       1       S       2840469                 Bradyrhizobium sediminis
-  0.00  1       0       G1      2631580                 unclassified Bradyrhizobium
-  0.00  1       1       S       2782641                   Bradyrhizobium sp. 170
-  0.00  1       1       S       1437360                 Bradyrhizobium erythrophlei
+98.50  98501   98501   U       0       unclassified
+  1.50  1499    0       R       1       root
+  1.50  1498    43      R1      131567    cellular organisms
+  1.26  1259    133     D       2           Bacteria
+  0.53  531     50      P       1224          Pseudomonadota
+  0.26  262     25      C       28211           Alphaproteobacteria
+  0.18  182     17      O       356               Hyphomicrobiales
+  0.12  124     27      F       41294               Nitrobacteraceae
+  0.09  87      40      G       374                   Bradyrhizobium
+  0.02  16      16      S       1437360                 Bradyrhizobium erythrophlei
+  0.02  16      6       G1      2631580                 unclassified Bradyrhizobium
 ```
 
 The columns here are (from the [Kraken2 manual](https://github.com/DerrickWood/kraken2/wiki/Manual)):
@@ -141,7 +135,7 @@ The columns here are (from the [Kraken2 manual](https://github.com/DerrickWood/k
 | 5 | NCBI taxonomic ID number |
 | 6 | Indented scientific name |
 
-You should notice first that we have a very large proportion of unclassified reads. In the example output above, 99.96% of sequences were unclassified while only 0.04% of sequences were classified. The output is hierarchical, so going down, we can see that 68.94% of sequences were from cellular organisms (so almost all of the classified sequences), and 68.94% were Bacterial sequences. If we look at the second and third columns for the Bacteria, we can see that 588 of the 33,101 sequences that were classified as Bacteria weren't classified to any rank lower than Bacteria (Domain rank).
+You should notice first that we have a very large proportion of unclassified reads. In the example output above, 98.50% of sequences were unclassified while only 1.50% of sequences were classified. The output is hierarchical, so going down, we can see that 1.50% of sequences were from cellular organisms (so almost all of the classified sequences), and 1.26% were Bacterial sequences. If we look at the second and third columns for the Bacteria, we can see that 133 of the 1,259 sequences that were classified as Bacteria weren't classified to any rank lower than Bacteria (Domain rank).
 
 The reason that we have so few reads classified here is because we've used the smallest Kraken2 database. We typically find that as the size of the database increases, so does the proportion of reads that can be classified because there's a higher chance that something similar to each of your reads exists in the database. Unfortunately the full RefSeq database is far too big to use in this workshop (it's ~1.2 TB), but that's what we've used to classify the samples for the data that you're using in the Phyloseq part of the workshop, below. 
 
