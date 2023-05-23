@@ -4,13 +4,13 @@ This tutorial is for the [2023 ICG bioinformatics workshop](https://github.com/L
 
 ## Table of Contents
 
-1. First steps
+1. [First steps](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-analysis-using-QIIME2-with-16S-data#1-first-steps)
 
-2. Denoising the reads into amplicon sequence variants
+2. [Denoising the reads into amplicon sequence variants](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-analysis-using-QIIME2-with-16S-data#2-denoising-the-reads-into-amplicon-sequence-variants)
 
-3. Assign taxonomy to ASVs
+3. [Assign taxonomy to ASVs](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-analysis-using-QIIME2-with-16S-data#3-assign-taxonomy-to-asvs)
 
-4. Filtering resultant table
+4. [Filtering resultant table](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-analysis-using-QIIME2-with-16S-data#4-filtering-resultant-table)
 
 ## Introduction
 
