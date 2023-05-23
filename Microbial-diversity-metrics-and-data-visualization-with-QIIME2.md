@@ -4,17 +4,17 @@ This tutorial is for the [2023 ICG bioinformatics workshop](https://github.com/L
 
 ## Table of Contents
 
-1. Build tree
+1. [Build tree](https://github.com/LangilleLab/microbiome_helper/wiki/Microbial-diversity-metrics-and-data-visualization-with-QIIME2#1-build-tree-withsepp-qiime-2-plugin)
 
-2. Generate rarefaction curves
+2. [Generate rarefaction curves](https://github.com/LangilleLab/microbiome_helper/wiki/Microbial-diversity-metrics-and-data-visualization-with-QIIME2#2-generate-rarefaction-curves)
 
-3. Calculating diversity metrics and generating ordination plots
+3. [Calculating diversity metrics and generating ordination plots](https://github.com/LangilleLab/microbiome_helper/wiki/Microbial-diversity-metrics-and-data-visualization-with-QIIME2#3-calculating-diversity-metrics-and-generating-ordination-plots)
 
-4. Generate stacked bar chart of taxa relative abundances
+4. [Generate stacked bar chart of taxa relative abundances](https://github.com/LangilleLab/microbiome_helper/wiki/Microbial-diversity-metrics-and-data-visualization-with-QIIME2#4-generate-stacked-bar-chart-of-taxa-relative-abundances)
 
-5. Identifying differentially abundant features with ANCOM
+5. [Identifying differentially abundant features with ANCOM](https://github.com/LangilleLab/microbiome_helper/wiki/Microbial-diversity-metrics-and-data-visualization-with-QIIME2#5-identifying-differentially-abundant-features-with-ancom)
 
-6. Exporting the final abundance, profile and sequence files
+6. [Exporting the final abundance, profile and sequence files](https://github.com/LangilleLab/microbiome_helper/wiki/Microbial-diversity-metrics-and-data-visualization-with-QIIME2#6-exporting-the-final-abundance-profile-and-sequence-files)
 
 ## Introduction
 
