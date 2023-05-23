@@ -189,7 +189,9 @@ Usually if we had bracken results for multiple samples we would join all of thes
 
 # Visualizing the results using Phyloseq in R
 
-Now we're going to explore the results a bit in R. Go to loaded modules (the hexagon) and search Rstudio if it doesn't already appear as an option. Click load and it should appear in the main window. Now launch it.
+Now we're going to explore the results a bit in RStudio. We'll mainly be using [Phyloseq](https://joey711.github.io/phyloseq/), which is a popular package for microbiome data analysis as once you've got your data into the correct format for it, it has lots of really useful functions that you can use for simple visualisation and exploration of your data. The initial steps of getting your data into the correct format for it can be a bit fiddly, but it's really useful and easy to use once you've performed these. 
+
+Open up JupyterLab and go to loaded modules (the hexagon) and search Rstudio if it doesn't already appear as an option. Click load and it should appear in the main window. Now launch it.
 
 First of all, we'll import the packages that we'll be using:
 ```{R}
@@ -249,8 +251,9 @@ taxa_names(taxonomy) <- rownames(tax_red)
 #import the bracken table, metadata and taxonomy information to a single phyloseq object
 physeq = phyloseq(otu_table(bracken_red, taxa_are_rows = TRUE), sample_data(metadata), taxonomy)
 ```
+Now we have our data imported to the phyloseq object (named "physeq") and from here we'll just be using this object.
 
-Now we'll perform all of the normalisations that we will want to use at some point
+Now we'll perform the normalisations that we will want to use:
 ```{R}
 physeq_rare <- rarefy_even_depth(physeq, sample.size = min(sample_sums(physeq)), replace = TRUE, trimOTUs = TRUE, verbose = TRUE) #rarefy to the lowest sample depth
 physeq_relabun  <- transform_sample_counts(physeq, function(x) (x / sum(x))*100) #convert to relative abundance
@@ -259,32 +262,40 @@ There are different opinions in the microbiome community about how samples shoul
 
 ## Stacked bar plots
 
+We will often use something like a stacked bar plot to get a quick overview of the data. Here we'll use the relative abundance phyloseq object to get a quick overview of how the community is composed. 
+
 ### Domain
 
+First we'll look at the domain (Bacteria/Archaea/Eukaryotes) level:
 ```{R}
 palette = distinctColorPalette(30)
-rnk = "ta1"
-ps.domain = tax_glom(physeq_relabun, taxrank=rnk, NArm=FALSE)
-plot_bar(ps.domain, fill=rnk) + facet_wrap(c(~Description_1, ~Description_3), scales="free_x", nrow=1) + theme(legend.text=element_text(size=5), legend.key.size = unit(0.3, "cm")) + guides(fill=guide_legend(ncol=1)) + scale_fill_manual(values=palette)
+ps.domain = tax_glom(physeq_relabun, taxrank="ta1", NArm=FALSE)
+plot_bar(ps.domain, fill="ta1") + facet_wrap(c(~Description_1, ~Description_3), scales="free_x", nrow=1) + theme(legend.text=element_text(size=5), legend.key.size = unit(0.3, "cm")) + guides(fill=guide_legend(ncol=1)) + scale_fill_manual(values=palette)
 ```
+The first line here defines the colour palette that we want to use (and that we want it to have 30 distinct colours), the second line groups our phyloseq object to the domain level (called "ta1" here) and then the third line is used for plotting the stacked barplot. You can go ahead and run just parts of this line to see how each part of the code changes the plotted graph, e.g. ```plot_bar(ps.domain, fill="ta1")```, ```plot_bar(ps.domain, fill="ta1") + facet_wrap(c(~Description_1, ~Description_3), scales="free_x", nrow=1)```, etc.
+
+**Question: Here you should see that there are also Eukaryotes in your samples. What do you notice about the distribution of the Eukaryotes in different samples?**
 
 #### Phylum
 
+Now we'll look at the phylum level:
 ```{R}
 ps.phylum = tax_glom(physeq_relabun, taxrank="ta3", NArm=FALSE)
 rank.sum = tapply(taxa_sums(ps.phylum), tax_table(ps.phylum)[, "ta3"], sum, na.rm=TRUE)
 top30 = names(sort(rank.sum, TRUE))[1:30]
 ps.phylum = prune_taxa((tax_table(ps.phylum)[, rnk] %in% top30), ps.phylum)
-
-plot_bar(ps.phylum, fill=rnk) + facet_wrap(c(~Description_1, ~Description_3), scales="free_x", nrow=1) + theme(legend.text=element_text(size=5), legend.key.size = unit(0.3, "cm")) + guides(fill=guide_legend(ncol=1)) + scale_fill_manual(values=palette)
+plot_bar(ps.phylum, fill="ta3") + facet_wrap(c(~Description_1, ~Description_3), scales="free_x", nrow=1) + theme(legend.text=element_text(size=5), legend.key.size = unit(0.3, "cm")) + guides(fill=guide_legend(ncol=1)) + scale_fill_manual(values=palette)
 ```
+Here we're doing the same as above, but we're doing this at the rank of "ta3" rather than "ta1", and because we now have more than just three taxa at this rank, we're first filtering our table to include only the 30 most abundant taxa. 
 
-**Can you modify this phylum level code to work at a lower rank?**
+**Question: Can you modify this phylum level code to work at a lower rank?**
 
 ## Alpha diversity
 
+Now we'll have a look at some measures of alpha diversity in our samples. 
+
 Richness (observed ASVs), Chao1, Simpsons & Shannon diversity.</br>
-The diversity measures can't be calculated on numbers that aren't integers, so we can't calculate these for the relative abundance or CLR transformed data.
+The diversity measures can't be calculated on numbers that aren't integers, so we can't calculate these for the relative abundance data.
 
 Per sample:
 ```{R, results='hide', fig.keep='all'}
