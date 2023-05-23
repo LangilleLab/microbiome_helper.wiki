@@ -33,6 +33,8 @@ In part 1 we will cover the basics of marker gene analysis from raw reads to fil
 
 QIIME2 is recommended to be run in an independent `conda` environment to ensure consistency between different versions of the packages it uses. For this instance, a QIIME2 environment was already installed, it just needs to be activated. [Here](https://docs.qiime2.org/2022.8/install/native/#install-qiime-2-within-a-conda-environment) are the instructions for installation if you need them. 
 
+You can read more about conda/Anaconda [here](https://conda.io/projects/conda/en/latest/user-guide/getting-started.html), but basically we often use it so that we can use *e.g.* program A requires version 2 of a program Z, that it is dependent on, while program B that we also have installed might require version 1 of program Z and installing version 2 might break program B. Conda makes sure that these separate versions stay separate from each another. It also often makes the installation of new packages very straightforward.
+
 ```
 conda activate qiime2-2023.2
 ```
