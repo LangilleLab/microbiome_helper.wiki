@@ -49,7 +49,7 @@ conda deactivate
 
 ## 1. Build tree with [SEPP QIIME 2 plugin](https://github.com/qiime2/q2-fragment-insertion)
 
-[SEPP](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5904434/) is one method for placing short sequences into a reference phylogenetic tree. This is a useful way of determining a phylogenetic tree for your ASVs. **For 16S data** you can do this with q2-fragment-insertion using the below command:
+[SEPP](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5904434/) is one method for placing short sequences into a reference phylogenetic tree. This is a useful way of determining a phylogenetic tree for your ASVs. **For 16S data** you can do this with q2-fragment-insertion using the below command. **Again, due to memory constraints, you can copy the output into your folder with the following command:** 
 
 ```
 qiime fragment-insertion sepp \
