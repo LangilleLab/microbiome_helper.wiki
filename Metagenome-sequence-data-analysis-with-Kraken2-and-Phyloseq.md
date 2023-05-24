@@ -224,7 +224,6 @@ metadata = metadata[,-1]
 
 Next we'll read in the taxonomy information about the species in our samples and we'll again change the row names and then remove the first column:
 ```{R}
-#import the taxonomy information and set the row names to be the species name
 tax = read.csv('tax_file_species_reduced_for_bracken.csv')
 rownames(tax) = tax[,1]
 tax <- tax[,-1]
