@@ -52,6 +52,12 @@ conda deactivate
 [SEPP](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5904434/) is one method for placing short sequences into a reference phylogenetic tree. This is a useful way of determining a phylogenetic tree for your ASVs. **For 16S data** you can do this with q2-fragment-insertion using the below command. **Again, due to memory constraints, you can copy the output into your folder with the following command:** 
 
 ```
+cp ~/projects/def-sponsor00/SHARED/microbiome_amplicon/asvs_tree.qza
+```
+```
+cp ~/projects/def-sponsor00/SHARED/microbiome_amplicon/insertion-placements.qza
+```
+```
 qiime fragment-insertion sepp \
    --i-representative-sequences deblur_output/rep_seqs_final.qza \
    --i-reference-database /home/shared/rRNA_db/16S/sepp-refs-gg-13-8.qza \
