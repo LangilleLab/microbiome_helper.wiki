@@ -27,7 +27,7 @@ In part 1 we will cover the basics of marker gene analysis from raw reads to fil
 
 - Visualizing your data is always a good idea at any time during an analysis. In the interest of time, you will only be required to do so when you need to retrieve specific information from the visualization, but we have added some optional steps for you to explore if you wish.
 
-- If you run out of memory, we will provide the necessary output files.
+- Due to the time and memory constraints of this workshop, we will provide some of the necessary output files.
 
 #### Activate QIIME2 conda environment
 
@@ -138,7 +138,7 @@ qiime quality-filter q-score \
 
 ### 2.3. Summarize joined and filtered reads
 
-It is a good idea at this point just to verify that there haven't been any substantial losses of reads, before going through the whole ASV process, at either the joining or quality-filtering steps above:
+It is a good idea at this point just to verify that there haven't been any substantial losses of reads, before going through the whole ASV process, at either the joining or quality-filtering steps above. You will also need to select a length to trim back to that maintains the largest/acceptable quantity of reads during denoising. 
 
 ```
 qiime demux summarize \
@@ -150,11 +150,11 @@ Now open the file in [QIIME2 View](https://view.qiime2.org/) and look at the Ove
 
 **Question 4: How long are our forward reads? Why are there no reverse reads in our file?**
 
-**Question 5: What would be a good cut-off?**
+**Question 5: What would be a good trim length for our reads?**
 
 ### 2.4. Running Deblur
 
-Running the [deblur](https://github.com/biocore/deblur) workflow will correct the raw reads into amplicon sequence variants (ASVs). This denoising tool filters out reads that either do match to known noise or that do not match with low similarity to the expected amplicon region. Note that the below command will retain singletons, which would have been filtered out unless we set --p-min-reads 1, and is for 16S sequences only. For other amplicon regions, you can either use the denoise-other option in the command and specify a reference database of sequences to use for positive filtering (as in the below versions for 18S and ITS) or use DADA2. We must also specify the trim length (previous step) to prevent getting an error message. 
+Running the [deblur](https://github.com/biocore/deblur) workflow will correct the raw reads into amplicon sequence variants (ASVs). This denoising tool filters out reads that either do match to known noise or that do not match with low similarity to the expected amplicon region. Note that the below command will retain singletons, which would have been filtered out unless we set --p-min-reads 1, and is for 16S sequences only. For other amplicon regions, you can either use the denoise-other option in the command and specify a reference database of sequences to use for positive filtering (as in the below versions for 18S and ITS) or use DADA2. We must also specify the trim length (previous step) to prevent getting an error message. **Due to time and memory constraints, we have provided the denoising output for you.**
 
 ```
 qiime deblur denoise-16S \
@@ -198,7 +198,7 @@ Custom classifiers for the ITS region that we have generated from the UNITE data
 
 ### 3.2. Run taxonomic classification
 
-You can run the taxonomic classification with this command, which is one of the longest running and most memory-intensive command of the SOP. If you receive an error related to insufficient memory (and if you cannot increase your memory usage) then you can look into the --p-reads-per-batch option and set this to be lower than the default (which is dynamic depending on sample depth and the number of threads) and also try running the command with fewer jobs (e.g. set --p-n-jobs 1). Because of the memory constraints of this workshop, we have provided the classification output for you. 
+You can run the taxonomic classification with this command, which is one of the longest running and most memory-intensive command of the SOP. If you receive an error related to insufficient memory (and if you cannot increase your memory usage) then you can look into the --p-reads-per-batch option and set this to be lower than the default (which is dynamic depending on sample depth and the number of threads) and also try running the command with fewer jobs (e.g. set --p-n-jobs 1). **Because of the memory constraints of this workshop, we have provided the classification output for you.**
 
 ```
 qiime feature-classifier classify-sklearn \
