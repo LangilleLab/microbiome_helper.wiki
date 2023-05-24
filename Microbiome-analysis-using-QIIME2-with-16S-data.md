@@ -219,7 +219,7 @@ cp ~/projects/def-sponsor00/SHARED/microbiome_amplicon/taxa .
 ```
 qiime feature-classifier classify-sklearn \
    --i-reads deblur_output/representative_sequences.qza \
-   --i-classifier ~/workshop_16S_test/silva-138-99-nb-classifier.qza \
+   --i-classifier ~/projects/def-sponsor00/SHARED/microbiome_amplicon/silva-138-99-nb-classifier.qza \
    --p-n-jobs 4 \
    --output-dir taxa
 ```
