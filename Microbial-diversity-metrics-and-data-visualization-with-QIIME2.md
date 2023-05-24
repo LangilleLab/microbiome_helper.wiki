@@ -60,7 +60,7 @@ cp ~/projects/def-sponsor00/SHARED/microbiome_amplicon/insertion-placements.qza 
 ```
 qiime fragment-insertion sepp \
    --i-representative-sequences deblur_output/rep_seqs_final.qza \
-   --i-reference-database /home/shared/rRNA_db/16S/sepp-refs-gg-13-8.qza \
+   --i-reference-database ~/projects/def-sponsor00/SHARED/microbiome_amplicon/sepp-refs-gg-13-8.qza \
    --o-tree asvs-tree.qza \
    --o-placements insertion-placements.qza \
    --p-threads 4
