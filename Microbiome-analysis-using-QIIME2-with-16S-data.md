@@ -48,12 +48,20 @@ conda deactivate
 
 ### 1.1. Inspect raw data
 
-First, let's take a look at the directory containing our raw reads as well as our metadata file. 
+First, let's create a link to the raw data and take a look at the files. Then we take a look at the directory containing our raw reads as well as our metadata file. 
 
+```
+ln -s ~/projects/def-sponsor00/SHARED/microbiome_amplicon/raw_data/ .
+```
 ```
 ls raw_data
 ```
 
+Let's copy and examine our  metadata file as well. 
+
+```
+ln -s ~/projects/def-sponsor00/SHARED/microbiome_amplicon/Blueberry_metadata_reduced.tsv .
+```
 ```
 head Blueberry_metadata_reduced.tsv
 ```
