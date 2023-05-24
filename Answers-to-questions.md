@@ -24,7 +24,7 @@ The forward read median length is 405 nucleotides. There are no reverse reads be
 
 **Question 5: What would be a good cut-off?** 
 
-There is no one right answer for this question, but a nice and round cut-off length of 400 nucleotides is good enough to maintain a proper balance between depth and quality. 
+There is no one right answer for this question, but a nice and round trim length of 400 nucleotides is good enough to maintain a proper balance between depth and quality. 
 
 **Question 6: What is the mean sequencing depth per sample after denoising?**
 
