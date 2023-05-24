@@ -108,21 +108,22 @@ Again, you can see [our paper](https://www.microbiologyresearch.org/content/jour
 
 ### Back to the Kraken2 output
 
-Hopefully now that you've read about databases and confidence thresholds, the Kraken2 command has finished running.
-
-Now we will take a look at some of the output files from Kraken2. First take a look at the file in the kraken2_kreport folder with the head -30 command. The first few lines should look something like this:
+Now we will take a look at some of the output files from Kraken2. First take a look at a file in the ```kraken2_kreport_refseq``` folder with ```head -30 kraken2_kreport_mini/BB190_0.0_minikraken.kreport```. The first few lines should look something like this:
 ```{bash}
-98.50  98501   98501   U       0       unclassified
-  1.50  1499    0       R       1       root
-  1.50  1498    43      R1      131567    cellular organisms
-  1.26  1259    133     D       2           Bacteria
-  0.53  531     50      P       1224          Pseudomonadota
-  0.26  262     25      C       28211           Alphaproteobacteria
-  0.18  182     17      O       356               Hyphomicrobiales
-  0.12  124     27      F       41294               Nitrobacteraceae
-  0.09  87      40      G       374                   Bradyrhizobium
-  0.02  16      16      S       1437360                 Bradyrhizobium erythrophlei
-  0.02  16      6       G1      2631580                 unclassified Bradyrhizobium
+92.79	4603672	4603672	U	0	unclassified
+  7.21	357516	251	R	1	root
+  7.20	357015	2589	R1	131567	  cellular organisms
+  7.03	348734	29028	D	2	    Bacteria
+  3.50	173651	13906	P	1224	      Pseudomonadota
+  2.26	112004	9162	C	28211	        Alphaproteobacteria
+  1.70	84372	9284	O	356	          Hyphomicrobiales
+  1.06	52698	4984	F	41294	            Nitrobacteraceae
+  0.90	44453	15558	G	374	              Bradyrhizobium
+  0.20	10170	10170	S	1437360	                Bradyrhizobium erythrophlei
+  0.16	7763	1740	G1	2631580	                unclassified Bradyrhizobium
+  0.01	593	593	S	2782654	                  Bradyrhizobium sp. 186
+  0.01	480	480	S	2782665	                  Bradyrhizobium sp. 200
+  0.01	475	475	S	2782641	                  Bradyrhizobium sp. 170
 ```
 
 The columns here are (from the [Kraken2 manual](https://github.com/DerrickWood/kraken2/wiki/Manual)):
@@ -135,9 +136,19 @@ The columns here are (from the [Kraken2 manual](https://github.com/DerrickWood/k
 | 5 | NCBI taxonomic ID number |
 | 6 | Indented scientific name |
 
-You should notice first that we have a very large proportion of unclassified reads. In the example output above, 98.50% of sequences were unclassified while only 1.50% of sequences were classified. The output is hierarchical, so going down, we can see that 1.50% of sequences were from cellular organisms (so almost all of the classified sequences), and 1.26% were Bacterial sequences. If we look at the second and third columns for the Bacteria, we can see that 133 of the 1,259 sequences that were classified as Bacteria weren't classified to any rank lower than Bacteria (Domain rank).
+You should notice first that we have a very large proportion of unclassified reads. In the example output above, 92.79% of sequences were unclassified while only 7.21% of sequences were classified. The output is hierarchical, so going down, we can see that 7.20% of sequences were from cellular organisms (so almost all of the classified sequences), and 7.03% were Bacterial sequences. If we look at the second and third columns for the Bacteria, we can see that 29,028 of the 348,734 sequences that were classified as Bacteria weren't classified to any rank lower than Bacteria (Domain rank).
 
-The reason that we have so few reads classified here is because we've used the smallest Kraken2 database. We typically find that as the size of the database increases, so does the proportion of reads that can be classified because there's a higher chance that something similar to each of your reads exists in the database. Unfortunately the full RefSeq database is far too big to use in this workshop (it's ~1.2 TB), but that's what we've used to classify the samples for the data that you're using in the Phyloseq part of the workshop, below. 
+The reason that we have so few reads classified here is because we've used the smallest Kraken2 database. We typically find that as the size of the database increases, so does the proportion of reads that can be classified because there's a higher chance that something similar to each of your reads exists in the database. Unfortunately the full RefSeq database is far too big to use in this workshop (it's ~1.2 TB), but that's what we've used to classify the samples for the data that you're using in the Phyloseq part of the workshop, below. Now take a look at the same sample that's been classified using the full database: ```head -30 kraken2_kreport_refseq/BB190_0.0.kreport```
+
+**Question: How many more reads are classified using the full database than with the mini database?**
+
+Now take a look at a sample that was classified using a different confidence threshold with the full database, *e.g.*: ```head -30 kraken2_kreport_refseq/BB190_0.2.kreport```
+
+**Question: What do you notice about the number, or proportion, of reads that have been classified?**
+
+Now look at the same sample but classified with the mini database and a higher confidence threshold, *e.g.*: ```head -30 kraken2_kreport_mini/BB190_0.2_minikraken.kreport```
+
+**Question: What do you notice now about the number of reads that have been classified? Does this seem like an appropriate confidence threshold to use?**
 
 # Running Bracken
 
@@ -292,27 +303,32 @@ Here we're doing the same as above, but we're doing this at the rank of "ta3" ra
 
 ## Alpha diversity
 
-Now we'll have a look at some measures of alpha diversity in our samples. 
+Now we'll have a look at some measures of alpha diversity in our samples. We're going to be looking at Richness (observed taxa), Chao1 richness (estimated richness) and Simpson's diversity (a measure of diversity which takes into account the number of species present, as well as the relative abundance of each species). The diversity measures can't be calculated on numbers that aren't integers, so we can't calculate these for the relative abundance data. We also don't have a tree for the metagenomic data so we can't use Faith's phylogenetic diversity.
 
-Richness (observed ASVs), Chao1, Simpsons & Shannon diversity.</br>
-The diversity measures can't be calculated on numbers that aren't integers, so we can't calculate these for the relative abundance data.
+**Question: Why do we not usually have a phylogenetic tree for read-based metagenomic analyses?**
 
-Per sample:
+First we'll plot alpha diversity individually for each sample:
 ```{R, results='hide', fig.keep='all'}
-plot_richness(physeq_rare, measures=c("Observed", "Chao1", "Simpson", "Shannon"))
+plot_richness(physeq_rare, measures=c("Observed", "Chao1", "Simpson"))
 ```
+
+And now we'll take a look at the differences in alpha diversity between the groups.
 
 Per group (bulk vs rhizosphere):
 ```{R, results='hide', fig.keep='all'}
-plot_richness(physeq_rare, x="Description_1", measures=c("Observed", "Chao1", "Simpson", "Shannon")) + geom_boxplot()
+plot_richness(physeq_rare, x="Description_1", measures=c("Observed", "Chao1", "Simpson")) + geom_boxplot()
 ```
 
 Per group (forest vs managed):
 ```{R, results='hide', fig.keep='all'}
-plot_richness(physeq_rare, x="Description_3", measures=c("Observed", "Chao1", "Simpson", "Shannon")) + geom_boxplot()
+plot_richness(physeq_rare, x="Description_3", measures=c("Observed", "Chao1", "Simpson")) + geom_boxplot()
 ```
 
+**Question: What patterns do you notice with the alpha diversity between groups?**
+
 ## Beta diversity ordination plots
+
+
 
 Bray-Curtis dissimilarity:
 ```{R, results='hide', fig.keep='all'}
