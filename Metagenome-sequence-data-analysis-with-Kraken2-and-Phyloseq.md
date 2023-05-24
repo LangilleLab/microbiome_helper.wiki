@@ -140,15 +140,15 @@ You should notice first that we have a very large proportion of unclassified rea
 
 The reason that we have so few reads classified here is because we've used the smallest Kraken2 database. We typically find that as the size of the database increases, so does the proportion of reads that can be classified because there's a higher chance that something similar to each of your reads exists in the database. Unfortunately the full RefSeq database is far too big to use in this workshop (it's ~1.2 TB), but that's what we've used to classify the samples for the data that you're using in the Phyloseq part of the workshop, below. Now take a look at the same sample that's been classified using the full database: ```head -30 kraken2_kreport_refseq/BB190_0.0.kreport```
 
-**Question: How many more reads are classified using the full database than with the mini database?**
+**Question 1: How many more reads are classified using the full database than with the mini database?**
 
 Now take a look at a sample that was classified using a different confidence threshold with the full database, *e.g.*: ```head -30 kraken2_kreport_refseq/BB190_0.2.kreport```
 
-**Question: What do you notice about the number, or proportion, of reads that have been classified?**
+**Question 2: What do you notice about the number, or proportion, of reads that have been classified?**
 
 Now look at the same sample but classified with the mini database and a higher confidence threshold, *e.g.*: ```head -30 kraken2_kreport_mini/BB190_0.2_minikraken.kreport```
 
-**Question: What do you notice now about the number of reads that have been classified? Does this seem like an appropriate confidence threshold to use?**
+**Question 3: What do you notice now about the number of reads that have been classified? Does this seem like an appropriate confidence threshold to use?**
 
 # Running Bracken
 
@@ -285,7 +285,7 @@ plot_bar(ps.domain, fill="ta1") + facet_wrap(c(~Description_1, ~Description_3), 
 ```
 The first line here defines the colour palette that we want to use (and that we want it to have 30 distinct colours), the second line groups our phyloseq object to the domain level (called "ta1" here) and then the third line is used for plotting the stacked barplot. You can go ahead and run just parts of this line to see how each part of the code changes the plotted graph, e.g. ```plot_bar(ps.domain, fill="ta1")```, ```plot_bar(ps.domain, fill="ta1") + facet_wrap(c(~Description_1, ~Description_3), scales="free_x", nrow=1)```, etc.
 
-**Question: Here you should see that there are also Eukaryotes in your samples. What do you notice about the distribution of the Eukaryotes in different samples?**
+**Question 4: Here you should see that there are also Eukaryotes in your samples. What do you notice about the distribution of the Eukaryotes in different samples?**
 
 #### Phylum
 
@@ -299,13 +299,13 @@ plot_bar(ps.phylum, fill="ta3") + facet_wrap(c(~Description_1, ~Description_3), 
 ```
 Here we're doing the same as above, but we're doing this at the rank of "ta3" rather than "ta1", and because we now have more than just three taxa at this rank, we're first filtering our table to include only the 30 most abundant taxa. 
 
-**Question: Can you modify this phylum level code to work at a lower rank?**
+**Question 5: Can you modify this phylum level code to work at a lower rank?**
 
 ## Alpha diversity
 
 Now we'll have a look at some measures of alpha diversity in our samples. We're going to be looking at Richness (observed taxa), Chao1 richness (estimated richness) and Simpson's diversity (a measure of diversity which takes into account the number of species present, as well as the relative abundance of each species). The diversity measures can't be calculated on numbers that aren't integers, so we can't calculate these for the relative abundance data. We also don't have a tree for the metagenomic data so we can't use Faith's phylogenetic diversity.
 
-**Question: Why do we not usually have a phylogenetic tree for read-based metagenomic analyses?**
+**Question 6: Why do we not usually have a phylogenetic tree for read-based metagenomic analyses?**
 
 First we'll plot alpha diversity individually for each sample:
 ```{R, results='hide', fig.keep='all'}
@@ -324,11 +324,11 @@ Per group (forest vs managed):
 plot_richness(physeq_rare, x="Description_3", measures=c("Observed", "Chao1", "Simpson")) + geom_boxplot()
 ```
 
-**Question: What patterns do you notice with the alpha diversity between groups?**
+**Question 7: What patterns do you notice with the alpha diversity between groups?**
 
 ## Beta diversity ordination plots
 
-
+As you heard earlier, there are a lot of different beta diversity metrics that we could use, but we'll just take a look at two of them; Bray-Curtis dissimilarity (which takes into account the relative abundance of taxa) and Jaccard distance (which accounts only for the presence/absence of taxa). Here we're also using the ```adonis2``` function to perform PERMANOVA tests. These tell us about any significant differences between groups.
 
 Bray-Curtis dissimilarity:
 ```{R, results='hide', fig.keep='all'}
@@ -339,4 +339,25 @@ distance <- phyloseq::distance(ps, method="bray", weighted=F)
 adonis2(distance ~ sample_data(ps)$Description_1*sample_data(ps)$Description_3)
 ```
 
+**Question 8: What can you tell about the samples from how they group on the PCoA plots? Does this agree with the results of the PERMANOVA tests?**
+
+Jaccard distance:
+```{R, results='hide', fig.keep='all'}
+ps = physeq_rare
+ps.ord <- ordinate(ps, "PCoA", "jaccard")
+plot_ordination(ps, ps.ord, type="samples", color="Description_1", shape="Description_3")
+distance <- phyloseq::distance(ps, method="jaccard", weighted=F)
+adonis2(distance ~ sample_data(ps)$Description_1*sample_data(ps)$Description_3)
+```
+
+**Question 9: How do these results compare with those for Bray-Curtis dissimilarity? What does this tell you about the abundances of different taxa?**
+
 # Optional additional material
+
+If you've finished everything and want more to do, try redoing the above analyses with a different Bracken file.
+
+Right now, we've looked at the results for the full RefSeq database run with a confidence threshold of 0.1 (```bracken_out_merged_species/merged_output_0.1.species.bracken```). You could have a look at:
+- How changing the confidence threshold changes the results (*e.g.* using a much higher confidence threshold:  ```bracken_out_merged_species/merged_output_0.5.species.bracken```, or no confidence threshold at all: ```bracken_out_merged_species/merged_output_0.0.species.bracken```
+- How changing the database changes the results (using the Mini database with either no confidence threshold: ```bracken_out_merged_mini/merged_output_0.0.species.bracken```, or a very low one: ```bracken_out_merged_mini/merged_output_0.1.species.bracken``` (remember that from what we saw above, there were very few reads classified when we try using a higher confidence threshold with the Mini database)
+
+You will need to change the line that reads: ```bracken = read.csv('merged_output_0.1.species.bracken', sep='\t')```, but all of the other subsequent lines should work. 
