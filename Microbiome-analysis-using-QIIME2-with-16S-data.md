@@ -143,6 +143,8 @@ qiime demux summarize \
    --o-visualization reads_qza/reads_trimmed_summary.qzv
 ```
 
+#### **Click [here](http://kronos.pharmacology.dal.ca/public_files/icg_workshop/) to access and download any files from the server onto your machine (i.e. to upload to QIIME2 View).**
+
 ## 2. Denoising the reads into amplicon sequence variants
 
 Different denoising tools require different levels of preprocessing before the actual denoising happens. For example, DADA2 performs read joining and quality filtering as part of the denoising step itself, and can be run directly after trimming the primers. Due to speed considerations, we'll be using Deblur instead, which requires that these steps be carried out separately. Guidelines for running DADA2 can be found [here](https://github.com/LangilleLab/microbiome_helper/wiki/QIIME2-DADA2-Quick-Reference). 
@@ -178,6 +180,8 @@ qiime demux summarize \
    --o-visualization reads_qza/reads_trimmed_joined_filt_summary.qzv
 ```
 
+#### **Click [here](http://kronos.pharmacology.dal.ca/public_files/icg_workshop/) to access and download any files from the server onto your machine (i.e. to upload to QIIME2 View).**
+
 Now open the file in [QIIME2 View](https://view.qiime2.org/) and look at the Overview and Interactive Quality Plot tabs to explore your data and answer the following questions. 
 
 **Question 4: How long are our forward reads? Why are there no reverse reads in our file?**
@@ -212,6 +216,8 @@ qiime feature-table summarize \
    --i-table deblur_output/table.qza \
    --o-visualization deblur_output/deblur_table_summary.qzv
 ```
+
+#### **Click [here](http://kronos.pharmacology.dal.ca/public_files/icg_workshop/) to access and download any files from the server onto your machine (i.e. to upload to QIIME2 View).**
 
 **Question 6: What is the mean sequencing depth per sample after denoising?**
 
@@ -265,6 +271,8 @@ qiime feature-table tabulate-seqs \
    --o-visualization deblur_output/representative_sequences.qzv
 ```
 
+#### **Click [here](http://kronos.pharmacology.dal.ca/public_files/icg_workshop/) to access and download any files from the server onto your machine (i.e. to upload to QIIME2 View).**
+
 This QZV file tabulates the denoised sequences. Clicking on the nucleotide sequence links to a BLASTn search for that sequence.  By comparing these BLAST hits with the taxonomic assignment of ASVs generated above you can reassure yourself that the taxonomic assignments overall worked correctly. It's a good idea to select ~5 ASVs to BLAST for this validation, which should be from taxonomically different groups, such as different phyla, according to the taxonomic classifier.
 
 ## 4. Filtering resultant table
@@ -317,6 +325,8 @@ qiime feature-table summarize \
    --o-visualization deblur_output/deblur_table_filt_contam_summary.qzv
 ```
 
+#### **Click [here](http://kronos.pharmacology.dal.ca/public_files/icg_workshop/) to access and download any files from the server onto your machine (i.e. to upload to QIIME2 View).**
+
 **Question 8: What is the maximum sequencing depth across all samples?**
 
 Happy? Copy a final table. 
@@ -341,3 +351,5 @@ qiime feature-table summarize \
    --i-table deblur_output/deblur_table_final.qza \
    --o-visualization deblur_output/deblur_table_final_summary.qzv
 ```
+
+#### **Click [here](http://kronos.pharmacology.dal.ca/public_files/icg_workshop/) to access and download any files from the server onto your machine (i.e. to upload to QIIME2 View).**
