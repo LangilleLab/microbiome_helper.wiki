@@ -2,7 +2,7 @@ These are answers for the 2023 ICG bioinformatics workshop running from May 24th
 
 **Authors:** Robyn Wright, Monica Alvaro Fuss and Morgan Langille
 
-The answers shown here are for the [Microbiome analysis using QIIME2 with 16S data](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-analysis-using-QIIME2-with-16S-data) and the [Microbial diversity metrics and data visualization with QIIME2](https://github.com/LangilleLab/microbiome_helper/wiki/Microbial-diversity-metrics-and-data-visualization-with-QIIME2).
+The answers shown here are for the [Microbiome analysis using QIIME2 with 16S data](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-analysis-using-QIIME2-with-16S-data), the [Microbial diversity metrics and data visualization with QIIME2](https://github.com/LangilleLab/microbiome_helper/wiki/Microbial-diversity-metrics-and-data-visualization-with-QIIME2) and the [Metagenome sequence data analysis with Kraken2 and Phyloseq](https://github.com/LangilleLab/microbiome_helper/wiki/Metagenome-sequence-data-analysis-with-Kraken2-and-Phyloseq).
 
 ## Microbiome analysis using QIIME2 with 16S data
 
