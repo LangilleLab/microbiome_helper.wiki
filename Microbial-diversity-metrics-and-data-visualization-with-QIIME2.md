@@ -89,6 +89,8 @@ For alpha diversity visualizations, you will need to produce boxplots comparing 
 qiime diversity alpha-group-significance --i-alpha-diversity diversity/shannon_vector.qza --m-metadata-file Blueberry_metadata_reduced.tsv --o-visualization diversity/shannon_compare_groups.qzv
 ```
 
+*Hint: you will need to change this command for the other alpha diversity metrics. You can see the other metrics available by running ```ls diversity/*_vector.qza```*
+
 #### **Click [here](http://kronos.pharmacology.dal.ca/public_files/icg_workshop/) to access and download any files from the server onto your machine (i.e. to upload to QIIME2 View).**
 
 Note that you can also export (see below) this or any other diversity metric file (ending in _.qza_) and analyze them with a different program.
