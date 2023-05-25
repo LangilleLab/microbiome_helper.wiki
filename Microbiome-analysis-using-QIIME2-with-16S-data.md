@@ -29,7 +29,13 @@ In part 1 we will cover the basics of marker gene analysis from raw reads to fil
 
 - Due to the time and memory constraints of this workshop, we will provide some of the necessary output files.
 
-#### Activate QIIME2 conda environment
+## Getting set up
+
+From JupyterHub, run the following command and type in the password provided:
+
+```
+student@kronos.pharmacology.dal.ca
+```
 
 QIIME2 is recommended to be run in an independent `conda` environment to ensure consistency between different versions of the packages it uses. For this instance, a QIIME2 environment was already installed, it just needs to be activated. [Here](https://docs.qiime2.org/2022.8/install/native/#install-qiime-2-within-a-conda-environment) are the instructions for installation if you need them. 
 
@@ -44,23 +50,33 @@ When you are finished this tutorial you can deactivate the conda environment usi
 ```
 conda deactivate
 ```
+
+Create your tutorial directory, replace "<your_name>" with your actual first name (no spaces allowed). For example, for me I would call it "monica_lab". Then, move into this directory:
+
+```
+mkdir ~/<your_name>_lab/
+```
+```
+cd ~/<your_name>_lab/
+```
+
+Link the tutorial data:
+
+```
+ln -s ~/home/student/microbiome_amplicon/raw_data/ .
+ln -s ~/home/student/microbiome_amplicon/Blueberry_metadata_reduced.tsv .
+```
+
+Good to go!
+
 ## 1. First steps
 
 ### 1.1. Inspect raw data
 
-First, let's create a link to the raw data and take a look at the files. Then we take a look at the directory containing our raw reads as well as our metadata file. 
+First, let's take a look at the directory containing our raw reads as well as our metadata file. 
 
-```
-ln -s ~/projects/def-sponsor00/SHARED/microbiome_amplicon/raw_data/ .
-```
 ```
 ls raw_data
-```
-
-Let's copy and examine our  metadata file as well. 
-
-```
-ln -s ~/projects/def-sponsor00/SHARED/microbiome_amplicon/Blueberry_metadata_reduced.tsv .
 ```
 ```
 head Blueberry_metadata_reduced.tsv
