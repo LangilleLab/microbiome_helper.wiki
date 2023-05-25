@@ -34,7 +34,7 @@ In part 1 we will cover the basics of marker gene analysis from raw reads to fil
 From JupyterHub, run the following command and type in the password provided:
 
 ```
-student@kronos.pharmacology.dal.ca
+ssh student@kronos.pharmacology.dal.ca
 ```
 
 QIIME2 is recommended to be run in an independent `conda` environment to ensure consistency between different versions of the packages it uses. For this instance, a QIIME2 environment was already installed, it just needs to be activated. [Here](https://docs.qiime2.org/2022.8/install/native/#install-qiime-2-within-a-conda-environment) are the instructions for installation if you need them. 
