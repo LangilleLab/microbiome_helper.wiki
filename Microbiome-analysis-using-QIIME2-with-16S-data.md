@@ -107,11 +107,7 @@ mkdir reads_qza
 ```
 
 ```
-qiime tools import \
-   --type SampleData[PairedEndSequencesWithQuality] \
-   --input-path raw_data/ \
-   --output-path reads_qza/reads.qza \
-   --input-format CasavaOneEightSingleLanePerSampleDirFmt
+qiime tools import --type SampleData[PairedEndSequencesWithQuality] --input-path raw_data/ --output-path reads_qza/reads.qza --input-format CasavaOneEightSingleLanePerSampleDirFmt
 ```
 
 All of the FASTQs are now in the single artifact file reads_qza/reads.qza. This file format can be a little confusing at first, but it is actually just a zipped folder. You can manipulate and explore these files better with the `qiime tools utilities` (e.g. `peek` and `view`).
