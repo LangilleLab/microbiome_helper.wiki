@@ -117,14 +117,7 @@ All of the FASTQs are now in the single artifact file reads_qza/reads.qza. This
 Screen out reads that do not begin with primer sequence and remove primer sequence from reads using the [cutadapt](http://cutadapt.readthedocs.io/en/stable/guide.html) QIIME 2 plugin. The below primers correspond to the 16S V6-V8 region (Bacteria-specific primer set).
 
 ```
-qiime cutadapt trim-paired \
-   --i-demultiplexed-sequences reads_qza/reads.qza \
-   --p-cores 4 \
-   --p-front-f ACGCGHNRAACCTTACC \
-   --p-front-r ACGGGCRGTGWGTRCAA \
-   --p-discard-untrimmed \
-   --p-no-indels \
-   --o-trimmed-sequences reads_qza/reads_trimmed.qza
+qiime cutadapt trim-paired --i-demultiplexed-sequences reads_qza/reads.qza --p-cores 4 --p-front-f ACGCGHNRAACCTTACC --p-front-r ACGGGCRGTGWGTRCAA --p-discard-untrimmed --p-no-indels --o-trimmed-sequences reads_qza/reads_trimmed.qza
 ```
 
 **Question 3: What would happen if you ran this exact command on V4/V5-amplified sequences?**
@@ -134,9 +127,7 @@ qiime cutadapt trim-paired \
 Visualizing your output data is a good idea after any step. We still have a few preprocessing requirements to check off our list before denoising, so we can wait until these steps are complete to visualize our data. However, if you would like to see what paired-end reads look like before joining, run the following command and open the QZV file in [QIIME2 View](https://view.qiime2.org/):
 
 ```
-qiime demux summarize \
-   --i-data reads_qza/reads_trimmed.qza \
-   --o-visualization reads_qza/reads_trimmed_summary.qzv
+qiime demux summarize --i-data reads_qza/reads_trimmed.qza --o-visualization reads_qza/reads_trimmed_summary.qzv
 ```
 
 #### **Click [here](http://kronos.pharmacology.dal.ca/public_files/icg_workshop/) to access and download any files from the server onto your machine (i.e. to upload to QIIME2 View).**
@@ -150,9 +141,7 @@ Different denoising tools require different levels of preprocessing before the a
 Forward and reverse reads can be joined with [VSEARCH](https://github.com/torognes/vsearch) as shown below.
 
 ```
-qiime vsearch merge-pairs \
-   --i-demultiplexed-seqs reads_qza/reads_trimmed.qza \
-   --o-merged-sequences reads_qza/reads_trimmed_joined.qza
+qiime vsearch merge-pairs --i-demultiplexed-seqs reads_qza/reads_trimmed.qza --o-merged-sequences reads_qza/reads_trimmed_joined.qza
 ```
 
 ### 2.2. Filter out low-quality reads
@@ -160,10 +149,7 @@ qiime vsearch merge-pairs \
 This command will filter out low-quality reads based on the default options.
 
 ```
-qiime quality-filter q-score \
-   --i-demux reads_qza/reads_trimmed_joined.qza \
-   --o-filter-stats filt_stats.qza \
-   --o-filtered-sequences reads_qza/reads_trimmed_joined_filt.qza
+qiime quality-filter q-score --i-demux reads_qza/reads_trimmed_joined.qza --o-filter-stats filt_stats.qza --o-filtered-sequences reads_qza/reads_trimmed_joined_filt.qza
 ```
 
 ### 2.3. Summarize joined and filtered reads
@@ -171,9 +157,7 @@ qiime quality-filter q-score \
 It is a good idea at this point just to verify that there haven't been any substantial losses of reads, before going through the whole ASV process, at either the joining or quality-filtering steps above. You will also need to select a length to trim back to that maintains the largest/acceptable quantity of reads during denoising. 
 
 ```
-qiime demux summarize \
-   --i-data reads_qza/reads_trimmed_joined_filt.qza \
-   --o-visualization reads_qza/reads_trimmed_joined_filt_summary.qzv
+qiime demux summarize --i-data reads_qza/reads_trimmed_joined_filt.qza --o-visualization reads_qza/reads_trimmed_joined_filt_summary.qzv
 ```
 
 #### **Click [here](http://kronos.pharmacology.dal.ca/public_files/icg_workshop/) to access and download any files from the server onto your machine (i.e. to upload to QIIME2 View).**
@@ -193,13 +177,7 @@ cp /home/student/microbiome_amplicon/deblur_output .
 ```
 
 ```
-qiime deblur denoise-16S \
-   --i-demultiplexed-seqs reads_qza/reads_trimmed_joined_filt.qza \
-   --p-trim-length X \
-   --p-sample-stats \
-   --p-jobs-to-start 4 \
-   --p-min-reads 1 \
-   --output-dir deblur_output
+qiime deblur denoise-16S --i-demultiplexed-seqs reads_qza/reads_trimmed_joined_filt.qza --p-trim-length X --p-sample-stats --p-jobs-to-start 4 --p-min-reads 1 --output-dir deblur_output
 ```
 When running 18S and ITS data with deblur you will need to specify custom reference files, which can be downloaded [here](http://kronos.pharmacology.dal.ca/public_files/MH/deblur_non16S_ref/). Further instructions on denoising 18S and ITS can be found on the [Microbiome Helper repository](https://github.com/LangilleLab/microbiome_helper/wiki/Amplicon-SOP-v2-(qiime2-2022.11))
 
@@ -208,9 +186,7 @@ When running 18S and ITS data with deblur you will need to specify custom refere
 Once a denoising pipeline has been run you can summarize the output table with the below command, which will create a visualization artifact for you to view. We will use this visualization later to determine the the cut-offs for filtering the table below, but for now you should mainly take a look at the visualization to ensure that sufficient reads have been retained after running deblur. This denoising tool filters out reads that either do match to known noise or that do not match with low similarity to the expected amplicon region. If your samples have very low depth after running deblur (compared to the input read depth) this could be a red flag that either you ran the tool incorrectly, you have a lot of noise in your data, or that deblur is inappropriate for your dataset.
 
 ```
-qiime feature-table summarize \
-   --i-table deblur_output/table.qza \
-   --o-visualization deblur_output/deblur_table_summary.qzv
+qiime feature-table summarize --i-table deblur_output/table.qza --o-visualization deblur_output/deblur_table_summary.qzv
 ```
 
 #### **Click [here](http://kronos.pharmacology.dal.ca/public_files/icg_workshop/) to access and download any files from the server onto your machine (i.e. to upload to QIIME2 View).**
@@ -243,11 +219,7 @@ cp /home/student/microbiome_amplicon/taxa .
 ```
 
 ```
-qiime feature-classifier classify-sklearn \
-   --i-reads deblur_output/representative_sequences.qza \
-   --i-classifier ~/projects/def-sponsor00/SHARED/microbiome_amplicon/silva-138-99-nb-classifier.qza \
-   --p-n-jobs 4 \
-   --output-dir taxa
+qiime feature-classifier classify-sklearn --i-reads deblur_output/representative_sequences.qza --i-classifier ~/projects/def-sponsor00/SHARED/microbiome_amplicon/silva-138-99-nb-classifier.qza --p-n-jobs 4 --output-dir taxa
 ```
 
 ### *3.3 (Optional) Assess subset of taxonomic assignments with BLAST*
@@ -255,16 +227,13 @@ qiime feature-classifier classify-sklearn \
 As with all QZA files, you can export the output file to take a look at the classifications and confidence scores:
 
 ```
-qiime tools export \
-   --input-path taxa/classification.qza --output-path taxa
+qiime tools export --input-path taxa/classification.qza --output-path taxa
 ```
 
 The performance of the taxonomic classification is difficult to assess without a gold-standard reference, but nonetheless one basic sanity check is to compare the taxonomic assignments with the top BLASTn hits for certain ASVs. First, generate a QZV file for the denoised representative sequences in QIIME 2 by running:
 
 ```
-qiime feature-table tabulate-seqs \
-   --i-data deblur_output/representative_sequences.qza \
-   --o-visualization deblur_output/representative_sequences.qzv
+qiime feature-table tabulate-seqs --i-data deblur_output/representative_sequences.qza --o-visualization deblur_output/representative_sequences.qzv
 ```
 
 #### **Click [here](http://kronos.pharmacology.dal.ca/public_files/icg_workshop/) to access and download any files from the server onto your machine (i.e. to upload to QIIME2 View).**
@@ -282,11 +251,7 @@ Based on the summary visualization created in step 2.5 above you can choose a cu
 Once you've determined how you would like to filter your table you can do so with this command (X is a placeholder for your choice):
 
 ```
-qiime feature-table filter-features \
-   --i-table deblur_output/table.qza \
-   --p-min-frequency X \
-   --p-min-samples 1 \
-   --o-filtered-table deblur_output/deblur_table_filt.qza
+qiime feature-table filter-features --i-table deblur_output/table.qza --p-min-frequency X --p-min-samples 1 --o-filtered-table deblur_output/deblur_table_filt.qza
 ```
 ### 4.2. Filter out contaminant and unclassified ASVs
 
@@ -297,12 +262,7 @@ In general though, it can be very informative if your sequencing reads are comin
 If you do want to exclude all the unclassifieds, then run the following instead (with the above caveat that the line might need to be adapted according to the tax database used):
 
 ```
-qiime taxa filter-table \
-   --i-table deblur_output/deblur_table_filt.qza \
-   --i-taxonomy taxa/classification.qza \
-   --p-include p__ \
-   --p-exclude mitochondria,chloroplast \
-   --o-filtered-table deblur_output/deblur_table_filt_contam.qza
+qiime taxa filter-table --i-table deblur_output/deblur_table_filt.qza --i-taxonomy taxa/classification.qza --p-include p__ --p-exclude mitochondria,chloroplast --o-filtered-table deblur_output/deblur_table_filt_contam.qza
 ```
 
 ### *4.3. (Optional) Exclude low-depth samples*
@@ -316,9 +276,7 @@ Ideally you would choose this cut-off after visualizing rarefaction curves to de
 Check output after filtering. 
 
 ```
-qiime feature-table summarize \
-   --i-table deblur_output/deblur_table_filt_contam.qza \
-   --o-visualization deblur_output/deblur_table_filt_contam_summary.qzv
+qiime feature-table summarize --i-table deblur_output/deblur_table_filt_contam.qza --o-visualization deblur_output/deblur_table_filt_contam_summary.qzv
 ```
 
 #### **Click [here](http://kronos.pharmacology.dal.ca/public_files/icg_workshop/) to access and download any files from the server onto your machine (i.e. to upload to QIIME2 View).**
@@ -334,18 +292,13 @@ cp deblur_output/deblur_table_filt_contam.qza deblur_output/deblur_table_final.q
 Once we have our final filtered table we will need to subset the QZA of ASV sequences to the same set. You can exclude any removed ASVs from the sequence file with this command:
 
 ```
-qiime feature-table filter-seqs \
-   --i-data deblur_output/representative_sequences.qza \
-   --i-table deblur_output/deblur_table_final.qza \
-   --o-filtered-data deblur_output/rep_seqs_final.qza
+qiime feature-table filter-seqs --i-data deblur_output/representative_sequences.qza --i-table deblur_output/deblur_table_final.qza  --o-filtered-data deblur_output/rep_seqs_final.qza
 ```
 
 Finally, you can make a new summary of the final filtered abundance table:
 
 ```
-qiime feature-table summarize \
-   --i-table deblur_output/deblur_table_final.qza \
-   --o-visualization deblur_output/deblur_table_final_summary.qzv
+qiime feature-table summarize --i-table deblur_output/deblur_table_final.qza --o-visualization deblur_output/deblur_table_final_summary.qzv
 ```
 
 #### **Click [here](http://kronos.pharmacology.dal.ca/public_files/icg_workshop/) to access and download any files from the server onto your machine (i.e. to upload to QIIME2 View).**
