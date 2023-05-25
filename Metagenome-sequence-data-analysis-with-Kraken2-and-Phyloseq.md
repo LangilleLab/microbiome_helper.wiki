@@ -293,7 +293,7 @@ Now we'll look at the phylum level:
 ps.phylum = tax_glom(physeq_relabun, taxrank="ta3", NArm=FALSE)
 rank.sum = tapply(taxa_sums(ps.phylum), tax_table(ps.phylum)[, "ta3"], sum, na.rm=TRUE)
 top30 = names(sort(rank.sum, TRUE))[1:30]
-ps.phylum = prune_taxa((tax_table(ps.phylum)[, rnk] %in% top30), ps.phylum)
+ps.phylum = prune_taxa((tax_table(ps.phylum)[, "ta3"] %in% top30), ps.phylum)
 plot_bar(ps.phylum, fill="ta3") + facet_wrap(c(~Description_1, ~Description_3), scales="free_x", nrow=1) + theme(legend.text=element_text(size=5), legend.key.size = unit(0.3, "cm")) + guides(fill=guide_legend(ncol=1)) + scale_fill_manual(values=palette)
 ```
 Here we're doing the same as above, but we're doing this at the rank of "ta3" rather than "ta1", and because we now have more than just three taxa at this rank, we're first filtering our table to include only the 30 most abundant taxa. 
