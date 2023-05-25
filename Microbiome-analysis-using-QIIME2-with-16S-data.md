@@ -33,7 +33,7 @@ In part 1 we will cover the basics of marker gene analysis from raw reads to fil
 
 ## Getting set up
 
-From JupyterHub, run the following command and type in the password provided:
+From JupyterLab, open up your Terminal, run the following command and type in the password provided:
 
 ```
 ssh student@kronos.pharmacology.dal.ca
