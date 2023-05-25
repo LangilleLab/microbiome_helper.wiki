@@ -73,6 +73,8 @@ If you log out of the server, make sure you change back into your individual dir
 cd ~/<your_name>_lab/
 ```
 
+Accessing and downloading files from the server onto your machine (i.e. to upload to QIIME2 View) is possible through [this link](http://kronos.pharmacology.dal.ca/public_files/icg_workshop/)
+
 ## 1. First steps
 
 ### 1.1. Inspect raw data
