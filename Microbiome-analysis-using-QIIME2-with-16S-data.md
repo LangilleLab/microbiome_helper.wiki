@@ -63,11 +63,15 @@ cd ~/<your_name>_lab/
 Link the tutorial data:
 
 ```
-ln -s ~/home/student/microbiome_amplicon/raw_data/ .
-ln -s ~/home/student/microbiome_amplicon/Blueberry_metadata_reduced.tsv .
+ln -s /home/student/microbiome_amplicon/raw_data/ .
+ln -s /home/student/microbiome_amplicon/Blueberry_metadata_reduced.tsv .
 ```
 
-Good to go!
+If you log out of the server, make sure you change back into your individual directory before you resume the tutorial:
+
+```
+cd ~/<your_name>_lab/
+```
 
 ## 1. First steps
 
