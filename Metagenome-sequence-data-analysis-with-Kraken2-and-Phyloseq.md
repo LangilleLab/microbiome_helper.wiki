@@ -68,12 +68,11 @@ Now copy the following into this:
 #SBATCH --time=0-00:30
 #SBATCH --cpus-per-task=4
 source /home/userYYY/.bashrc
-conda activate ~/projects/def-sponsor00/SHARED/anaconda3/envs/kraken
-kraken2 --db  k2_pluspf_08gb_20230314/ --threads 4 --output /home/userYYY/kraken2_outraw/BBXXX_0.0_minikraken.kraken.txt --report /home/userYYY/kraken2_kreport/BBXXX_0.0_minikraken.kreport --use-names --confidence 0.0 /home/userYYY/subsampled_reads/BBXXX.fastq
+~/projects/def-sponsor00/SHARED/anaconda3/envs/kraken/bin/kraken2 --db  k2_pluspf_08gb_20230314/ --threads 4 --output /home/userYYY/kraken2_outraw/BBXXX_0.0_minikraken.kraken.txt --report /home/userYYY/kraken2_kreport/BBXXX_0.0_minikraken.kreport --use-names --confidence 0.0 /home/userYYY/subsampled_reads/BBXXX.fastq
 ```
 You should edit all of the instances of "userYYY" to be your user number and you should change the sample name BBXXX to a sample of your choosing. Once you are finished you can type ```esc``` to enter insert mode and then ```:x``` followed by enter to exit this text document while saving the changes you have made. 
 
-In this file we've given a job name, specified file names for the output of the job and for any errors encountered to be written to, set the maximum amount of memory allowed, the maximum time allowed, the maximum number of CPUs or threads and then we've set the location that the server can find the installed programs to use (the ```source``` and ```conda activate``` lines) and finally, the kraken2 command to be run. 
+In this file we've given a job name, specified file names for the output of the job and for any errors encountered to be written to, set the maximum amount of memory allowed, the maximum time allowed, the maximum number of CPUs or threads and then we've set the location that the server can find the installed programs to use (the ```source``` lines) and finally, the kraken2 command to be run. 
 
 Now we can submit this job file:
 ```{bash}
@@ -161,17 +160,9 @@ First we will make a directory to output the results to:
 mkdir bracken_out
 ```
 
-We have Bracken already pre-installed for you in a conda environment. You can read more about conda/Anaconda [here](https://conda.io/projects/conda/en/latest/user-guide/getting-started.html), but basically we often use it so that we can use e.g. program A requires version 2 of a program Z, that it is dependent on, while program B that we also have installed might require version 1 of program Z and installing version 2 might break program B. Conda makes sure that these separate versions stay separate from each another. It also often makes the installation of new packages very straightforward. 
-
-We have pre-installed Bracken in a conda environment that's available in a shared area and we can activate this environment like so:
-```{bash}
-conda activate ~/projects/def-sponsor00/SHARED/anaconda3/envs/bracken
-```
-We can see that it's worked because now instead of our command prompt saying something like this: ```(base) [user007@smallnode1 ~]$```, we should now see this: ```(bracken) [user007@smallnode1 ~]$```. We can check that we have the program that we want to use by running something like ```which bracken```, which should tell us the location of the program called ```bracken```. 
-
 Now we'll run Bracken:
 ```{bash}
-parallel -j 1 'bracken -d k2_pluspf_08gb_20230314/ -i {1} -o bracken_out/{1/.}.{2}.bracken -r 150 -l {2} -t 1' \
+parallel -j 1 '~/projects/def-sponsor00/SHARED/anaconda3/envs/bracken/bin/bracken -d k2_pluspf_08gb_20230314/ -i {1} -o bracken_out/{1/.}.{2}.bracken -r 150 -l {2} -t 1' \
     ::: kraken2_kreport/*.kreport ::: S G P
 ```
 In this example, we're using a program called parallel to run bracken on any .kreport files that we might have as well as at three different ranks; S (species), G (genus) and P (phylum). Parallel is a really useful program that can be used to run a program on multiple files at the same time, or, for example, just to loop through and run a program on all of the files in a folder or at different taxonomic ranks. 
