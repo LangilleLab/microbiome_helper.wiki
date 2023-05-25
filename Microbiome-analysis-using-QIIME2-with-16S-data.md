@@ -29,7 +29,7 @@ In part 1 we will cover the basics of marker gene analysis from raw reads to fil
 
 - Due to the time and memory constraints of this workshop, we will provide some of the necessary output files.
 
-**Accessing and downloading files from the server onto your machine (i.e. to upload to QIIME2 View) is possible through [this link](http://kronos.pharmacology.dal.ca/public_files/icg_workshop/)**
+###### **Click [here](http://kronos.pharmacology.dal.ca/public_files/icg_workshop/) to access and download any files from the server onto your machine (i.e. to upload to QIIME2 View).**
 
 ## Getting set up
 
