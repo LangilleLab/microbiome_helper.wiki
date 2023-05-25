@@ -81,6 +81,8 @@ qiime diversity alpha-rarefaction \
    --o-visualization rarefaction_curves.qzv
 ```
 
+#### **Click [here](http://kronos.pharmacology.dal.ca/public_files/icg_workshop/) to access and download any files from the server onto your machine (i.e. to upload to QIIME2 View).**
+
 **Question 1: What is a good rarefaction depth for diversity analysis?**
 
 ## 3. Calculating diversity metrics and generating ordination plots
@@ -106,6 +108,8 @@ qiime diversity alpha-group-significance \
    --o-visualization diversity/shannon_compare_groups.qzv
 ```
 
+#### **Click [here](http://kronos.pharmacology.dal.ca/public_files/icg_workshop/) to access and download any files from the server onto your machine (i.e. to upload to QIIME2 View).**
+
 Note that you can also export (see below) this or any other diversity metric file (ending in _.qza_) and analyze them with a different program.
 
 **Question 2: are there any significant differences in alpha diversity between any of our metadata categories?**
@@ -123,6 +127,8 @@ qiime taxa barplot \
    --m-metadata-file Blueberry_metadata_reduced.tsv \
    --o-visualization taxa/taxa_barplot.qzv
 ```
+
+#### **Click [here](http://kronos.pharmacology.dal.ca/public_files/icg_workshop/) to access and download any files from the server onto your machine (i.e. to upload to QIIME2 View).**
 
 **Question 4: can you identify any patterns between the metadata groups?**
 
@@ -146,6 +152,8 @@ qiime composition ancom \
    --m-metadata-column CATEGORY \
    --output-dir ancom_output
 ```
+
+#### **Click [here](http://kronos.pharmacology.dal.ca/public_files/icg_workshop/) to access and download any files from the server onto your machine (i.e. to upload to QIIME2 View).**
 
 **Question 5: Does ANCOM identify any differentially abundant taxa between any of the metadata groups? If so, which one(s)?**
 
