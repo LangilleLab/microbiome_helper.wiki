@@ -287,9 +287,10 @@ top30 = names(sort(rank.sum, TRUE))[1:30]
 ps.phylum = prune_taxa((tax_table(ps.phylum)[, "ta3"] %in% top30), ps.phylum)
 plot_bar(ps.phylum, fill="ta3") + facet_wrap(c(~Description_1, ~Description_3), scales="free_x", nrow=1) + theme(legend.text=element_text(size=5), legend.key.size = unit(0.3, "cm")) + guides(fill=guide_legend(ncol=1)) + scale_fill_manual(values=palette)
 ```
-Here we're doing the same as above, but we're doing this at the rank of "ta3" rather than "ta1", and because we now have more than just three taxa at this rank, we're first filtering our table to include only the 30 most abundant taxa. 
+Here we're doing the same as above, but we're doing this at the rank of "ta3" rather than "ta1", and because we now have more than just three taxa at this rank, we're first filtering our table to include only the 30 most abundant taxa. So the line starting with rank.sum is first calculating the sum of each phylum across all samples, the top30 line is sorting these sums to find out which the top 30 most abundant phyla are and then the ps.phylum = prune_taxa line is filtering the ps.phylum object to include only those top 30 most abundant taxa before we plot them. 
 
 **Question 5: Can you modify this phylum level code to work at a lower rank?**
+*Hint: You will need to modify both the ps.phylum and ta3 parts*
 
 ## Alpha diversity
 
@@ -301,6 +302,7 @@ First we'll plot alpha diversity individually for each sample:
 ```{R, results='hide', fig.keep='all'}
 plot_richness(physeq_rare, measures=c("Observed", "Chao1", "Simpson"))
 ```
+Here there are other alpha diversity metrics that we could look at, but we're just focusing on these 3 that give a good overview of what our samples are like. 
 
 And now we'll take a look at the differences in alpha diversity between the groups.
 
@@ -328,6 +330,7 @@ plot_ordination(ps, ps.ord, type="samples", color="Description_1", shape="Descri
 distance <- phyloseq::distance(ps, method="bray", weighted=F)
 adonis2(distance ~ sample_data(ps)$Description_1*sample_data(ps)$Description_3)
 ```
+Here the lines are: 1) creating a copy of the physeq_rare object, 2) creating an ordination of this object, telling the function that we want to use the PCoA ordination method with the bray (short for Bray-Curtis dissimilarity) method, 3) plotting this ordination, using Description_1  to colour them and Description_3 for the shape of the points, 4) calculating a distance matrix with the bray method, and 5) performing a statistical test using the adonis2 function (PERMANOVA test) using Description_1 and Description_3 in the metadata.
 
 **Question 8: What can you tell about the samples from how they group on the PCoA plots? Does this agree with the results of the PERMANOVA tests?**
 
@@ -339,6 +342,7 @@ plot_ordination(ps, ps.ord, type="samples", color="Description_1", shape="Descri
 distance <- phyloseq::distance(ps, method="jaccard", weighted=F)
 adonis2(distance ~ sample_data(ps)$Description_1*sample_data(ps)$Description_3)
 ```
+Here we're doing exactly the same as above, but with Jaccard distance rather than Bray-Curtis dissimilarity.
 
 **Question 9: How do these results compare with those for Bray-Curtis dissimilarity? What does this tell you about the abundances of different taxa?**
 
