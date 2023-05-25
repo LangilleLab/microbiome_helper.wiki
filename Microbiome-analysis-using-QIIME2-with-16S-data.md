@@ -56,10 +56,10 @@ conda deactivate
 Create your tutorial directory, replace "<your_name>" with your actual first name (no spaces allowed). For example, for me I would call it "monica_lab". Then, move into this directory:
 
 ```
-mkdir ~/<your_name>_lab/
+mkdir <your_name>_lab/
 ```
 ```
-cd ~/<your_name>_lab/
+cd <your_name>_lab/
 ```
 
 Link the tutorial data:
@@ -72,7 +72,7 @@ ln -s /home/student/microbiome_amplicon/Blueberry_metadata_reduced.tsv .
 If you log out of the server, make sure you change back into your individual directory before you resume the tutorial:
 
 ```
-cd ~/<your_name>_lab/
+cd <your_name>_lab/
 ```
 
 #### **Click [here](http://kronos.pharmacology.dal.ca/public_files/icg_workshop/) to access and download any files from the server onto your machine (i.e. to upload to QIIME2 View).**
