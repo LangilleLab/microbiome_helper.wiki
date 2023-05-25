@@ -185,7 +185,7 @@ Now open the file in [QIIME2 View](https://view.qiime2.org/) and look at the Ove
 Running the [deblur](https://github.com/biocore/deblur) workflow will correct the raw reads into amplicon sequence variants (ASVs). This denoising tool filters out reads that either do match to known noise or that do not match with low similarity to the expected amplicon region. Note that the below command will retain singletons, which would have been filtered out unless we set --p-min-reads 1, and is for 16S sequences only. For other amplicon regions, you can either use the denoise-other option in the command and specify a reference database of sequences to use for positive filtering (as in the below versions for 18S and ITS) or use DADA2. We must also specify the trim length (previous step) to prevent getting an error message. **Due to time and memory constraints, you can copy the output into your folder:** 
 
 ```
-cp ~/home/student/microbiome_amplicon/deblur_output .
+cp /home/student/microbiome_amplicon/deblur_output .
 ```
 
 ```
@@ -233,7 +233,7 @@ Custom classifiers for the ITS region that we have generated from the UNITE data
 You can run the taxonomic classification with this command, which is one of the longest running and most memory-intensive command of the SOP. If you receive an error related to insufficient memory (and if you cannot increase your memory usage) then you can look into the --p-reads-per-batch option and set this to be lower than the default (which is dynamic depending on sample depth and the number of threads) and also try running the command with fewer jobs (e.g. set --p-n-jobs 1). **Because of the memory constraints of this workshop, you can copy the output into your folder:**
 
 ```
-cp ~/home/student/microbiome_amplicon/taxa .
+cp /home/student/microbiome_amplicon/taxa .
 ```
 
 ```
