@@ -11,9 +11,15 @@ First you need to know how to get to the unix command line, which depends on the
 ### For Macs
 * There is a program already installed on your system called "Terminal". Simply go to the "Launchpad", search for terminal, and click on the the app.
 
-## For Windows
+### For Windows
 * You can install a unix emulator called https://gitforwindows.org/
 * The direct download installed for that program is here: https://github.com/git-for-windows/git/releases/download/v2.40.1.windows.1/Git-2.40.1-64-bit.exe
 
 # Tutorials
-Ok, once you know who to get to the unix command line you will need to learn the basic commands. There are several tutorials out there (Google is your friend), but we recommend this one: http://korflab.ucdavis.edu/bootcamp.html
+Ok, once you know who to get to the unix command line you will need to learn the basic commands. 
+
+There are several tutorials out there (Google is your friend), but we recommend this one: http://korflab.ucdavis.edu/bootcamp.html
+
+
+
+
