@@ -185,6 +185,7 @@ You can run the taxonomic classification with this command, which is one of the 
 qiime feature-classifier classify-sklearn \
    --i-reads dada2_output/representative_sequences.qza \
    --i-classifier /home/shared/taxa_classifiers/qiime2-2022.2_classifiers/silva-138-99-nb-classifier.qza \
+   --p-read-orientation same \
    --p-n-jobs $NCORES \
    --output-dir taxa
 ```
