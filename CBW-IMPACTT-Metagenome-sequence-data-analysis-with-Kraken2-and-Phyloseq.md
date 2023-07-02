@@ -33,10 +33,11 @@ conda activate taxonomic
 ln -s ~/CourseData/MIC_data/metagenome_data/kraken2_kreport/*RefSeq* kraken2_kreport/
 ln -s ~/CourseData/MIC_data/metagenome_data/kraken2_outraw/*RefSeq* kraken2_outraw/
 ln -s ~/CourseData/MIC_data/metagenome_data/bracken_out_merged/merged_output_RefSeq.species.bracken bracken_out_merged/
+ln -s ~/CourseData/MIC_data/metagenome_data/combine_merged_files.py .
 ```
 
 ```
-combine_merged_files.py
+python combine_merged_files.py
 ```
 
 # R
