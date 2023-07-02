@@ -24,7 +24,7 @@ parallel -j 2 'bracken -d ~/CourseData/MIC_data/metagenome_data/k2_pluspf_08gb_2
 
 ```
 mkdir bracken_out_merged
-python /home/ubuntu/.conda/envs/taxonomic/bin/combine_bracken_outputs.py --files bracken_out/*minikraken.species.bracken -o bracken_out_merged/merged_output_minikraken.species.bracken
+combine_bracken_outputs.py --files bracken_out/*minikraken.species.bracken -o bracken_out_merged/merged_output_minikraken.species.bracken
 conda deactivate
 conda activate taxonomic
 ```
