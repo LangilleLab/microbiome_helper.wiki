@@ -5,7 +5,7 @@ mkdir mmseqs_U90_out
 ```
 
 ```
-parallel -j 1 --eta 'mmseqs createdb {} mmseqs_U90_out/mmseqs-{/.}queryDB' ::: cat_reads/*
+parallel -j 1 --progress 'mmseqs createdb {} mmseqs_U90_out/mmseqs-{/.}queryDB' ::: cat_reads/*
 ```
 
 ```
