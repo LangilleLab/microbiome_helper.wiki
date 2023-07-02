@@ -29,5 +29,6 @@ ln -s ~/CourseData/MIC_data/metagenome_data/MMSeqs2_db/*.pbz2 .
 ```
 #python Functional_Helper_Scripts/parse_TaxonomyFunction.py --multisample multi-sample-outfiles-w-m8.txt --outputf Workshop_strat_matrix_RPKM.txt --stratified Y --map2EC Y
 ln -s ~/CourseData/MIC_data/metagenome_data/Workshop_strat_matrix_RPKM.txt .
+ln -s ~/CourseData/MIC_data/metagenome_data/add_descriptions.py .
 python add_descriptions.py
 ```
