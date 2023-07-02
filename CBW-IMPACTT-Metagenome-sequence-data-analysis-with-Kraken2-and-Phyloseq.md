@@ -128,7 +128,13 @@ plot_bar(ps.rank, fill=rnk) + facet_wrap(c(~Description_1, ~Description_3), scal
 Alpha diversity:
 ```
 plot_richness(physeq_rare, measures=c("Observed", "Chao1", "Simpson", "Shannon"))
+```
+
+```
 plot_richness(physeq_rare, x="Description_1", measures=c("Observed", "Chao1", "Simpson", "Shannon")) + geom_boxplot()
+```
+
+```
 plot_richness(physeq_rare, x="Description_3", measures=c("Observed", "Chao1", "Simpson", "Shannon")) + geom_boxplot()
 ```
 
