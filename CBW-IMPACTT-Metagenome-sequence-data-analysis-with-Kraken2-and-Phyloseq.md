@@ -50,6 +50,7 @@ mkdir metagenome_workshop
 cd metagenome_workshop/
 ln -s ~/CourseData/MIC_data/metagenome_data/cat_reads/ .
 ```
+*Note: the ```ln -s``` command is an alternative to copying a file across and is like creating a desktop shortcut to a folder; we don't need to take up additional storage space but will still be able to use these files. It won't always be appropriate if we need to make modifications to files, but works well for cases like this where we wouldn't want to modify our raw data anyway.*
 
 If you want to take a look at the read files, you can do this with *e.g.* ```less cat_reads/BB190.fastq```. Press ```q``` to get out of this view. 
 
