@@ -6,13 +6,13 @@ This tutorial has been adapted from the [2022 IMPACTT bioinformatics workshops](
 
 ### Table of Contents
 
-[1. Initial setup]()
+[1. Initial setup](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-IMPACTT-Metagenome-sequence-data-analysis-with-Kraken2-and-Phyloseq#initial-setup)
 
-[2. Generating Taxonomic Profiles with Kraken2]()
+[2. Generating Taxonomic Profiles with Kraken2](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-IMPACTT-Metagenome-sequence-data-analysis-with-Kraken2-and-Phyloseq#generating-taxonomic-profiles-with-kraken2)
 
-[3. Running Bracken]()
+[3. Running Bracken](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-IMPACTT-Metagenome-sequence-data-analysis-with-Kraken2-and-Phyloseq#running-bracken)
 
-[4. Visualising the results using Phyloseq in R]()
+[4. Visualising the results using Phyloseq in R](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-IMPACTT-Metagenome-sequence-data-analysis-with-Kraken2-and-Phyloseq#visualising-the-results-using-phyloseq-in-r)
 
 ## Introduction
 
