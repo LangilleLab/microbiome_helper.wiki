@@ -1,3 +1,5 @@
+# Command line
+
 ```
 conda activate functional
 cd workspace/metagenome_workshop
@@ -31,4 +33,13 @@ ln -s ~/CourseData/MIC_data/metagenome_data/MMSeqs2_db/*.pbz2 .
 ln -s ~/CourseData/MIC_data/metagenome_data/Workshop_strat_matrix_RPKM.txt .
 ln -s ~/CourseData/MIC_data/metagenome_data/add_descriptions.py .
 python add_descriptions.py
+```
+
+
+
+# R
+
+```
+library(shiny)
+runGist("943ff5fdbd94815cc27f302d9f56ff0b")
 ```
