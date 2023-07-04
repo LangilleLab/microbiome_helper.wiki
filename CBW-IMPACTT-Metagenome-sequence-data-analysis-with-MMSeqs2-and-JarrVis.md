@@ -1,16 +1,14 @@
-This tutorial is for the [2023 CBW-IMPACTT bioinformatics workshop](https://bioinformatics.ca/workshops-all/2023-cbw-impactt-microbiome-analysis/) running in Calgary from July 5-7th.
+This tutorial is for the [2023 CBW-IMPACTT bioinformatics workshop](https://bioinformatics.ca/workshops-all/2023-cbw-impactt-microbiome-analysis/) running in Calgary from July 5-7th. This tutorial has been adapted from the [2022 IMPACTT bioinformatics workshops](https://github.com/LangilleLab/microbiome_helper/wiki/IMPACTT-workshop-tutorials-2022), but it now uses different samples that match those in the [amplicon sequencing part of this workshop](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-IMPACTT-2023-Microbiome-analysis-using-QIIME2-with-16S-data). This assumes that you have first run through the [2023 taxonomic annotation workshop](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-IMPACTT-Metagenome-sequence-data-analysis-with-Kraken2-and-Phyloseq).
 
 Authors: [Robyn Wright](mailto:robyn.wright@dal.ca) and Morgan Langille
 
-This tutorial has been adapted from the [2022 IMPACTT bioinformatics workshops](https://github.com/LangilleLab/microbiome_helper/wiki/IMPACTT-workshop-tutorials-2022), but it now uses different samples that match those in the [amplicon sequencing part of this workshop](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-IMPACTT-2023-Microbiome-analysis-using-QIIME2-with-16S-data). This assumes that you have first run through the [2023 taxonomic annotation workshop](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-IMPACTT-Metagenome-sequence-data-analysis-with-Kraken2-and-Phyloseq).
-
 ### Table of Contents
 
-[1. Determining functional profiles using MMseqs2]()
+1. [Determining functional profiles using MMseqs2](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-IMPACTT-Metagenome-sequence-data-analysis-with-MMSeqs2-and-JarrVis#1-determining-functional-profiles-using-mmseqs2)
 
-[2. Adding descriptions and calculating pathway abundances]()
+2. [Adding descriptions and calculating pathway abundances](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-IMPACTT-Metagenome-sequence-data-analysis-with-MMSeqs2-and-JarrVis#2-adding-descriptions-and-calculating-pathway-abundances)
 
-[3. Visualising with JARRVIS]()
+3. [Visualising with JARRVIS](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-IMPACTT-Metagenome-sequence-data-analysis-with-MMSeqs2-and-JarrVis#3-visualising-with-jarrvis)
 
 ## Introduction
 
