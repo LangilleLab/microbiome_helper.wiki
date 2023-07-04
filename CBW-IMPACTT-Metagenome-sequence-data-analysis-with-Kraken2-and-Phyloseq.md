@@ -103,7 +103,7 @@ Some summary information will be output to the console when you run this command
 
 ### Databases
 
-Unlike metagenomic assembly, we will be classifying our sequenced reads based on how similar they are to reads we have already classified in a reference database. In the [Kraken2 manual](https://github.com/DerrickWood/kraken2/wiki/Manual), the Kraken2 developers recommend building a "standard" database that is comprised of the bacterial, archaeal and viral domains as well as the human genome and a collection of known vectors (UniVec_Core). T[here](https://benlangmead.github.io/aws-indexes/k2) are commands given in the manual for doing this, and a relatively up-to-date version of this database is also available for download via the Langmead lab here. This database requires approximately 100 Gb RAM/memory to build, and 40 Gb RAM to run. The Langmead Lab also provides some secondary databases that are capped at different sizes, and also that contain other domains in addition to the bacteria, archaea and viruses. In our preprint, we found that the best database to use with a range of simulated and mock samples (where the real composition of the sample was known) was one that contained all genomes from the [NCBI Reference Sequence Database](https://www.ncbi.nlm.nih.gov/refseq/) (NCBI RefSeq), and can be downloaded from [here](https://www.dropbox.com/sh/lvlz2wpsssvsrad/AAC-BkJja8LvlDoNDB4qgnHNa?dl=0). However, this database is approximately 1.2 Tb and will therefore be too large for many researchers to use. We found that bigger databases weren't always better, and without access to a server with very large amounts of RAM, the best options were smaller, curated databases - we recommend that everyone thinks carefully about this choice prior to use on their own samples, and provided some guidance on this in the preprint.
+Unlike metagenomic assembly, we will be classifying our sequenced reads based on how similar they are to reads we have already classified in a reference database. In the [Kraken2 manual](https://github.com/DerrickWood/kraken2/wiki/Manual), the Kraken2 developers recommend building a "standard" database that is comprised of the bacterial, archaeal and viral domains as well as the human genome and a collection of known vectors (UniVec_Core). T[here](https://benlangmead.github.io/aws-indexes/k2) are commands given in the manual for doing this, and a relatively up-to-date version of this database is also available for download via the Langmead lab here. This database requires approximately 100 Gb RAM/memory to build, and 40 Gb RAM to run. The Langmead Lab also provides some secondary databases that are capped at different sizes, and also that contain other domains in addition to the bacteria, archaea and viruses. In our paper, we found that the best database to use with a range of simulated and mock samples (where the real composition of the sample was known) was one that contained all genomes from the [NCBI Reference Sequence Database](https://www.ncbi.nlm.nih.gov/refseq/) (NCBI RefSeq), and can be downloaded from [here](https://www.dropbox.com/sh/lvlz2wpsssvsrad/AAC-BkJja8LvlDoNDB4qgnHNa?dl=0). However, this database is approximately 1.2 Tb and will therefore be too large for many researchers to use. We found that bigger databases weren't always better, and without access to a server with very large amounts of RAM, the best options were smaller, curated databases - we recommend that everyone thinks carefully about this choice prior to use on their own samples, and provided some guidance on this in the preprint.
 
 Because we only have a limited amount of RAM/memory on our instances here, we will be using the Standard-8 database (standard database capped at 8 Gb, which we'll call the minikraken database). The smaller size means that we can run it on workstations with a lower amount of RAM, but this comes at the cost of reduced performance. Also note that by default, kraken uses NCBI taxonomy (and requires a taxonomy structure similar to that of the NCBI taxonomy, where all taxa at all ranks are assigned a taxonomic ID, and the "parent" taxon is known for all), however, there are a number of other databases that users have made using different styles of taxonomy such as the [Genome Taxonomy Database](https://gtdb.ecogenomic.org/).
 
@@ -117,22 +117,22 @@ Again, you can see [our paper](https://www.microbiologyresearch.org/content/jour
 
 ### Back to the Kraken2 output
 
-Now we will take a look at some of the output files from Kraken2. First take a look at a file in the ```kraken2_kreport_refseq``` folder with ```head -30 kraken2_kreport_mini/BB190_0.0_minikraken.kreport```. The first few lines should look something like this:
+Now we will take a look at some of the output files from Kraken2. First take a look at a file in the ```kraken2_kreport_refseq``` folder with ```head -30 kraken2_kreport/BB190_0.0_minikraken.kreport```. The first few lines should look something like this:
 ```{bash}
-92.79	4603672	4603672	U	0	unclassified
-  7.21	357516	251	R	1	root
-  7.20	357015	2589	R1	131567	  cellular organisms
-  7.03	348734	29028	D	2	    Bacteria
-  3.50	173651	13906	P	1224	      Pseudomonadota
-  2.26	112004	9162	C	28211	        Alphaproteobacteria
-  1.70	84372	9284	O	356	          Hyphomicrobiales
-  1.06	52698	4984	F	41294	            Nitrobacteraceae
-  0.90	44453	15558	G	374	              Bradyrhizobium
-  0.20	10170	10170	S	1437360	                Bradyrhizobium erythrophlei
-  0.16	7763	1740	G1	2631580	                unclassified Bradyrhizobium
-  0.01	593	593	S	2782654	                  Bradyrhizobium sp. 186
-  0.01	480	480	S	2782665	                  Bradyrhizobium sp. 200
-  0.01	475	475	S	2782641	                  Bradyrhizobium sp. 170
+97.23	4823613	4823613	U	0	unclassified
+  2.77	137575	93	R	1	root
+  2.77	137343	1184	R1	131567	  cellular organisms
+  2.68	133086	12486	D	2	    Bacteria
+  1.29	63812	5448	P	1224	      Pseudomonadota
+  0.79	39351	3632	C	28211	        Alphaproteobacteria
+  0.59	29301	3457	O	356	          Hyphomicrobiales
+  0.38	18619	2121	F	41294	            Nitrobacteraceae
+  0.31	15439	5852	G	374	              Bradyrhizobium
+  0.07	3672	3672	S	1437360	                Bradyrhizobium erythrophlei
+  0.05	2456	543	G1	2631580	                unclassified Bradyrhizobium
+  0.00	170	170	S	2782654	                  Bradyrhizobium sp. 186
+  0.00	162	162	S	2782665	                  Bradyrhizobium sp. 200
+  0.00	131	131	S	2782641	                  Bradyrhizobium sp. 170
 ```
 
 The columns here are (from the [Kraken2 manual](https://github.com/DerrickWood/kraken2/wiki/Manual)):
@@ -145,9 +145,9 @@ The columns here are (from the [Kraken2 manual](https://github.com/DerrickWood/k
 | 5 | NCBI taxonomic ID number |
 | 6 | Indented scientific name |
 
-You should notice first that we have a very large proportion of unclassified reads. In the example output above, 92.79% of sequences were unclassified while only 7.21% of sequences were classified. The output is hierarchical, so going down, we can see that 7.20% of sequences were from cellular organisms (so almost all of the classified sequences), and 7.03% were Bacterial sequences. If we look at the second and third columns for the Bacteria, we can see that 29,028 of the 348,734 sequences that were classified as Bacteria weren't classified to any rank lower than Bacteria (Domain rank).
+You should notice first that we have a very large proportion of unclassified reads. In the example output above, 97.23% of sequences were unclassified while only 2.77% of sequences were classified. The output is hierarchical, so going down, we can see that 2.77% of sequences were from cellular organisms (so almost all of the classified sequences), and 2.68% were Bacterial sequences. If we look at the second and third columns for the Bacteria, we can see that 12,486 of the 4,823,613 sequences that were classified as Bacteria weren't classified to any rank lower than Bacteria (Domain rank).
 
-The reason that we have so few reads classified here is because we've used the smallest Kraken2 database. We typically find that as the size of the database increases, so does the proportion of reads that can be classified because there's a higher chance that something similar to each of your reads exists in the database. Unfortunately the full RefSeq database is far too big to use in this workshop (it's ~1.2 TB), but that's what we've used to classify the samples for the data that you're using in the Phyloseq part of the workshop, below. Now take a look at the same sample that's been classified using the full database: ```head -30 kraken2_kreport_refseq/BB190_0.0.kreport```
+The reason that we have so few reads classified here is because we've used the smallest Kraken2 database. We typically find that as the size of the database increases, so does the proportion of reads that can be classified because there's a higher chance that something similar to each of your reads exists in the database. Unfortunately the full RefSeq database is far too big to use in this workshop (it's ~800 GB), but that's what we've used to classify the samples for the data that you're using in the Phyloseq part of the workshop, below. Now take a look at the same sample that's been classified using the full database: ```head -30 ~/CourseData/MIC_data/metagenome_data/BB190_0.0_RefSeqV214.kreport```
 
 **Question 1: How many more reads are classified using the full database than with the mini database?**
 
@@ -155,7 +155,7 @@ Now take a look at a sample that was classified using a different confidence thr
 
 **Question 2: What do you notice about the number, or proportion, of reads that have been classified?**
 
-Now look at the same sample but classified with the mini database and a higher confidence threshold, *e.g.*: ```head -30 kraken2_kreport_mini/BB190_0.2_minikraken.kreport```
+Now look at the same sample but classified with the mini database and a higher confidence threshold, *e.g.*: ```head -30 kraken2_kreport/BB190_0.1_minikraken.kreport```
 
 **Question 3: What do you notice now about the number of reads that have been classified? Does this seem like an appropriate confidence threshold to use?**
 
