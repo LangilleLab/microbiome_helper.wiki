@@ -1,6 +1,6 @@
-# 16S
+# [Microbiome analysis using QIIME2 with 16S data](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-IMPACTT-2023-Microbiome-analysis-using-QIIME2-with-16S-data)
 
-# Taxonomic
+# [Metagenome taxonomic annotation with Kraken2 and Phyloseq](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-IMPACTT-Metagenome-sequence-data-analysis-with-Kraken2-and-Phyloseq)
 
 **Question 1: How many more reads are classified using the full database than with the mini database?**
 
@@ -68,9 +68,16 @@ Here we can see the R<sup>2</sup> (effect size) and p (Pr(>F)) values for Descri
 
 A lower proportion of the variation is explained by Jaccard distance than Bray-Curtis dissimilarity (Residual R<sup>2</sup>=0.32533), but the grouping of samples and results of the PERMANOVA test are similar. This suggests that the differences between the sample groups are driven more by presence/absence of taxa than they are by the abundance of those taxa.
 
-# Functional
+# [Metagenome functional annotation with MMSeqs2 and JarrVis](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-IMPACTT-Metagenome-sequence-data-analysis-with-MMSeqs2-and-JarrVis)
+
+**Question 1: How many protein sequences did the sequence ```SRR8742630.234641``` align with in the sample BB198? Which alignment/alignments have the lowest E-value/highest bitscore?**
+
+To have a look at this, we can use the ```grep``` command, like so: ```grep -c "SRR8742630.234641" mmseqs_m8_files/mmseqs-BB198-s1.m8``` - in this case, we've asked it to count how many times "SRR8742630.234641" appears in the file ```mmseqs_m8_files/mmseqs-BB198-s1.m8```. We should see that it appears 34 times. If we want to look at the alignments, we can use it again but without the ```-c``` (count) flag, so that it prints all of the alignments for us: ```grep "SRR8742630.234641" mmseqs_m8_files/mmseqs-BB198-s1.m8```. We should see that the lowest (best) E-value is the first match that comes up, and is 6.330E-18 (next to last column), and that this match also has the highest bitscore (last column). *Note: if you don't see 12 columns, you may need to reduce the text size in your terminal window/make the window wider*. 
 
 **Question 2: What is the RPKM contributed to the sample BB209 for the EC:5.4.2.2 contributed by Impatiens glandulifera?**
 
+You should be looking at the first column of the row named "EC:5.4.2.2|Impatiens glandulifera (taxid 253017)", so this is 8.813512568291685. *Note: remember that you can download these files easily and open them up in Excel (or another similar program)!*
+
 **Question 3: What is the name of the enzyme with the EC number EC:5.4.2.2?**
+
 Phosphoglucomutase (alpha-D-glucose-1,6-bisphosphate-dependent)
