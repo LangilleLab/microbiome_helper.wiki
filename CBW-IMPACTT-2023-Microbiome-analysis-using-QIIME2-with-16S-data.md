@@ -240,9 +240,10 @@ Custom classifiers for the ITS region that we have generated from the UNITE data
 You can run the taxonomic classification with this command, which is one of the longest running and most memory-intensive command of the SOP. If you receive an error related to insufficient memory (and if you cannot increase your memory usage) then you can look into the --p-reads-per-batch option and set this to be lower than the default (which is dynamic depending on sample depth and the number of threads) and also try running the command with fewer jobs (e.g. set --p-n-jobs 1). **Because of the memory constraints of this workshop, you can copy the output into your folder:**
 
 ```
-cp -r /home/ubuntu/CourseData/MIC_data/16S_data/taxa .
+cp -r ~/CourseData/MIC_data/16S_data/taxa .
 ```
 
+This is the command that you would usually run:
 ```
 qiime feature-classifier classify-sklearn \
     --i-reads deblur_output/representative_sequences.qza \
@@ -250,6 +251,7 @@ qiime feature-classifier classify-sklearn \
     --p-n-jobs 4 \
     --output-dir taxa
 ```
+*Note: don't run this! If you started running it accidentally, you can stop it by pressing ```ctrl```+```c``` (at the same time). You can always use this to stop the command that is currently running.
 
 ### *3.3 (Optional) Assess subset of taxonomic assignments with BLAST*
 
@@ -281,8 +283,7 @@ Filtering the denoised table is an important step of microbiome data analysis. Y
 
 Based on the summary visualization created in step 2.5 above you can choose a cut-off for how frequent a variant needs to be (and optionally how many samples need to have the variant) for it to be retained. Here we will remove all ASVs that have a frequency of less than 0.1% of the mean sample depth. This cut-off excludes ASVs that are likely due to MiSeq bleed-through between runs (reported by Illumina to be 0.1% of reads). To calculate this cut-off you would identify the mean sample depth in the visualization created in step 2.5, multiply it by 0.001, and round to the nearest integer.
 
-Once you've determined how you would like to filter your table you can do so with this command (X is a placeholder for your choice):
-
+Here I've added in the number that you should use (11), so that these files are the same for everyone for some of the next steps, but make sure that you're happy with how this is determined:
 ```
 qiime feature-table filter-features \
     --i-table deblur_output/table.qza \
