@@ -200,10 +200,9 @@ qiime deblur denoise-16S \
     --p-min-reads 1 \
     --output-dir deblur_output
 ```
+*Note: this command will probably take 10 minutes or so to run.*
 
 When running 18S and ITS data with deblur you will need to specify custom reference files, which can be downloaded [here](http://kronos.pharmacology.dal.ca/public_files/MH/deblur_non16S_ref/). Further instructions on denoising 18S and ITS can be found on the [Microbiome Helper repository](https://github.com/LangilleLab/microbiome_helper/wiki/Amplicon-SOP-v2-(qiime2-2022.11))
-
-If you started running the deblur command, you can stop it by pressing ```ctrl+c```. You can always use this to stop the command that is currently running - this is particularly useful if you accidentally run something using the wrong parameters and the command will take a long time to run.
 
 ### 2.5. Summarizing deblur output
 
