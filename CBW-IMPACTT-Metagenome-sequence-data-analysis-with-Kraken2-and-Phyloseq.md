@@ -151,7 +151,7 @@ The reason that we have so few reads classified here is because we've used the s
 
 **Question 1: How many more reads are classified using the full database than with the mini database?**
 
-Now take a look at a sample that was classified using a different confidence threshold with the full database, *e.g.*: ```head -30 kraken2_kreport_refseq/BB190_0.2.kreport```
+Now take a look at a sample that was classified using a different confidence threshold with the full database, *e.g.*: ```head -30 ~/CourseData/MIC_data/metagenome_data/BB190_0.1_RefSeqV214.kreport```
 
 **Question 2: What do you notice about the number, or proportion, of reads that have been classified?**
 
