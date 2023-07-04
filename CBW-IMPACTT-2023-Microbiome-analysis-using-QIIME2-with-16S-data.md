@@ -53,6 +53,7 @@ conda deactivate
 Create your tutorial directory, and then, move into this directory:
 
 ```
+cd workspace
 mkdir 16S_workshop/
 ```
 ```
