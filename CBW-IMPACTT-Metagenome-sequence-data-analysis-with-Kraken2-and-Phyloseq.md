@@ -117,7 +117,7 @@ Again, you can see [our paper](https://www.microbiologyresearch.org/content/jour
 
 ### Back to the Kraken2 output
 
-Now we will take a look at some of the output files from Kraken2. First take a look at a file in the ```kraken2_kreport_refseq``` folder with ```head -30 kraken2_kreport/BB190_0.0_minikraken.kreport```. The first few lines should look something like this:
+Now we will take a look at some of the output files from Kraken2. First take a look at a file in the ```kraken2_kreport``` folder with ```head -30 kraken2_kreport/BB190_0.0_minikraken.kreport```. The first few lines should look something like this:
 ```{bash}
 97.23	4823613	4823613	U	0	unclassified
   2.77	137575	93	R	1	root
@@ -147,11 +147,11 @@ The columns here are (from the [Kraken2 manual](https://github.com/DerrickWood/k
 
 You should notice first that we have a very large proportion of unclassified reads. In the example output above, 97.23% of sequences were unclassified while only 2.77% of sequences were classified. The output is hierarchical, so going down, we can see that 2.77% of sequences were from cellular organisms (so almost all of the classified sequences), and 2.68% were Bacterial sequences. If we look at the second and third columns for the Bacteria, we can see that 12,486 of the 4,823,613 sequences that were classified as Bacteria weren't classified to any rank lower than Bacteria (Domain rank).
 
-The reason that we have so few reads classified here is because we've used the smallest Kraken2 database. We typically find that as the size of the database increases, so does the proportion of reads that can be classified because there's a higher chance that something similar to each of your reads exists in the database. Unfortunately the full RefSeq database is far too big to use in this workshop (it's ~800 GB), but that's what we've used to classify the samples for the data that you're using in the Phyloseq part of the workshop, below. Now take a look at the same sample that's been classified using the full database: ```head -30 ~/CourseData/MIC_data/metagenome_data/BB190_0.0_RefSeqV214.kreport```
+The reason that we have so few reads classified here is because we've used the smallest Kraken2 database. We typically find that as the size of the database increases, so does the proportion of reads that can be classified because there's a higher chance that something similar to each of your reads exists in the database. Unfortunately the full RefSeq database is far too big to use in this workshop (it's ~800 GB), but that's what we've used to classify the samples for the data that you're using in the Phyloseq part of the workshop, below. Now take a look at the same sample that's been classified using the full database: ```head -30 ~/CourseData/MIC_data/metagenome_data/kraken2_kreport/BB190_0.0_RefSeqV214.kreport```
 
 **Question 1: How many more reads are classified using the full database than with the mini database?**
 
-Now take a look at a sample that was classified using a different confidence threshold with the full database, *e.g.*: ```head -30 ~/CourseData/MIC_data/metagenome_data/BB190_0.1_RefSeqV214.kreport```
+Now take a look at a sample that was classified using a different confidence threshold with the full database, *e.g.*: ```head -30 ~/CourseData/MIC_data/metagenome_data/kraken2_kreport/BB190_0.1_RefSeqV214.kreport```
 
 **Question 2: What do you notice about the number, or proportion, of reads that have been classified?**
 
@@ -210,8 +210,6 @@ Lets take a look at our resulting file with the ```less``` command. You will not
 
 We can also copy across the bracken files for the RefSeqCompleteV214 database:
 ```
-ln -s ~/CourseData/MIC_data/metagenome_data/kraken2_kreport/*RefSeq* kraken2_kreport/
-ln -s ~/CourseData/MIC_data/metagenome_data/kraken2_outraw/*RefSeq* kraken2_outraw/
 ln -s ~/CourseData/MIC_data/metagenome_data/bracken_out_merged/merged_output_RefSeq.species.bracken bracken_out_merged/
 ln -s ~/CourseData/MIC_data/metagenome_data/combine_merged_files.py .
 ln -s ~/CourseData/MIC_data/metagenome_data/Blueberry_metadata_metagenome.tsv .
