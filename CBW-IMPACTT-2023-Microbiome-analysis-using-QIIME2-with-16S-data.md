@@ -63,8 +63,8 @@ cd 16S_workshop/
 Link the tutorial data:
 
 ```
-ln -s /home/student/microbiome_amplicon/raw_data/ .
-ln -s /home/student/microbiome_amplicon/Blueberry_metadata_reduced.tsv .
+ln -s ~/CourseData/MIC_data/16S_data/raw_data/ .
+ln -s ~/CourseData/MIC_data/16S_data/Blueberry_metadata_reduced.tsv .
 ```
 
 If you log out of the server, make sure you change back into your directory and re-activate the conda environment before you resume the tutorial:
