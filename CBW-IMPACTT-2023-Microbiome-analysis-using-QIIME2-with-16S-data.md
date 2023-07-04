@@ -29,7 +29,7 @@ In part 1 we will cover the basics of marker gene analysis from raw reads to fil
 
 - Due to the time and memory constraints of this workshop, we will provide some of the necessary output files.
 
-###### **Click [here](http://kronos.pharmacology.dal.ca/public_files/icg_workshop/) to access and download any files from the server onto your machine (i.e. to upload to QIIME2 View).**
+**Remember that you can look at all of the files in your ```workspace``` folder by going to http://##.uhn-hpc.ca/ (you might need to refresh the page regularly!)**
 
 ## Getting set up
 
@@ -74,7 +74,7 @@ cd workspace/16S_workshop/
 conda activate qiime2-2023.2
 ```
 
-#### **Click [here](http://kronos.pharmacology.dal.ca/public_files/icg_workshop/) to access and download any files from the server onto your machine (i.e. to upload to QIIME2 View).**
+**Remember that you can look at all of the files in your ```workspace``` folder by going to http://##.uhn-hpc.ca/ (you might need to refresh the page regularly!)**
 
 ## 1. First steps
 
@@ -142,7 +142,7 @@ qiime demux summarize \
     --o-visualization reads_qza/reads_trimmed_summary.qzv
 ```
 
-#### **Click [here](http://kronos.pharmacology.dal.ca/public_files/icg_workshop/) to access and download any files from the server onto your machine (i.e. to upload to QIIME2 View).**
+**Remember that you can look at all of the files in your ```workspace``` folder by going to http://##.uhn-hpc.ca/ (you might need to refresh the page regularly!)**
 
 ## 2. Denoising the reads into amplicon sequence variants
 
@@ -179,7 +179,7 @@ qiime demux summarize \
     --o-visualization reads_qza/reads_trimmed_joined_filt_summary.qzv
 ```
 
-#### **Click [here](http://kronos.pharmacology.dal.ca/public_files/icg_workshop/) to access and download any files from the server onto your machine (i.e. to upload to QIIME2 View).**
+**Remember that you can look at all of the files in your ```workspace``` folder by going to http://##.uhn-hpc.ca/ (you might need to refresh the page regularly!)**
 
 Now open the file in [QIIME2 View](https://view.qiime2.org/) and look at the Overview and Interactive Quality Plot tabs to explore your data and answer the following questions. 
 
@@ -215,7 +215,7 @@ qiime feature-table summarize \
     --o-visualization deblur_output/deblur_table_summary.qzv
 ```
 
-#### **Click [here](http://kronos.pharmacology.dal.ca/public_files/icg_workshop/) to access and download any files from the server onto your machine (i.e. to upload to QIIME2 View).**
+**Remember that you can look at all of the files in your ```workspace``` folder by going to http://##.uhn-hpc.ca/ (you might need to refresh the page regularly!)**
 
 **Question 6: What is the mean sequencing depth per sample after denoising?**
 
@@ -270,7 +270,7 @@ qiime feature-table tabulate-seqs \
     --o-visualization deblur_output/representative_sequences.qzv
 ```
 
-#### **Click [here](http://kronos.pharmacology.dal.ca/public_files/icg_workshop/) to access and download any files from the server onto your machine (i.e. to upload to QIIME2 View).**
+**Remember that you can look at all of the files in your ```workspace``` folder by going to http://##.uhn-hpc.ca/ (you might need to refresh the page regularly!)**
 
 This QZV file tabulates the denoised sequences. Clicking on the nucleotide sequence links to a BLASTn search for that sequence.  By comparing these BLAST hits with the taxonomic assignment of ASVs generated above you can reassure yourself that the taxonomic assignments overall worked correctly. It's a good idea to select ~5 ASVs to BLAST for this validation, which should be from taxonomically different groups, such as different phyla, according to the taxonomic classifier.
 
@@ -324,7 +324,7 @@ qiime feature-table summarize \
     --o-visualization deblur_output/deblur_table_filt_contam_summary.qzv
 ```
 
-#### **Click [here](http://kronos.pharmacology.dal.ca/public_files/icg_workshop/) to access and download any files from the server onto your machine (i.e. to upload to QIIME2 View).**
+**Remember that you can look at all of the files in your ```workspace``` folder by going to http://##.uhn-hpc.ca/ (you might need to refresh the page regularly!)**
 
 **Question 8: What is the maximum sequencing depth across all samples?**
 
@@ -388,4 +388,4 @@ qiime tools export \
 ```
 You can go ahead an open this file up in Excel if you like. We'll be doing some visualisations within QIIME2 in the next workshop, but you could also analyse these files in R, Python, etc., or in web-based platforms like [Microbiome Analyst](https://www.microbiomeanalyst.ca/).
 
-#### **Click [here]() to access and download any files from the server onto your machine (i.e. to upload to QIIME2 View).**
+**Remember that you can look at all of the files in your ```workspace``` folder by going to http://##.uhn-hpc.ca/ (you might need to refresh the page regularly!)**
