@@ -301,7 +301,7 @@ Sample	Genus	Gene	Contribution
 ***
 Following is a sample of the metadata file format required as input by the Visualizer. 
 
-NOTE:- you can have multiple columns or categories (tab-delimited) of the samples in the metadata file
+NOTE:- you can have multiple columns or categories (tab-delimited) of the samples in the metadata file; However, the first column needs to be labeled "sample_id" (REQUIRED!)
 ***
 ```
 sample_id	type
