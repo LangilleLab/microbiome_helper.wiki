@@ -486,7 +486,7 @@ qiime diversity core-metrics-phylogenetic \
    --i-phylogeny asvs-tree.qza \
    --p-sampling-depth X \
    --m-metadata-file $METADATA \
-   --p-n-jobs $NCORES \
+   --p-n-jobs-or-threads $NCORES \
    --output-dir diversity
 ```
 
