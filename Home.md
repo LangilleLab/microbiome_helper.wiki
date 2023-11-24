@@ -12,7 +12,8 @@ These scripts were produced by the [Integrated Microbiome Resource](http://imr.b
 
 _Comeau AM, Douglas GM, Langille MGI. 2017. Microbiome Helper: a Custom and Streamlined Workflow for Microbiome Research. mSystems 2(1): e00127-16; DOI: 10.1128/mSystems.00127-16_  
       
-   
+
+All older scripts (prior to February 2020) can be found in the v1.0 release [here](https://github.com/LangilleLab/microbiome_helper/releases/tag/v1.0).
    
 
   
