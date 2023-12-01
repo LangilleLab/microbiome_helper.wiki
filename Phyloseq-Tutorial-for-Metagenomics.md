@@ -88,4 +88,68 @@ _(see the_ `kraken-biom` _[GitHub](https://github.com/smdabdoub/kraken-biom#inst
 
 `kraken-biom` creates [BIOM-format](https://biom-format.org/) tables from [Kraken](http://ccb.jhu.edu/software/kraken/)/[Bracken](https://ccb.jhu.edu/software/bracken/) output. By default, the Kraken/Bracken `.kreport` file format is not supported by Phyloseq's import functions. `kraken-biom` and the BIOM format makes it easy to translate your experiment's data into a format that Phyloseq can readily use.
 
+### Identify which files you will import to Phyloseq
+First, navigate to the folder containing the Bracken-corrected `.kreport` files:
+```
+cd metagenome_tutorial/
+cd kraken2_kreport_RefSeqCompleteV205/
+```
+If you use the `ls` command, you will see that there are 40 files in this folder, which look like:
+```
+CSM79HR8_0.0_RefSeqCompleteV205_bracken.kreport
+CSM79HR8_0.0_RefSeqCompleteV205.kreport
+CSM79HR8_0.1_RefSeqCompleteV205_bracken.kreport
+CSM79HR8_0.1_RefSeqCompleteV205.kreport
+CSM7KOMH_0.0_RefSeqCompleteV205_bracken.kreport
+CSM7KOMH_0.0_RefSeqCompleteV205.kreport
+CSM7KOMH_0.1_RefSeqCompleteV205_bracken.kreport
+CSM7KOMH_0.1_RefSeqCompleteV205.kreport
+...
+PSM7J18I_0.1_RefSeqCompleteV205.kreport
+```
+From the previous tutorial, the files are distinguished by two things:
+1. The confidence threshold that was used in Kraken
+1. The suffix indicating if the `.kreport` was re-estimated with Bracken.
 
+We want to use these two features to properly select our files. We should only use files that are annotated at the same confidence threshold (i.e. 0.1), and that are processed the same (i.e. with Bracken). We **do not** want to mix files with different confidence thresholds or files that have been re-estimated by Bracken with files that have not.
+
+Given these criteria, let's say that our files of interest are:
+1. _Files processed in Kraken with a confidence threshold of 0.1_
+2. _Files that have been re-estimated by Bracken_
+
+To choose only these files, we can use a **Regular Expression** (sometimes called _regex_). The following regex will matchthe relevant files based on the filenames; we can test the expression using `ls`:
+```
+ls *_0.1_*_bracken.kreport
+```
+which returns a list of 10 files:
+```
+CSM79HR8_0.1_RefSeqCompleteV205_bracken.kreport
+CSM7KOMH_0.1_RefSeqCompleteV205_bracken.kreport
+HSM6XRQY_0.1_RefSeqCompleteV205_bracken.kreport
+HSM7J4QT_0.1_RefSeqCompleteV205_bracken.kreport
+HSMA33J3_0.1_RefSeqCompleteV205_bracken.kreport
+HSMA33KE_0.1_RefSeqCompleteV205_bracken.kreport
+MSM79HA3_0.1_RefSeqCompleteV205_bracken.kreport
+MSM9VZHR_0.1_RefSeqCompleteV205_bracken.kreport
+MSMB4LXW_0.1_RefSeqCompleteV205_bracken.kreport
+PSM7J18I_0.1_RefSeqCompleteV205_bracken.kreport
+```
+This regex works by using a combination of `*`, which is a [wildcard](https://tldp.org/LDP/GNU-Linux-Tools-Summary/html/x11655.htm) that matches any number of any character, and the specific strings `_0.1_` and `_bracken.kreport` that are shared only by the files we want. Including the `*` allows there to be different characters in between the ones we want to be constant, so we can successfully match multiple file names with one expression.
+
+### Specifying the input for `kraken-biom`
+
+```
+kraken-biom $(ls *_0.1_*_bracken.kreport) -o taxa.biom --fmt json
+```
+#### A few notes about this command:
+* we use the regex discussed in the section above to efficiently pass all of the file names to `kraken-biom`. The `ls` command with the regex is inside parenthesis preceded by a dollar sign `$`. Technically, this means that the command is executed within a _subshell_, and its value, which is our list of 10 files, is returned and used by `kraken-biom`. You can think of it as being similar to the order of operations in mathematics: the subshell(s) will be evaluated first.
+* Other subshell commands, such as `cat` can be used if desired.
+* The `-o` flag specifies the output file. This will be written to the current directory, but you could specify an absolute path for the output file. Without the output flag, `kraken-biom` will write a file to the current directory called `table.biom`
+* The `--fmt` flag specifies the BIOM format. The program supports 3 output types, but we want to specify `json` as our desired format because it is not the default.
+* If we did not use the regex, the equivalent expression would be:
+```
+kraken-biom CSM79HR8_0.1_RefSeqCompleteV205_bracken.kreport CSM7KOMH_0.1_RefSeqCompleteV205_bracken.kreport HSM6XRQY_0.1_RefSeqCompleteV205_bracken.kreport HSM7J4QT_0.1_RefSeqCompleteV205_bracken.kreport HSMA33J3_0.1_RefSeqCompleteV205_bracken.kreport HSMA33KE_0.1_RefSeqCompleteV205_bracken.kreport MSM79HA3_0.1_RefSeqCompleteV205_bracken.kreport MSM9VZHR_0.1_RefSeqCompleteV205_bracken.kreport MSMB4LXW_0.1_RefSeqCompleteV205_bracken.kreport PSM7J18I_0.1_RefSeqCompleteV205_bracken.kreport -o taxa.biom --fmt json
+```
+_This hopefully conveys that clever regex's can often make your life easier!_
+
+This should give you a file called `taxa.biom`. This file is only a single line, so if you check it out with `head` or `cat`, your screen will be covered in strings.
