@@ -265,7 +265,7 @@ data<-import_biom("taxa.biom")
 #### If you succeed, you should see the `data` object pop up in the "Environment" pane!
 ![image](https://github.com/LangilleLab/microbiome_helper/assets/106988687/48aa7ad7-a798-4747-b75b-4f9700e16258)
 
-Note that the data type is listed as `Formal class phyloseq`. This is because the `import.biom()` command is from the Phyloseq package. Congrats, you just executed your first Phyloseq command!
+Note that the data type is listed as `Formal class phyloseq`. This is because the `import.biom()` command is from the Phyloseq package, and it has created a phyloseq object with our data. Congrats, you just executed your first Phyloseq command!
 
 
 ### Formatting the sample data
@@ -380,7 +380,7 @@ bacteria_pruned<-prune_taxa(taxa_sums(bacteria)>=20,bacteria)
 
 
 ### Generating the Rarefaction Curve
-To rarefy our dataset, we must first visualize the _rarefaction curve_ of our samples using the **vegan** package. To do this, we need to create a matrix that vegan can work with from our Phyloseq object `bacteria`. Fortunately, Phyloseq's `otu_table()` function can help us with that.
+To rarefy our dataset, we must first visualize the _rarefaction curve_ of our samples using the **vegan** package. To do this, we need to create a matrix that vegan can work with from our Phyloseq object `bacteria_pruned`. Fortunately, Phyloseq's `otu_table()` function can help us with that.
 ```
 #transpose the matrix given by otu_table, create object
 otu_matrix<-t(otu_table(bacteria_pruned))
