@@ -18,7 +18,7 @@
 * [Importing and formatting Phyloseq data](#importing-and-formatting-phyloseq-data)
   - _[Let's import our data!](#lets-import-our-data)_
   - _[Formatting the sample data](#formatting-the-sample-data)_
-  - _[Sub-setting the sample data](#sub-setting-the-sample-data)_
+  - _[Sub-setting the sample data](#subsetting-the-sample-data)_
 * [Rarefaction](#rarefaction)
   - _[Generating the Rarefaction Curve](#generating-the-rarefaction-curve)_
   - _[Rarefying the Data](#rarefying-the-data)_
@@ -338,7 +338,7 @@ View(data@tax_table@.Data)
 That looks much better!
 
 
-### Sub-setting the sample data
+### Subsetting the sample data
 In our analysis, we are only interested in the _bacterial_ components of our samples. So, we must subset our dataset with the `subset_taxa()` command. We will create a new phyloseq object called `bacteria` which is a subset of our original `data` object.
 ```
 bacteria<-subset_taxa(data, Kingdom == "Bacteria")
@@ -355,7 +355,7 @@ Which should only return 1 unique string:
 ```
 
 ## Rarefaction
-An important step in analyzing sequencing data is rarefaction. Rarefaction involves randomly discarding reads above a certain level, so that all samples have **even sequencing depth**
+An important step in analyzing sequencing data is rarefaction. Rarefaction involves randomly subsetting samples so that all samples have **even sequencing depth**
 
 <details>
   <summary><b>A quick note on rarefaction: </b>(<i>click to expand</i>)</summary>
