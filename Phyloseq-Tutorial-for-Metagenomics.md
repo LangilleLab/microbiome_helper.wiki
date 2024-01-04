@@ -18,7 +18,7 @@
 * [Importing and formatting Phyloseq data](#importing-and-formatting-phyloseq-data)
   - _[Let's import our data!](#lets-import-our-data)_
   - _[Formatting the sample data](#formatting-the-sample-data)_
-  - _[Sub-setting the sample data](#subsetting-the-sample-data)_
+  - _[Subsetting the sample data](#subsetting-the-sample-data)_
 * [Rarefaction](#rarefaction)
   - _[Generating the Rarefaction Curve](#generating-the-rarefaction-curve)_
   - _[Rarefying the Data](#rarefying-the-data)_
