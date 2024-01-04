@@ -21,6 +21,8 @@
   - _[Sub-setting the sample data](#sub-setting-the-sample-data)_
 * [Rarefaction](#rarefaction)
   - _[Generating the Rarefaction Curve](#generating-the-rarefaction-curve)_
+  - _[Rarefying the Data](#rarefying-the-data)_
+* [Alpha Diversity](#alpha-diversity)
 
 ## Introduction
 The purpose of this tutorial is to familiarize you with basic functionality of the R programming language, the RStudio integrated development environment, and some tools commonly used for bioinformatic analyses, including **Phyloseq**. Phyloseq is powerful R package that facilitates the interactive and reproducible analysis of microbial community data. This tutorial is designed to be run in RStudio, either via the server or local desktop release. This workflow picks up following the last steps of the [Metagenomics (taxonomic annotation)](https://github.com/LangilleLab/microbiome_helper/wiki/Metagenomics-(taxonomic-annotation;-IMPACTT-2022)#4-generating-taxonomic-profiles-with-kraken2--bracken) tutorial.
@@ -221,6 +223,7 @@ library(vegan)
 library(pairwiseAdonis)
 ```
 **Then**, run the chunk by pressing the green play button, which will execute all of the commands contained within. This will load our desired packages.
+
 ![image](https://github.com/LangilleLab/microbiome_helper/assets/106988687/65059e0d-ac4c-4fb2-ae19-21d39b5d5dca)
 
 
@@ -247,7 +250,7 @@ Be sure to set the directory to the `kraken2_kreport_RefSeqCompleteV205/` folder
 ## Importing and formatting Phyloseq data
 Now with our working directory set, we're ready to tackle Phyloseq! We're going to first import the data then format it before continuing our analysis.
 ### Let's import our data!
-In order to do this, we need to tell R which file we want to import. Write a new chunk ([as seen above](#adding-new-chunks)) into the notebook below the first. Then, paste and execute the following command to import our `taxa.biom` file:
+In order to do this, we need to tell R which file we want to import. **First, write a new chunk** ([as seen above](#adding-new-chunks)) into the notebook below the first one wherein we load our packages. Then, paste and execute the following command to import our `taxa.biom` file:
 
 ```
 #import the .biom data
@@ -284,7 +287,7 @@ For these complex R commands, it is sometimes best to work inside-out to underst
 * We are constructing a **data frame** (a type of R object) with the `data.frame()` command.
   - Inside this command, we are calling the sample names `Id`, which is made up of the column names contained within the `data` object's `otu_table`.
     - `colnames(data@otu_table@.Data)` returns a character vector of our sample names.
-  - We are also assigning row names with `rown.names`, that are the same as the entries in the `Id` column. _This is because Phyloseq needs to match the rownames of_ `sam_data` _to the sample names (stored as column names) in the_ `otu_table`.
+  - We are also assigning row names with `row.names`, that are the same as the entries in the `Id` column. _This is because Phyloseq needs to match the rownames of_ `sam_data` _to the sample names (stored as column names) in the_ `otu_table`.
   - We add `stringsAsFactors=FALSE` inside the `data.frame()` command so our character vectors stay as character vectors.
   - We then use the Phyloseq command `sample_data()` to build our sample data from the data frame we created.
   - Finally, we create a new Phyloseq object called `sampledata`.
@@ -362,20 +365,66 @@ An important step in analyzing sequencing data is rarefaction. Rarefaction invol
 <br>
 </details>
 
+Generally, it is a good idea to start by manually removing rare taxa. It is common to remove taxa that have less than 20 reads across all samples in our dataset. To do this, **first create a new chunk**, and use the `prune_taxa()` command from phyloseq.
+
+```
+#remove taxa that have less than 20 reads across all samples
+bacteria_pruned<-prune_taxa(taxa_sums(bacteria)>=20,bacteria)
+```
+
+##### Some notes about this command:
+* The first argument we give to `prune_taxa()` is the condition we want met for the taxa to 'pass' this filtering.
+* We are looking for the sum of the taxa (found by `taxa_sums`) in our phyloseq object `bacteria` to be greater than 20.
+* The second argument is the phyloseq object we are pruning, which will still be `bacteria`.
+* The result of this command is stored in a new R object, `bacteria_pruned`.
+
+
 ### Generating the Rarefaction Curve
 To rarefy our dataset, we must first visualize the _rarefaction curve_ of our samples using the **vegan** package. To do this, we need to create a matrix that vegan can work with from our Phyloseq object `bacteria`. Fortunately, Phyloseq's `otu_table()` function can help us with that.
 ```
 #transpose the matrix given by otu_table, create object
-otu_matrix<-t(otu_table(bacteria))
-#assign the class of otu_matrix to matrix, warning expected
+otu_matrix<-t(otu_table(bacteria_pruned))
+#force the class of otu_matrix to matrix, warning expected
 class(otu_matrix)<-"matrix"
 #generate the rarefaction curve
 rarecurve(otu_matrix,step=50,label=FALSE)
 ```
-* Assigning the class of `otu_matrix` to `matrix` is not necessarily elegant, but a quick way to get what we need.
+* Assigning the class of `otu_matrix` to `matrix` is not necessarily elegant, but a quick way to get what we need. The warning message is expected in the output.
 
 From this, we should see our rarefaction curve:
 
-![image](https://github.com/LangilleLab/microbiome_helper/assets/106988687/99f834de-022c-43f8-8d1b-0f0603071462)
+![image](https://github.com/LangilleLab/microbiome_helper/assets/106988687/07c2a4b2-daa1-4ad3-91b2-7cf2029e89f8)
 
+### Rarefying the Data
+
+Generally, we rarefy after visualizing rarefaction curves to determine at what read depth the richness of the samples plateaus. We choose a cut-off as close to this plateau as possible while retaining a sufficient sample size for the analyses. With our samples, we see that the two bottom lines plateau earlier than the rest. This means that as the number of sample reads increases, the species richness increases at a much lesser rate. Thus, at higher sequence depths, more rare taxa are being included.
+
+Sometimes, with overlapping lines it can be difficult to see where the minimum read depth is. We can double-check this by executing the following command in our console:
+
+```
+min(colSums(t(otu_matrix)))
+```
+
+which returns 
+```
+[1] 42702
+```
+
+So, we know that at a minimum we must rarefy to this number. However, considering some samples plateau much before this number, we should choose a smaller cutoff. There is not a strict method to choosing a cutoff, but we should remember we want to include abundant taxa and exclude rare taxa. With this in mind, it is acceptable to rarefy our samples to a size of `20000` reads. Use the following lines of code to achieve this:
+
+```
+#set the 'seed' for randomness to be used by the rarefy_even_depth() command
+set.seed(711)
+#rarefy the samples to our given cutoff
+rarefied<-rarefy_even_depth(bacteria_pruned, rngseed = FALSE, sample.size = 20000, trimOTUs = TRUE)
+```
+
+##### Some notes about these commands:
+* We first set the seed to some number, in this case `711`. This is for **reproducibility**, since otherwise, `rarefy_even_depth()` would use a random seed by default. This means that if you ran the same code twice without setting the seed, you would get two different rarefied subsets.
+* The `rarefy_even_depth()` command needs to know to **not** use a random seed (`rngseed = FALSE`), that our cutoff is 20000 (`sample.size = 20000`), and that we are rarefying the `bacteria_pruned` phyloseq object.
+* The `trimOTUs = TRUE` parameter of `rarefy_even_depth()` means that if a taxa is subsampled to an abundance of 0 across all samples, that taxa is removed from the OTU table. Having taxa with 0 reads can mess things up later in the analysis. 
+
+Excellent! Now that our data is imported, formatted, and rarefied, we can finally look at some diversity metrics!
+
+## Alpha Diversity
 
