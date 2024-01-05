@@ -27,6 +27,8 @@
 ## Introduction
 The purpose of this tutorial is to familiarize you with basic functionality of the R programming language, the RStudio integrated development environment, and some tools commonly used for bioinformatic analyses, including **Phyloseq**. Phyloseq is powerful R package that facilitates the interactive and reproducible analysis of microbial community data. This tutorial is designed to be run in RStudio, either via the server or local desktop release. This workflow picks up following the last steps of the [Metagenomics (taxonomic annotation)](https://github.com/LangilleLab/microbiome_helper/wiki/Metagenomics-(taxonomic-annotation;-IMPACTT-2022)#4-generating-taxonomic-profiles-with-kraken2--bracken) tutorial.
 
+For more advanced information on visualizing phyloseq data in R, see this tutorial: [Phyloseq and Data Visualization](https://github.com/LangilleLab/microbiome_helper/wiki/Phyloseq-and-Data-Visualization)
+
 ### Teaching Objectives
 * Learn to use basic functions in R
 * Learn to format data for Phyloseq
@@ -214,6 +216,7 @@ To add a new chunk into your R notebook, either:
 1. Navigate to `Code > Insert Chunk` from the toolbar, or,
 2. Use the shortcut **`ctrl+alt+I`**
 
+
 ### Loading your Packages
 When you open RStudio, although you have downloaded the packages required for this analysis, they may not be loaded into your environment. To do this, paste the following commands into the first chunk:
 ```
@@ -224,11 +227,11 @@ library(pairwiseAdonis)
 ```
 **Then**, run the chunk by pressing the green play button, which will execute all of the commands contained within. This will load our desired packages.
 
-![image](https://github.com/LangilleLab/microbiome_helper/assets/106988687/65059e0d-ac4c-4fb2-ae19-21d39b5d5dca)
+![image](https://github.com/LangilleLab/microbiome_helper/assets/106988687/159c0408-5d74-4ae6-9771-4af5b021a43c)
 
 
 ### Getting your data into R
-To import our data, we first need to **set the working directory**. It will be easiest to use the location where the `taxa.biom` file is already located. There are 2 ways to do this:
+To import our data, we first need to **set the working directory**. It will be easiest to use the location where the `taxa.biom` file is already located. There are a couple of ways to do this, pick one of the options:
 #### 1. Execute the following command in the RStudio _console_:
 
 ```
@@ -236,12 +239,28 @@ setwd("~/metagenome_tutorial/kraken2_kreport_RefSeqCompleteV205/")
 ```
 
 ##### Some notes about this command:
-* Generally, commands in R follow the structure `command(parameter1, parameter2, ... )`, where the information we want to pass to a given command is contained within the parenthesis that immediately follow it.
+* Generally, commands in R follow the structure `command(parameter1, parameter2, ... )`, where the information we want to pass to a given command is contained within the parentheses that immediately follow it.
   - In the above case, we are giving the path to our new working directory as the parameter for the `setwd()` command.
 * It is important that the path within the parenthesis is surrounded by quotation marks. Otherwise, you will see this error: `Error: unexpected '/' in "setwd(~/"`
 * This could also be written and executed within the first chunk in the R notebook. However, be sure you actually run the command by either executing the chunk, or with the specific line selected, click `Run > Run Selected Line(s)` or use the `ctrl + enter` shortcut.
 
-#### 2. Or, navigate the "Session" menu to interactively change the working directory.
+#### 2. Change the working directory within the _setup chunk_.
+* First, change the first chunk options within the curly brackets `{}` from `{r}` to `{r setup}`. This distinguishes this chunk from the others, and allows commands changing the working directory to affect all subsequent chunks.
+  - _Normally, changes to the working directory will be reset after the chunk runs._
+* Then, paste the following command into the newly distinguished **setup chunk**:
+
+```
+setwd("~/metagenome_tutorial/kraken2_kreport_RefSeqCompleteV205/")
+
+```
+And, it should look like the following:
+
+![image](https://github.com/LangilleLab/microbiome_helper/assets/106988687/b87a8939-8622-41e4-88a1-a05b628512a6)
+
+* Running this command in any chunk will produce a warning, and that is normal. If it is run in a setup chunk it doesn't matter.
+* You'll notice this is the same command we run in the _console_ with Option 1, above. With the _setup chunk_ method, you don't have to remember to run this command if RStudio restarts, as it is set whenever the first chunk in the markdown document is run.
+
+#### 3. Or, navigate the "Session" menu to interactively change the working directory.
 
 ![image](https://github.com/LangilleLab/microbiome_helper/assets/106988687/c900a12f-23c7-4352-8129-eae4d03c8f59)
 
@@ -428,3 +447,22 @@ Excellent! Now that our data is imported, formatted, and rarefied, we can finall
 
 ## Alpha Diversity
 
+Alpha diversity is a metric that evaluates the different types of taxa in a given sample. Different alpha diversity methods use calculations based on different components of the sample, which are:
+
+* _Richness:_ the number of taxa in a sample.
+* _Evenness:_ the distribution of abundances of the taxa in a sample (i.e. similarities/differences in read quantity per taxa).
+
+Some methods use only one of these components, and some will use a combination of both. There are many indices to choose from, but some common ones are:
+* Observed taxa: The number of different taxa (richness)
+* Chao1 index: another measure of richness, more sensitive to rare taxa
+* Shannon index: a combination of richness and evenness, with more weight to the richness component.
+* Simpson index: a combination of richness and evenness, with more weight to the evenness component.
+
+### Calculating Alpha Diversity
+
+
+
+
+
+
+For more information on visualizing phyloseq data in R, see this tutorial: [Phyloseq and Data Visualization](https://github.com/LangilleLab/microbiome_helper/wiki/Phyloseq-and-Data-Visualization)
