@@ -244,23 +244,7 @@ setwd("~/metagenome_tutorial/kraken2_kreport_RefSeqCompleteV205/")
 * It is important that the path within the parenthesis is surrounded by quotation marks. Otherwise, you will see this error: `Error: unexpected '/' in "setwd(~/"`
 * This could also be written and executed within the first chunk in the R notebook. However, be sure you actually run the command by either executing the chunk, or with the specific line selected, click `Run > Run Selected Line(s)` or use the `ctrl + enter` shortcut.
 
-#### 2. Change the working directory within the _setup chunk_.
-* First, change the first chunk options within the curly brackets `{}` from `{r}` to `{r setup}`. This distinguishes this chunk from the others, and allows commands changing the working directory to affect all subsequent chunks.
-  - _Normally, changes to the working directory will be reset after the chunk runs._
-* Then, paste the following command into the newly distinguished **setup chunk**:
-
-```
-setwd("~/metagenome_tutorial/kraken2_kreport_RefSeqCompleteV205/")
-
-```
-And, it should look like the following:
-
-![image](https://github.com/LangilleLab/microbiome_helper/assets/106988687/b87a8939-8622-41e4-88a1-a05b628512a6)
-
-* Running this command in any chunk will produce a warning, and that is normal. If it is run in a setup chunk it doesn't matter.
-* You'll notice this is the same command we run in the _console_ with Option 1, above. With the _setup chunk_ method, you don't have to remember to run this command if RStudio restarts, as it is set whenever the first chunk in the markdown document is run.
-
-#### 3. Or, navigate the "Session" menu to interactively change the working directory.
+#### 2. Or, navigate the "Session" menu to interactively change the working directory.
 
 ![image](https://github.com/LangilleLab/microbiome_helper/assets/106988687/c900a12f-23c7-4352-8129-eae4d03c8f59)
 
@@ -315,6 +299,7 @@ For these complex R commands, it is sometimes best to work inside-out to underst
 
 ![image](https://github.com/LangilleLab/microbiome_helper/assets/106988687/c01e16dc-3f8a-4bb7-9640-7837245968b6)
 
+### adding the metadata
 
 **If we want to clean up the names stored in** `Id` **in our** `sam_data`**, we can use a modified version of the above command. Replace the last two commands you added (`sample_data()` and `merge_phyloseq()`) with these:**
 ```
