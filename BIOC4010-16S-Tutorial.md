@@ -17,7 +17,9 @@ Open your terminal window and ensure that you are on the machine that has QIIME2
 
 Activate your QIIME2 conda environment
 
-```conda activate qiime2-2022.2```
+```
+conda activate qiime2-2022.2
+```
 
 *Note: If you get an error than you do not have QIIME2 installed properly, or are not logged into the correct server*
 
