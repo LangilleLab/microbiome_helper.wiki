@@ -152,7 +152,7 @@ Then browse this directory until you find the file "reads_trimmed_summary.qzv". 
 Choose the "Interactive Quality Plot" tab on the top left of the viewer. 
 
 
-**Q4)** Are the forward reads or the reverse reads higher quality?
+**Q4)** By looking at the plots for forward and reverse reads, are the forward or the reverse reads of higher quality?
 
 
 ## 2. Denoising the reads into amplicon sequence variants
