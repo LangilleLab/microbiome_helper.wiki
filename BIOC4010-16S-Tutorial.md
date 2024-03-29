@@ -65,7 +65,11 @@ Here is what the first 5 lines should look like:
 
 **Q1)** Based on the _source_ column, how many samples are from each of the "BZ" and "CJS" source facilities?
 
-You can get the number of FASTQ files in the directory with this command:
+Now lets list all of the FASTQ files: 
+
+    ls raw_data/*fastq.gz
+
+You can easily count the number of FASTQ files in the directory with this command:
 
     ls raw_data/*fastq.gz | wc -l
 
