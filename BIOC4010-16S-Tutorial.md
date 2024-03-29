@@ -36,7 +36,7 @@ cd ~/<your_name>_lab/
 
 Download the tutorial data:
 ```
-wget http://kronos.pharmacology.dal.ca/public_files/MH/tutorial_datasets/16S_chemerin_tutorial.zip
+cp ~/16S_chemerin_tutorial.zip ./
 
 unzip 16S_chemerin_tutorial.zip
 
