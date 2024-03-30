@@ -2,7 +2,9 @@ This is a 16S tutorial based on the use of QIIME 2 and our Amplicon SOP v2 (see 
 
 ## Requirements
 
-This tutorial assumes that you have QIIME 2 (version 2022.2) installed in a conda environment. Make sure to install it before starting the tutorial.
+* Access to a command line shell. If on Mac you can use the already installed program "Terminal". If on Windows, check to see if you already have "PowerShell" installed. If so, you should be all set. Otherwise, on Windows you can install Git for Windows (https://gitforwindows.org/), which includes a nice command line terminal. 
+
+**Note: if you are doing this tutorial and you are NOT in the BIOC4010 class you will need to install your own version of QIIME2 (version 2022.2). 
 
 If this is your first time using the command-line you may want to consider taking a basic unix tutorial like this one: http://korflab.ucdavis.edu/bootcamp.html
 
