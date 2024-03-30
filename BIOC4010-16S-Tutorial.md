@@ -15,7 +15,8 @@ This tutorial dataset was originally used in a project to determine whether knoc
 
 ## Getting set up
 
-Open your terminal window and ensure that you are on the machine that has QIIME2 installed (this may mean ssh'ing to a remote server). 
+Open your terminal window and ensure that you are on the machine that has QIIME2 installed (this may mean ssh'ing to a remote server).
+For those in BIOC4010, the command to ssh will be provided in Brightspace. 
 
 Activate your QIIME2 conda environment
 
@@ -25,7 +26,7 @@ conda activate qiime2-2022.2
 
 *Note: If you get an error than you do not have QIIME2 installed properly, or are not logged into the correct server*
 
-*Note2: You will need to run the above command every time you restart your terminal*
+*Note2: You will need to run the above commands every time you restart your terminal*
 
 Create your tutorial directory, replace "<your_name>" with your actual first name (no spaces allowed). For example, for me I would call it "morgan_lab":
 
