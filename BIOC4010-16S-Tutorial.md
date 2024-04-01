@@ -52,7 +52,7 @@ You can see what is in this directory with the _ls_ command:
 
     ls  
     
-You should see two names: "raw_data" is the directory containing all the sequencing files, which we are going to process. "map.txt" is a text file which contains metadata about the samples. We can look at it with the _less_ command:
+You should see two names: "raw_data" is the directory containing all the sequencing files, which we are going to process. "map.txt" is a text file which contains metadata about the samples. We can look at it with the `less` command:
 
     less -S map.txt
 
@@ -68,7 +68,7 @@ Here is what the first 5 lines should look like:
 
 **Q1)** Based on the _source_ column, how many samples are from each of the "BZ" and "CJS" source facilities?
 
-Type "q" to exit _less_ once you are done viewing the file.
+Type "q" to exit `less` once you are done viewing the file.
 
 Now lets list all of the FASTQ files: 
 
