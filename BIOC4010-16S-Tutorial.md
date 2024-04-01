@@ -68,7 +68,7 @@ Here is what the first 5 lines should look like:
 
 **Q1)** Based on the _source_ column, how many samples are from each of the "BZ" and "CJS" source facilities?
 
-Type "q" to exit once you are done viewing the file
+Type "q" to exit _less_ once you are done viewing the file.
 
 Now lets list all of the FASTQ files: 
 
