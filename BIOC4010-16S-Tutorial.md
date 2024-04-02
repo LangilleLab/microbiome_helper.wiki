@@ -386,7 +386,7 @@ qiime diversity beta-group-significance  \
 ## Reconnecting
 If you get disconnected from the server or you need to come back to it later. You will need to do the following commands again before picking up where you left off. 
 ```
-scp student@vulcan.pharmacology.dal.ca
+ssh student@vulcan.pharmacology.dal.ca
 conda activate qiime2-2022.2
 cd ~/<your_name>_lab/16S_chemerin_tutorial
 METADATA="/home/student/<yourname>_lab/16S_chemerin_tutorial/map.txt"
