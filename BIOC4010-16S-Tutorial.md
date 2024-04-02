@@ -383,6 +383,15 @@ qiime diversity beta-group-significance  \
 
 **Q12)** Is the weighted unifrac beta-diversity significantly different between the "genotype" groups (e.g. p-value < 0.05)? (Hint: change the command above to answer this question.)
 
+## Reconnecting
+If you get disconnected from the server or you need to come back to it later. You will need to do the following commands again before picking up where you left off. 
+```
+scp student@vulcan.pharmacology.dal.ca
+conda activate qiime2-2022.2
+cd ~/<your_name>_lab/16S_chemerin_tutorial
+METADATA="/home/student/<yourname>_lab/16S_chemerin_tutorial/map.txt"
+NCORES=2
+```
 
 ## Other resources
 
