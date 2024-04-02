@@ -146,7 +146,7 @@ qiime demux summarize \
 
 Note that we gave the output file above the extension `.qzv` since this a special type of artifact file - a **visualization**. You can look at the visualization by uploading the file to the [QIIME2 view website][3] and clicking on the `Interactive Quality Plot` tab at the top of the page.
 
-If you are working on a remote server via ssh (which we are in BIOC4010), then you need to download these .qzv files before uploading to QIIME Viewer. There are many ways to do this, but one way is to use the `scp` command in a *new* terminal window. 
+If you are working on a remote server via ssh (which we are in BIOC4010), then you need to download these .qzv files before uploading to QIIME Viewer. There are many ways to do this, but one way is to use the `scp` command in a *new* terminal window. **Before the next command open a NEW terminal window where you are not connected to the server** 
 
     scp student@vulcan.pharmacology.dal.ca:~/<your_name>_lab/16S_chemerin_tutorial/reads_qza/reads_trimmed_summary.qzv ./
 
