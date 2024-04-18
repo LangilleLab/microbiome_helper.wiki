@@ -41,3 +41,54 @@ conda deactivate
 
 - Due to the time and memory constraints of this workshop, we will provide some of the necessary output files.
 
+## 1. First steps
+
+### 1.1. Inspect raw data
+
+First, let's take a look at the directory containing our raw reads as well as our metadata file. 
+
+```
+ls raw_data
+```
+```
+head Blueberry_metadata_reduced.tsv
+```
+
+**Question 1: How many samples are there?**
+
+**Question 2: Into what group(s) are the samples classified?**
+
+### 1.2. Inspect raw read quality
+
+This can be important as a sanity check and to identify outlier samples with particularly low quality, read sizes, read depth, and other metrics. When dealing with raw reads the easiest method to use is a combination of [FASTQC](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/) and [MultiQC](https://multiqc.info/), which you installed and used 
+
+### 1.3. Import FASTQs as QIIME2 artifact
+
+To standardize QIIME 2 analyses and to keep track of provenance (i.e. a list of what commands were previously run to produce a file) a special format is used for all QIIME 2 input and output files called an "artifact" (with the extension QZA). The first step is to import the raw reads as a QZA file. We will first create a new directory.
+
+```
+mkdir reads_qza
+```
+
+```
+qiime tools import --type SampleData[PairedEndSequencesWithQuality] --input-path raw_data/ --output-path reads_qza/reads.qza --input-format CasavaOneEightSingleLanePerSampleDirFmt
+```
+
+All of the FASTQs are now in the single artifact file reads_qza/reads.qza. This file format can be a little confusing at first, but it is actually just a zipped folder. You can manipulate and explore these files better with the `qiime tools utilities` (e.g. `peek` and `view`).
+
+### 1.4. Trim primers with cutadapt
+
+Screen out reads that do not begin with primer sequence and remove primer sequence from reads using the [cutadapt](http://cutadapt.readthedocs.io/en/stable/guide.html) QIIME 2 plugin. The below primers correspond to the 16S V6-V8 region (Bacteria-specific primer set).
+
+```
+qiime cutadapt trim-paired --i-demultiplexed-sequences reads_qza/reads.qza --p-cores 4 --p-front-f ACGCGHNRAACCTTACC --p-front-r ACGGGCRGTGWGTRCAA --p-discard-untrimmed --p-no-indels --o-trimmed-sequences reads_qza/reads_trimmed.qza
+```
+
+Visualizing your output data is a good idea after any step to make sure nothing unexpected occurred. The following command generates a "visualization" file with the extension QZV. 
+
+We still have a few preprocessing requirements to check off our list before denoising, so we can wait until these steps are complete to visualize our data. However, if you would like to see what paired-end reads look like before joining, run the following command and open the QZV file in [QIIME2 View](https://view.qiime2.org/):
+
+```
+qiime demux summarize --i-data reads_qza/reads_trimmed.qza --o-visualization reads_qza/reads_trimmed_summary.qzv
+```
+**Question 3: What would happen if you ran this exact command on V4/V5-amplified sequences?**
