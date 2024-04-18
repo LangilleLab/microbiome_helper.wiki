@@ -110,5 +110,144 @@ qiime vsearch merge-pairs --i-demultiplexed-seqs reads_qza/reads_trimmed.qza --o
 This command will filter out low-quality reads based on the default options.
 
 ```
-qiime quality-filter q-score --i-demux reads_qza/reads_joined/reads_trimmed_joined.qza --o-filter-stats filt_stats.qza --o-filtered-sequences reads_qza/reads_trimmed_joined_filt.qza
+qiime quality-filter q-score --i-demux reads_qza/reads_joined/merged_sequences.qza --o-filter-stats filt_stats.qza --o-filtered-sequences reads_qza/reads_trimmed_joined_filt.qza
+```
+### 2.3. Summarize joined and filtered reads
+
+It is a good idea at this point just to verify that there haven't been any substantial losses of reads, before going through the whole ASV process, at either the joining or quality-filtering steps above. You will also need to select a length to trim back to that maintains the largest/acceptable quantity of reads during denoising. 
+
+```
+qiime demux summarize --i-data reads_qza/reads_trimmed_joined_filt.qza --o-visualization reads_qza/reads_trimmed_joined_filt_summary.qzv
+```
+Now open the file in [QIIME2 View](https://view.qiime2.org/) and look at the Overview and Interactive Quality Plot tabs to explore your data and answer the following questions. 
+
+**Question 4: How long are our forward reads? Why are there no reverse reads in our file?**
+
+**Question 5: What would be a good trim length for our reads?** Note: don't overthink this. 
+
+### 2.4. Running Deblur
+
+Running the [deblur](https://github.com/biocore/deblur) workflow will correct the raw reads into amplicon sequence variants (ASVs). This denoising tool filters out reads that either do match to known noise or that do not match with low similarity to the expected amplicon region. Note that the below command will retain singletons, which would have been filtered out unless we set --p-min-reads 1, and is for 16S sequences only. For other amplicon regions, you can either use the denoise-other option in the command and specify a reference database of sequences to use for positive filtering (as in the below versions for 18S and ITS) or use DADA2. We must also specify the trim length (previous step) to prevent getting an error message. 
+
+```
+qiime deblur denoise-16S --i-demultiplexed-seqs reads_qza/reads_trimmed_joined_filt.qza --p-trim-length X --p-sample-stats --p-jobs-to-start 4 --p-min-reads 1 --output-dir deblur_output
+```
+*Note: this command will probably take 10 minutes or so to run.*
+
+When running 18S and ITS data with deblur you will need to specify custom reference files, which can be downloaded [here](http://kronos.pharmacology.dal.ca/public_files/MH/deblur_non16S_ref/). Further instructions on denoising 18S and ITS can be found on the [Microbiome Helper repository](https://github.com/LangilleLab/microbiome_helper/wiki/Amplicon-SOP-v2-(qiime2-2022.11))
+
+If you started running the deblur command, you can stop it by pressing ```ctrl+c```. You can always use this to stop the command that is currently running - this is particularly useful if you accidentally run something using the wrong parameters and the command will take a long time to run.
+
+### 2.5. Summarizing deblur output
+
+Once a denoising pipeline has been run you can summarize the output table with the below command, which will create a visualization artifact for you to view. We will use this visualization later to determine the the cut-offs for filtering the table below, but for now you should mainly take a look at the visualization to ensure that sufficient reads have been retained after running deblur. This denoising tool filters out reads that either do match to known noise or that do not match with low similarity to the expected amplicon region. If your samples have very low depth after running deblur (compared to the input read depth) this could be a red flag that either you ran the tool incorrectly, you have a lot of noise in your data, or that deblur is inappropriate for your dataset.
+
+```
+qiime feature-table summarize --i-table deblur_output/table.qza --o-visualization deblur_output/deblur_table_summary.qzv
+```
+
+**Question 6: What is the mean sequencing depth per sample after denoising?**
+
+**Question 7: Which sample has the least reads?**
+
+## 3. Assign taxonomy to ASVs
+
+You can assign taxonomy to your ASVs using a Naive-Bayes approach implemented in the [scikit learn](http://scikit-learn.org/stable/) Python library and the [SILVA](https://www.arb-silva.de/) or [UNITE](https://unite.ut.ee/) databases.
+
+### *3.1. (Optional) Build or acquire taxonomic classifier*
+
+This approach requires that a classifier be trained in advance on a reference database. We recommend users use a widely used classifier to help ensure there are no unexpected issues with the Naive-Bayes model. We previously maintained primer-specific classifiers, which theoretically can provide more accurate classifications, but we no longer do this due to concerns regarding issues with the trained models that are difficult to catch if only a couple people are running them.
+
+The full-length 16S/18S classifier can be downloaded from the [QIIME 2 website](https://docs.qiime2.org/2022.11/data-resources/) (silva-138-99-nb-classifier.qza for the latest classifier).
+
+Custom classifiers for the ITS region that we have generated from the UNITE database are available as well ([see downloads](http://kronos.pharmacology.dal.ca/public_files/MH/taxa_classifiers/qiime2-2020.8_classifiers) and [commands used to create these files](https://github.com/LangilleLab/microbiome_helper/wiki/Creating-QIIME-2-Taxonomic-Classifiers)):
+
+-   Full ITS - fungi only (classifier_sh_refs_qiime_ver9_99_s_27.10.2022_ITS.qza)
+-   Full ITS - all eukaryotes (classifier_sh_refs_qiime_ver9_99_s_all_27.10.2022_ITS.qza)
+
+### 3.2. Run taxonomic classification
+
+You can run the taxonomic classification with this command, which is one of the longest running and most memory-intensive command of the SOP. If you receive an error related to insufficient memory (and if you cannot increase your memory usage) then you can look into the --p-reads-per-batch option and set this to be lower than the default (which is dynamic depending on sample depth and the number of threads) and also try running the command with fewer jobs (e.g. set --p-n-jobs 1). **Because of the memory constraints of this workshop, you can copy the output into your folder:**
+
+```
+cp -r /home/student/microbiome_amplicon/taxa .
+```
+
+```
+qiime feature-classifier classify-sklearn --i-reads deblur_output/representative_sequences.qza --i-classifier ~/projects/def-sponsor00/SHARED/microbiome_amplicon/silva-138-99-nb-classifier.qza --p-n-jobs 4 --output-dir taxa
+```
+
+### *3.3 (Optional) Assess subset of taxonomic assignments with BLAST*
+
+As with all QZA files, you can export the output file to take a look at the classifications and confidence scores:
+
+```
+qiime tools export --input-path taxa/classification.qza --output-path taxa
+```
+
+The performance of the taxonomic classification is difficult to assess without a gold-standard reference, but nonetheless one basic sanity check is to compare the taxonomic assignments with the top BLASTn hits for certain ASVs. First, generate a QZV file for the denoised representative sequences in QIIME 2 by running:
+
+```
+qiime feature-table tabulate-seqs --i-data deblur_output/representative_sequences.qza --o-visualization deblur_output/representative_sequences.qzv
+```
+This QZV file tabulates the denoised sequences. Clicking on the nucleotide sequence links to a BLASTn search for that sequence.  By comparing these BLAST hits with the taxonomic assignment of ASVs generated above you can reassure yourself that the taxonomic assignments overall worked correctly. It's a good idea to select ~5 ASVs to BLAST for this validation, which should be from taxonomically different groups, such as different phyla, according to the taxonomic classifier.
+
+## 4. Filtering resultant table
+
+Filtering the denoised table is an important step of microbiome data analysis. You can see more details on this process in the [QIIME 2 filtering tutorial](https://docs.qiime2.org/2022.11/tutorials/filtering/).
+
+### 4.1. Filter out rare ASVs
+
+Based on the summary visualization created in step 2.5 above you can choose a cut-off for how frequent a variant needs to be (and optionally how many samples need to have the variant) for it to be retained. Here we will remove all ASVs that have a frequency of less than 0.1% of the mean sample depth. This cut-off excludes ASVs that are likely due to MiSeq bleed-through between runs (reported by Illumina to be 0.1% of reads). To calculate this cut-off you would identify the mean sample depth in the visualization created in step 2.5, multiply it by 0.001, and round to the nearest integer.
+
+Once you've determined how you would like to filter your table you can do so with this command (X is a placeholder for your choice):
+
+```
+qiime feature-table filter-features --i-table deblur_output/table.qza --p-min-frequency X --p-min-samples 1 --o-filtered-table deblur_output/deblur_table_filt.qza
+```
+
+### 4.2. Filter out contaminant and unclassified ASVs
+
+Once we have assigned taxonomy to our ASVs we can use that information to remove ASVs which are likely contaminants or noise based on the taxonomic labels. Two common contaminants in 16S sequencing data are mitochondrial and chloroplast 16S sequences, which can be removed by excluding any ASV which contains those terms in its taxonomic label. It can also be **sometimes** useful to exclude any ASV that is unclassified at the phylum level since these sequences could be noise (e.g. possible chimeric sequences). Note that if your data has not been classified against the default database you may need to change p__ to be a string that enables phylum-level assignments to be identified or simply omit that line.
+
+In general though, it can be very informative if your sequencing reads are coming back with significant amounts of unclassified ASVs as it can indicate upstream analysis problems or indicate you are studying a poorly characterized environment where you have a good chance of identifying a lot of novel phyla. Therefore, our recommendation is to not filter out the unclassified sequences by default:
+
+If you do want to exclude all the unclassifieds, then run the following instead (with the above caveat that the line might need to be adapted according to the tax database used):
+
+```
+qiime taxa filter-table --i-table deblur_output/deblur_table_filt.qza --i-taxonomy taxa/classification.qza --p-include p__ --p-exclude mitochondria,chloroplast --o-filtered-table deblur_output/deblur_table_filt_contam.qza
+```
+
+### *4.3. (Optional) Exclude low-depth samples*
+
+Often certain samples will have quite low depth after these filtering steps, which can be excluded from downstream analyses since they will largely add noise. There is no single cut-off that works best for all datasets, but researchers often use minimum cut-offs within the range of 1000 to 4000 reads. You can also use a cut-off much lower than this if you want to retain all samples except those that failed entirely (e.g. depth < 50 reads). 
+
+Ideally you would choose this cut-off after visualizing rarefaction curves to determine at what read depth the richness of your samples plateaus and choose a cut-off as close to this plateau as possible while retaining sufficient sample size for your analyses. We learn more about rarefaction curves in Module 3.
+
+### 4.4. Subset and summarize filtered table
+
+Check output after filtering. 
+
+```
+qiime feature-table summarize --i-table deblur_output/deblur_table_filt_contam.qza --o-visualization deblur_output/deblur_table_filt_contam_summary.qzv
+```
+
+**Question 8: What is the maximum sequencing depth across all samples?**
+
+Happy? Copy a final table. 
+
+```
+cp deblur_output/deblur_table_filt_contam.qza deblur_output/deblur_table_final.qza
+```
+
+Once we have our final filtered table we will need to subset the QZA of ASV sequences to the same set. You can exclude any removed ASVs from the sequence file with this command:
+
+```
+qiime feature-table filter-seqs --i-data deblur_output/representative_sequences.qza --i-table deblur_output/deblur_table_final.qza  --o-filtered-data deblur_output/rep_seqs_final.qza
+```
+
+Finally, you can make a new summary of the final filtered abundance table:
+
+```
+qiime feature-table summarize --i-table deblur_output/deblur_table_final.qza --o-visualization deblur_output/deblur_table_final_summary.qzv
 ```
