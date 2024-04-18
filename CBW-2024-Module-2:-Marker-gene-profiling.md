@@ -92,3 +92,23 @@ We still have a few preprocessing requirements to check off our list before deno
 qiime demux summarize --i-data reads_qza/reads_trimmed.qza --o-visualization reads_qza/reads_trimmed_summary.qzv
 ```
 **Question 3: What would happen if you ran this exact command on V4/V5-amplified sequences?**
+
+## 2. Denoising the reads into amplicon sequence variants
+
+Different denoising tools require different levels of preprocessing before the actual denoising happens. For example, DADA2 performs read joining and quality filtering as part of the denoising step itself, and can be run directly after trimming the primers. Due to speed considerations, we'll be using Deblur instead, which requires that these steps be carried out separately. Guidelines for running DADA2 can be found [here](https://github.com/LangilleLab/microbiome_helper/wiki/QIIME2-DADA2-Quick-Reference). 
+
+### 2.1. Join paired-end reads
+
+Forward and reverse reads can be joined with [VSEARCH](https://github.com/torognes/vsearch) as shown below. This will generate QZA files for both the joined/merged sequences and unmerged sequences.
+
+```
+qiime vsearch merge-pairs --i-demultiplexed-seqs reads_qza/reads_trimmed.qza --output-dir reads_qza/reads_joined
+```
+
+### 2.2. Filter out low-quality reads
+
+This command will filter out low-quality reads based on the default options.
+
+```
+qiime quality-filter q-score --i-demux reads_qza/reads_joined/reads_trimmed_joined.qza --o-filter-stats filt_stats.qza --o-filtered-sequences reads_qza/reads_trimmed_joined_filt.qza
+```
