@@ -1,6 +1,6 @@
-#### Assemble with Megahit
+## Assemble with Megahit
 
-```{bash, eval=FALSE}
+```
 # Assemble with megahit
 R1=$( ls mapped_matched_fastq/*_R1.fastq | tr '\n' ',' | sed 's/,$//' )
 R2=$( ls mapped_matched_fastq/*_R2.fastq | tr '\n' ',' | sed 's/,$//' )
@@ -14,15 +14,15 @@ megahit -1 $R1 \
          --memory 0.1 \
          -o anvio/megahit_out \
         --verbose
-# <1 minute
+# May need to pre-prepare this step
 
 # Remove intermediate contigs to save space
 rm -r megahit_out/*/intermediate_contigs
 ```
 
-#### Reformat for Anv'io and make contigs databases
+## Reformat for Anvi'o and make contigs databases
 
-```{bash, eval=FALSE}
+```
 # Reformat fasta for Anvi'o
 anvi-script-reformat-fasta anvio-7/megahit_out/final.contigs.fa \
                                --simplify-names \
@@ -33,22 +33,19 @@ mkdir anvio-7/anvio_databases
 anvi-gen-contigs-database -f anvio-7/megahit_out/final.contigs.fixed.fa \
                               -o anvio-7/anvio_databases/CONTIGS.db \
                               -n HMP2
-                              
-anvi-db-info anvio-7/anvio_databases/CONTIGS.db
-
 ```
 
-#### Run HMMs to identify genes
+## Run HMMs to identify genes
 
-```{bash, eval=FALSE}
+```
 # Run HMMs to identify genes
 anvi-run-hmms -c anvio-7/anvio_databases/CONTIGS.db --num-threads 12
 anvi-get-sequences-for-gene-calls -c anvio-7/anvio_databases/CONTIGS.db -o anvio-7/anvio_databases/gene_calls.fa
 ```
 
-#### Make bowtie2 database of contigs and map contigs to samples
+## Make bowtie2 database of contigs and map contigs to samples
 
-```{bash, eval=FALSE}
+```
 bowtie2-build anvio-7/megahit_out/final.contigs.fixed.fa anvio-7/megahit_out/final.contigs.fixed
 mkdir anvio-7/bam_files
 
@@ -79,13 +76,11 @@ do
     # rm anvio/bam_files/$SAMPLE.sam anvio/bam_files/$SAMPLE-RAW.bam
 
 done
-
-
 ```
 
-#### Add coverage and detection statistics to the Anv'io profile
+## Add coverage and detection statistics to the Anv'io profile
 
-```{bash, eval=FALSE}
+```
 # Make the Anvi'o profile databases that contain coverage and detection statistics
 mkdir anvio-7/anvio_databases/profiles
 
@@ -99,9 +94,9 @@ do
 done
 ```
 
-#### Merge sample profiles
+## Merge sample profiles
 
-```{bash, eval=FALSE}
+```
 # Merge the sample profiles
 anvi-merge -c anvio-7/anvio_databases/CONTIGS.db \
            -o anvio-7/anvio_databases/merged_profiles \
@@ -113,9 +108,9 @@ anvi-display-contigs-stats --report-as-text \
                            anvio-7/anvio_databases/CONTIGS.db
 ```
 
-#### Cluster contigs
+## Cluster contigs
 
-```{bash}
+```
 anvi-cluster-contigs -c anvio-7/anvio_databases/CONTIGS.db \
                          -p anvio-7/anvio_databases/merged_profiles/PROFILE.db \
                          -C "merged_concoct_2500" \
@@ -125,7 +120,7 @@ anvi-cluster-contigs -c anvio-7/anvio_databases/CONTIGS.db \
                          --just-do-it
 ```
 
-```{bash}
+```
 mkdir anvio-7/concoct_summary_2500
 anvi-summarize -c anvio-7/anvio_databases/CONTIGS.db \
                    -p anvio-7/anvio_databases/merged_profiles/PROFILE.db \
@@ -139,14 +134,15 @@ less anvio-7/concoct_summary_2500/summary/bins_across_samples/mean_coverage.txt
 #lets download these files so we can open them up and keep referring to them
 ```
 
-```{bash}
+```
 anvi-estimate-genome-completeness -c anvio_databases/CONTIGS.db \
                                   -p anvio_databases/merged_profiles/PROFILE.db \
                                   -C "merged_concoct_5000"
 ```
 
-Now the interactive refinement! 
-```{bash}
+## Now the interactive refinement! 
+
+```
 #lets first look at the top bin that's 100% complete and 0% redundant - for me, this is called Bin_17, but I don't know if this naming is always consistent, so if that's a different bin for you, then that's fine!
 anvi-refine -c anvio-7/anvio_databases/CONTIGS.db \
             -p anvio-7/anvio_databases/merged_profiles/PROFILE.db \
@@ -176,9 +172,9 @@ anvi-refine -c anvio-7/anvio_databases/CONTIGS.db \
 #The other two bins that are >50% completion are already <10% redundancy so it's not necessary to do anything to these, but you can have a look at them if you like
 ```
 
-#### Rename bins
+## Rename bins
 
-```{bash, eval=FALSE}
+```
 #anvi-delete-collection -p anvio-7/anvio_databases/merged_profiles/PROFILE.db \
 #                      -C FINAL
 
@@ -194,7 +190,7 @@ anvi-rename-bins -c anvio-7/anvio_databases/CONTIGS.db \
                      --report-file renaming_bins.txt
 ```
 
-#### Make new collection with these
+## Make new collection with these
 
 ```{bash, eval=FALSE}
 anvi-summarize -c anvio-7/anvio_databases/CONTIGS.db \
@@ -211,7 +207,7 @@ ls MAG_fasta/
 #Now that we have our refined MAGs, we can do anything that we like with them!
 ```
 
-#### If you have time....
+## If you have time....
 
 Assign taxonomy to the MAGs - there are several programs that I'd usually use, CheckM, GTDB-tk, but unfortunately they use quite a lot of memory.
 
@@ -222,5 +218,5 @@ And this is the output from them:
 
 You could also try NCBI BLAST:
 
-#### Now we can get taxonomy of these
+## Now we can get taxonomy of these
 
