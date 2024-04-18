@@ -141,7 +141,7 @@ Different denoising tools require different levels of preprocessing before the a
 Forward and reverse reads can be joined with [VSEARCH](https://github.com/torognes/vsearch) as shown below.
 
 ```
-qiime vsearch merge-pairs --i-demultiplexed-seqs reads_qza/reads_trimmed.qza --o-merged-sequences reads_qza/reads_trimmed_joined.qza
+qiime vsearch merge-pairs --i-demultiplexed-seqs reads_qza/reads_trimmed.qza --output-dir reads_qza/reads_joined
 ```
 
 ### 2.2. Filter out low-quality reads
