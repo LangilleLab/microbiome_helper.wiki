@@ -207,16 +207,32 @@ ls MAG_fasta/
 #Now that we have our refined MAGs, we can do anything that we like with them!
 ```
 
+## Now CheckM
+
+```
+checkm lineage_wf --reduced_tree -t 12 -x fa MAG_fasta MAGs-CHECKM-lineage -f MAGs-CHECKM.txt --tab_table
+checkm tree_qa MAGs-CHECKM-lineage -f MAGs-CHECKM-tax.txt --tab_table
+
+less MAGs-CHECKM.txt 
+less MAGs-CHECKM-tax.txt
+```
+
 ## If you have time....
 
-Assign taxonomy to the MAGs - there are several programs that I'd usually use, CheckM, GTDB-tk, but unfortunately they use quite a lot of memory.
+I'd usually use GTDB-tk to assign taxonomy, but that uses a lot of memory...
 
-Here's how I've run them:
-blah blah blah
+I've run that previously using these commands:
+```
+conda create -n gtdbtk-2.1.1 -c conda-forge -c bioconda gtdbtk=2.1.1
+conda activate gtdbtk-2.1.1
+cd /bigpool/robyn/
+download-db.sh
 
-And this is the output from them:
+```
 
-You could also try NCBI BLAST:
+And the output is here:
+```{bash}
 
-## Now we can get taxonomy of these
+```
 
+Explore the other options within Anvi'o
