@@ -14,5 +14,5 @@ This page is currently a work in progress. It will contain information about the
 - AMR annotation of reads using CARD RGI in the Unix command line
 - Visualization of functions stratified by taxonomy using JarrVis in R
 
-**Module 4: Advanced microbiome statistics**
+**[Module 4: Advanced microbiome statistics](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2024-Advanced-Module-4:-Advanced-microbiome-statistics)**
 - Statistics and machine learning in R
