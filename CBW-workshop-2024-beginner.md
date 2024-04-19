@@ -1,12 +1,12 @@
 This page is currently a work in progress. It will contain information about the [2024 CBW Beginner Microbiome Analysis: St John's, NL](https://bioinformatics.ca/workshops-all/2024-beginner-microbiome-analysis-st-johns-nl/)
 
-**[Module 1: Introduction to sequencing data analysis](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2024-Module-1:-Introduction-to-sequencing-data-analysis)**
+**[Module 1: Introduction to sequencing data analysis](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2024-Beginner-Module-1:-Introduction-to-sequencing-data-analysis)**
 - Introduction to Unix
 - Introduction to cloud computing (AWS)
 - How to install packages in a Unix command line
 - Quality control of sequencing data (examining fasta/fastq files) in a Unix command line
 
-**[Module 2: Marker gene profiling](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2024-Module-2:-Marker-gene-profiling)**
+**[Module 2: Marker gene profiling](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2024-Beginner-Module-2:-Marker-gene-profiling)**
 - 16S analysis workflow using QIIME2 in a Unix command line: initial importing of reads, denoising and ASV generation, taxonomy assignment, filtering of potential contaminants
 
 **Module 3: Microbiome statistics and visualizations**
