@@ -5,7 +5,7 @@ This page is currently a work in progress. It will contain information about the
 - Taxonomic profiling of short reads using Kraken and MetaPhlAn in the Unix command line
 - Analysis of taxonomic assignment results using Phyloseq in R
 
-**Module 2: Metagenomic Assembly and Binning**
+**[Module 2: Metagenomic Assembly and Binning](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2024-Advanced-Module-2:-Metagenomic-Assembly-and-Binning)**
 - Assembly of short reads into contigs, binning of contigs and refinement of bins into Metagenome Assembled Genomes (MAGs) using Anv’io in the Unix command line
 - Metrics for assessing MAG quality using Anv’io in the Unix command line
 
