@@ -9,7 +9,7 @@ This page is currently a work in progress. It will contain information about the
 - Assembly of short reads into contigs, binning of contigs and refinement of bins into Metagenome Assembled Genomes (MAGs) using Anv’io in the Unix command line
 - Metrics for assessing MAG quality using Anv’io in the Unix command line
 
-**Module 3: Metagenomic functional annotation**
+**[Module 3: Metagenomic functional annotation](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2024-Advanced-Module-3:-Metagenomic-functional-annotation)**
 - General functional annotation using MMSeqs and HUMAnN in the Unix command line
 - AMR annotation of reads using CARD RGI in the Unix command line
 - Visualization of functions stratified by taxonomy using JarrVis in R
