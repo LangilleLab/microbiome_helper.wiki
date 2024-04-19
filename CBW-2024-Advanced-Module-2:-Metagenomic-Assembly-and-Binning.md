@@ -217,22 +217,12 @@ less MAGs-CHECKM.txt
 less MAGs-CHECKM-tax.txt
 ```
 
-## If you have time....
-
-I'd usually use GTDB-tk to assign taxonomy, but that uses a lot of memory...
-
-I've run that previously using these commands:
-```
-conda create -n gtdbtk-2.1.1 -c conda-forge -c bioconda gtdbtk=2.1.1
-conda activate gtdbtk-2.1.1
-cd /bigpool/robyn/
-download-db.sh
-
-```
-
-And the output is here:
-```{bash}
-
-```
+## If you have time...
 
 Explore the other options within Anvi'o
+
+Some other things that can be done with MAGs:
+- GTDB-tk
+-
+-
+
