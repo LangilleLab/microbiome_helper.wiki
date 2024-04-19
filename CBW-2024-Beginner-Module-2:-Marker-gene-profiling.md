@@ -1,6 +1,6 @@
 This tutorial is for the [2024 CBW bioinformatics workshop](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-workshop-2024-beginner) running from May 27th-30th. It is based on the Amplicon SOP v2 available on the [Microbiome Helper repository](https://github.com/LangilleLab/microbiome_helper/wiki/Amplicon-SOP-v2-(qiime2-2022.11)) and previous workshops designed by Diana Haider and Robert Beiko.
 
-**Authors:** Monica Alvaro Fuss and Morgan Langille
+**Authors:** Monica Alvaro Fuss
 
 1. [First steps](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-analysis-using-QIIME2-with-16S-data#1-first-steps)
 
