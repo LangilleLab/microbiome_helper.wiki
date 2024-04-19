@@ -14,6 +14,6 @@ This page is currently a work in progress. It will contain information about the
 - Visualization of sample results using QIIME2
 - Calculation of statistically significant differences between groups using QIIME2
 
-**Module 4: Functional prediction and additional analyses**
+**[Module 4: Functional prediction and additional analyses](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2024-Beginner-Module-4:-Functional-prediction-and-additional-analyses)**
 - Running PICRUSt2 in Unix command line
 - Running differential abundance tests (e.g. ANCOM-II, MaAsLin2, ALDEx2, etc.) in R
