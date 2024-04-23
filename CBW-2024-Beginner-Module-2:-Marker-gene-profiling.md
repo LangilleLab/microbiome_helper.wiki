@@ -2,6 +2,8 @@ This tutorial is for the [2024 CBW bioinformatics workshop](https://github.com/L
 
 **Authors:** Monica Alvaro Fuss
 
+## Table of Contents
+
 1. [First steps](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-analysis-using-QIIME2-with-16S-data#1-first-steps)
 
 2. [Denoising reads into amplicon sequence variants](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-analysis-using-QIIME2-with-16S-data#2-denoising-the-reads-into-amplicon-sequence-variants)
@@ -23,7 +25,7 @@ In module 2 we will cover the basics of marker gene analysis from raw reads to f
 mkdir bmb_module2
 cd bmb_module2
 cp -r ~/CourseData/MIC_data/BMB_data/raw_data/ .
-cp cp ~/CourseData/MIC_data/BMB_data/Blueberry_metadata_reduced.tsv .
+cp ~/CourseData/MIC_data/BMB_data/Blueberry_metadata_reduced.tsv .
 ```
 
 ```
@@ -239,7 +241,7 @@ Check output after filtering.
 qiime feature-table summarize --i-table deblur_output/deblur_table_filt_contam.qza --o-visualization deblur_output/deblur_table_filt_contam_summary.qzv
 ```
 
-**Question 8: What is the maximum sequencing depth across all samples?**
+**Question 8: What is the minimum and maximum sequencing depth across all samples?**
 
 Happy? Copy a final table. 
 
