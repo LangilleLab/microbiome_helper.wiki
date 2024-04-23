@@ -20,6 +20,13 @@ This tutorial provides a walkthrough of an end-to-end pipeline using the command
 In module 2 we will cover the basics of marker gene analysis from raw reads to filtered feature table. The pipeline described is embedded in the latest version of QIIME2 (Quantitative Insights into Microbial Ecology version 2024.2), which is a popular microbiome bioinformatics platform for microbial ecology built on user-made software packages called plugins that work on QIIME2 artifact or QZA files. You will have installed the latest version of QIIME2 in [Module 1](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2024-Module-1:-Introduction-to-sequencing-data-analysis), so you can either activate that environment with the commands below or activate our backup QIIME2 environment if you ran into any problems with the installation. Documentation for these plugins can be found in the [QIIME 2 user documentation](https://docs.qiime2.org/2023.2/), along with tutorials and other useful information. QIIME2 also provides interpretable visualizations that can be accessed by opening any generated QZV files within [QIIME2 View](https://view.qiime2.org/).
 
 ```
+mkdir bmb_module2
+cd bmb_module2
+cp -r ~/CourseData/MIC_data/BMB_data/raw_data/ .
+cp cp ~/CourseData/MIC_data/BMB_data/Blueberry_metadata_reduced.tsv .
+```
+
+```
 conda activate qiime2-2024.2
 ```
 
@@ -58,7 +65,7 @@ head Blueberry_metadata_reduced.tsv
 
 **Question 2: Into what group(s) are the samples classified?**
 
-### 1.2. Inspect raw read quality
+### *1.2. (Optional) Inspect raw read quality*
 
 This can be important as a sanity check and to identify outlier samples with particularly low quality, read sizes, read depth, and other metrics. When dealing with raw reads the easiest method to use is a combination of [FASTQC](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/) and [MultiQC](https://multiqc.info/), which you installed and used 
 
@@ -123,16 +130,16 @@ Now open the file in [QIIME2 View](https://view.qiime2.org/) and look at the Ove
 
 **Question 4: How long are our forward reads? Why are there no reverse reads in our file?**
 
-**Question 5: What would be a good trim length for our reads?** Note: don't overthink this. 
+**Question 5: What would be a good trim length for our reads?** 
 
 ### 2.4. Running Deblur
 
-Running the [deblur](https://github.com/biocore/deblur) workflow will correct the raw reads into amplicon sequence variants (ASVs). This denoising tool filters out reads that either do match to known noise or that do not match with low similarity to the expected amplicon region. Note that the below command will retain singletons, which would have been filtered out unless we set --p-min-reads 1, and is for 16S sequences only. For other amplicon regions, you can either use the denoise-other option in the command and specify a reference database of sequences to use for positive filtering (as in the below versions for 18S and ITS) or use DADA2. We must also specify the trim length (previous step) to prevent getting an error message. 
+Running the [deblur](https://github.com/biocore/deblur) workflow will correct the raw reads into amplicon sequence variants (ASVs). This denoising tool filters out reads that either do match to known noise or that do not match with low similarity to the expected amplicon region. Note that the below command will retain singletons, which would have been filtered out unless we set --p-min-reads 1, and is for 16S sequences only. For other amplicon regions, you can either use the denoise-other option in the command and specify a reference database of sequences to use for positive filtering (as in the below versions for 18S and ITS) or use DADA2. We must also specify the trim length X (previous step) to prevent getting an error message. 
 
 ```
 qiime deblur denoise-16S --i-demultiplexed-seqs reads_qza/reads_trimmed_joined_filt.qza --p-trim-length X --p-sample-stats --p-jobs-to-start 4 --p-min-reads 1 --output-dir deblur_output
 ```
-*Note: this command will probably take 10 minutes or so to run.*
+*Note: this command may take up to 10 minutes or so to run.*
 
 When running 18S and ITS data with deblur you will need to specify custom reference files, which can be downloaded [here](http://kronos.pharmacology.dal.ca/public_files/MH/deblur_non16S_ref/). Further instructions on denoising 18S and ITS can be found on the [Microbiome Helper repository](https://github.com/LangilleLab/microbiome_helper/wiki/Amplicon-SOP-v2-(qiime2-2022.11))
 
@@ -170,7 +177,7 @@ Custom classifiers for the ITS region that we have generated from the UNITE data
 You can run the taxonomic classification with this command, which is one of the longest running and most memory-intensive command of the SOP. If you receive an error related to insufficient memory (and if you cannot increase your memory usage) then you can look into the --p-reads-per-batch option and set this to be lower than the default (which is dynamic depending on sample depth and the number of threads) and also try running the command with fewer jobs (e.g. set --p-n-jobs 1). **Because of the memory constraints of this workshop, you can copy the output into your folder:**
 
 ```
-cp -r /home/student/microbiome_amplicon/taxa .
+cp -r ~/CourseData/MIC_data/BMB_data/taxa .
 ```
 
 ```
