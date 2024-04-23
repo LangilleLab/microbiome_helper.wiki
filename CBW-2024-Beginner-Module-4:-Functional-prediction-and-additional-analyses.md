@@ -3,11 +3,12 @@
 ## Get data from end of module 2
 
 ```
-mkdir beginner_module4
-cd beginner_module4/
-cp -r /home/mn235942/workshops/2024_CBW/deblur_output/ .
-cp -r /home/mn235942/workshops/2024_CBW/taxa/ .
-cp /home/mn235942/workshops/2024_CBW/Blueberry_metadata_reduced.tsv .
+mkdir bmb_module4
+cd bmb_module4/
+cp -r ~/CourseData/MIC_data/BMB_data/deblur_output/ .
+cp -r ~/CourseData/MIC_data/BMB_data/taxa/ .
+cp ~/CourseData/MIC_data/BMB_data/Blueberry_metadata_reduced.tsv .
+ls #to check everything copied over ok
 ```
 
 ## Filter and export files
@@ -51,8 +52,8 @@ conda deactivate
 ## Run PICRUSt2
 
 ```
-conda activate picrust2-workshop
-picrust2_pipeline.py -s exports_filtered/dna-sequences.fasta -i exports_filtered/feature-table.biom -o picrust2_out_pipeline_filtered -p 12
+conda activate picrust2
+picrust2_pipeline.py -s exports_filtered/dna-sequences.fasta -i exports_filtered/feature-table.biom -o picrust2_out_pipeline_filtered -p 2 -t sepp
 ```
 
 # Differential abundance
@@ -60,24 +61,29 @@ picrust2_pipeline.py -s exports_filtered/dna-sequences.fasta -i exports_filtered
 ## Read into Phyloseq
 
 ```
+library(reticulate)
+use_condaenv('r-env')
 library(phyloseq)
-library(Maaslin2)
+library(Maaslin2, lib.loc="/home/ubuntu/.conda/envs/r-env/lib/R/library")
 library(ANCOMBC)
 library(ALDEx2)
 library(microbiome)
 library(ggplot2)
+library(tidyr)
+library(stringr)
+library(vegan)
 
-folder = '/Users/robynwright/Dropbox/Langille_Lab_postdoc/CBW_2024/amplicon/'
+folder = '/home/ubuntu/workspace/bmb_module4/'
+```
 
+```
 asv_table <- read.csv(paste(folder, "exports_filtered/feature-table.txt", sep=""), sep='\t', skip=1, header=T)
 asv_table_num = data.matrix(asv_table[,2:13]) #convert the ASV table to a numeric matric
 rownames(asv_table_num) = asv_table[,1] #give the matrix row names
-#asv_table = as.matrix(asv_table_num) #convert it to a matrix
 
 taxonomy <- read.csv(paste(folder, "taxa/taxonomy.tsv", sep=""), sep='\t')
-taxonomy_split <- separate(data = taxonomy, col = Taxon, into = c("Domain", "Phylum", "Class", "Order", "Family", "Genus", "Species"), sep = "\\; ") #separate the taxonomy table so each phylogenetic level is its own column
+taxonomy_split <- separate(data = taxonomy, col = taxonomy, into = c("Domain", "Phylum", "Class", "Order", "Family", "Genus", "Species"), sep = "\\; ") #separate the taxonomy table so each phylogenetic level is its own column
 taxonomy_split <- taxonomy_split[,-c(1,9)] #remove the Feature.ID and Confidence columns from the taxonomy table
-#taxonomy_split <- taxonomy_split[,-1] #remove the OTU ID column from the taxonomy table
 rownames(taxonomy_split) <- taxonomy[,1] #and now give the taxonomy table the OTU IDs as row names
 
 metadata <- read.csv(paste(folder, "Blueberry_metadata_reduced.tsv", sep=""), sep='\t')
@@ -103,8 +109,9 @@ otu_table(physeq_genus)
 #rarefy
 physeq_rare = rarefy_even_depth(physeq_genus, sample.size = min(sample_sums(physeq_genus)), replace = TRUE, trimOTUs = TRUE, verbose = TRUE)
 
-feat_table = data.frame(t(otu_table(physeq_rare)), check.rows=F, check.names=F, stringsAsFactors=F)
-metadata = sample_data(physeq_rare)
+feat_table = data.frame(t(otu_table(physeq_rare)), check.rows=T, check.names=T, stringsAsFactors=T)
+metadata = data.frame(sample_data(physeq_rare), stringsAsFactors = F)
+
 results_all <- Maaslin2(feat_table, metadata, paste(folder, "MaAsLin2_out_taxa_Description_1", sep=""), transform = "AST", fixed_effects = c("Description_1"), reference=paste("Description_1", "Bulk", sep=','), standardize = FALSE, plot_heatmap = T, plot_scatter = T)
 results_all <- Maaslin2(feat_table, metadata, paste(folder, "MaAsLin2_out_taxa_Description_3", sep=""), transform = "AST", fixed_effects = c("Description_3"), reference=paste("Description_3", "Forest", sep=','), standardize = FALSE, plot_heatmap = T, plot_scatter = T)
 ```
@@ -113,11 +120,11 @@ results_all <- Maaslin2(feat_table, metadata, paste(folder, "MaAsLin2_out_taxa_D
 
 ```
 x <- aldex.clr(otu_table(physeq_genus), sample_data(physeq)$Description_1, mc.samples = 128, verbose=F, denom="all")
-kw.test.d1 <- aldex.kw(x, useMC=4, verbose=FALSE)
+kw.test.d1 <- aldex.kw(x, useMC=2, verbose=FALSE)
 write.csv(kw.test.d1, paste(folder, "ALDEx2_taxa_Description_1.csv", sep=""))
 
 x <- aldex.clr(otu_table(physeq_genus), sample_data(physeq)$Description_3, mc.samples = 128, verbose=F, denom="all")
-kw.test.d3 <- aldex.kw(x, useMC=4, verbose=FALSE)
+kw.test.d3 <- aldex.kw(x, useMC=2, verbose=FALSE)
 write.csv(kw.test.d3, paste(folder, "ALDEx2_taxa_Description_3.csv", sep=""))
 ```
 
@@ -128,6 +135,12 @@ ancom_out = ancombc(phyloseq=physeq_genus, formula="Description_1+Description_3"
 w = ancom_out$res$W
 q = ancom_out$res$q_val
 p = ancom_out$res$p_val
+rownames(w) = w[,1]
+w = w[,-c(1:2)]
+rownames(q) = q[,1]
+q = q[,-c(1:2)]
+rownames(p) = p[,1]
+p = p[,-c(1:2)]
 colnames(w) = c("Description_1 W", "Description_3 W")
 colnames(q) = c("Description_1 q", "Description_3 q")
 colnames(p) = c("Description_1 p", "Description_3 p")
@@ -145,6 +158,8 @@ write.csv(a_out, paste(folder, "ANCOM_taxa.csv", sep=""))
 Description_1:
 ```
 maaslin = read.csv(paste(folder, "MaAsLin2_out_taxa_Description_1/significant_results.tsv", sep=""), sep="\t")
+maaslin$feature = gsub("\\g__Burkholderia.Caballeronia.Paraburkholderia", "g__Burkholderia-Caballeronia-Paraburkholderia", maaslin$feature)
+maaslin$feature = gsub("\\RCP2.54", "RCP2-54", maaslin$feature)
 maaslin$feature = gsub("\\.", ";", maaslin$feature)
 maaslin = maaslin[maaslin$qval <= 0.1, ]
 aldex = read.csv(paste(folder, "ALDEx2_taxa_Description_1.csv", sep=""))
@@ -153,6 +168,7 @@ ancom = read.csv(paste(folder, "ANCOM_taxa.csv", sep=""))
 ancom = ancom[ancom$Description_1.q <= 0.1, ]
 
 taxa = c(maaslin$feature, ancom$X)
+taxa = unique(taxa)
 physeq_rare_d1 = prune_taxa(taxa, physeq_rare)
 physeq_relabun_d1  = transform_sample_counts(physeq_rare_d1, function(x) (x / sum(x))*100 )
 ```
@@ -160,21 +176,206 @@ physeq_relabun_d1  = transform_sample_counts(physeq_rare_d1, function(x) (x / su
 ## Plot DA single taxon
 
 ```
-microbiome::boxplot_abundance(physeq_relabun_d1, x='Description_1', y='p__Proteobacteria;c__Alphaproteobacteria;o__Acetobacterales;f__Acetobacteraceae;g__Acidisoma', line = NULL, violin = FALSE, na.rm = FALSE, show.points = TRUE) + ggtitle('p__Proteobacteria;c__Alphaproteobacteria;o__Acetobacterales;f__Acetobacteraceae;g__Acidisoma') + ylab('Relative abundance (%)')
-?ggtitle
+single_taxon = ""
+#e.g. single_taxon="p__Verrucomicrobiota;c__Verrucomicrobiae;o__Methylacidiphilales;f__Methylacidiphilaceae;g__uncultured"
+
+microbiome::boxplot_abundance(physeq_relabun_d1, x='Description_1', y=single_taxon, line = NULL, violin = FALSE, na.rm = FALSE, show.points = TRUE) + ggtitle(single_taxon) + ylab('Relative abundance (%)')
 ```
 
 ## Plot DA all taxa
 
 ```
-for(i in 1:10) {
+for(i in 1:length(taxa)) {
   print(microbiome::boxplot_abundance(physeq_relabun_d1, x='Description_1', y=taxa[i]) + ggtitle(str_replace(taxa[i], ';f__', '\nf__')) + ylab('Relative abundance (%)'))
-  }
+}
 ```
 
 ## See if you can repeat these steps for Description_3
+
+```{r}
+############
+#only in answers
+############
+maaslin = read.csv(paste(folder, "MaAsLin2_out_taxa_Description_3/significant_results.tsv", sep=""), sep="\t")
+maaslin$feature = gsub("\\g__Burkholderia.Caballeronia.Paraburkholderia", "g__Burkholderia-Caballeronia-Paraburkholderia", maaslin$feature)
+maaslin$feature = gsub("\\RCP2.54", "RCP2-54", maaslin$feature)
+maaslin$feature = gsub("\\.", ";", maaslin$feature)
+maaslin = maaslin[maaslin$qval <= 0.1, ]
+aldex = read.csv(paste(folder, "ALDEx2_taxa_Description_3.csv", sep=""))
+aldex = aldex[aldex$kw.eBH <= 0.1, ]
+ancom = read.csv(paste(folder, "ANCOM_taxa.csv", sep=""))
+ancom = ancom[ancom$Description_3.q <= 0.1, ]
+
+taxa = c(ancom$X)
+taxa = unique(taxa)
+physeq_rare_d3 = prune_taxa(taxa, physeq_rare)
+physeq_relabun_d3 = transform_sample_counts(physeq_rare_d3, function(x) (x / sum(x))*100 )
+```
+
+```{r}
+############
+#only in answers
+############
+single_taxon = ""
+#e.g. single_taxon="p__Acidobacteriota;c__Acidobacteriae;o__Acidobacteriales;f__Acidobacteriaceae_(Subgroup_1);g__Edaphobacter"
+
+microbiome::boxplot_abundance(physeq_relabun_d3, x='Description_3', y=single_taxon, line = NULL, violin = FALSE, na.rm = FALSE, show.points = TRUE) + ggtitle(single_taxon) + ylab('Relative abundance (%)')
+```
+HINT: have you made sure that you've changed Description_1 to Description_3 and d1 to d3 in every place that they occur??
+HINT: make sure you change the taxon as it's probably different in this one!
+
+```{r}
+############
+#only in answers
+############
+for(i in 1:length(taxa)) {
+  print(microbiome::boxplot_abundance(physeq_relabun_d3, x='Description_3', y=taxa[i]) + ggtitle(str_replace(taxa[i], ';f__', '\nf__')) + ylab('Relative abundance (%)'))
+}
+```
 
 ## DA PICRUSt2
 
 Now try to do the same with the PICRUSt2 file pathways_out/path_abun_unstrat.tsv.
 Hint: You'll need to unzip the file first, and you won't need the "TAX" option.
+
+```{bash}
+############
+#only in answers
+############
+gunzip picrust2_out_pipeline_filtered/pathways_out/path_abun_unstrat.tsv.gz
+```
+
+```{r}
+############
+#only in answers
+############
+folder = '/home/ubuntu/workspace/bmb_module4/'
+
+pwy_table <- read.csv(paste(folder, "picrust2_out_pipeline_filtered/pathways_out/path_abun_unstrat.tsv", sep=""), sep='\t', header=T)
+pwy_table_num = data.matrix(pwy_table[,2:13]) #convert the ASV table to a numeric matric
+rownames(pwy_table_num) = pwy_table[,1] #give the matrix row names
+
+metadata <- read.csv(paste(folder, "Blueberry_metadata_reduced.tsv", sep=""), sep='\t')
+samples = metadata[,2:3] #get the metadata columns
+rownames(samples) = metadata[,1] #and add the sample names as row names
+samples = data.frame(samples, stringsAsFactors = FALSE) #convert this to a data frame
+
+PWY = otu_table(pwy_table_num, taxa_are_rows = TRUE)
+SAMPLE = sample_data(samples)
+physeq_pwy = phyloseq(PWY, SAMPLE)
+physeq_pwy_relabun = transform_sample_counts(physeq_pwy, function(x) (x / sum(x))*100 )
+top_100_abun <- names(sort(taxa_sums(physeq_pwy_relabun), TRUE)[1:100]) #get most abundant ones
+```
+HINT: this file doesn't have a junk first line
+
+Alpha diversity:
+```{r}
+plot_richness(physeq_pwy_rare, x="Description_1", measures=c("Observed", "Chao1", "Simpson", "Shannon")) + geom_boxplot()
+plot_richness(physeq_pwy_rare, x="Description_3", measures=c("Observed", "Chao1", "Simpson", "Shannon")) + geom_boxplot()
+```
+
+Beta diversity:
+```{r}
+ps.ord <- ordinate(physeq_pwy_relabun, "PCoA", "bray")
+plot_ordination(physeq_pwy_relabun, ps.ord, type="samples", color="Description_1", shape="Description_3") 
+```
+
+MaAsLIn2
+```{r}
+############
+#only in answers
+############
+
+#rarefy
+physeq_rare_pwy = rarefy_even_depth(physeq_pwy, sample.size = min(sample_sums(physeq_pwy)), replace = TRUE, trimOTUs = TRUE, verbose = TRUE)
+physeq_rare_pwy_top_100 = prune_taxa(top_100_abun, physeq_rare_pwy)
+
+feat_table = data.frame(t(otu_table(physeq_rare_pwy_top_100)), check.rows=F, check.names=F, stringsAsFactors=F)
+metadata = data.frame(sample_data(physeq_rare), stringsAsFactors = F)
+results_all <- Maaslin2(feat_table, metadata, paste(folder, "MaAsLin2_out_pathways_Description_1", sep=""), transform = "AST", fixed_effects = c("Description_1"), reference=paste("Description_1", "Bulk", sep=','), standardize = FALSE, plot_heatmap = T, plot_scatter = T)
+results_all <- Maaslin2(feat_table, metadata, paste(folder, "MaAsLin2_out_pathways_Description_3", sep=""), transform = "AST", fixed_effects = c("Description_3"), reference=paste("Description_3", "Forest", sep=','), standardize = FALSE, plot_heatmap = T, plot_scatter = T)
+```
+HINT: make sure that you don't write over the previous folders and files that you made!
+
+ALDEx2:
+```{r}
+############
+#only in answers
+############
+physeq_pwy_top_100 = prune_taxa(top_100_abun, physeq_pwy)
+otu_table(physeq_pwy_top_100) = round(otu_table(physeq_pwy_top_100))
+
+x <- aldex.clr(otu_table(physeq_pwy_top_100), sample_data(physeq_pwy_top_100)$Description_1, mc.samples = 128, verbose=F, denom="all")
+kw.test.d1 <- aldex.kw(x, useMC=2, verbose=FALSE)
+write.csv(kw.test.d1, paste(folder, "ALDEx2_pathways_Description_1.csv", sep=""))
+
+x <- aldex.clr(otu_table(physeq_pwy_top_100), sample_data(physeq_pwy_top_100)$Description_3, mc.samples = 128, verbose=F, denom="all")
+kw.test.d3 <- aldex.kw(x, useMC=2, verbose=FALSE)
+write.csv(kw.test.d3, paste(folder, "ALDEx2_pathways_Description_3.csv", sep=""))
+```
+
+ANCOM2:
+```{r}
+############
+#only in answers
+############
+ancom_out = ancombc(phyloseq=physeq_pwy_top_100, formula="Description_1+Description_3", alpha=0.1)
+w = ancom_out$res$W
+q = ancom_out$res$q_val
+p = ancom_out$res$p_val
+rownames(w) = w[,1]
+w = w[,-c(1:2)]
+rownames(q) = q[,1]
+q = q[,-c(1:2)]
+rownames(p) = p[,1]
+p = p[,-c(1:2)]
+colnames(w) = c("Description_1 W", "Description_3 W")
+colnames(q) = c("Description_1 q", "Description_3 q")
+colnames(p) = c("Description_1 p", "Description_3 p")
+a_out = merge(w, q, by = 'row.names')
+rownames(a_out) = rownames(w)
+a_out = a_out[,-1]
+a_out = merge(a_out, p, by = 'row.names')
+rownames(a_out) = rownames(w)
+a_out = a_out[,-1]
+write.csv(a_out, paste(folder, "ANCOM_pathways.csv", sep=""))
+```
+
+Combine:
+```{r}
+############
+#only in answers
+############
+maaslin = read.csv(paste(folder, "MaAsLin2_out_pathways_Description_1/significant_results.tsv", sep=""), sep="\t")
+# maaslin$feature = gsub("\\g__Burkholderia.Caballeronia.Paraburkholderia", "g__Burkholderia-Caballeronia-Paraburkholderia", maaslin$feature)
+# maaslin$feature = gsub("\\RCP2.54", "RCP2-54", maaslin$feature)
+maaslin$feature = gsub("\\.", "-", maaslin$feature)
+maaslin = maaslin[maaslin$qval <= 0.1, ]
+aldex = read.csv(paste(folder, "ALDEx2_pathways_Description_1.csv", sep=""))
+aldex = aldex[aldex$kw.eBH <= 0.1, ]
+ancom = read.csv(paste(folder, "ANCOM_pathways.csv", sep=""))
+ancom = ancom[ancom$Description_1.q <= 0.1, ]
+
+pathways = c(ancom$X, maaslin$feature)
+pathways = unique(pathways)
+physeq_pwy_relabun_d1 = prune_taxa(pathways, physeq_pwy_relabun)
+```
+
+```{r}
+############
+#only in answers
+############
+single_pathway = ""
+#e.g. single_pathway="PWY-7222"
+
+microbiome::boxplot_abundance(physeq_pwy_relabun_d1, x='Description_1', y=single_pathway, line = NULL, violin = FALSE, na.rm = FALSE, show.points = TRUE) + ggtitle(single_pathway) + ylab('Relative abundance (%)')
+```
+
+```{r}
+############
+#only in answers
+############
+for(i in 1:length(pathways)) {
+  print(microbiome::boxplot_abundance(physeq_pwy_relabun_d1, x='Description_1', y=pathways[i]) + ggtitle(pathways[i]) + ylab('Relative abundance (%)'))
+}
+```
