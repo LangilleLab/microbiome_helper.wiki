@@ -1,3 +1,15 @@
+## Setup
+
+```{bash}
+mkdir amb_module2
+cd amb_module2
+ln -s ~/CourseData/MIC_data/AMB_data/mapped_matched_fastq/ .
+ln -s ~/CourseData/MIC_data/AMB_data/raw_data/ .
+cp ~/CourseData/MIC_data/AMB_data/sample_ids.txt .
+cp ~/CourseData/MIC_data/AMB_data/mgs_metadata.txt .
+conda activate /home/ubuntu/CourseData/MIC_data/tools/anvio-7
+```
+
 ## Assemble with Megahit
 
 ```
@@ -9,9 +21,9 @@ mkdir anvio
 megahit -1 $R1 \
          -2 $R2 \
          --min-contig-len 1000 \
-         --num-cpu-threads 12 \
+         --num-cpu-threads 2 \
          --presets meta-large \
-         --memory 0.1 \
+         --memory 0.8 \
          -o anvio/megahit_out \
         --verbose
 # May need to pre-prepare this step
@@ -20,34 +32,41 @@ megahit -1 $R1 \
 rm -r megahit_out/*/intermediate_contigs
 ```
 
+```
+mkdir anvio
+mkdir anvio/megahit_out
+cp ~/CourseData/MIC_data/AMB_data/final.contigs.fa anvio/megahit_out/
+```
+
 ## Reformat for Anvi'o and make contigs databases
 
 ```
-# Reformat fasta for Anvi'o
-anvi-script-reformat-fasta anvio-7/megahit_out/final.contigs.fa \
+anvi-script-reformat-fasta anvio/megahit_out/final.contigs.fa \
                                --simplify-names \
                                --min-len 2500 \
-                               -o anvio-7/megahit_out/final.contigs.fixed.fa
-# make Anvio database                               
-mkdir anvio-7/anvio_databases
-anvi-gen-contigs-database -f anvio-7/megahit_out/final.contigs.fixed.fa \
-                              -o anvio-7/anvio_databases/CONTIGS.db \
+                               -o anvio/megahit_out/final.contigs.fixed.fa
+mkdir anvio/anvio_databases
+anvi-gen-contigs-database -f anvio/megahit_out/final.contigs.fixed.fa \
+                              -o anvio/anvio_databases/CONTIGS.db \
                               -n HMP2
 ```
 
 ## Run HMMs to identify genes
 
 ```
-# Run HMMs to identify genes
-anvi-run-hmms -c anvio-7/anvio_databases/CONTIGS.db --num-threads 12
-anvi-get-sequences-for-gene-calls -c anvio-7/anvio_databases/CONTIGS.db -o anvio-7/anvio_databases/gene_calls.fa
+anvi-run-hmms -c anvio/anvio_databases/CONTIGS.db \
+                              --num-threads 2
+                              
+anvi-get-sequences-for-gene-calls -c anvio/anvio_databases/CONTIGS.db \
+                              -o anvio/anvio_databases/gene_calls.fa
 ```
 
 ## Make bowtie2 database of contigs and map contigs to samples
 
 ```
-bowtie2-build anvio-7/megahit_out/final.contigs.fixed.fa anvio-7/megahit_out/final.contigs.fixed
-mkdir anvio-7/bam_files
+bowtie2-build anvio/megahit_out/final.contigs.fixed.fa \
+                              anvio/megahit_out/final.contigs.fixed
+mkdir anvio/bam_files
 
 # Map contigs to samples 
 
@@ -55,25 +74,18 @@ for SAMPLE in `awk '{print $1}' sample_ids.txt`
 do
 
     # do the bowtie mapping to get the SAM file:
-    bowtie2 --threads 12 \
-            -x anvio-7/megahit_out/final.contigs.fixed \
+    bowtie2 --threads 2 \
+            -x anvio/megahit_out/final.contigs.fixed \
             -1 "raw_data/"$SAMPLE"_R1_subsampled.fastq.gz" \
             -2 "raw_data/"$SAMPLE"_R2_subsampled.fastq.gz" \
             --no-unal \
-            -S anvio-7/bam_files/$SAMPLE.sam
+            -S anvio/bam_files/$SAMPLE.sam
 
     # convert the resulting SAM file to a BAM file:
-    samtools view -F 4 -bS anvio-7/bam_files/$SAMPLE.sam > anvio-7/bam_files/$SAMPLE-RAW.bam
+    samtools view -F 4 -bS anvio/bam_files/$SAMPLE.sam > anvio/bam_files/$SAMPLE-RAW.bam
     
-    anvi-init-bam anvio-7/bam_files/$SAMPLE-RAW.bam -o anvio-7/bam_files/$SAMPLE.bam
-    rm anvio-7/bam_files/$SAMPLE-RAW.bam
-
-    # sort and index the BAM file:
-    # samtools sort anvio/bam_files/$SAMPLE-RAW.bam -o anvio/bam_files/$SAMPLE.bam
-    # samtools index anvio/bam_files/$SAMPLE.bam
-
-    # remove temporary files:
-    # rm anvio/bam_files/$SAMPLE.sam anvio/bam_files/$SAMPLE-RAW.bam
+    anvi-init-bam anvio/bam_files/$SAMPLE-RAW.bam -o anvio/bam_files/$SAMPLE.bam
+    rm anvio/bam_files/$SAMPLE-RAW.bam
 
 done
 ```
@@ -81,86 +93,80 @@ done
 ## Add coverage and detection statistics to the Anv'io profile
 
 ```
-# Make the Anvi'o profile databases that contain coverage and detection statistics
-mkdir anvio-7/anvio_databases/profiles
+mkdir anvio/anvio_databases/profiles
 
 for SAMPLE in `awk '{print $1}' sample_ids.txt`
 do
 
-    anvi-profile -c anvio-7/anvio_databases/CONTIGS.db \
-                 -i anvio-7/bam_files/$SAMPLE.bam \
-                 --num-threads 12 \
-                 -o anvio-7/anvio_databases/profiles/$SAMPLE
+    anvi-profile -c anvio/anvio_databases/CONTIGS.db \
+                 -i anvio/bam_files/$SAMPLE.bam \
+                 --num-threads 2 \
+                 -o anvio/anvio_databases/profiles/$SAMPLE
 done
 ```
 
 ## Merge sample profiles
 
 ```
-# Merge the sample profiles
-anvi-merge -c anvio-7/anvio_databases/CONTIGS.db \
-           -o anvio-7/anvio_databases/merged_profiles \
-           anvio-7/anvio_databases/profiles/*/PROFILE.db
+anvi-merge -c anvio/anvio_databases/CONTIGS.db \
+           -o anvio/anvio_databases/merged_profiles \
+           anvio/anvio_databases/profiles/*/PROFILE.db
            
 # Display contig stats
 anvi-display-contigs-stats --report-as-text \
                            --output-file contigs_stats.txt \
-                           anvio-7/anvio_databases/CONTIGS.db
+                           anvio/anvio_databases/CONTIGS.db
 ```
 
 ## Cluster contigs
 
 ```
-anvi-cluster-contigs -c anvio-7/anvio_databases/CONTIGS.db \
-                         -p anvio-7/anvio_databases/merged_profiles/PROFILE.db \
+anvi-cluster-contigs -c anvio/anvio_databases/CONTIGS.db \
+                         -p anvio/anvio_databases/merged_profiles/PROFILE.db \
                          -C "merged_concoct_2500" \
                          --driver CONCOCT \
                          --length-threshold 2500 \
-                         --num-threads 12 \
+                         --num-threads 2 \
                          --just-do-it
 ```
 
 ```
-mkdir anvio-7/concoct_summary_2500
-anvi-summarize -c anvio-7/anvio_databases/CONTIGS.db \
-                   -p anvio-7/anvio_databases/merged_profiles/PROFILE.db \
+mkdir anvio/concoct_summary_2500
+anvi-summarize -c anvio/anvio_databases/CONTIGS.db \
+                   -p anvio/anvio_databases/merged_profiles/PROFILE.db \
                    -C "merged_concoct_2500" \
-                   -o anvio-7/concoct_summary_2500/summary
+                   -o anvio/concoct_summary_2500/summary/
 
 #now take a look at the summary of all bins!
-less anvio-7/concoct_summary_2500/summary/bins_summary.txt
-less anvio-7/concoct_summary_2500/summary/bins_across_samples/abundance.txt
-less anvio-7/concoct_summary_2500/summary/bins_across_samples/mean_coverage.txt
-#lets download these files so we can open them up and keep referring to them
-```
-
-```
-anvi-estimate-genome-completeness -c anvio_databases/CONTIGS.db \
-                                  -p anvio_databases/merged_profiles/PROFILE.db \
-                                  -C "merged_concoct_5000"
+less anvio/concoct_summary_2500/summary/bins_summary.txt
+less anvio/concoct_summary_2500/summary/bins_across_samples/abundance.txt
+less anvio/concoct_summary_2500/summary/bins_across_samples/mean_coverage.txt
+#now go to amb_module2/anvio/concoct_summary_2500/ and then right click on summary and click open in new tab
+#now go to amb_module2/anvio/concoct_summary_2500 and add /summary/bins_summary.txt to the URL bar
+#copy and paste this into a new excel (or similar) document - it will be useful to refer back to
 ```
 
 ## Now the interactive refinement! 
 
 ```
 #lets first look at the top bin that's 100% complete and 0% redundant - for me, this is called Bin_17, but I don't know if this naming is always consistent, so if that's a different bin for you, then that's fine!
-anvi-refine -c anvio-7/anvio_databases/CONTIGS.db \
-            -p anvio-7/anvio_databases/merged_profiles/PROFILE.db \
+anvi-refine -c anvio/anvio_databases/CONTIGS.db \
+            -p anvio/anvio_databases/merged_profiles/PROFILE.db \
             -C "merged_concoct_2500" \
-            -b Bin_17 --server-only -P 8082
+            -b Bin_17 --server-only -P 8081
             
 #in second window
-ssh -L 8082:localhost:8082 vulcan
-#go to http://localhost:8082/ in browser
+ssh -L 8081:localhost:8081 -i instructor.pem ubuntu@mic.uhn-hpc.ca
+#go to http://localhost:8081/ in browser
 #the press "Draw" in the browser window!
 #click on the "Bins" tab
 
 #If we select the whole tree, we can see that this is 100% complete and 0% redundant. If we unselect (right click) some of the tree branches, this makes the completion and length of the genome go down slightly, but doesn't affect the redundancy. We'll leave this and try another.
 #ctrl+c to stop
-anvi-refine -c anvio-7/anvio_databases/CONTIGS.db \
-            -p anvio-7/anvio_databases/merged_profiles/PROFILE.db \
+anvi-refine -c anvio/anvio_databases/CONTIGS.db \
+            -p anvio/anvio_databases/merged_profiles/PROFILE.db \
             -C "merged_concoct_2500" \
-            -b Bin_27 --server-only -P 8082
+            -b Bin_27 --server-only -P 8081
 #Refresh your Anv'io browser window and you should see a different chart now.
 #Again, click "Draw" and then go to the "Bins tab"
 #This one is 59% complete but has 54.9% redundancy - we ideally want to get the redundancy below 10% while keeping the completion above 50%
@@ -175,11 +181,8 @@ anvi-refine -c anvio-7/anvio_databases/CONTIGS.db \
 ## Rename bins
 
 ```
-#anvi-delete-collection -p anvio-7/anvio_databases/merged_profiles/PROFILE.db \
-#                      -C FINAL
-
-anvi-rename-bins -c anvio-7/anvio_databases/CONTIGS.db \
-                     -p anvio-7/anvio_databases/merged_profiles/PROFILE.db \
+anvi-rename-bins -c anvio/anvio_databases/CONTIGS.db \
+                     -p anvio/anvio_databases/merged_profiles/PROFILE.db \
                      --collection-to-read merged_concoct_2500 \
                      --collection-to-write FINAL \
                      --size-for-MAG 1 \
@@ -193,15 +196,15 @@ anvi-rename-bins -c anvio-7/anvio_databases/CONTIGS.db \
 ## Make new collection with these
 
 ```{bash, eval=FALSE}
-anvi-summarize -c anvio-7/anvio_databases/CONTIGS.db \
-                   -p anvio-7/anvio_databases/merged_profiles/PROFILE.db \
+anvi-summarize -c anvio/anvio_databases/CONTIGS.db \
+                   -p anvio/anvio_databases/merged_profiles/PROFILE.db \
                    -C "FINAL" \
-                   -o anvio-7/FINAL_summary/
+                   -o anvio/FINAL_summary/
                    
-#Now we'll have a look at the bins that we've created. Take a look in the folder anvio-7/FINAL_summary/bin_by_bin
+#Now we'll have a look at the bins that we've created. Take a look in the folder anvio/FINAL_summary/bin_by_bin
 #You should see that some of these are called *MAG* while some are called *Bin* - this is because in the command above, we're only calling things a MAG if they're >50% completion and <10% redundancy. Have a look in one of those MAG folders - you'll see a lot of statistics, as well as a *-contigs.fa. This is a fasta file of the contigs used for each MAG, and we can use it as their genome for further analyses. Now we'll create a copy of these in a new folder.
 mkdir MAG_fasta
-cp anvio-7/FINAL_summary/bin_by_bin/*MAG*/*contigs.fa MAG_fasta/
+cp anvio/FINAL_summary/bin_by_bin/*MAG*/*contigs.fa MAG_fasta/
 ls MAG_fasta/
 #for some reason this has saved the MAGs with <50% completion also, but that's OK. We can delete them if we want - just check their completion in the new bins_summary.txt file
 #Now that we have our refined MAGs, we can do anything that we like with them!
@@ -210,6 +213,7 @@ ls MAG_fasta/
 ## Now CheckM
 
 ```
+export CHECKM_DATA_PATH=/home/ubuntu/CourseData/MIC_data/tools/CheckM_databases
 checkm lineage_wf --reduced_tree -t 12 -x fa MAG_fasta MAGs-CHECKM-lineage -f MAGs-CHECKM.txt --tab_table
 checkm tree_qa MAGs-CHECKM-lineage -f MAGs-CHECKM-tax.txt --tab_table
 
@@ -223,6 +227,4 @@ Explore the other options within Anvi'o
 
 Some other things that can be done with MAGs:
 - GTDB-tk
--
--
 
