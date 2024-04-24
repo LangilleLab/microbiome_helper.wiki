@@ -267,29 +267,3 @@ parallel -j 1 --link 'rgi bwt --read_one {1} --read_two {2} --aligner bowtie2 --
  mv *subsampled* other_read_files
 ```
 See some details about these output files [here](https://github.com/arpcard/rgi/blob/master/docs/rgi_bwt.rst#rgi-bwt-tab-delimited-output-details)
-
-# Visualization of functions stratified by taxonomy using JarrVis in R
-
-
-
-
-
-
-# Bonus: Apply RGI to contigs from MAGs
-
-```
-mkdir card_out/
-cd card_data
-rgi main -i /home/robyn/workshops/CBW_2024/MAG_fasta/HMP2_MAG_00001-contigs.fa \
-          -o /home/robyn/workshops/CBW_2024/card_out/HMP2_MAG_00001-contigs-card -t contig \
-          -a DIAMOND -n 12 --include_loose --local --clean
-
-parallel -j 1 'rgi main -i {} -o /home/robyn/workshops/CBW_2024/card_out/{/.} -t contig -a DIAMOND -n 12 --include_loose --local --clean' ::: /home/robyn/workshops/CBW_2024/MAG_fasta/*
-```
-See details about the output [here](https://github.com/arpcard/rgi/blob/master/docs/rgi_main.rst#rgi-main-tab-delimited-output-details)
-
-Now make heatmaps of these;
-```
-rgi heatmap --input card_out/ --output card_heatmap
-#Output file card_heatmap-4: Yellow represents a perfect hit, teal represents a strict hit, purple represents no hit.
-```
