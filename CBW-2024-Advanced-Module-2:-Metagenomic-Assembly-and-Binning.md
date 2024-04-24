@@ -221,6 +221,49 @@ less MAGs-CHECKM.txt
 less MAGs-CHECKM-tax.txt
 ```
 
+## CARD RGI annotation
+
+Get necessary databases:
+```{bash}
+conda activate rgi
+cd ..
+mkdir card_data
+cd card_data
+wget https://card.mcmaster.ca/latest/data
+tar -xvf data ./card.json
+rgi load --card_json ./card.json --local
+rgi database --version --local
+#3.2.9
+rgi clean --local
+wget -O wildcard_data.tar.bz2 https://card.mcmaster.ca/latest/variants
+mkdir -p wildcard
+tar -xjf wildcard_data.tar.bz2 -C wildcard
+gunzip wildcard/*.gz
+rgi card_annotation -i localDB/card.json > card_annotation.log 2>&1
+rgi wildcard_annotation -i wildcard --card_json localDB/card.json -v v3.2.9 > wildcard_annotation.log 2>&1
+rgi load \
+  --card_json localDB/card.json \
+  --debug --local \
+  --card_annotation card_database_v3.2.9.fasta \
+  --wildcard_annotation wildcard_database_vv3.2.9.fasta \
+  --wildcard_index wildcard/index-for-model-sequences.txt \
+  --wildcard_version 3.2.9 \
+  --amr_kmers wildcard/all_amr_61mers.txt \
+  --kmer_database wildcard/61_kmer_db.json \
+  --kmer_size 61
+cd ..
+```
+
+Run:
+```{bash}
+mkdir amb_module2/card_out/
+cd card_data
+parallel -j 1 'rgi main -i {} -o ~/workspace/amb_module2/card_out/{/.} -t contig -a DIAMOND -n 2 --include_loose --local --clean' ::: ~/workspace/amb_module2/MAG_fasta/*
+cd ~/workspace/amb_module2/
+rgi heatmap --input card_out/ --output card_heatmap
+#Output file card_heatmap-7: Yellow represents a perfect hit, teal represents a strict hit, purple represents no hit.
+```
+
 ## If you have time...
 
 Explore the other options within Anvi'o
