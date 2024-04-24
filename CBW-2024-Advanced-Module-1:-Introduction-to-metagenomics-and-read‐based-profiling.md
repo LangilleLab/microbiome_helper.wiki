@@ -47,7 +47,7 @@ cpan Parallel::ForkManager
 Run Kraken.
 
 ```
-parallel -j 2 --eta 'kraken2 --db cbwdata/CourseData/MIC_data/tools/kraken2_standard_08gb --output kraken2_outraw/{.}.kraken --report kraken2_kreport/{.}.kreport' {} ::: cat_reads/*.fastq
+parallel -j 2 --eta 'kraken2 --db cbwdata/CourseData/MIC_data/tools/kraken2_standard_08gb --output kraken2_outraw/{/.}.kraken --report kraken2_kreport/{/.}.kreport' {} ::: cat_reads/*.fastq
 ```
 
 Run Bracken.
