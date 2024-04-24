@@ -219,44 +219,17 @@ Now scroll back up and you should see the functions in each group
 
 ```
 conda activate rgi
-```
-
-If time - load database:
-```
-mkdir card_data
-cd card_data
-wget https://card.mcmaster.ca/latest/data
-tar -xvf data ./card.json
-rgi load --card_json ./card.json --local
-rgi database --version --local
-#3.2.9
-rgi clean --local
-wget -O wildcard_data.tar.bz2 https://card.mcmaster.ca/latest/variants
-mkdir -p wildcard
-tar -xjf wildcard_data.tar.bz2 -C wildcard
-gunzip wildcard/*.gz
-rgi card_annotation -i localDB/card.json > card_annotation.log 2>&1
-rgi wildcard_annotation -i wildcard --card_json localDB/card.json -v v3.2.9 > wildcard_annotation.log 2>&1
-rgi load \
-  --card_json localDB/card.json \
-  --debug --local \
-  --card_annotation card_database_v3.2.9.fasta \
-  --wildcard_annotation wildcard_database_vv3.2.9.fasta \
-  --wildcard_index wildcard/index-for-model-sequences.txt \
-  --wildcard_version 3.2.9 \
-  --amr_kmers wildcard/all_amr_61mers.txt \
-  --kmer_database wildcard/61_kmer_db.json \
-  --kmer_size 61
+#if you made it to this part in advanced module 2, you already have the data we need. If not, either run those commands now or copy across the data needed
 ```
 
 Run with samples:
-```
+```{bash}
 mkdir card_out
-parallel -j 1 --link 'rgi bwt --read_one {1} --read_two {2} --aligner bowtie2 --output_file /home/robyn/workshops/CBW_2024/card_out/{1/.}_CARD --threads 12 --local --clean' \
- ::: /home/robyn/workshops/CBW_2024/raw_data/*_R1_subsampled.fastq.gz ::: /home/robyn/workshops/CBW_2024/raw_data//*_R2_subsampled.fastq.gz
+cd ~/workspace/card_data/
+parallel -j 1 --link 'rgi bwt --read_one {1} --read_two {2} --aligner bowtie2 --output_file ~/workspace/amb_module3/card_out/{1/.}_CARD --threads 2 --local --clean' \
+ ::: ~/workspace/amb_module3/raw_data/*_R1_subsampled.fastq.gz ::: ~/workspace/amb_module3/raw_data/*_R2_subsampled.fastq.gz
  
- cd ..
- cd card_out
+ cd ~/workspace/amb_module3/card_out
  less HSMA33J3_R1_subsampled.fastq_CARD.allele_mapping_data.txt
  less HSM6XRQY_R1_subsampled.fastq_CARD.overall_mapping_stats.txt
  less HSM7J4QT_R1_subsampled.fastq_CARD.reference_mapping_stats.txt
@@ -266,4 +239,5 @@ parallel -j 1 --link 'rgi bwt --read_one {1} --read_two {2} --aligner bowtie2 --
  mkdir other_read_files
  mv *subsampled* other_read_files
 ```
+Just combine these and get people to look at them in excel? R heatmap??
 See some details about these output files [here](https://github.com/arpcard/rgi/blob/master/docs/rgi_bwt.rst#rgi-bwt-tab-delimited-output-details)
