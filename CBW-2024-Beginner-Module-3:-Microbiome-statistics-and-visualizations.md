@@ -29,7 +29,7 @@ In [Module 2](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2024-Beg
 mkdir bmb_module3
 cd bmb_module3
 cp -r ~/CourseData/MIC_data/BMB_data/deblur_output/ .
-cp -r ~/CourseData/MIC_data/BMB_data/taxa.tsv .
+cp -r ~/CourseData/MIC_data/BMB_data/taxa .
 cp ~/CourseData/MIC_data/BMB_data/Blueberry_metadata_reduced.tsv .
 ```
 
