@@ -141,9 +141,10 @@ qiime tools export --input-path deblur_output/rep_seqs_final.qza --output-path d
 To export the BIOM table (with taxonomy added as metadata):
 
 ```
-sed -i -e '1 s/Feature/#Feature/' -e '1 s/Taxon/taxonomy/' taxa/taxonomy.tsv
-
 qiime tools export --input-path deblur_output/deblur_table_final.qza --output-path deblur_output_exported
+qiime tools export --input-path taxa/classification.qza --output-path taxa
+
+sed -i -e '1 s/Feature/#Feature/' -e '1 s/Taxon/taxonomy/' taxa/taxonomy.tsv
 
 biom add-metadata -i deblur_output_exported/feature-table.biom -o deblur_output_exported/feature-table_w_tax.biom --observation-metadata-fp taxa/taxonomy.tsv --sc-separated taxonomy
 
