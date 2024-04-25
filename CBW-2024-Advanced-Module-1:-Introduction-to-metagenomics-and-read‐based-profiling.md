@@ -9,7 +9,7 @@ Bioinformatic Tool Citations
 * Kraken2
 * Bracken
 * Kraken-biom
-* MetaPhlAn 4.0
+* MetaPhlAn 3.1
 
 
 First, make your desired output directory (if it doesn't already exist). Then, run FastQC as follows:
