@@ -119,12 +119,12 @@ qiime taxa barplot --i-table deblur_output/deblur_table_final.qza --i-taxonomy t
 qiime composition add-pseudocount --i-table deblur_output/deblur_table_final.qza --p-pseudocount 1 --o-composition-table deblur_output/deblur_table_final_pseudocount.qza
 ```
 
-Then ANCOM can be run with this command; note that CATEGORY is a placeholder for the text label of your category of interest from the metadata file:
+Then ANCOM can be run with this command; note that CATEGORY is a placeholder for the text label of your category of interest from the metadata file. 
 
 ```
 qiime composition ancom --i-table deblur_output/deblur_table_final_pseudocount.qza --m-metadata-file Blueberry_metadata_reduced.tsv --m-metadata-column CATEGORY --output-dir ancom_output
 ```
-
+**Question: If you run more than one description column, you won't be able to overwrite the output directory. How can you put a second file in this directory?**
 **Question 5: Does ANCOM identify any differentially abundant taxa between any of the metadata groups? If so, which one(s)?**
 
 ## 6. Exporting the final abundance, profile and sequence files
