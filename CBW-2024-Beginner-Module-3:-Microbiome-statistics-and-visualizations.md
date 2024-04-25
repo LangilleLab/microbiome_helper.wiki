@@ -34,11 +34,11 @@ cp ~/CourseData/MIC_data/BMB_data/Blueberry_metadata_reduced.tsv .
 ```
 
 ```
-conda activate qiime2-2024.2
+conda activate qiime2-amplicon-2024.2
 ```
 
 ```
-conda activate qiime2-backup
+conda activate qiime2-amplicon-backup
 ```
 
 When you are finished this tutorial you can deactivate the conda environment using:
