@@ -59,7 +59,10 @@ parallel -j 2 --eta 'bracken -d cbwdata/CourseData/MIC_data/tools/kraken2_standa
 
 run kraken-biom:
 
+
 ```
-python ../tools/kraken-biom.py --fmt json -o mgs.biom -m mgs_metadata.tsv $(ls kraken2_outraw/*bracken*.kreport)
+kraken-biom.py kraken2_kreport/*bracken_species.kreport -m mgs_metadata.tsv -o mgs.biom --fmt json
 ```
+
+
 
