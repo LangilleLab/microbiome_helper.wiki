@@ -147,26 +147,48 @@ Any time you are logged out and you log back in, you'll need to reactivate the e
 
 ## Install fastqc and multiqc
 
+Now we'll install the packages that we want to use. Usually if there's a package that you're interested in, for example we'll be using one called "fastqc", you can just google "conda install fastqc" and you should see an anaconda.org page as one of the top hits, telling you how to install it. Sometimes you'll also see bioconda documentation, or a "package recipe" and this might give more details if you're struggling to install it. We'll install fastqc like this:
 ```
 conda install bioconda::fastqc
-#y
-#test this by typing which fastqc - it should show you the location that it's installed in
-#try typing which multiqc - does it work?
-conda install bioconda::multiqc
-#y
-#does typing which multiqc work now?
 ```
+You'll need to confirm that you want to install things with ```y``` at some point. If you forgot to activate the environment (see above), then you'll get an error that you don't have permissions to do this! 
+
+You can test to see whether it got installed by typing ```which fastqc``` - this should show you the location that it's installed in. 
+
+Now we'll install the second package that we need:
+```
+conda install bioconda::multiqc
+```
+Confirm this again with ```y```
+
+As you might have guessed from the "qc" in both of these names, we'll be using them for Quality Control of the sequence data. 
 
 ## Perform quality control on fastq files
 
+First we'll be running fastqc, and to do that, we'll first make a directory for the output to go: ```mkdir fastqc_out```
+
+Now we'll run fastqc:
 ```
-mkdir fastqc_out
 fastqc -t 4 test_data/*.fastq -o fastqc_out
+```
+Here the arguments that we're giving ```fastqc``` are:
+- ```-t 4```: the number of threads to use. Sometimes "threads" will be shown as ```--threads```, ```--cpus```, ```--processors```, ```--nproc```, or similar. Basically, developers of packages can call things whatever they like, but you can use the help documentation to see what options are available. We're using 4 here because that's the maximum that we have available. If we want to find out how many we have available, and see what else is running on a server, we can do that with ```htop```. Try running it. You should see..... ***Add info here!!***  Press F10 (Maybe fn+F10) to exit from this. 
+- ```test_data/*.fastq```: the fastq files that we want to check the quality of.
+- ```-o fastqc_out```: the folder to save the output to. 
+
+Now take a look at one of the .html files in ```bmb_module1/fastqc_out/```
+
+Next we'll run multiqc. The name suggests it might be performing QC on multiple files, but it's actually for combining the output together of multiple files, so we can run it like this:
+```
 multiqc fastqc_out --filename multiqc.html
 ```
-Now go to: http://mic.uhn-hpc.ca/
-First click on fastqc_out/206534_fastqc.html to open it
-Now look at multiqc.html
+So we've given as arguments:
+- ```fastqc_out```: the folder that contains the fastqc output.
+- ```--filename multiqc.html```: the file name to save the output as. 
+
+Now look at multiqc.html.
+
+There are some questions here to help you look at the files and interpret these:
 What is the GC% of the samples?
 What % of the samples are duplicate reads? Is this what you expected?
 Now look at the Sequence Counts section
@@ -179,10 +201,14 @@ Adapter Content - these samples have already been QC filtered and had the adapte
 ## Adding more environments to the server
 
 If you want to see a list of the environments that are installed on the server, you can run: ```conda info --envs```
+We've actually pre-installed some environments on the server, but they're in another location. We can add them like so:
+```
+conda config --add pkgs_dirs ~/CourseData/MIC_data/.conda/pkgs/
+conda config --add envs_dirs ~/CourseData/MIC_data/.conda/envs/
+```
 
+## Try this on the data that we'll actually be using
 
-
-If you've done this!
 How about trying the QC on the data we'll be using for this workshop. You can create a symlink to it like so:
 ```
 ln -s ~/CourseData/MIC_data/BMB_data/raw_data/ .
