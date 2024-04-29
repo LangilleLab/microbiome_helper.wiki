@@ -139,11 +139,14 @@ Anaconda, or conda, allows us to have separate "environments" for installing pac
 ```
 conda create -n bmb_module1
 ```
-You'll see that here we're using the ```conda``` command first, and then giving it the ```create``` and ```-n bmb_module1```` arguments. We could call this environment anything we like, but it's best to make this descriptive of what it is so that when we collaborate with others or share our code, it'll be obvious what this environment is for. 
+
+You'll see that here we're using the ```conda``` command first, and then giving it the ```create``` and ```-n bmb_module1``` arguments. We could call this environment anything we like, but it's best to make this descriptive of what it is so that when we collaborate with others or share our code, it'll be obvious what this environment is for. 
 You'll need to press ```y``` at some point, to confirm that you want to install new packages. 
 
 Now we can "activate" this environment like this: ```conda activate bmb_module1```.
-Any time you are logged out and you log back in, you'll need to reactivate the environment if you want to be working from it. 
+Any time you are logged out and you log back in, you'll need to reactivate the environment if you want to be working from it. If you want to see the other environments that are installed and available, you can run ```conda info --envs```. You'll see that we've already installed a lot of environments that we'll be using over the next few days. While it would be great to be able to get you to install all of this for yourself, it can take quite a long time to install some packages so we've set most of them up already. If you want to see how we did that, you can see that 
+
+## [here]().
 
 ## Install fastqc and multiqc
 
@@ -172,9 +175,20 @@ Now we'll run fastqc:
 fastqc -t 4 test_data/*.fastq -o fastqc_out
 ```
 Here the arguments that we're giving ```fastqc``` are:
-- ```-t 4```: the number of threads to use. Sometimes "threads" will be shown as ```--threads```, ```--cpus```, ```--processors```, ```--nproc```, or similar. Basically, developers of packages can call things whatever they like, but you can use the help documentation to see what options are available. We're using 4 here because that's the maximum that we have available. If we want to find out how many we have available, and see what else is running on a server, we can do that with ```htop```. Try running it. You should see..... ***Add info here!!***  Press F10 (Maybe fn+F10) to exit from this. 
+- ```-t 4```: the number of threads to use. Sometimes "threads" will be shown as ```--threads```, ```--cpus```, ```--processors```, ```--nproc```, or similar. Basically, developers of packages can call things whatever they like, but you can use the help documentation to see what options are available. We're using 4 here because that's the maximum that we have available. See below (```htop```) for how we find out about how many we have available.
 - ```test_data/*.fastq```: the fastq files that we want to check the quality of.
 - ```-o fastqc_out```: the folder to save the output to. 
+
+## htop - looking at the number of processes we have available or running
+
+Try running ```htop```. This is an interactive viewer that shows you the processes that are running on your computer/server. There are a lot of different bits of information that this is showing us - you can see all of that [here](https://monovm.com/blog/what-is-htop-and-what-does-it-do/#:~:text=Htop%20is%20an%20interactive%20system,system%20processes%20can%20be%20viewed.), but the key things for us are:
+- The CPUs (labelled 0, 1, 2, 3 at the top left) - this shows the percentage of the CPU being used for each core, and the number of cores shown here is the number of different processes/threads that we have available to us. In our case, this is 4. 
+- Memory - this is the amount of memory, or RAM, that we have available to us. You'll see that it is ~16GB - this is similar to many laptops now, but many servers that you'll use or have access to for bioinformatics analysis will have much more than a standard computer. For example, one of our lab servers has ~1.5 TB RAM. The larger your dataset, or the deeper your sequencing depth, the more RAM you are likely to need.
+- The processes (at the bottom) - you can see everything that is running under a PID (Process ID). This is useful when you're using a shared server to see who is running what, particularly for when you're wanting to run something that will use a lot of memory or will take a long time and you want to check that it won't bother anyone else. 
+
+When you're done looking at this, press F10 (on a Mac this is fn+F10) to exit from this screen. 
+
+## Back to the quality control
 
 Now take a look at one of the .html files in ```bmb_module1/fastqc_out/```
 
@@ -189,48 +203,75 @@ So we've given as arguments:
 Now look at multiqc.html.
 
 There are some questions here to help you look at the files and interpret these:
-What is the GC% of the samples?
-What % of the samples are duplicate reads? Is this what you expected?
-Now look at the Sequence Counts section
-Which sample has the most reads?
-How many unique and duplicate reads are in sample 206536?
-Look at the Sequence Quality Histograms. Do these seem good to you? Why or why not? Does this seem normal?
-Look at the top overrepresented sequence. If you want to see what it is, paste it into the "Enter accession number(s), gi(s), or FASTA sequence(s)" box [here](https://blast.ncbi.nlm.nih.gov/Blast.cgi?PROGRAM=blastn&PAGE_TYPE=BlastSearch&LINK_LOC=blasthome) and click on the blue "BLAST" button at the bottom of the page. All of the top hits are Bacteroides (finegoldii, caccae, stercoris, etc). These samples are from HMP2 IBD gut samples, so this seems normal!
-Adapter Content - these samples have already been QC filtered and had the adapters removed, so this is not unexpected, but in normal samples you might expect to see these.
+**Question**: What is the GC% of the samples?
+**Question**: What % of the samples are duplicate reads? Is this what you expected?
+**Question**: Now look at the Sequence Counts section
+**Question**: Which sample has the most reads?
+**Question**: How many unique and duplicate reads are in sample 206536?
+**Question**: Look at the Sequence Quality Histograms. Do these seem good to you? Why or why not? Does this seem normal?
+**Question**: Look at the top overrepresented sequence. If you want to see what it is, paste it into the "Enter accession number(s), gi(s), or FASTA sequence(s)" box [here](https://blast.ncbi.nlm.nih.gov/Blast.cgi?PROGRAM=blastn&PAGE_TYPE=BlastSearch&LINK_LOC=blasthome) and click on the blue "BLAST" button at the bottom of the page. All of the top hits are Bacteroides (finegoldii, caccae, stercoris, etc). These samples are from HMP2 IBD gut samples, so this seems normal!
+**Question**: Adapter Content - these samples have already been QC filtered and had the adapters removed, so this is not unexpected, but in normal samples you might expect to see these.
 
-## Adding more environments to the server
+## If you have time, try this on the data that we'll be using
 
-If you want to see a list of the environments that are installed on the server, you can run: ```conda info --envs```
-We've actually pre-installed some environments on the server, but they're in another location. We can add them like so:
-```
-conda config --add pkgs_dirs ~/CourseData/MIC_data/.conda/pkgs/
-conda config --add envs_dirs ~/CourseData/MIC_data/.conda/envs/
-```
-
-## Try this on the data that we'll actually be using
-
-How about trying the QC on the data we'll be using for this workshop. You can create a symlink to it like so:
+First of all, you can create a symlink to the data like this:
 ```
 ln -s ~/CourseData/MIC_data/BMB_data/raw_data/ .
-ls #what do you notice about the colour of the text?
+```
+Creating a symlink is a bit like creating a desktop shortcut for something - we don't need to create a copy of it, but we just want easy access to it. You'll see that the format of the command is really similar to some of the copy (```cp```) or move (```mv```) commands that we used previously. If you use the ```ls``` command now, you should see that the directory that we've created the symlink to is a different colour to the other directories and files in the folder. These colours vary depending on the settings you choose in your console window, but they are usually different to indicate that this is a link. 
+
+Now we'll create a directory for the fastqc output:
+```
 mkdir fastqc_raw_data_out
-fastqc -t 4 raw_data/*.fastq.gz -o fastqc_raw_data_out #note that fastqc works on zipped or unzipped files
+```
+
+And run fastqc again:
+```
+fastqc -t 4 raw_data/*.fastq.gz -o fastqc_raw_data_out
+```
+Note that fastqc can run on zipped or unzipped files. 
+
+And finally, run multiqc again:
+```
 multiqc fastqc_raw_data_out --filename multiqc_raw_data.html
 ```
-Note that files with _R1 are forward reads and those with _R2 are reverse. What do you notice between them? Why do you think that might be?
-Do all of the samples have the same number of reads in forward and reverse reads?
-When you look at the Sequence Quality Histograms you'll see two clusters. If you hover over the lines you can see the sample names. What do you notice?
-Have a look again at the top overrepresented sequence. What is it? Uncultured bacterium.
+Note that files with _R1 are forward reads and those with _R2 are reverse.
+**Question**: What do you notice between the R1 and R2 files? Why do you think that might be?
+**Question**: Do all of the samples have the same number of reads in the forward and reverse files?
+**Question**: When you look at the Sequence Quality Histograms you'll see two clusters. If you hover over the lines you can see the sample names. What do you notice?
+**Question**: Have a look again at the top overrepresented sequence. What is it?
 
 ## Install QIIME2
 
-If you got this far, we're going to install the program that we'll be using for the rest of today and some of tomorrow. 
-If you want more of a challenge, go to the webpage and find the instructions there. 
+For the final part of this module, we're going to install the program (QIIME2) that we'll be using for the rest of today and some of tomorrow. If you don't have enough time for this part, don't worry - we've also pre-installed this in a backup environment. 
 
+If you've found this easy so far and want more of a challenge, try doing this for yourself by following the instructions on the webpage [here](https://docs.qiime2.org/2024.2/install/).
+**Hint**: You want to install the Amplicon version in a conda environment and the servers we're using are Linux.
+
+Otherwise, follow the instructions here.
+
+First, deactivate the conda environment that we're in now:
 ```
 conda deactivate
+```
+
+Download the files that we'll need:
+```
 wget https://data.qiime2.org/distro/amplicon/qiime2-amplicon-2024.2-py38-linux-conda.yml
-conda env create -n qiime2-2024.2 --file qiime2-amplicon-2024.2-py38-linux-conda.yml
-conda activate qiime2-2024.2  
+```
+
+Create an environment using this file:
+```
+conda env create -n qiime2-amplicon-2024.2 --file qiime2-amplicon-2024.2-py38-linux-conda.yml
+```
+Note that where previously, we created an environment and then installed packages, this time we're creating an environment using a file that tells conda exactly how to create that environment and which packages should be installed within it. 
+
+Once we've made it, we can activate this new environment:
+```
+conda activate qiime2-amplicon-2024.2
+```
+
+And now we can remove the file that we used to install it:
+```
 rm qiime2-amplicon-2024.2-py38-linux-conda.yml
 ```
