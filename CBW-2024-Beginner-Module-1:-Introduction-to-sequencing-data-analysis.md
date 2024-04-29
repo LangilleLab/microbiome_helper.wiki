@@ -201,14 +201,14 @@ So we've given as arguments:
 Now look at multiqc.html.
 
 There are some questions here to help you look at the files and interpret these:
-**Question**: What is the GC% of the samples?
-**Question**: What % of the samples are duplicate reads? Is this what you expected?
-**Question**: Now look at the Sequence Counts section
-**Question**: Which sample has the most reads?
-**Question**: How many unique and duplicate reads are in sample 206536?
-**Question**: Look at the Sequence Quality Histograms. Do these seem good to you? Why or why not? Does this seem normal?
-**Question**: Look at the top overrepresented sequence. If you want to see what it is, paste it into the "Enter accession number(s), gi(s), or FASTA sequence(s)" box [here](https://blast.ncbi.nlm.nih.gov/Blast.cgi?PROGRAM=blastn&PAGE_TYPE=BlastSearch&LINK_LOC=blasthome) and click on the blue "BLAST" button at the bottom of the page. All of the top hits are Bacteroides (finegoldii, caccae, stercoris, etc). These samples are from HMP2 IBD gut samples, so this seems normal!
-**Question**: Adapter Content - these samples have already been QC filtered and had the adapters removed, so this is not unexpected, but in normal samples you might expect to see these.
+- **Question**: What is the GC% of the samples?
+- **Question**: What % of the samples are duplicate reads? Is this what you expected?
+- **Question**: Now look at the Sequence Counts section
+- **Question**: Which sample has the most reads?
+- **Question**: How many unique and duplicate reads are in sample 206536?
+- **Question**: Look at the Sequence Quality Histograms. Do these seem good to you? Why or why not? Does this seem normal?
+- **Question**: Look at the top overrepresented sequence. If you want to see what it is, paste it into the "Enter accession number(s), gi(s), or FASTA sequence(s)" box [here](https://blast.ncbi.nlm.nih.gov/Blast.cgi?PROGRAM=blastn&PAGE_TYPE=BlastSearch&LINK_LOC=blasthome) and click on the blue "BLAST" button at the bottom of the page. All of the top hits are Bacteroides (finegoldii, caccae, stercoris, etc). These samples are from HMP2 IBD gut samples, so this seems normal!
+- **Question**: Adapter Content - these samples have already been QC filtered and had the adapters removed, so this is not unexpected, but in normal samples you might expect to see these.
 
 ## If you have time, try this on the data that we'll be using
 
@@ -234,10 +234,10 @@ And finally, run multiqc again:
 multiqc fastqc_raw_data_out --filename multiqc_raw_data.html
 ```
 Note that files with _R1 are forward reads and those with _R2 are reverse.
-**Question**: What do you notice between the R1 and R2 files? Why do you think that might be?
-**Question**: Do all of the samples have the same number of reads in the forward and reverse files?
-**Question**: When you look at the Sequence Quality Histograms you'll see two clusters. If you hover over the lines you can see the sample names. What do you notice?
-**Question**: Have a look again at the top overrepresented sequence. What is it?
+- **Question**: What do you notice between the R1 and R2 files? Why do you think that might be?
+- **Question**: Do all of the samples have the same number of reads in the forward and reverse files?
+- **Question**: When you look at the Sequence Quality Histograms you'll see two clusters. If you hover over the lines you can see the sample names. What do you notice?
+- **Question**: Have a look again at the top overrepresented sequence. What is it?
 
 ## Install QIIME2
 
