@@ -215,6 +215,53 @@ Now scroll back up and you should see the functions in each group
 
 # General functional annotation using HUMAnN in the Unix command line
 
+```{bash}
+#conda activate biobakery-demo
+mkdir humann_out
+#humann -i cat_reads/CSM79HR8.fastq -o humann_out/CSM79HR8 --threads 2
+
+#mkdir humann_out_demo
+#humann -i cat_reads/CSM79HR8.fastq -o humann_out_demo/CSM79HR8 --threads 2 --protein-database ~/CourseData/MIC_data/tools/humann_databases_demo/uniref --nucleotide-database ~/CourseData/MIC_data/tools/humann_databases_demo/chocophlan --verbose
+
+#mkdir metaphlan_out_demo
+#metaphlan cat_reads/CSM79HR8.fastq --input_type fastq > metaphlan_out_demo/CSM79HR8.txt
+#(/usr/bin/time -v metaphlan cat_reads/CSM79HR8.fastq --input_type fastq > metaphlan_out_demo/CSM79HR8.txt) 2> metaphlan_time_test.txt
+
+#Bens test worked
+#this has been using metaphlan 4 which uses way bigger databases!!
+
+conda activate taxonomic
+mkdir metaphlan_out
+parallel -j 1 'metaphlan --input_type fastq {} --bowtie2db /home/ubuntu/CourseData/MIC_data/tools/CHOCOPhlAn_201901/ > metaphlan_out/{/.}.txt' ::: cat_reads/*.fastq
+
+#metaphlan --input_type fastq cat_reads/PSM7J18I.fastq --bowtie2db /home/ubuntu/CourseData/MIC_data/tools/CHOCOPhlAn_201901/ --nproc 4 > metaphlan_out/PSM7J18I.txt
+
+conda activate biobakery-demo
+humann -i cat_reads/CSM79HR8.fastq -o humann_out_demo/CSM79HR8 --threads 2 --taxonomic-profile metaphlan_out/CSM79HR8.txt
+
+conda activate biobakery3
+parallel -j 1 --eta --progress 'humann -i {} -o humann_out/ --threads 4 --taxonomic-profile metaphlan_out/{/.}.txt --protein-database ~/CourseData/MIC_data/tools/humann_databases/uniref' ::: cat_reads/*
+#mv humann_out/*/* humann_out
+#humann -i cat_reads/PSM7J18I.fastq -o humann_out/ --threads 4 --taxonomic-profile metaphlan_out/PSM7J18I.txt --protein-database ~/CourseData/MIC_data/tools/humann_databases/uniref
+
+humann_join_tables -i humann_out -o HMP_humann_genefamilies.tsv --file_name genefamilies
+humann_join_tables -i humann_out -o HMP_humann_pathabundance.tsv --file_name pathabundance
+humann_join_tables -i humann_out -o HMP_humann_pathcoverage.tsv --file_name pathcoverage
+
+#if you take a look at these, you'll see that we don't have very much that's well classified. This is because we're using very sub-sampled samples, and for useful functional annotation we really need higher sequencing depth than for taxonomy. I also ran HUMANN with the full samples, you can get that file from here:
+wget https://www.dropbox.com/scl/fi/xcrd383810v4vvasnn22m/HMP_humann_pathabundance.tsv?rlkey=jedk0l8ctd3qv3hrqbavbge43&dl=1 -O HMP_humann_pathabundance_full.tsv
+
+#and a version that I modified to have the metadata as an additional line just under the header here:
+wget https://www.dropbox.com/scl/fi/x6sqim72gr07a8h5z4iqw/HMP_humann_pathabundance_metadata.tsv?rlkey=huaqj9dzb5rsclnsmo79se8m5&dl=1 -O HMP_humann_pathabundance_full_metadata.tsv
+
+#humann has some built in functions for plotting this output, so we'll run some of the pathways like so:
+mkdir humann_plots
+parallel -j 1 'humann_barplot --input HMP_humann_pathabundance_full_metadata.tsv --focal-metadata disease_state --last-metadata disease_state --output humann_plots/{}.png --focal-feature {} --sort sum metadata --scaling logstack' ::: PWY-7221 PEPTIDOGLYCANSYN-PWY PWY-1269 PWY-6277 FUCCAT-PWY P164-PWY PWY-7013 HSERMETANA-PWY P163-PWY
+#note that these pathways were chosen more or less at random to show a few different patterns. Feel free to look through the file and run this with some other pathways, e.g.:
+humann_barplot --input HMP_humann_pathabundance_full_metadata.tsv --focal-metadata disease_state --last-metadata disease_state --output humann_plots/CALVIN-PWY.png --focal-feature CALVIN-PWY --sort sum metadata --scaling logstack
+humann_barplot --input HMP_humann_pathabundance_full_metadata.tsv --focal-metadata disease_state --last-metadata disease_state --output humann_plots/ANAEROFRUCAT-PWY.png --focal-feature ANAEROFRUCAT-PWY --sort sum metadata --scaling logstack
+```
+
 # AMR annotation of reads using CARD RGI in the Unix command line
 
 ```
