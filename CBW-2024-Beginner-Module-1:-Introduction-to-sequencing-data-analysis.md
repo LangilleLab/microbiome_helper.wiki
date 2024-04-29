@@ -1,93 +1,128 @@
 # Module 1: Introduction to sequencing data analysis
 
+## Log into your AWS instance
+
+**Mac/Linux:**
+First, you'll need to change directory to where your key file is stored. If you are on a Mac, right click the file, hold the option key and click on "Copy BMB.pem as pathname". Then you can just remove the BMB.pem from the end to get the file path. E.g., my full path name that I copied is ```/Users/robynwright/Dropbox/Langille_Lab_postdoc/CBW_2024/student_test/BMB.pem```, so:
+```
+cd /Users/robynwright/Dropbox/Langille_Lab_postdoc/CBW_2024/student_test/
+```
+
+Then run:
+```
+chmod 600 BMB.pem
+```
+Make sure that you replace BMB.pem with whatever the file name is that you saved it as!
+
+Now we can connect to the server:
+```
+ssh -i ubuntu@##.uhn-hpc.ca
+```
+(where ## is your assigned student number)
+It will then probably ask you if you're sure you want to connect. Type "yes" and press enter. Now you should see something like ```(base) ubuntu@ip-10-0-1-199:~$``` to the left of your cursor. Great, you're connected!
+
+**PC:**
+
 ## Creating directories and moving around using the command line
 
-```
-ls
-pwd
-cd workspace
-mkdir bmb_module1
-cd bmb_module1
-pwd
-cd ..
-ls
-pwd
-cd bmb_module1
-ls
-pwd
-```
+Now that we're logged in, we're going to get familiar with what's on the server. First of all, type ```ls``` and press enter. You should see five things printed out:
+```CourseData  R  anaconda3  bin  workspace```
+These are all directories/folders on the server. Think of these like you would the directories on your own computer, e.g. "My Documents" and "Downloads". The ```ls``` command is just telling the server to list out the files/directories in the directory that we're currently in. 
+
+Next, type in ```pwd``` and press enter. The ```pwd``` command tells you which directory you're currently in, so we can see that we're in ```/home/ubuntu```. 
+
+Now we're going to change directory. We can change to any directory that exists here, but since we're mainly going to be working from ```workspace```, we'll change to there. Type in ```cd workspace``` and press enter (you will always need to press enter to run a command). If you type in ```pwd``` again, you should see that you've changed directory. If you type in ```ls```, you should see that the directory is empty. We're going to create directories for each module that we do, so we'll make one called ```bmb_module1```: ```mkdir bmb_module1```. 
+Note that it doesn't really matter what we call this directory, but if you name it something different then you'll need to remember that when we run things later on so it's easier to keep it consistent.
+
+Now let's change to the directory we just made: ```cd bmb_module1```. If you use the ```ls``` command, you should see that it's empty. Now what happens if we want to go back to the ```workspace``` directory? We can use ```cd ..```, which will take us up one level. Try that and then use the ```ls``` command again. You should see the folder that you made. If you use ```cd``` on it's own, then it'll take you back to where you started. Try it and then use the ```pwd``` command. Now to get back to the directory we created for this module, use: ```cd workspace/bmb_module1```.
+Note that any time you log out from the server (or lose connection/time out and get logged out), you will need to change back to the directory that you're working from. Use the ```pwd``` command once more to check that you're in the right place (```/home/ubuntu/workspace/bmb_module1```). 
 
 ## Use wget to download files
 
+Now we're going to download some files to use. There are a lot of different data repositories available online, but we're going to use some data from the Human Microbiome Project. This repository is quite straightforward because all we need is a link to the data and we can download it, but other repositories require their own programs and file formats for downloading which can make them quite complicated (and frustrating, if you don't know what you're doing!) to use. You can see the webpage that we're taking the files from [here](https://www.ibdmdb.org/downloads/).
+
+Now we'll download the files. There are a few different commands that we can use for downloading files, so you might have seen others, or may see others in the future, but for now we'll be using a command called ```wget```. If you just type in ```wget``` on its own then you should see some information about it. You'll see that it gives an error message, because we haven't also given it a URL, but it also tells us that we can run ```wget --help``` to see more options. Try running that. If you scroll back up to where you ran it, you'll see a huge list of options that you could give ```wget``` depending on what you want to do. We won't be using most of these options for now, but you can usually add ```--help``` to whatever command you are trying to run to get some more information about what information it is expecting from you (these are called "arguments"). 
+
+We're going to download three files like so:
 ```
 wget https://www.ibdmdb.org/downloads/raw/HMP2/16S/2018-01-08/206534.fastq.gz
 wget https://www.ibdmdb.org/downloads/raw/HMP2/16S/2018-01-08/206536.fastq.gz
 wget https://www.ibdmdb.org/downloads/raw/HMP2/16S/2018-01-08/206538.fastq.gz
-#take a look at the webpage https://www.ibdmdb.org/downloads/raw/HMP2/16S/2018-01-08/
-#talk about there being lots of different repositories of data, some more complicated to use and download from than others!
-ls
+```
+You should see some progress bars come up, but these files aren't very big so they shouldn't take very long to download. Now use ```ls``` again to see the files. You should see:
+```
+206534.fastq.gz  206536.fastq.gz  206538.fastq.gz
 ```
 
 ## Move these files to the directories
 
+When we downloaded these, we didn't make a directory to put them in, so let's do that now so that we can tidy them up a bit:
 ```
 mkdir test_data
-mv 206534.fastq.gz test_data/
-ls
-ls test_data
-mv *.fastq.gz test_data/
-ls test_data
-ls
-ls -lh test_data
 ```
+And then we can move them to this directory we've just made using the ```mv``` command. The ```mv``` command is expecting the name of the file that we want to move, and then the directory/path that we want to move this file to as arguments:
+```
+mv 206534.fastq.gz test_data/
+```
+If you use the ```ls``` command again now, you will see that there's only two files (along with the ```test_data``` directory). You can also use the ```ls``` command on the ```test_data``` directory: ```ls test_data```, and you should see the file that we moved into there.
+
+Often, we might have a lot of files to move and we don't want to have to move them one by one. If we want to move multiple files of the same type, we can do that like this:
+```
+mv *.fastq.gz test_data/
+```
+The asterisk (```*```) acts as a wildcard, and anything that ends in ```.fastq.gz``` will be moved using this command. If you take a look in ```test_data``` again using the ```ls``` command, you should see all three files in there now, and not in your current directory. Another useful thing that you can do with the ```ls``` command is add another argument to get some information about the files: ```ls -lh test_data/```. When you run this, you should see who has permission to read/write to the files, the author and the owner of the files, the size of the files, and when they were created. The ```-l``` is what is telling this to give you the information, and adding the ```h``` converts this into "human" readable format. Try using it without the ```h``` - you'll see that the file sizes are in bytes instead of megabytes (MB/M).
 
 ## Zip and unzip these files
 
-```
-gunzip test_data/20 #press tab to complete - seeing all options. Continue typing and then press tab to choose one
-ls -lh test_data
-gzip test_data/20 #press tab to complete
-gzip test_data/206538.fastq.gz #what happens if we try to zip a file that is already zipped?
-gunzip test_data/*
-```
+You might have noticed the ```.gz``` on the end of the files indicating that they're zipped (or compressed). Sometimes when we run bioinformatics programs they can uncompress the files within the program, but other times we need to uncompress (unzip) them first. These are quite small files so you might think it's unnecessary to zip/compress them, but often we have thousands of sequencing data files and they can each be hundreds of gigabytes (GB) or even terabytes (TB) in size, so it becomes quite important to keep them compressed until we need them. 
+
+We'll use the ```gunzip``` command to unzip them. Try typing in ```gunzip test_data/20``` and then pressing the tab button. If you press it a couple of times, you should see a list of your options come up. The tab button can be really useful for completing file paths for you and saving you a lot of typing! Continue typing and choose one of the files to unzip (e.g. type in ```8``` and then press tab again). 
+Now if you run ```ls -lh test_data``` again, you should see that the file you unzipped no longer has the ```.gz``` on the end, and it's much larger in size now. 
+
+We'll zip the file back up for now: ```gzip test_data/20``` - if you press tab to complete again, you should find that this will auto-fill with the file that you unzipped, because it's the only file type that the command is able to work with. 
+
+What happens if you try to run this on a file that is already zipped? ```gzip test_data/206538.fastq.gz``` It should tell you that it's unable to run because ```.gz``` is already on that file. 
+
+Let's unzip all of the files now: ```gunzip test_data/*```
+See that we can use the asterisk (```*```) again as a wildcard and it will unzip every file in the ```test_data``` directory. Take a look at the directory with ```ls``` or ```ls -lh``` if you like.
 
 ## Create new tar archive of files
 
-```
-tar -czvf test_data.tar.gz test_data/
-ls -lh
-ls -lh test_data/
-less test_data.tar.gz 
-#q
-```
+There are several different ways of compressing files - there is ```gzip```/```gunzip``` that we just used, but we can also package up multiple files inside a directory together. We'll be using the ```tar``` command for this, and as you can see if you run ```tar --help```, you'll see that there are lots of options available for this. Let's try it out with the ```test_data``` directory:
+```tar -czvf test_data.tar.gz test_data/```
+Here we gave the command several arguments: ```-czvf``` (see below), ```test_data.tar.gz``` (the file name that we want our tar archive to have) and ```test_data/``` (the name of the directory that we want to compress. 
+```-czvf``` is a short way of giving several arguments to the command: ```c``` for "create" (creates a new archive), ```z``` for "gZip" (this tells tar to write/read through gzip), ```v``` stands for "verbose" (meaning that it will print out information about what it is doing), and ```f``` for "file" or "archive". 
+
+If you now run ```ls -lh```, you should see that the tar archive (```test_data.tar.gz```) is a smaller size than the 3 files would be together (check by running ```ls -lh test_data```). You can also take a look at what's in the tar archive with the ```less``` command: ```less test_data.tar.gz```. Press ```q``` (for "quit") when you're ready to exit. 
+
+Usually we'll make a tar archive because we want to keep our files but save some space, so let's delete the original folder: ```rm -r test_data/```. Hopefully by now you're getting the hang of how these commands work. The ```rm``` command is for removing files - you should always be really careful when using it because it won't ask you if you're sure like your regular computer would, and most servers don't have a "recycle bin" for the files to be sent to, so if you remove them, they're gone for good. The ```-r``` argument is for removing a directory rather than just a file. 
 
 ## Unzip tar archive
 
-```
-tar -xvf test_data.tar.gz
-ls test_data/
-```
+If we need to use the data that we zipped into the tar archive again, we'll need to unzip - or extract - it. 
+
+To unzip the tar archive, we can do that like so: ```tar -xvf test_data.tar.gz```. Note that we just replaced the ```cz``` with ```x``` for "extract". You should be able to see the files back in ```test_data``` with the ```ls``` command.
 
 ## Look at fasta and fastq files with less
 
-```
-less test_data/206538.fastq #q
-cp -r ~/CourseData/MIC_data/BMB_data/test_data_fasta/ .
-less test_data_fasta/206538.fasta
-#what is the difference?
-less test_data_fasta/206538.fasta | wc -l
-less test_data/206538.fastq | wc -l
-grep -c ">" test_data_fasta/206538.fasta 
-#grep -c "@206538" test_data/206538.fastq #how might we modify this command to look at number of sequences in fastq file?
-#why does just having "@" give a higher number?
-#need full "@206538"
-```
+Now we're going to take a look at these files. Let's look at ```206538``` first: ```less test_data/206538.fastq```. You can scroll through the file, and remember to press ```q``` when you want to stop looking at the file. If you want to look at it again, press the up arrow key to run the ```less``` command again. You can always press the up arrow to go back through the commands that you've run previously. If you've typed something wrong and want to start again, press ctrl+C to get back to a blank command prompt. 
 
-## Install Anaconda
+You should have noticed that this file had the ```.fastq``` extension. Let's copy across the same files in ```fasta``` format: ```cp -r ~/CourseData/MIC_data/BMB_data/test_data_fasta/ .```
+Here, we're using the ```cp``` command to copy across some files that I already set up earlier. The ```~``` is usually a shortcut for your home directory to save us typing it each time, and the rest is directories that we've already set up. The ```-r``` argument is the same as above for ```rm``` - it means that we're taking a directory and not a file, and then the ```.``` shows that we want to copy the data into the directory that we are currently in. We could replace it with another file path if we wanted. 
 
-(This will need to already be done? But we can mention it)
+Take a look at the same file in ```fasta``` format: ```less test_data_fasta/206538.fasta```
+You can also download these files by going to http://##.uhn-hpc.ca/ (where ## is your personal number). Navigate to the correct directory and then right click the files > save link as > choose location > choose name. You'll be able to open them with a text editor like TextEdit (Mac) or Notepad (Windows).
+You should see that the fastq file has 4 lines for each sequence, while the fasta only has two. The fasta has a first line that starts with ">" that contains the sequence name and description, and the second line contains the actual DNA sequence (DNA in this case, but this file format could also contain RNA or protein sequences). fastq files start the same, with the first line containing the sequence name and description (but starting with an "@" symbol instead), and the second containing the sequence. The third line then contains a "+" character, and the fourth contains quality information about each base of the sequence (and should contain the same number of characters as the sequence). You can read more about the quality information that the symbols encode [here](https://en.wikipedia.org/wiki/FASTQ_format).
 
-You can follow the instructions [here](https://docs.anaconda.com/free/anaconda/install/linux/).
+To count the number of lines in a file, we can use the ```less``` command again, with some additional information: ```less test_data_fasta/206538.fasta | wc -l``` and ```less test_data/206538.fastq | wc -l```
+
+You should see that the fastq file contains double the number of lines as the fasta file. There are also other ways to count the number of sequences in a file, and these can be adapted for other purposes, too. E.g.: ```grep -c ">" test_data_fasta/206538.fasta``` - the ```grep``` command pulls out every occurrence of a phrase (or "string", as it's usually called in programming) and the ```-c``` argument tells it to count these. What happens if you don't use the ```-c``` argument? Why do you think this happened? In most programming languages, you have "positional" arguments and "named" arguments. 
+
+What happens if you try to do the same thing with "@" for the fastq file? Why is this? 
+
+## Installing programs to the server
+
+Now we're going to learn how to install programs to the server. A lot of the commands we have just used (like ```grep``` and ```less```) are standard ones that will be installed on most servers, but frequently we will need to install other programs (usually called "packages"), too. The packages that we use are often not as stable as those that we download and use on our laptops (like Microsoft Word or Adobe Acrobat Reader) and so they sometimes depend on a particular version of another package. It frequently takes more time to install packages than it does to run them, and any bioinformatician will tell you how frustrating it can be. Anaconda can help to manage this, although it doesn't overcome these problems entirely! We already have it installed here, but you can follow the instructions [here](https://docs.anaconda.com/free/anaconda/install/linux/) to install it. This is how we installed it (NOTE: you don't need to run this part, but it won't hurt if you do!)
 ```
 curl -O https://repo.anaconda.com/archive/Anaconda3-2024.02-1-Linux-x86_64.sh
 bash Anaconda3-2024.02-1-Linux-x86_64.sh
@@ -100,15 +135,15 @@ bash Anaconda3-2024.02-1-Linux-x86_64.sh
 
 ## Conda environments
 
-Give some overview of conda environments
-
+Anaconda, or conda, allows us to have separate "environments" for installing packages into. This means that if one package requires version 3.1 of another package, but another requires version 2.9, they won't interfere with each other. Often when we're installing new packages or starting a new project, we'll make a new environment. This also helps us to keep track of which versions of a package we've used for a specific project. The environment is essentially a directory that contains a collection of packages that you've installed, so that other packages know where to access the package that they need to use. We're going to make a new environment to install some packages into:
 ```
-#make sure that you change back to the directory you were working from every time!
-cd workspace/bmb_module1
 conda create -n bmb_module1
-#y
-conda activate bmb_module1
 ```
+You'll see that here we're using the ```conda``` command first, and then giving it the ```create``` and ```-n bmb_module1```` arguments. We could call this environment anything we like, but it's best to make this descriptive of what it is so that when we collaborate with others or share our code, it'll be obvious what this environment is for. 
+You'll need to press ```y``` at some point, to confirm that you want to install new packages. 
+
+Now we can "activate" this environment like this: ```conda activate bmb_module1```.
+Any time you are logged out and you log back in, you'll need to reactivate the environment if you want to be working from it. 
 
 ## Install fastqc and multiqc
 
@@ -140,6 +175,12 @@ How many unique and duplicate reads are in sample 206536?
 Look at the Sequence Quality Histograms. Do these seem good to you? Why or why not? Does this seem normal?
 Look at the top overrepresented sequence. If you want to see what it is, paste it into the "Enter accession number(s), gi(s), or FASTA sequence(s)" box [here](https://blast.ncbi.nlm.nih.gov/Blast.cgi?PROGRAM=blastn&PAGE_TYPE=BlastSearch&LINK_LOC=blasthome) and click on the blue "BLAST" button at the bottom of the page. All of the top hits are Bacteroides (finegoldii, caccae, stercoris, etc). These samples are from HMP2 IBD gut samples, so this seems normal!
 Adapter Content - these samples have already been QC filtered and had the adapters removed, so this is not unexpected, but in normal samples you might expect to see these.
+
+## Adding more environments to the server
+
+If you want to see a list of the environments that are installed on the server, you can run: ```conda info --envs```
+
+
 
 If you've done this!
 How about trying the QC on the data we'll be using for this workshop. You can create a symlink to it like so:
