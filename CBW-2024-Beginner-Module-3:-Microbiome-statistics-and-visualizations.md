@@ -4,17 +4,17 @@ This tutorial is for the [2024 CBW bioinformatics workshop](https://github.com/L
 
 ## Table of Contents
 
-1. [Build tree](https://github.com/LangilleLab/microbiome_helper/wiki/Microbial-diversity-metrics-and-data-visualization-with-QIIME2#1-build-tree-withsepp-qiime-2-plugin)
+1. [Build tree](#1-build-tree-withsepp-qiime-2-plugin)
 
-2. [Generate rarefaction curves](https://github.com/LangilleLab/microbiome_helper/wiki/Microbial-diversity-metrics-and-data-visualization-with-QIIME2#2-generate-rarefaction-curves)
+2. [Generate rarefaction curves](#2-generate-rarefaction-curves)
 
-3. [Calculating diversity metrics and generating ordination plots](https://github.com/LangilleLab/microbiome_helper/wiki/Microbial-diversity-metrics-and-data-visualization-with-QIIME2#3-calculating-diversity-metrics-and-generating-ordination-plots)
+3. [Calculating diversity metrics and generating ordination plots](#3-calculating-diversity-metrics-and-generating-ordination-plots)
 
-4. [Generate stacked bar chart of taxa relative abundances](https://github.com/LangilleLab/microbiome_helper/wiki/Microbial-diversity-metrics-and-data-visualization-with-QIIME2#4-generate-stacked-bar-chart-of-taxa-relative-abundances)
+4. [Generate stacked bar chart of taxa relative abundances](#4-generate-stacked-bar-chart-of-taxa-relative-abundances)
 
-5. [Identifying differentially abundant features with ANCOM](https://github.com/LangilleLab/microbiome_helper/wiki/Microbial-diversity-metrics-and-data-visualization-with-QIIME2#5-identifying-differentially-abundant-features-with-ancom)
+5. [Identifying differentially abundant features with ANCOM](#5-identifying-differentially-abundant-features-with-ancom)
 
-6. [Exporting the final abundance, profile and sequence files](https://github.com/LangilleLab/microbiome_helper/wiki/Microbial-diversity-metrics-and-data-visualization-with-QIIME2#6-exporting-the-final-abundance-profile-and-sequence-files)
+6. [Exporting the final abundance, profile and sequence files](#6-exporting-the-final-abundance-profile-and-sequence-files)
 
 ## Introduction
 
@@ -26,6 +26,7 @@ This tutorial provides a walkthrough of an end-to-end pipeline using the command
 In [Module 2](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2024-Beginner-Module-2:-Marker-gene-profiling) we covered the basics of marker gene analysis from raw reads to filtered feature table, and in Module 3 we will explore examples of downstream analyses that can be used to draw biological conclusions from these data. The pipeline described is embedded in the latest version of QIIME2 (Quantitative Insights into Microbial Ecology version 2023.2), which is a popular microbiome bioinformatics platform for microbial ecology built on user-made software packages called plugins that work on QIIME2 artifact or QZA files. Documentation for these plugins can be found in the [QIIME 2 user documentation](https://docs.qiime2.org/2023.2/), along with tutorials and other useful information. QIIME2 also provides interpretable visualizations that can be accessed by opening any generated QZV files within [QIIME2 View](https://view.qiime2.org/).
 
 ```
+cd ~/workspace
 mkdir bmb_module3
 cd bmb_module3
 cp -r ~/CourseData/MIC_data/BMB_data/deblur_output/ .
@@ -47,7 +48,7 @@ When you are finished this tutorial you can deactivate the conda environment usi
 conda deactivate
 ```
 
-#### Practical considerations
+### Practical considerations
 
 - If you run into problems copying the commands directly, try copying each line individually or typing them manually into the terminal. 
 
@@ -124,7 +125,7 @@ Then ANCOM can be run with this command; note that CATEGORY is a placeholder for
 ```
 qiime composition ancom --i-table deblur_output/deblur_table_final_pseudocount.qza --m-metadata-file Blueberry_metadata_reduced.tsv --m-metadata-column CATEGORY --output-dir ancom_output
 ```
-**Question: If you run more than one description column, you won't be able to overwrite the output directory. How can you put a second file in this directory?**
+**Question: If you run more than one description column, you won't be able to overwrite the output directory. How can you put a second file in this directory? (Hint: you can find additional information at [QIIME 2 user documentation](https://docs.qiime2.org/2023.2/) or by typing** `qiime composition ancom --help`**)**
 
 **Question 5: Does ANCOM identify any differentially abundant taxa between any of the metadata groups? If so, which one(s)?**
 
