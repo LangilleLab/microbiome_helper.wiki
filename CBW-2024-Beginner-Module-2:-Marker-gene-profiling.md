@@ -4,7 +4,7 @@ This tutorial is for the [2024 CBW bioinformatics workshop](https://github.com/L
 
 ## Table of Contents
 
-1. [First steps](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-analysis-using-QIIME2-with-16S-data#1-first-steps)
+1. [First steps](#1-First-steps)
 
 2. [Denoising reads into amplicon sequence variants](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-analysis-using-QIIME2-with-16S-data#2-denoising-the-reads-into-amplicon-sequence-variants)
 
