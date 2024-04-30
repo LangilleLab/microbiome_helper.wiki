@@ -3,11 +3,12 @@
 ## Get data from end of module 2
 
 ```
+cd workspace
 mkdir bmb_module4
 cd bmb_module4/
-cp -r ~/CourseData/MIC_data/BMB_data/deblur_output/ .
-cp -r ~/CourseData/MIC_data/BMB_data/taxa/ .
-cp ~/CourseData/MIC_data/BMB_data/Blueberry_metadata_reduced.tsv .
+ln -s ~/workspace/bmb_module2/deblur_output/ .
+ln -s ~/workspace/bmb_module2/taxa/ .
+ln -s ~/workspace/bmb_module2/Blueberry_metadata_reduced.tsv .
 ls #to check everything copied over ok
 ```
 
@@ -53,7 +54,7 @@ conda deactivate
 
 ```
 conda activate picrust2
-picrust2_pipeline.py -s exports_filtered/dna-sequences.fasta -i exports_filtered/feature-table.biom -o picrust2_out_pipeline_filtered -p 2 -t sepp
+picrust2_pipeline.py -s exports_filtered/dna-sequences.fasta -i exports_filtered/feature-table.biom -o picrust2_out_pipeline_filtered -p 4 -t sepp
 ```
 
 # Differential abundance
@@ -62,12 +63,12 @@ picrust2_pipeline.py -s exports_filtered/dna-sequences.fasta -i exports_filtered
 
 ```
 library(reticulate)
-use_condaenv('r-env')
+use_condaenv('/home/ubuntu/CourseData/MIC_data/.conda/envs/r-env/')
 library(phyloseq)
-library(Maaslin2, lib.loc="/home/ubuntu/.conda/envs/r-env/lib/R/library")
-library(ANCOMBC)
-library(ALDEx2)
-library(microbiome)
+library(Maaslin2, lib.loc="/home/ubuntu/CourseData/MIC_data/.conda/envs/r-env/lib/R/library")
+library(ANCOMBC, lib.loc="/home/ubuntu/CourseData/MIC_data/.conda/envs/r-env/lib/R/library")
+library(microbiome, lib.loc="/home/ubuntu/CourseData/MIC_data/.conda/envs/r-env/lib/R/library")
+#library(ALDEx2, lib.loc="/home/ubuntu/CourseData/MIC_data/.conda/envs/r-env/lib/R/library")
 library(ggplot2)
 library(tidyr)
 library(stringr)
@@ -116,18 +117,6 @@ results_all <- Maaslin2(feat_table, metadata, paste(folder, "MaAsLin2_out_taxa_D
 results_all <- Maaslin2(feat_table, metadata, paste(folder, "MaAsLin2_out_taxa_Description_3", sep=""), transform = "AST", fixed_effects = c("Description_3"), reference=paste("Description_3", "Forest", sep=','), standardize = FALSE, plot_heatmap = T, plot_scatter = T)
 ```
 
-## ALDEx2
-
-```
-x <- aldex.clr(otu_table(physeq_genus), sample_data(physeq)$Description_1, mc.samples = 128, verbose=F, denom="all")
-kw.test.d1 <- aldex.kw(x, useMC=2, verbose=FALSE)
-write.csv(kw.test.d1, paste(folder, "ALDEx2_taxa_Description_1.csv", sep=""))
-
-x <- aldex.clr(otu_table(physeq_genus), sample_data(physeq)$Description_3, mc.samples = 128, verbose=F, denom="all")
-kw.test.d3 <- aldex.kw(x, useMC=2, verbose=FALSE)
-write.csv(kw.test.d3, paste(folder, "ALDEx2_taxa_Description_3.csv", sep=""))
-```
-
 ## ANCOM2
 
 ```
@@ -151,6 +140,21 @@ a_out = merge(a_out, p, by = 'row.names')
 rownames(a_out) = rownames(w)
 a_out = a_out[,-1]
 write.csv(a_out, paste(folder, "ANCOM_taxa.csv", sep=""))
+detach("package:ANCOMBC", unload=TRUE)
+```
+
+## ALDEx2
+
+```
+BiocManager::install.packages("ALDEx2", lib.loc="/home/ubuntu/CourseData/MIC_data/.conda/envs/r-env/lib/R/library")
+library(ALDEx2, lib.loc="/home/ubuntu/CourseData/MIC_data/.conda/envs/r-env/lib/R/library")
+x <- aldex.clr(otu_table(physeq_genus), sample_data(physeq)$Description_1, mc.samples = 128, verbose=F, denom="all")
+kw.test.d1 <- aldex.kw(x, useMC=2, verbose=FALSE)
+write.csv(kw.test.d1, paste(folder, "ALDEx2_taxa_Description_1.csv", sep=""))
+
+x <- aldex.clr(otu_table(physeq_genus), sample_data(physeq)$Description_3, mc.samples = 128, verbose=F, denom="all")
+kw.test.d3 <- aldex.kw(x, useMC=2, verbose=FALSE)
+write.csv(kw.test.d3, paste(folder, "ALDEx2_taxa_Description_3.csv", sep=""))
 ```
 
 ## Combine DA
@@ -265,13 +269,16 @@ SAMPLE = sample_data(samples)
 physeq_pwy = phyloseq(PWY, SAMPLE)
 physeq_pwy_relabun = transform_sample_counts(physeq_pwy, function(x) (x / sum(x))*100 )
 top_100_abun <- names(sort(taxa_sums(physeq_pwy_relabun), TRUE)[1:100]) #get most abundant ones
+mode(pwy_table_num) = "integer"
+PWY_int = otu_table(pwy_table_num, taxa_are_rows = TRUE)
+physeq_pwy_int = phyloseq(PWY_int, SAMPLE)
 ```
 HINT: this file doesn't have a junk first line
 
 Alpha diversity:
 ```{r}
-plot_richness(physeq_pwy_rare, x="Description_1", measures=c("Observed", "Chao1", "Simpson", "Shannon")) + geom_boxplot()
-plot_richness(physeq_pwy_rare, x="Description_3", measures=c("Observed", "Chao1", "Simpson", "Shannon")) + geom_boxplot()
+plot_richness(physeq_pwy_int, x="Description_1", measures=c("Observed", "Chao1", "Simpson", "Shannon")) + geom_boxplot()
+plot_richness(physeq_pwy_int, x="Description_3", measures=c("Observed", "Chao1", "Simpson", "Shannon")) + geom_boxplot()
 ```
 
 Beta diversity:
@@ -319,6 +326,7 @@ ANCOM2:
 ############
 #only in answers
 ############
+library(ANCOMBC, lib.loc="/home/ubuntu/CourseData/MIC_data/.conda/envs/r-env/lib/R/library")
 ancom_out = ancombc(phyloseq=physeq_pwy_top_100, formula="Description_1+Description_3", alpha=0.1)
 w = ancom_out$res$W
 q = ancom_out$res$q_val
