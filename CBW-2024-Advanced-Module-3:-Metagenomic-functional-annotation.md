@@ -9,10 +9,17 @@ cd amb_module3
 ln -s ~/CourseData/MIC_data/AMB_data/raw_data/ .
 ln -s ~/CourseData/MIC_data/AMB_data/scripts/ .
 ln -s ~/CourseData/MIC_data/AMB_data/MMSeqs2_db/ .
+
+#edit script
+vi scripts/concat_paired_end.pl 
+#press "i" to edit the documents
+#replace top line with #!/home/ubuntu/CourseData/MIC_data/.conda/envs/functional/bin/perl
+#press esc and then ":x" 
+
 scripts/concat_paired_end.pl -p 4 -o cat_reads raw_data/*.fastq.gz
 gunzip cat_reads/*
 #tar -xvf ~/workshops/metagenome_tutorial/MMSeqs2_db.tar.gz
-cp ~/CourseData/MIC_data/AMB_data/mgs_metadata.txt .
+ln -s ~/CourseData/MIC_data/AMB_data/mgs_metadata.txt .
 ```
 
 ## Run MMSeqs
@@ -23,8 +30,6 @@ parallel -j 4 --progress 'mmseqs createdb {} mmseqs_U90_out/mmseqs-{/.}-queryDB'
 parallel -j 1 --progress 'mmseqs search mmseqs_U90_out/mmseqs-{/.}-queryDB MMSeqs2_db/mmseqsUniref90DB mmseqs_U90_out/mmseqs-{/.}-resultDB tmp --db-load-mode 3 --threads 2 --max-seqs 25 -s 1 -a -e 1e-5' ::: cat_reads/*
 #it doesn't work!
 cp ~/CourseData/MIC_data/AMB_data/mmseqs_U90_out/*resultDB* mmseqs_U90_out/
-
-mmseqs convertalis mmseqs_U90_out/mmseqs-HSMA33J3queryDB MMSeqs2_db/mmseqsUniref90DB mmseqs_U90_out/mmseqs-HSMA33J3resultDB mmseqs_U90_out/mmseqs-HSMA33J3-s1.m8 --db-load-mode 2
 
 parallel -j 2 --progress 'mmseqs convertalis mmseqs_U90_out/mmseqs-{/.}-queryDB MMSeqs2_db/mmseqsUniref90DB mmseqs_U90_out/mmseqs-{/.}-resultDB mmseqs_U90_out/mmseqs-{/.}-s1.m8 --db-load-mode 2' ::: cat_reads/*
 #if we didn't want the output, we could run it like this:
@@ -52,7 +57,6 @@ samples = [s.split('.')[0] for s in samples]
 print(samples)
 
 kraken_path = '~/CourseData/MIC_data/AMB_data/kraken2_outraw_RefSeqCompleteV205/'
-#kraken_path = '~/amb_module1/kraken2_outraw/'
 kraken_suffix = '_0.1_RefSeqCompleteV205.kraken.txt'
 mmseqs_path = 'mmseqs_U90_out_tophit/mmseqs-'
 mmseqs_suffix = '-s1.m8-parsed.txt'
@@ -110,6 +114,8 @@ tar -xvf taxdump.tar.gz
 
 #nodes.dmp = taxid, parent taxid
 #names.dmp = taxid, name
+
+cd ..
 
 python
 import pickle
@@ -195,6 +201,7 @@ quit()
 ```{bash}
 #Workshop_stratified_for_jarrvis.txt #download
 #mgs_metadata.txt #download
+#modify metadata header so that sample says sample_id
 install.packages('shiny')
 library(shiny)
 runGist("943ff5fdbd94815cc27f302d9f56ff0b")
