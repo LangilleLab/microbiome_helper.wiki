@@ -22,6 +22,7 @@ This tutorial provides a walkthrough of an end-to-end pipeline using the command
 In module 2 we will cover the basics of marker gene analysis from raw reads to filtered feature table. The pipeline described is embedded in the latest version of QIIME2 (Quantitative Insights into Microbial Ecology version 2024.2), which is a popular microbiome bioinformatics platform for microbial ecology built on user-made software packages called plugins that work on QIIME2 artifact or QZA files. You will have installed the latest version of QIIME2 in [Module 1](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2024-Module-1:-Introduction-to-sequencing-data-analysis), so you can either activate that environment with the commands below or activate our backup QIIME2 environment if you ran into any problems with the installation. Documentation for these plugins can be found in the [QIIME 2 user documentation](https://docs.qiime2.org/2023.2/), along with tutorials and other useful information. QIIME2 also provides interpretable visualizations that can be accessed by opening any generated QZV files within [QIIME2 View](https://view.qiime2.org/).
 
 ```
+cd ~/workspace
 mkdir bmb_module2
 cd bmb_module2
 cp -r ~/CourseData/MIC_data/BMB_data/raw_data/ .
