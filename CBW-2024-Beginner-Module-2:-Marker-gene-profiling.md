@@ -6,11 +6,11 @@ This tutorial is for the [2024 CBW bioinformatics workshop](https://github.com/L
 
 1. [First steps](#1-First-steps)
 
-2. [Denoising reads into amplicon sequence variants](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-analysis-using-QIIME2-with-16S-data#2-denoising-the-reads-into-amplicon-sequence-variants)
+2. [Denoising reads into amplicon sequence variants](#2-denoising-the-reads-into-amplicon-sequence-variants)
 
-3. [Assign taxonomy to ASVs](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-analysis-using-QIIME2-with-16S-data#3-assign-taxonomy-to-asvs)
+3. [Assign taxonomy to ASVs](#3-assign-taxonomy-to-asvs)
 
-4. [Filtering resultant table](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-analysis-using-QIIME2-with-16S-data#4-filtering-resultant-table)
+4. [Filtering resultant table](#4-filtering-resultant-table)
 
 ## Introduction
 
@@ -42,7 +42,7 @@ When you are finished this tutorial you can deactivate the conda environment usi
 conda deactivate
 ```
 
-#### Practical considerations
+### Practical considerations
 
 - If you run into problems copying the commands directly, try copying each line individually or typing them manually into the terminal. 
 
@@ -69,7 +69,7 @@ head Blueberry_metadata_reduced.tsv
 
 ### *1.2. (Optional) Inspect raw read quality*
 
-This can be important as a sanity check and to identify outlier samples with particularly low quality, read sizes, read depth, and other metrics. When dealing with raw reads the easiest method to use is a combination of [FASTQC](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/) and [MultiQC](https://multiqc.info/), which you installed and used 
+This can be important as a sanity check and to identify outlier samples with particularly low quality, read sizes, read depth, and other metrics. When dealing with raw reads the easiest method to use is a combination of [FASTQC](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/) and [MultiQC](https://multiqc.info/), which you installed and used in [Module 1](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2024-Beginner-Module-1:-Introduction-to-sequencing-data-analysis).
 
 ### 1.3. Import FASTQs as QIIME2 artifact
 
