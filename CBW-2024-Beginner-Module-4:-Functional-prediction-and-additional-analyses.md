@@ -68,7 +68,7 @@ library(phyloseq)
 library(Maaslin2, lib.loc="/home/ubuntu/CourseData/MIC_data/.conda/envs/r-env/lib/R/library")
 library(ANCOMBC, lib.loc="/home/ubuntu/CourseData/MIC_data/.conda/envs/r-env/lib/R/library")
 library(microbiome, lib.loc="/home/ubuntu/CourseData/MIC_data/.conda/envs/r-env/lib/R/library")
-#library(ALDEx2, lib.loc="/home/ubuntu/CourseData/MIC_data/.conda/envs/r-env/lib/R/library")
+library(ALDEx2)
 library(ggplot2)
 library(tidyr)
 library(stringr)
@@ -140,14 +140,11 @@ a_out = merge(a_out, p, by = 'row.names')
 rownames(a_out) = rownames(w)
 a_out = a_out[,-1]
 write.csv(a_out, paste(folder, "ANCOM_taxa.csv", sep=""))
-detach("package:ANCOMBC", unload=TRUE)
 ```
 
 ## ALDEx2
 
 ```
-BiocManager::install.packages("ALDEx2", lib.loc="/home/ubuntu/CourseData/MIC_data/.conda/envs/r-env/lib/R/library")
-library(ALDEx2, lib.loc="/home/ubuntu/CourseData/MIC_data/.conda/envs/r-env/lib/R/library")
 x <- aldex.clr(otu_table(physeq_genus), sample_data(physeq)$Description_1, mc.samples = 128, verbose=F, denom="all")
 kw.test.d1 <- aldex.kw(x, useMC=2, verbose=FALSE)
 write.csv(kw.test.d1, paste(folder, "ALDEx2_taxa_Description_1.csv", sep=""))
@@ -171,7 +168,7 @@ aldex = aldex[aldex$kw.eBH <= 0.1, ]
 ancom = read.csv(paste(folder, "ANCOM_taxa.csv", sep=""))
 ancom = ancom[ancom$Description_1.q <= 0.1, ]
 
-taxa = c(maaslin$feature, ancom$X)
+taxa = c(maaslin$feature, aldex$X, ancom$X)
 taxa = unique(taxa)
 physeq_rare_d1 = prune_taxa(taxa, physeq_rare)
 physeq_relabun_d1  = transform_sample_counts(physeq_rare_d1, function(x) (x / sum(x))*100 )
@@ -181,9 +178,9 @@ physeq_relabun_d1  = transform_sample_counts(physeq_rare_d1, function(x) (x / su
 
 ```
 single_taxon = ""
-#e.g. single_taxon="p__Verrucomicrobiota;c__Verrucomicrobiae;o__Methylacidiphilales;f__Methylacidiphilaceae;g__uncultured"
+#e.g. single_taxon="p__Proteobacteria;c__Alphaproteobacteria;o__Rhizobiales;f__Beijerinckiaceae;g__Roseiarcus"
 
-microbiome::boxplot_abundance(physeq_relabun_d1, x='Description_1', y=single_taxon, line = NULL, violin = FALSE, na.rm = FALSE, show.points = TRUE) + ggtitle(single_taxon) + ylab('Relative abundance (%)')
+microbiome::boxplot_abundance(physeq_relabun_d1, x='Description_1', y=single_taxon, line = NULL, violin = FALSE, na.rm = FALSE, show.points = TRUE) + ggtitle(str_replace(single_taxon, ';f__', '\nf__')) + ylab('Relative abundance (%)')
 ```
 
 ## Plot DA all taxa
@@ -210,7 +207,7 @@ aldex = aldex[aldex$kw.eBH <= 0.1, ]
 ancom = read.csv(paste(folder, "ANCOM_taxa.csv", sep=""))
 ancom = ancom[ancom$Description_3.q <= 0.1, ]
 
-taxa = c(ancom$X)
+taxa = c(maaslin$feature, aldex$X, ancom$X)
 taxa = unique(taxa)
 physeq_rare_d3 = prune_taxa(taxa, physeq_rare)
 physeq_relabun_d3 = transform_sample_counts(physeq_rare_d3, function(x) (x / sum(x))*100 )
@@ -221,9 +218,9 @@ physeq_relabun_d3 = transform_sample_counts(physeq_rare_d3, function(x) (x / sum
 #only in answers
 ############
 single_taxon = ""
-#e.g. single_taxon="p__Acidobacteriota;c__Acidobacteriae;o__Acidobacteriales;f__Acidobacteriaceae_(Subgroup_1);g__Edaphobacter"
+#e.g. single_taxon="p__Actinobacteriota;c__Actinobacteria;o__Catenulisporales;f__Actinospicaceae;g__Actinospica"
 
-microbiome::boxplot_abundance(physeq_relabun_d3, x='Description_3', y=single_taxon, line = NULL, violin = FALSE, na.rm = FALSE, show.points = TRUE) + ggtitle(single_taxon) + ylab('Relative abundance (%)')
+microbiome::boxplot_abundance(physeq_relabun_d3, x='Description_3', y=single_taxon, line = NULL, violin = FALSE, na.rm = FALSE, show.points = TRUE) + ggtitle(str_replace(single_taxon, ';f__', '\nf__')) + ylab('Relative abundance (%)')
 ```
 HINT: have you made sure that you've changed Description_1 to Description_3 and d1 to d3 in every place that they occur??
 HINT: make sure you change the taxon as it's probably different in this one!
@@ -326,7 +323,6 @@ ANCOM2:
 ############
 #only in answers
 ############
-library(ANCOMBC, lib.loc="/home/ubuntu/CourseData/MIC_data/.conda/envs/r-env/lib/R/library")
 ancom_out = ancombc(phyloseq=physeq_pwy_top_100, formula="Description_1+Description_3", alpha=0.1)
 w = ancom_out$res$W
 q = ancom_out$res$q_val
@@ -364,7 +360,7 @@ aldex = aldex[aldex$kw.eBH <= 0.1, ]
 ancom = read.csv(paste(folder, "ANCOM_pathways.csv", sep=""))
 ancom = ancom[ancom$Description_1.q <= 0.1, ]
 
-pathways = c(ancom$X, maaslin$feature)
+pathways = c(ancom$X, aldex$X, maaslin$feature)
 pathways = unique(pathways)
 physeq_pwy_relabun_d1 = prune_taxa(pathways, physeq_pwy_relabun)
 ```
