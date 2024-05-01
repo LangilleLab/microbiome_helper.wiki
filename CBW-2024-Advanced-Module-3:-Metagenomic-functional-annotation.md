@@ -223,43 +223,26 @@ Now scroll back up and you should see the functions in each group
 # General functional annotation using HUMAnN in the Unix command line
 
 ```{bash}
-#conda activate biobakery-demo
-mkdir humann_out
-#humann -i cat_reads/CSM79HR8.fastq -o humann_out/CSM79HR8 --threads 2
-
-#mkdir humann_out_demo
-#humann -i cat_reads/CSM79HR8.fastq -o humann_out_demo/CSM79HR8 --threads 2 --protein-database ~/CourseData/MIC_data/tools/humann_databases_demo/uniref --nucleotide-database ~/CourseData/MIC_data/tools/humann_databases_demo/chocophlan --verbose
-
-#mkdir metaphlan_out_demo
-#metaphlan cat_reads/CSM79HR8.fastq --input_type fastq > metaphlan_out_demo/CSM79HR8.txt
-#(/usr/bin/time -v metaphlan cat_reads/CSM79HR8.fastq --input_type fastq > metaphlan_out_demo/CSM79HR8.txt) 2> metaphlan_time_test.txt
-
-#Bens test worked
-#this has been using metaphlan 4 which uses way bigger databases!!
-
+#hopefully you ran this in module 1, but incase you didn't:
 conda activate taxonomic
-mkdir metaphlan_out
-parallel -j 1 'metaphlan --input_type fastq {} --bowtie2db /home/ubuntu/CourseData/MIC_data/tools/CHOCOPhlAn_201901/ > metaphlan_out/{/.}.txt' ::: cat_reads/*.fastq
-
-#metaphlan --input_type fastq cat_reads/PSM7J18I.fastq --bowtie2db /home/ubuntu/CourseData/MIC_data/tools/CHOCOPhlAn_201901/ --nproc 4 > metaphlan_out/PSM7J18I.txt
-
-conda activate biobakery-demo
-humann -i cat_reads/CSM79HR8.fastq -o humann_out_demo/CSM79HR8 --threads 2 --taxonomic-profile metaphlan_out/CSM79HR8.txt
+mkdir ~/workspace/amb_module1/metaphlan_out
+mkdir ~/workspace/amb_module3/humann_out
+cd amb_module3
+parallel -j 2 'metaphlan --input_type fastq {} --bowtie2db ~/CourseData/MIC_data/tools/CHOCOPhlAn_201901/ > ~/workspace/amb_module1/metaphlan_out/{/.}.txt' ::: cat_reads/*.fastq
 
 conda activate biobakery3
-parallel -j 1 --eta --progress 'humann -i {} -o humann_out/ --threads 4 --taxonomic-profile metaphlan_out/{/.}.txt --protein-database ~/CourseData/MIC_data/tools/humann_databases/uniref' ::: cat_reads/*
-#mv humann_out/*/* humann_out
-#humann -i cat_reads/PSM7J18I.fastq -o humann_out/ --threads 4 --taxonomic-profile metaphlan_out/PSM7J18I.txt --protein-database ~/CourseData/MIC_data/tools/humann_databases/uniref
+#you might want to use tmux for this!
+parallel -j 1 --eta --progress 'humann -i {} -o humann_out/ --threads 4 --taxonomic-profile ~/workspace/amb_module1/metaphlan_out/{/.}.txt --protein-database ~/CourseData/MIC_data/tools/humann_databases/uniref' ::: cat_reads/*.fastq
 
 humann_join_tables -i humann_out -o HMP_humann_genefamilies.tsv --file_name genefamilies
 humann_join_tables -i humann_out -o HMP_humann_pathabundance.tsv --file_name pathabundance
 humann_join_tables -i humann_out -o HMP_humann_pathcoverage.tsv --file_name pathcoverage
 
 #if you take a look at these, you'll see that we don't have very much that's well classified. This is because we're using very sub-sampled samples, and for useful functional annotation we really need higher sequencing depth than for taxonomy. I also ran HUMANN with the full samples, you can get that file from here:
-wget https://www.dropbox.com/scl/fi/xcrd383810v4vvasnn22m/HMP_humann_pathabundance.tsv?rlkey=jedk0l8ctd3qv3hrqbavbge43&dl=1 -O HMP_humann_pathabundance_full.tsv
+wget -O HMP_humann_pathabundance_full.tsv https://www.dropbox.com/scl/fi/xcrd383810v4vvasnn22m/HMP_humann_pathabundance.tsv?rlkey=jedk0l8ctd3qv3hrqbavbge43&dl=1
 
 #and a version that I modified to have the metadata as an additional line just under the header here:
-wget https://www.dropbox.com/scl/fi/x6sqim72gr07a8h5z4iqw/HMP_humann_pathabundance_metadata.tsv?rlkey=huaqj9dzb5rsclnsmo79se8m5&dl=1 -O HMP_humann_pathabundance_full_metadata.tsv
+wget -O HMP_humann_pathabundance_full_metadata.tsv https://www.dropbox.com/scl/fi/x6sqim72gr07a8h5z4iqw/HMP_humann_pathabundance_metadata.tsv?rlkey=huaqj9dzb5rsclnsmo79se8m5&dl=1
 
 #humann has some built in functions for plotting this output, so we'll run some of the pathways like so:
 mkdir humann_plots
