@@ -1,9 +1,49 @@
 # Module 1: Introduction to sequencing data analysis
 
-## Log into your AWS instance
+This tutorial is part of the 2024 Canadian Bioinformatics Workshops Beginner Microbiome Analysis (St John's, NL, May 27-28).
 
-**Mac/Linux:**
-First, you'll need to change directory to where your key file is stored. If you are on a Mac, right click the file, hold the option key and click on "Copy BMB.pem as pathname". Then you can just remove the BMB.pem from the end to get the file path. E.g., my full path name that I copied is ```/Users/robynwright/Dropbox/Langille_Lab_postdoc/CBW_2024/student_test/BMB.pem```, so:
+**Author**: Robyn Wright
+
+## Table of Contents
+
+Introduction\
+1.1 Log into your AWS instance\
+1.2 Creating directories and moving around on the command line\
+1.3 Use wget to download files\
+1.4 Move these files to the directories\
+1.5 Zip and unzip these files\
+1.6 Create new tar archive of files\
+1.7 Unzip tar archive\
+1.8 Look at fasta and fastq files with less\
+1.9 Installing programs to the server\
+1.10 Conda environments\
+1.11 Install fastqc and multiqc\
+1.12 Perform quality control on fastq files\
+1.13 htop - looking at the number of processes we have available or running\
+1.14 Back to the quality control\
+1.15 Quality control on the data that we'll be using\
+1.16 Install QIIME2\
+Answers
+
+## Introduction
+
+In this module, we're going to be learning the basics of moving around on the command line, creating directories, zipping and unzipping folders, making tar archives and installing programs on a server. We'll also be downloading files to the server, investigating the format of fasta and fastq files, and looking at the quality of sequenced samples. 
+
+Throughout this module, there are some questions aimed to help your understanding of some of the key concepts. You'll find the answers at the bottom of this page, but no one will be marking them. 
+
+## 1.1 Log into your AWS instance
+
+Hopefully you were able to attend the session on Friday where we went over this, but I've added the instructions below as a reminder. You can also follow the instructions [here](https://github.com/bioinformaticsdotca/AWS_stuff/blob/master/Logging_into_the_Amazon_cloud.md).
+
+### Mac/Linux
+
+First off, you'll need to save the .pem key file that you've been given. 
+
+Next, you'll need to change directory to where your key file is stored. Locate the file in your Finder, right click the file, hold the option key and click on "Copy BMB.pem as pathname". 
+
+Then, go to your Terminal window (search for "Terminal" in Launchpad).
+
+You can just remove the BMB.pem from the end to get the file path. E.g., my full path name that I copied is ```/Users/robynwright/Dropbox/Langille_Lab_postdoc/CBW_2024/student_test/BMB.pem```, so:
 ```
 cd /Users/robynwright/Dropbox/Langille_Lab_postdoc/CBW_2024/student_test/
 ```
@@ -16,28 +56,48 @@ Make sure that you replace BMB.pem with whatever the file name is that you saved
 
 Now we can connect to the server:
 ```
-ssh -i ubuntu@##.uhn-hpc.ca
+ssh -i BMB.pem ubuntu@##.uhn-hpc.ca
 ```
-(where ## is your assigned student number)
+where ## is your assigned student number. Again, make sure you replace BMB.pem with whatever the file name is that you chose!
+
 It will then probably ask you if you're sure you want to connect. Type "yes" and press enter. Now you should see something like ```(base) ubuntu@ip-10-0-1-199:~$``` to the left of your cursor. Great, you're connected!
 
-**PC:**
+### Windows
 
-## Creating directories and moving around using the command line
+First off, you'll need to save the .ppk key file that you've been given.
 
-Now that we're logged in, we're going to get familiar with what's on the server. First of all, type ```ls``` and press enter. You should see five things printed out:
-```CourseData  R  anaconda3  bin  workspace```
+For Windows, we'll be logging in with Putty. So next, go to the "Session" category and fill in the "Host Name (or IP address)" field with:
+```
+ubuntu@##.uhn-hpc.ca
+```
+where ## is your assigned student number.
+
+Now, in the "Connection" category, click the + next to "SSH". Click the + next to "Auth" and then click "Credentials". In the "Private key file for authentication" field, click browse and fine 
+
+In the left hand categories, in the Connection category next to SSH click on the +. Click on + next to Auth and then click Credentials. In the private-key file for authentication field, hit browse and find the CBW.ppk file that you downloaded.
+
+Now, click on the "Session" category again. In the "Saved sessions" field, type "Amazon node" and click Save. 
+
+Now that Putty is set up, all you have to do is start putty and double-click on "Amazon node" to login. Now you should see something like ```(base) ubuntu@ip-10-0-1-199:~$``` to the left of your cursor. Great, you're connected!
+
+## 1.2 Creating directories and moving around on the command line
+
+Now that we're logged in, we're going to get familiar with what's on the server. First of all, type ```ls``` and press enter. You should see five things printed out:\
+```CourseData  R  anaconda3  bin  workspace```\
 These are all directories/folders on the server. Think of these like you would the directories on your own computer, e.g. "My Documents" and "Downloads". The ```ls``` command is just telling the server to list out the files/directories in the directory that we're currently in. 
 
 Next, type in ```pwd``` and press enter. The ```pwd``` command tells you which directory you're currently in, so we can see that we're in ```/home/ubuntu```. 
 
-Now we're going to change directory. We can change to any directory that exists here, but since we're mainly going to be working from ```workspace```, we'll change to there. Type in ```cd workspace``` and press enter (you will always need to press enter to run a command). If you type in ```pwd``` again, you should see that you've changed directory. If you type in ```ls```, you should see that the directory is empty. We're going to create directories for each module that we do, so we'll make one called ```bmb_module1```: ```mkdir bmb_module1```. 
+Now we're going to change directory. We can change to any directory that exists here, but since we're mainly going to be working from ```workspace```, we'll change to there. Type in ```cd workspace``` and press enter (you will always need to press enter to run a command). If you type in ```pwd``` again, you should see that you've changed directory. If you type in ```ls```, you should see that the directory is empty. We're going to create directories for each module that we do, so we'll make one called ```bmb_module1```:\
+```mkdir bmb_module1```\
 Note that it doesn't really matter what we call this directory, but if you name it something different then you'll need to remember that when we run things later on so it's easier to keep it consistent.
 
-Now let's change to the directory we just made: ```cd bmb_module1```. If you use the ```ls``` command, you should see that it's empty. Now what happens if we want to go back to the ```workspace``` directory? We can use ```cd ..```, which will take us up one level. Try that and then use the ```ls``` command again. You should see the folder that you made. If you use ```cd``` on it's own, then it'll take you back to where you started. Try it and then use the ```pwd``` command. Now to get back to the directory we created for this module, use: ```cd workspace/bmb_module1```.
+Now let's change to the directory we just made:\
+```cd bmb_module1```\
+If you use the ```ls``` command, you should see that it's empty. Now what happens if we want to go back to the ```workspace``` directory? We can use ```cd ..```, which will take us up one level. Try that and then use the ```ls``` command again. You should see the folder that you made. If you use ```cd``` on it's own, then it'll take you back to where you started. Try it and then use the ```pwd``` command. Now to get back to the directory we created for this module, use: ```cd workspace/bmb_module1```.
 Note that any time you log out from the server (or lose connection/time out and get logged out), you will need to change back to the directory that you're working from. Use the ```pwd``` command once more to check that you're in the right place (```/home/ubuntu/workspace/bmb_module1```). 
 
-## Use wget to download files
+## 1.3 Use wget to download files
 
 Now we're going to download some files to use. There are a lot of different data repositories available online, but we're going to use some data from the Human Microbiome Project. This repository is quite straightforward because all we need is a link to the data and we can download it, but other repositories require their own programs and file formats for downloading which can make them quite complicated (and frustrating, if you don't know what you're doing!) to use. You can see the webpage that we're taking the files from [here](https://www.ibdmdb.org/downloads/).
 
@@ -54,7 +114,7 @@ You should see some progress bars come up, but these files aren't very big so th
 206534.fastq.gz  206536.fastq.gz  206538.fastq.gz
 ```
 
-## Move these files to the directories
+## 1.4 Move these files to the directories
 
 When we downloaded these, we didn't make a directory to put them in, so let's do that now so that we can tidy them up a bit:
 ```
@@ -72,7 +132,7 @@ mv *.fastq.gz test_data/
 ```
 The asterisk (```*```) acts as a wildcard, and anything that ends in ```.fastq.gz``` will be moved using this command. If you take a look in ```test_data``` again using the ```ls``` command, you should see all three files in there now, and not in your current directory. Another useful thing that you can do with the ```ls``` command is add another argument to get some information about the files: ```ls -lh test_data/```. When you run this, you should see who has permission to read/write to the files, the author and the owner of the files, the size of the files, and when they were created. The ```-l``` is what is telling this to give you the information, and adding the ```h``` converts this into "human" readable format. Try using it without the ```h``` - you'll see that the file sizes are in bytes instead of megabytes (MB/M).
 
-## Zip and unzip these files
+## 1.5 Zip and unzip these files
 
 You might have noticed the ```.gz``` on the end of the files indicating that they're zipped (or compressed). Sometimes when we run bioinformatics programs they can uncompress the files within the program, but other times we need to uncompress (unzip) them first. These are quite small files so you might think it's unnecessary to zip/compress them, but often we have thousands of sequencing data files and they can each be hundreds of gigabytes (GB) or even terabytes (TB) in size, so it becomes quite important to keep them compressed until we need them. 
 
@@ -86,7 +146,7 @@ What happens if you try to run this on a file that is already zipped? ```gzip te
 Let's unzip all of the files now: ```gunzip test_data/*```
 See that we can use the asterisk (```*```) again as a wildcard and it will unzip every file in the ```test_data``` directory. Take a look at the directory with ```ls``` or ```ls -lh``` if you like.
 
-## Create new tar archive of files
+## 1.6 Create new tar archive of files
 
 There are several different ways of compressing files - there is ```gzip```/```gunzip``` that we just used, but we can also package up multiple files inside a directory together. We'll be using the ```tar``` command for this, and as you can see if you run ```tar --help```, you'll see that there are lots of options available for this. Let's try it out with the ```test_data``` directory:
 ```tar -czvf test_data.tar.gz test_data/```
@@ -97,15 +157,15 @@ If you now run ```ls -lh```, you should see that the tar archive (```test_data.t
 
 Usually we'll make a tar archive because we want to keep our files but save some space, so let's delete the original folder: ```rm -r test_data/```. Hopefully by now you're getting the hang of how these commands work. The ```rm``` command is for removing files - you should always be really careful when using it because it won't ask you if you're sure like your regular computer would, and most servers don't have a "recycle bin" for the files to be sent to, so if you remove them, they're gone for good. The ```-r``` argument is for removing a directory rather than just a file. 
 
-## Unzip tar archive
+## 1.7 Unzip tar archive
 
 If we need to use the data that we zipped into the tar archive again, we'll need to unzip - or extract - it. 
 
 To unzip the tar archive, we can do that like so: ```tar -xvf test_data.tar.gz```. Note that we just replaced the ```cz``` with ```x``` for "extract". You should be able to see the files back in ```test_data``` with the ```ls``` command.
 
-## Look at fasta and fastq files with less
+## 1.8 Look at fasta and fastq files with less
 
-Now we're going to take a look at these files. Let's look at ```206538``` first: ```less test_data/206538.fastq```. You can scroll through the file, and remember to press ```q``` when you want to stop looking at the file. If you want to look at it again, press the up arrow key to run the ```less``` command again. You can always press the up arrow to go back through the commands that you've run previously. If you've typed something wrong and want to start again, press ctrl+C to get back to a blank command prompt. 
+Now we're going to take a look at these files. Let's look at ```206538``` first: ```less test_data/206538.fastq```. You can scroll through the file, and remember to press ```q``` when you want to stop looking at the file. If you want to look at it again, press the up arrow key to run the ```less``` command again. You can always press the up arrow to go back through the commands that you've run previously. If you've typed something wrong and want to start again, press ```ctrl```+```c``` to get back to a blank command prompt. 
 
 You should have noticed that this file had the ```.fastq``` extension. Let's copy across the same files in ```fasta``` format: ```cp -r ~/CourseData/MIC_data/BMB_data/test_data_fasta/ .```
 Here, we're using the ```cp``` command to copy across some files that I already set up earlier. The ```~``` is usually a shortcut for your home directory to save us typing it each time, and the rest is directories that we've already set up. The ```-r``` argument is the same as above for ```rm``` - it means that we're taking a directory and not a file, and then the ```.``` shows that we want to copy the data into the directory that we are currently in. We could replace it with another file path if we wanted. 
@@ -116,11 +176,13 @@ You should see that the fastq file has 4 lines for each sequence, while the fast
 
 To count the number of lines in a file, we can use the ```less``` command again, with some additional information: ```less test_data_fasta/206538.fasta | wc -l``` and ```less test_data/206538.fastq | wc -l```
 
-You should see that the fastq file contains double the number of lines as the fasta file. There are also other ways to count the number of sequences in a file, and these can be adapted for other purposes, too. E.g.: ```grep -c ">" test_data_fasta/206538.fasta``` - the ```grep``` command pulls out every occurrence of a phrase (or "string", as it's usually called in programming) and the ```-c``` argument tells it to count these. What happens if you don't use the ```-c``` argument? Why do you think this happened? In most programming languages, you have "positional" arguments and "named" arguments. 
+You should see that the fastq file contains double the number of lines as the fasta file. There are also other ways to count the number of sequences in a file, and these can be adapted for other purposes, too. E.g.: ```grep -c ">" test_data_fasta/206538.fasta``` - the ```grep``` command pulls out every occurrence of a phrase (or "string", as it's usually called in programming) and the ```-c``` argument tells it to count these. What happens if you don't use the ```-c``` argument? Why do you think this happened? 
 
-What happens if you try to do the same thing with "@" for the fastq file? Why is this? 
+In most programming languages, you have "positional" arguments and "named" arguments. Positional arguments need to be included in the proper position, or order. The order of positional arguments is defined within the program. Named or keyword arguments are given or passed to the program only after the name is given. In the case above, the ```-c ">"``` is a named argument and the file name ```test_data_fasta/206538.fasta``` is a positional argument.
 
-## Installing programs to the server
+**Question 1**: What happens if you try to do the same thing with "@" for the fastq file? Why is this? 
+
+## 1.9 Installing programs to the server
 
 Now we're going to learn how to install programs to the server. A lot of the commands we have just used (like ```grep``` and ```less```) are standard ones that will be installed on most servers, but frequently we will need to install other programs (usually called "packages"), too. The packages that we use are often not as stable as those that we download and use on our laptops (like Microsoft Word or Adobe Acrobat Reader) and so they sometimes depend on a particular version of another package. It frequently takes more time to install packages than it does to run them, and any bioinformatician will tell you how frustrating it can be. Anaconda can help to manage this, although it doesn't overcome these problems entirely! We already have it installed here, but you can follow the instructions [here](https://docs.anaconda.com/free/anaconda/install/linux/) to install it. This is how we installed it (NOTE: you don't need to run this part, but it won't hurt if you do!)
 ```
@@ -133,7 +195,7 @@ bash Anaconda3-2024.02-1-Linux-x86_64.sh
 #now close and reopen the window - you'll need to log back in the same way as you did before!
 ```
 
-## Conda environments
+## 1.10 Conda environments
 
 Anaconda, or conda, allows us to have separate "environments" for installing packages into. This means that if one package requires version 3.1 of another package, but another requires version 2.9, they won't interfere with each other. Often when we're installing new packages or starting a new project, we'll make a new environment. This also helps us to keep track of which versions of a package we've used for a specific project. The environment is essentially a directory that contains a collection of packages that you've installed, so that other packages know where to access the package that they need to use. We're going to make a new environment to install some packages into:
 ```
@@ -146,7 +208,7 @@ You'll need to press ```y``` at some point, to confirm that you want to install 
 Now we can "activate" this environment like this: ```conda activate bmb_module1```.
 Any time you are logged out and you log back in, you'll need to reactivate the environment if you want to be working from it. If you want to see the other environments that are installed and available, you can run ```conda info --envs```. You'll see that we've already installed a lot of environments that we'll be using over the next few days. While it would be great to be able to get you to install all of this for yourself, it can take quite a long time to install some packages so we've set most of them up already. If you want to see how we did that, you can see that [here](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2024:-Initial-setup-of-environments).
 
-## Install fastqc and multiqc
+## 1.11 Install fastqc and multiqc
 
 Now we'll install the packages that we want to use. Usually if there's a package that you're interested in, for example we'll be using one called "fastqc", you can just google "conda install fastqc" and you should see an anaconda.org page as one of the top hits, telling you how to install it. Sometimes you'll also see bioconda documentation, or a "package recipe" and this might give more details if you're struggling to install it. We'll install fastqc like this:
 ```
@@ -164,7 +226,7 @@ Confirm this again with ```y```
 
 As you might have guessed from the "qc" in both of these names, we'll be using them for Quality Control of the sequence data. 
 
-## Perform quality control on fastq files
+## 1.12 Perform quality control on fastq files
 
 First we'll be running fastqc, and to do that, we'll first make a directory for the output to go: ```mkdir fastqc_out```
 
@@ -177,7 +239,7 @@ Here the arguments that we're giving ```fastqc``` are:
 - ```test_data/*.fastq```: the fastq files that we want to check the quality of.
 - ```-o fastqc_out```: the folder to save the output to. 
 
-## htop - looking at the number of processes we have available or running
+## 1.13 htop - looking at the number of processes we have available or running
 
 Try running ```htop```. This is an interactive viewer that shows you the processes that are running on your computer/server. There are a lot of different bits of information that this is showing us - you can see all of that [here](https://monovm.com/blog/what-is-htop-and-what-does-it-do/#:~:text=Htop%20is%20an%20interactive%20system,system%20processes%20can%20be%20viewed.), but the key things for us are:
 - The CPUs (labelled 0, 1, 2, 3 at the top left) - this shows the percentage of the CPU being used for each core, and the number of cores shown here is the number of different processes/threads that we have available to us. In our case, this is 4. 
@@ -186,7 +248,7 @@ Try running ```htop```. This is an interactive viewer that shows you the process
 
 When you're done looking at this, press F10 (on a Mac this is fn+F10) to exit from this screen. 
 
-## Back to the quality control
+## 1.14 Back to the quality control
 
 Now take a look at one of the .html files in ```bmb_module1/fastqc_out/```
 
@@ -201,16 +263,17 @@ So we've given as arguments:
 Now look at multiqc.html.
 
 There are some questions here to help you look at the files and interpret these:
-- **Question**: What is the GC% of the samples?
-- **Question**: What % of the samples are duplicate reads? Is this what you expected?
-- **Question**: Now look at the Sequence Counts section
-- **Question**: Which sample has the most reads?
-- **Question**: How many unique and duplicate reads are in sample 206536?
-- **Question**: Look at the Sequence Quality Histograms. Do these seem good to you? Why or why not? Does this seem normal?
-- **Question**: Look at the top overrepresented sequence. If you want to see what it is, paste it into the "Enter accession number(s), gi(s), or FASTA sequence(s)" box [here](https://blast.ncbi.nlm.nih.gov/Blast.cgi?PROGRAM=blastn&PAGE_TYPE=BlastSearch&LINK_LOC=blasthome) and click on the blue "BLAST" button at the bottom of the page. All of the top hits are Bacteroides (finegoldii, caccae, stercoris, etc). These samples are from HMP2 IBD gut samples, so this seems normal!
-- **Question**: Adapter Content - these samples have already been QC filtered and had the adapters removed, so this is not unexpected, but in normal samples you might expect to see these.
+- **Question 2**: What is the GC% of the samples?
+- **Question 3**: What % of the samples are duplicate reads? Is this what you expected?
+- **Question 4**: Now look at the Sequence Counts section. Which sample has the most reads?
+- **Question 5**: How many unique and duplicate reads are in sample 206536?
+- **Question 6**: Look at the Sequence Quality Histograms. Do these seem good to you? Why or why not? Does this seem normal?
+- **Question 7**: Look at the top overrepresented sequence. If you want to see what it is, paste it into the "Enter accession number(s), gi(s), or FASTA sequence(s)" box [here](https://blast.ncbi.nlm.nih.gov/Blast.cgi?PROGRAM=blastn&PAGE_TYPE=BlastSearch&LINK_LOC=blasthome) and click on the blue "BLAST" button at the bottom of the page. All of the top hits are Bacteroides (finegoldii, caccae, stercoris, etc). These samples are from HMP2 IBD gut samples, so this seems normal!
+- **Question 8**: Adapter Content - these samples have already been QC filtered and had the adapters removed, so this is not unexpected, but in normal samples you might expect to see these.
 
-## If you have time, try this on the data that we'll be using
+## 1.15 Quality control on the data that we'll be using
+
+Next, if you have time, you can try running the quality control on the data that we're going to be using for the other modules.
 
 First of all, you can create a symlink to the data like this:
 ```
@@ -234,12 +297,12 @@ And finally, run multiqc again:
 multiqc fastqc_raw_data_out --filename multiqc_raw_data.html
 ```
 Note that files with _R1 are forward reads and those with _R2 are reverse.
-- **Question**: What do you notice between the R1 and R2 files? Why do you think that might be?
-- **Question**: Do all of the samples have the same number of reads in the forward and reverse files?
-- **Question**: When you look at the Sequence Quality Histograms you'll see two clusters. If you hover over the lines you can see the sample names. What do you notice?
-- **Question**: Have a look again at the top overrepresented sequence. What is it?
+- **Question 9**: What do you notice between the R1 and R2 files? Why do you think that might be?
+- **Question 10**: Do all of the samples have the same number of reads in the forward and reverse files?
+- **Question 11**: When you look at the Sequence Quality Histograms you'll see two clusters. If you hover over the lines you can see the sample names. What do you notice?
+- **Question 12**: Have a look again at the top overrepresented sequence. What is it?
 
-## Install QIIME2
+## 1.16 Install QIIME2
 
 For the final part of this module, we're going to install the program (QIIME2) that we'll be using for the rest of today and some of tomorrow. If you don't have enough time for this part, don't worry - we've also pre-installed this in a backup environment. 
 
@@ -273,3 +336,5 @@ And now we can remove the file that we used to install it:
 ```
 rm qiime2-amplicon-2024.2-py38-linux-conda.yml
 ```
+
+## Answers
