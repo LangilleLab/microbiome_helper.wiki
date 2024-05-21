@@ -21,6 +21,8 @@
 **[Old SOPs](https://github.com/LangilleLab/microbiome_helper/wiki/Old-SOPs)**
 
 **Tutorials**
+   * [CBW 2024 Beginner Microbiome Analysis Workshop](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-workshop-2024-beginner)
+   * [CBW 2024 Advanced Microbiome Analysis Workshop](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-workshop-2024-advanced)
    * [CBW-IMPACTT-workshop-tutorials-2023](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-IMPACTT-workshop-tutorials-2023)
    * [Intro to Unix](Introduction-to-Unix)
    * [ICG workshop tutorials 2023](https://github.com/LangilleLab/microbiome_helper/wiki/ICG-workshop-2023)
