@@ -314,6 +314,11 @@ Note that files with _R1 are forward reads and those with _R2 are reverse.
 
 For the final part of this module, we're going to install the program (QIIME2) that we'll be using for the rest of today and some of tomorrow. If you don't have enough time for this part, don't worry - we've also pre-installed this in a backup environment. 
 
+First, remove the existing QIIME2 environment:
+```
+conda env remove -n qiime2-amplicon-2024.2
+```
+
 If you've found this easy so far and want more of a challenge, try doing this for yourself by following the instructions on the webpage [here](https://docs.qiime2.org/2024.2/install/).
 **Hint**: You want to install the Amplicon version in a conda environment and the servers we're using are Linux.
 
@@ -346,3 +351,16 @@ rm qiime2-amplicon-2024.2-py38-linux-conda.yml
 ```
 
 ## Answers
+
+**Question 1**: What happens if you try to do the same thing with "@" for the fastq file? Why is this? 
+**Question 2**: What is the GC% of the samples?
+**Question 3**: What % of the samples are duplicate reads? Is this what you expected?
+**Question 4**: Now look at the Sequence Counts section. Which sample has the most reads?
+**Question 5**: How many unique and duplicate reads are in sample 206536?
+**Question 6**: Look at the Sequence Quality Histograms. Do these seem good to you? Why or why not? Does this seem normal?
+**Question 7**: Look at the top overrepresented sequence. If you want to see what it is, paste it into the "Enter accession number(s), gi(s), or FASTA sequence(s)" box [here](https://blast.ncbi.nlm.nih.gov/Blast.cgi?PROGRAM=blastn&PAGE_TYPE=BlastSearch&LINK_LOC=blasthome) and click on the blue "BLAST" button at the bottom of the page. All of the top hits are Bacteroides (finegoldii, caccae, stercoris, etc). These samples are from HMP2 IBD gut samples, so this seems normal!
+**Question 8**: Adapter Content - these samples have already been QC filtered and had the adapters removed, so this is not unexpected, but in normal samples you might expect to see these.
+**Question 9**: What do you notice between the R1 and R2 files? Why do you think that might be?
+**Question 10**: Do all of the samples have the same number of reads in the forward and reverse files?
+**Question 11**: When you look at the Sequence Quality Histograms you'll see two clusters. If you hover over the lines you can see the sample names. What do you notice?
+**Question 12**: Have a look again at the top overrepresented sequence. What is it?
