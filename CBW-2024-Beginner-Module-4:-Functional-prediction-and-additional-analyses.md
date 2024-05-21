@@ -6,20 +6,20 @@ This tutorial is part of the 2024 Canadian Bioinformatics Workshops [Beginner Mi
 
 ## Table of Contents
 
-Introduction\
-2.1 Prepare data from the end of Module 2\
-2.2 Start running PICRUSt2\
-2.3 Read filtered output into R/Phyloseq\
-2.4 Run MaAsLin2\
-2.5 Run ANCOM2\
-2.6 Run ALDEx2\
-2.7 Combine and plot differential abundance results from MaAsLin2, ANCOM2 and ALDEx2 for Description_1\
-2.8 Combine and plot differential abundance results from MaAsLin2, ANCOM2 and ALDEx2 for Description_3\
-2.9 Read PICRUSt2 output into R/Phyloseq\
-2.10 Look at PICRUSt2 alpha and beta diversity\
-2.11 Run PICRUSt2 differential abundance\
-2.12 Combine and plot PICRUSt2 differential abundance results from MaAsLin2, ANCOM2 and ALDEx2 for Description_1\
-2.13 Combine and plot PICRUSt2 differential abundance results from MaAsLin2, ANCOM2 and ALDEx2 for Description_3\
+[Introduction](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2024-Beginner-Module-4:-Functional-prediction-and-additional-analyses#introduction)\
+[4.1 Prepare data from the end of Module 2]()\
+4.2 Start running PICRUSt2\
+4.3 Read filtered output into R/Phyloseq\
+4.4 Run MaAsLin2\
+4.5 Run ANCOM2\
+4.6 Run ALDEx2\
+4.7 Combine and plot differential abundance results from MaAsLin2, ANCOM2 and ALDEx2 for Description_1\
+4.8 Combine and plot differential abundance results from MaAsLin2, ANCOM2 and ALDEx2 for Description_3\
+4.9 Read PICRUSt2 output into R/Phyloseq\
+4.10 Look at PICRUSt2 alpha and beta diversity\
+4.11 Run PICRUSt2 differential abundance\
+4.12 Combine and plot PICRUSt2 differential abundance results from MaAsLin2, ANCOM2 and ALDEx2 for Description_1\
+4.13 Combine and plot PICRUSt2 differential abundance results from MaAsLin2, ANCOM2 and ALDEx2 for Description_3\
 Answers
 
 ## Introduction
@@ -53,7 +53,7 @@ For these purposes, we have chose to use three tools, [MaAsLin2](https://huttenh
 
 In this tutorial, we'll be running each of these tools on the output from Module 2, and then we'll combine the results and look at the taxa that are identified. We'll then apply this to the PICRUSt2 output, too. 
 
-## 2.1 Prepare data from the end of Module 2
+## 4.1 Prepare data from the end of Module 2
 
 First, we need to change directory to our workspace, create a new directory for this module, and change into that directory:
 ```
@@ -128,7 +128,7 @@ sed -i -e '1 s/Feature/#Feature/' -e '1 s/Taxon/taxonomy/' taxa/taxonomy.tsv
 conda deactivate
 ```
 
-## 2.2 Start running PICRUSt2
+## 4.2 Start running PICRUSt2
 
 PICRUSt2 can take quite a long time to run - for PICRUSt2, as well as other programs that may take a while, there are several tools that are pre-installed on most Linux systems that we can use to make sure that our program carries on running even if we get disconnected from the server. One of the most frequently used ones is called ```tmux```. To activate it, just type in ```tmux``` and press enter. It should take a second to start up, and then load up with a similar looking command prompt to previously, but with a coloured bar at the bottom of the screen.
 
@@ -171,7 +171,7 @@ You can see that here the options we're setting are:
 
 You can move onto the next sections of this module while PICRUSt2 runs. 
 
-## 2.3 Read filtered output into R/Phyloseq
+## 4.3 Read filtered output into R/Phyloseq
 
 While PICRUSt2 runs, we're going to run the differential abundance section of this workshop.
 
@@ -301,7 +301,7 @@ otu_table(physeq_genus)
 ```
 Take a look at each of these if you want to see what the differences were in each step!
 
-## 2.4 Run MaAsLin2
+## 4.4 Run MaAsLin2
 
 Now that we've prepared the phyloseq objects, it's time to run our first differential abundance test. Each of the differential abundance tools expects data to be normalised in a different way, and we're going to run MaAsLin2 with rarefied data.
 
@@ -332,7 +332,7 @@ In the columns you'll see: (1) the genus ("feature"), (2) the metadata variable 
 
 You'll see that by default, MaAsLin2 reports any features with q-value <= 0.25 as being significant. 
 
-## 2.5 Run ANCOM2
+## 4.5 Run ANCOM2
 
 Now we'll run ANCOM2 - ANCOM2 performs normalisations within the package and it can also take a phyloseq object as input, so this is pretty straightforward to do, but it may take a minute or two to run:
 ```
@@ -367,7 +367,7 @@ a_out = a_out[,-1] #remove the duplicated column
 write.csv(a_out, paste(folder, "ANCOM_taxa.csv", sep="")) #save the resulting table as a .csv file
 ```
 
-## 2.6 Run ALDEx2
+## 4.6 Run ALDEx2
 
 Finally, we'll run ALDEx2. Note that here the first step is to normalise the samples using a CLR normalisation, so you can see how all of the methods require similar steps - normalisation and then testing - but this is done in a slightly different way for each. We then use a Kruskal-Wallis test and a GLM ANOVA on the data, and we can do this test with multiple cores (```useMC=2```). You can see that we're again running this separately for each metadata variable, and then saving the outputs as .csv files:
 ```
@@ -391,7 +391,7 @@ shapiro.test(as.data.frame(otu_table(physeq_genus_clr))$BB197)
 ```
 Transformations/normalisations of microbiome data are often used to make the usually non-normal microbiome data normal, however, in this case, it is not normal (significant p-value so the null hypothesis that the data are normal can be rejected). This means that we should use the Kruskal-Wallis test results. 
 
-## 2.7 Combine and plot differential abundance results from MaAsLin2, ANCOM2 and ALDEx2 for Description_1
+## 4.7 Combine and plot differential abundance results from MaAsLin2, ANCOM2 and ALDEx2 for Description_1
 
 In order to compare the results that we've got from the three differential abundance tools, we'll want to first import the results and do some manipulations on these tables. 
 
@@ -487,7 +487,7 @@ For loops can get incredibly complicated, can do lots of things, and can be nest
 
 **Question**: Are there any taxa that you're surprised to see are significantly differentially abundant? Why?
 
-## 2.8 Combine and plot differential abundance results from MaAsLin2, ANCOM2 and ALDEx2 for Description_3
+## 4.8 Combine and plot differential abundance results from MaAsLin2, ANCOM2 and ALDEx2 for Description_3
 
 Now see if you can repeat these steps for Description_3! I've added the code from above here, but if you're struggling then the code you'll need is in the answers.
 
@@ -547,7 +547,7 @@ for(i in 1:length(taxa)) {
 }
 ```
 
-## 2.9 Read PICRUSt2 output into R/Phyloseq
+## 4.9 Read PICRUSt2 output into R/Phyloseq
 
 PICRUSt2 should have finished running while you were looking at the differential abundance results, so now we can have a look at those results. To check everything, go back to the Terminal/Putty window and re-attach to the tmux session that you were using:
 ```
@@ -621,7 +621,7 @@ physeq_pwy_int = phyloseq(PWY_int, SAMPLE) #make a new phyloseq object with this
 ```
 **Note**: These above commands assume that you called your pathway phyloseq object physeq_pwy and your pathway equivalent of asv_table_num pwy_table_num. You'll need to change this accordingly for whatever you called these. 
 
-## 2.10 Look at PICRUSt2 alpha and beta diversity
+## 4.10 Look at PICRUSt2 alpha and beta diversity
 
 Now we will just take a quick look at these to see how they compare with the analyses that we did in Module 3 based on the taxonomy data. 
 
@@ -642,7 +642,7 @@ You should notice that we've chosen to colour the samples by Description_1 and t
 **Question**: Can you see differences between the samples based on the metadata variables? 
 **Question**: What are these differences like compared with those seen in the taxonomy data? 
 
-## 2.11 Run PICRUSt2 differential abundance
+## 4.11 Run PICRUSt2 differential abundance
 
 Now we'll try running the differential abundance tests. 
 
@@ -708,7 +708,7 @@ write.csv(kw.test.d3, paste(folder, "ALDEx2_taxa_Description_3.csv", sep=""))
 ```
 **Hint**: Make sure again that you change the names of the output files and not just the input phyloseq objects!
 
-## 2.12 Combine and plot PICRUSt2 differential abundance results from MaAsLin2, ANCOM2 and ALDEx2 for Description_1
+## 4.12 Combine and plot PICRUSt2 differential abundance results from MaAsLin2, ANCOM2 and ALDEx2 for Description_1
 
 Again, I'll give the code that was used above, but you'll need to modify it. Code that works can be found in the answers.
 
@@ -762,7 +762,7 @@ for(i in 1:length(taxa)) {
 }
 ```
 
-## 2.13 Combine and plot PICRUSt2 differential abundance results from MaAsLin2, ANCOM2 and ALDEx2 for Description_3
+## 4.13 Combine and plot PICRUSt2 differential abundance results from MaAsLin2, ANCOM2 and ALDEx2 for Description_3
 
 Now do the same for Description_3! I think that you know the drill by now...
 
