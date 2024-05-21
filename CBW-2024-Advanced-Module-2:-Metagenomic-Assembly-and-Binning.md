@@ -569,3 +569,5 @@ If you still have time in the workshop and want to have a look, I've added some 
 - [BlastKOALA and GhostKOALA](https://www.kegg.jp/ghostkoala/)
 - [IslandViewer](https://www.pathogenomics.sfu.ca/islandviewer)
 - [METABOLIC](https://microbiomejournal.biomedcentral.com/articles/10.1186/s40168-021-01213-8)
+
+## Answers
