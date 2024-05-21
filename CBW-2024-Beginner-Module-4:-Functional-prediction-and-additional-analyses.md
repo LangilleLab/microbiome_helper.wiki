@@ -7,20 +7,20 @@ This tutorial is part of the 2024 Canadian Bioinformatics Workshops [Beginner Mi
 ## Table of Contents
 
 [Introduction](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2024-Beginner-Module-4:-Functional-prediction-and-additional-analyses#introduction)\
-[4.1 Prepare data from the end of Module 2]()\
-4.2 Start running PICRUSt2\
-4.3 Read filtered output into R/Phyloseq\
-4.4 Run MaAsLin2\
-4.5 Run ANCOM2\
-4.6 Run ALDEx2\
-4.7 Combine and plot differential abundance results from MaAsLin2, ANCOM2 and ALDEx2 for Description_1\
-4.8 Combine and plot differential abundance results from MaAsLin2, ANCOM2 and ALDEx2 for Description_3\
-4.9 Read PICRUSt2 output into R/Phyloseq\
-4.10 Look at PICRUSt2 alpha and beta diversity\
-4.11 Run PICRUSt2 differential abundance\
-4.12 Combine and plot PICRUSt2 differential abundance results from MaAsLin2, ANCOM2 and ALDEx2 for Description_1\
-4.13 Combine and plot PICRUSt2 differential abundance results from MaAsLin2, ANCOM2 and ALDEx2 for Description_3\
-Answers
+[4.1 Prepare data from the end of Module 2](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2024-Beginner-Module-4:-Functional-prediction-and-additional-analyses#41-prepare-data-from-the-end-of-module-2)\
+[4.2 Start running PICRUSt2](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2024-Beginner-Module-4:-Functional-prediction-and-additional-analyses#42-start-running-picrust2)\
+[4.3 Read filtered output into R/Phyloseq](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2024-Beginner-Module-4:-Functional-prediction-and-additional-analyses#43-read-filtered-output-into-rphyloseq)\
+[4.4 Run MaAsLin2](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2024-Beginner-Module-4:-Functional-prediction-and-additional-analyses#44-run-maaslin2)\
+[4.5 Run ANCOM2](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2024-Beginner-Module-4:-Functional-prediction-and-additional-analyses#45-run-ancom2)\
+[4.6 Run ALDEx2](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2024-Beginner-Module-4:-Functional-prediction-and-additional-analyses#46-run-aldex2)\
+[4.7 Combine and plot differential abundance results from MaAsLin2, ANCOM2 and ALDEx2 for Description_1](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2024-Beginner-Module-4:-Functional-prediction-and-additional-analyses#47-combine-and-plot-differential-abundance-results-from-maaslin2-ancom2-and-aldex2-for-description_1)\
+[4.8 Combine and plot differential abundance results from MaAsLin2, ANCOM2 and ALDEx2 for Description_3](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2024-Beginner-Module-4:-Functional-prediction-and-additional-analyses#48-combine-and-plot-differential-abundance-results-from-maaslin2-ancom2-and-aldex2-for-description_3)\
+[4.9 Read PICRUSt2 output into R/Phyloseq](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2024-Beginner-Module-4:-Functional-prediction-and-additional-analyses#49-read-picrust2-output-into-rphyloseq)\
+[4.10 Look at PICRUSt2 alpha and beta diversity](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2024-Beginner-Module-4:-Functional-prediction-and-additional-analyses#410-look-at-picrust2-alpha-and-beta-diversity)\
+[4.11 Run PICRUSt2 differential abundance](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2024-Beginner-Module-4:-Functional-prediction-and-additional-analyses#411-run-picrust2-differential-abundance)\
+[4.12 Combine and plot PICRUSt2 differential abundance results from MaAsLin2, ANCOM2 and ALDEx2 for Description_1](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2024-Beginner-Module-4:-Functional-prediction-and-additional-analyses#412-combine-and-plot-picrust2-differential-abundance-results-from-maaslin2-ancom2-and-aldex2-for-description_1)\
+[4.13 Combine and plot PICRUSt2 differential abundance results from MaAsLin2, ANCOM2 and ALDEx2 for Description_3](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2024-Beginner-Module-4:-Functional-prediction-and-additional-analyses#413-combine-and-plot-picrust2-differential-abundance-results-from-maaslin2-ancom2-and-aldex2-for-description_3)\
+[Answers](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2024-Beginner-Module-4:-Functional-prediction-and-additional-analyses#answers)
 
 ## Introduction
 
@@ -28,7 +28,7 @@ In this module, we'll be taking a look at two of the major ways in which we use 
 
 There is some general information on functional prediction with PICRUSt2 and differential abundance testing with MaAsLin2, ANCOM2 and ALDEx2 below, but during the tutorial, you'll start by preparing and filtering the data that was obtained from QIIME2 at the end of Module 2, then will start PICRUSt2 running. As this may take a long time to run, you can run differential abundance testing on the filtered Module 2 outputs and examine these results before going back to look at the PICRUSt2 results. 
 
-Throughout this module, there are some questions aimed to help your understanding of some of the key concepts. You'll find the answers at the bottom of this page, but no one will be marking them. 
+Throughout this module, there are some questions aimed to help your understanding of some of the key concepts. You'll find the [answers](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2024-Beginner-Module-4:-Functional-prediction-and-additional-analyses#answers) at the bottom of this page, but no one will be marking them. 
 
 ### Functional prediction with PICRUSt2 
 
@@ -489,7 +489,7 @@ For loops can get incredibly complicated, can do lots of things, and can be nest
 
 ## 4.8 Combine and plot differential abundance results from MaAsLin2, ANCOM2 and ALDEx2 for Description_3
 
-Now see if you can repeat these steps for Description_3! I've added the code from above here, but if you're struggling then the code you'll need is in the answers.
+Now see if you can repeat these steps for Description_3! I've added the code from above here, but if you're struggling then the code you'll need is in the [answers](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2024-Beginner-Module-4:-Functional-prediction-and-additional-analyses#answers).
 
 Import the MaAsLin2 results:
 ```
@@ -572,7 +572,7 @@ We're going to focus on the pathways file today, because it groups the other fun
 
 Note that if we were interested in seeing which ASVs contribute to the functions within each sample then we would include the ```--stratified``` option when running PICRUSt2, although this increases the time taken to run. 
 
-So now try to do the same for the PICRUSt2 results as you did for the taxa results above in RStudio. I've again copied that code below here to avoid you needing to scroll up and down, and the code needed is in the answers if you are struggling.
+So now try to do the same for the PICRUSt2 results as you did for the taxa results above in RStudio. I've again copied that code below here to avoid you needing to scroll up and down, and the code needed is in the [answers](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2024-Beginner-Module-4:-Functional-prediction-and-additional-analyses#answers) if you are struggling.
 
 Read in the feature table:
 ```
@@ -652,7 +652,7 @@ physeq_rare_pwy = rarefy_even_depth(physeq_pwy, sample.size = min(sample_sums(ph
 physeq_rare_pwy_top_100 = prune_taxa(top_100_abun, physeq_rare_pwy)
 ```
 
-But then I've again, I've copied in the code that we used above but you should modify it to work with your pathway phyloseq objects. Code that works is in the answers. 
+But then I've again, I've copied in the code that we used above but you should modify it to work with your pathway phyloseq objects. Code that works is in the [answers](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2024-Beginner-Module-4:-Functional-prediction-and-additional-analyses#answers). 
 
 Get the feature tables and metadata:
 ```
@@ -710,7 +710,7 @@ write.csv(kw.test.d3, paste(folder, "ALDEx2_taxa_Description_3.csv", sep=""))
 
 ## 4.12 Combine and plot PICRUSt2 differential abundance results from MaAsLin2, ANCOM2 and ALDEx2 for Description_1
 
-Again, I'll give the code that was used above, but you'll need to modify it. Code that works can be found in the answers.
+Again, I'll give the code that was used above, but you'll need to modify it. Code that works can be found in the [answers](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2024-Beginner-Module-4:-Functional-prediction-and-additional-analyses#answers).
 
 Import the MaAsLin2 results:
 ```
@@ -816,9 +816,9 @@ for(i in 1:length(taxa)) {
 }
 ```
 
-# Answers!
+# Answers
 
-## Answers 2.8 Combine and plot differential abundance results from MaAsLin2, ANCOM2 and ALDEx2 for Description_3
+## Answers 4.8 Combine and plot differential abundance results from MaAsLin2, ANCOM2 and ALDEx2 for Description_3
 
 Read in MaAsLin2 results:
 ```
@@ -862,7 +862,7 @@ for(i in 1:length(taxa_d3)) {
 }
 ```
 
-## Answers 2.9 Read PICRUSt2 output into R/Phyloseq
+## Answers 4.9 Read PICRUSt2 output into R/Phyloseq
 
 Unzip the pathways file:
 ```
@@ -905,7 +905,7 @@ physeq_pwy_int = phyloseq(PWY_int, SAMPLE) #make a new phyloseq object with this
 ```
 **Note**: This is also shown above, but I've put it all here again so that it's easier to follow.
 
-## Answers 2.11 Run PICRUSt2 differential abundance
+## Answers 4.11 Run PICRUSt2 differential abundance
 
 Run MaAsLIn2:
 ```
@@ -950,7 +950,7 @@ a_out = a_out[,-1]
 write.csv(a_out, paste(folder, "ANCOM_pathways.csv", sep=""))
 ```
 
-## Answers 2.12 Combine and plot PICRUSt2 differential abundance results from MaAsLin2, ANCOM2 and ALDEx2 for Description_1
+## Answers 4.12 Combine and plot PICRUSt2 differential abundance results from MaAsLin2, ANCOM2 and ALDEx2 for Description_1
 
 Read in MaAsLin2 results:
 ```
@@ -992,7 +992,7 @@ for(i in 1:length(pathways)) {
 }
 ```
 
-## Answers 2.13 Combine and plot PICRUSt2 differential abundance results from MaAsLin2, ANCOM2 and ALDEx2 for Description_3
+## Answers 4.13 Combine and plot PICRUSt2 differential abundance results from MaAsLin2, ANCOM2 and ALDEx2 for Description_3
 
 Read in MaAsLin2 results:
 ```
