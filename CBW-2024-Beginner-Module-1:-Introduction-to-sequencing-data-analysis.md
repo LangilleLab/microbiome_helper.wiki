@@ -94,7 +94,7 @@ Note that it doesn't really matter what we call this directory, but if you name 
 
 Now let's change to the directory we just made:\
 ```cd bmb_module1```\
-If you use the ```ls``` command, you should see that it's empty. Now what happens if we want to go back to the ```workspace``` directory? We can use ```cd ..```, which will take us up one level. Try that and then use the ```ls``` command again. You should see the folder that you made. If you use ```cd``` on it's own, then it'll take you back to where you started. Try it and then use the ```pwd``` command. Now to get back to the directory we created for this module, use: ```cd workspace/bmb_module1```.
+If you use the ```ls``` command, you should see that it's empty. Now what happens if we want to go back to the ```workspace``` directory? We can use ```cd ..```, which will take us up one level. Try that and then use the ```ls``` command again. You should see the folder that you made. If you use ```cd``` on it's own, then it'll take you back to where you started. Try it and then use the ```pwd``` command. Now to get back to the directory we created for this module, use: ```cd ~/workspace/bmb_module1```.
 Note that any time you log out from the server (or lose connection/time out and get logged out), you will need to change back to the directory that you're working from. Use the ```pwd``` command once more to check that you're in the right place (```/home/ubuntu/workspace/bmb_module1```). 
 
 ## 1.3 Use wget to download files
