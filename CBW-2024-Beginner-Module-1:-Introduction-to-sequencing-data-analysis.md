@@ -6,7 +6,7 @@ This tutorial is part of the 2024 Canadian Bioinformatics Workshops [Beginner Mi
 
 ## Table of Contents
 
-Introduction\
+[Introduction](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2024-Beginner-Module-1:-Introduction-to-sequencing-data-analysis#introduction)\
 1.1 Log into your AWS instance\
 1.2 Creating directories and moving around on the command line\
 1.3 Use wget to download files\
