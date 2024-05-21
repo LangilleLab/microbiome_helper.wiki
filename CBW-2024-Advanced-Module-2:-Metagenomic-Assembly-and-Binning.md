@@ -18,7 +18,7 @@ This tutorial is part of the 2024 Canadian Bioinformatics Workshops [Advanced Mi
 [2.9 Run CheckM](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2024-Advanced-Module-2:-Metagenomic-Assembly-and-Binning#29-run-checkm)\
 [2.10 Run CARD RGI annotation](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2024-Advanced-Module-2:-Metagenomic-Assembly-and-Binning#210-run-card-rgi-annotation)\
 [Other things that we do with MAGs](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2024-Advanced-Module-2:-Metagenomic-Assembly-and-Binning#other-things-that-we-frequently-do-with-mags)\
-Answers
+[Answers](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2024-Advanced-Module-2:-Metagenomic-Assembly-and-Binning#answers)
 
 ## Introduction
 
