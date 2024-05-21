@@ -6,16 +6,17 @@ This tutorial is part of the 2024 Canadian Bioinformatics Workshops [Advanced Mi
 
 ## Table of Contents
 
-Introduction\
-3.1 Copy in the MMseqs data we will be using\
-3.2 Run MMseqs\
-3.3 Get MMseqs top hits\
-3.4 Combine Kraken taxonomy and MMseqs function, normalise, and reformat\
-3.5 Visualise with JarrVis\
-3.6 Run HUMAnN\
-3.7 Combine HUMAnN output\
-3.8 Visualise HUMAnN output\
-3.9 AMR annotation of reads using CARD RGI\
+[Introduction](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2024-Advanced-Module-3:-Metagenomic-functional-annotation#introduction)\
+[3.1 Copy in the data we will be using](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2024-Advanced-Module-3:-Metagenomic-functional-annotation#31-copy-in-the-data-we-will-be-using)\
+[3.2 Run MMseqs](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2024-Advanced-Module-3:-Metagenomic-functional-annotation#32-run-mmseqs)\
+[3.3 Get MMseqs top hits](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2024-Advanced-Module-3:-Metagenomic-functional-annotation#33-get-mmseqs-top-hits)\
+[3.4 Combine Kraken taxonomy and MMseqs function, normalise, and reformat](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2024-Advanced-Module-3:-Metagenomic-functional-annotation#34-combine-kraken-taxonomy-and-mmseqs-function-normalise-and-reformat)\
+[3.5 Visualise with JarrVis](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2024-Advanced-Module-3:-Metagenomic-functional-annotation#35-visualise-with-jarrvis)\
+[3.6 Run HUMAnN](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2024-Advanced-Module-3:-Metagenomic-functional-annotation#36-run-humann)\
+[3.7 Combine HUMAnN output](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2024-Advanced-Module-3:-Metagenomic-functional-annotation#37-combine-humann-output)\
+[3.8 Visualise HUMAnN output](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2024-Advanced-Module-3:-Metagenomic-functional-annotation#38-visualise-humann-output)\
+[3.9 AMR annotation of reads using CARD RGI](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2024-Advanced-Module-3:-Metagenomic-functional-annotation#39-amr-annotation-of-reads-using-card-rgi)\
+Answers
 
 ## Introduction
 
@@ -33,7 +34,7 @@ Throughout this module, there are some questions aimed to help your understandin
 
 [HUMAnN3](https://github.com/biobakery/humann) (**HMP** **U**nified **M**etabolic **An**alysis **N**etwork) is a tool for profiling the presence/absence and abundance of microbial pathways in a community from metagenomic (or metatranscriptomic) sequencing data. HUMAnN3 works by: (1) identifying the species in the samples using MetaPhlAn, (2) mapping these reads to pangenomes of the species using Bowtie2, and (3) aligning the reads that could not be mapped to the pangenomes to a protein database (usually UniRef50) with DIAMOND. 
 
-## 3.1 Copy in the MMSeqs data we will be using
+## 3.1 Copy in the data we will be using
 
 As we've done previously, we'll start by activating the conda environment and creating a directory to use:
 ```
@@ -655,3 +656,5 @@ plt.savefig('AMR_heatmap.png', dpi=600, bbox_inches='tight')
 In the for loop here, we're getting the number that's in each cell of the data frame (looping through the rows and then the columns), then if the value is less than half of the maximum % relative abundance that we have, we're making the text colour (fc) white, and if it's not, then it'll be black. Then we're adding text to the right cell of the heatmap.
 
 If you take a look at the heatmap, you'll see that just a few drug classes seem to be abundant, with lots of the others having very low percentage abundances. Are there any patterns that you can notice about the samples that seem to have higher relative abundances of AMR genes than others?
+
+## Answers
