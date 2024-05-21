@@ -6,17 +6,19 @@ This tutorial is part of the 2024 Canadian Bioinformatics Workshops [Advanced Mi
 
 ## Table of Contents
 
-Introduction\
-2.1 Initial setup\
-2.2 Assembly of raw reads with MEGAHIT\
-2.3 Make an Anvi'o contigs databases\
-2.4 Run HMMs to identify genes\
-2.5 Map samples onto contigs with Bowtie2\
-2.6 Cluster contigs into bins\
-2.7 Interactive refinement of bins\
-2.8 Export the final bins into MAGs\
-2.9 Run CheckM\
-2.10 Run CARD RGI annotation
+[Introduction](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2024-Advanced-Module-2:-Metagenomic-Assembly-and-Binning#introduction)\
+[2.1 Initial setup](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2024-Advanced-Module-2:-Metagenomic-Assembly-and-Binning#21-initial-setup)\
+[2.2 Assembly of raw reads with MEGAHIT](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2024-Advanced-Module-2:-Metagenomic-Assembly-and-Binning#22-assembly-of-raw-reads-with-megahit)\
+[2.3 Make an Anvi'o contigs databases](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2024-Advanced-Module-2:-Metagenomic-Assembly-and-Binning#23-make-an-anvio-contigs-databases)\
+[2.4 Run HMMs to identify genes](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2024-Advanced-Module-2:-Metagenomic-Assembly-and-Binning#24-run-hmms-to-identify-single-copy-genes)\
+[2.5 Map samples onto contigs with Bowtie2](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2024-Advanced-Module-2:-Metagenomic-Assembly-and-Binning#25-map-samples-onto-contigs-with-bowtie2)\
+[2.6 Cluster contigs into bins](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2024-Advanced-Module-2:-Metagenomic-Assembly-and-Binning#26-cluster-contigs-into-bins)\
+[2.7 Interactive refinement of bins](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2024-Advanced-Module-2:-Metagenomic-Assembly-and-Binning#27-interactive-refinement-of-bins)\
+[2.8 Export the final bins into MAGs](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2024-Advanced-Module-2:-Metagenomic-Assembly-and-Binning#28-export-the-final-bins-into-mags)\
+[2.9 Run CheckM](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2024-Advanced-Module-2:-Metagenomic-Assembly-and-Binning#29-run-checkm)\
+[2.10 Run CARD RGI annotation](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2024-Advanced-Module-2:-Metagenomic-Assembly-and-Binning#210-run-card-rgi-annotation)\
+[Other things that we do with MAGs](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2024-Advanced-Module-2:-Metagenomic-Assembly-and-Binning#other-things-that-we-frequently-do-with-mags)\
+Answers
 
 ## Introduction
 
