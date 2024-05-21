@@ -7,23 +7,23 @@ This tutorial is part of the 2024 Canadian Bioinformatics Workshops [Beginner Mi
 ## Table of Contents
 
 [Introduction](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2024-Beginner-Module-1:-Introduction-to-sequencing-data-analysis#introduction)\
-1.1 Log into your AWS instance\
-1.2 Creating directories and moving around on the command line\
-1.3 Use wget to download files\
-1.4 Move these files to the directories\
-1.5 Zip and unzip these files\
-1.6 Create new tar archive of files\
-1.7 Unzip tar archive\
-1.8 Look at fasta and fastq files with less\
-1.9 Installing programs to the server\
-1.10 Conda environments\
-1.11 Install fastqc and multiqc\
-1.12 Perform quality control on fastq files\
-1.13 htop - looking at the number of processes we have available or running\
-1.14 Back to the quality control\
-1.15 Quality control on the data that we'll be using\
-1.16 Install QIIME2\
-Answers
+[1.1 Log into your AWS instance](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2024-Beginner-Module-1:-Introduction-to-sequencing-data-analysis#11-log-into-your-aws-instance)\
+[1.2 Creating directories and moving around on the command line](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2024-Beginner-Module-1:-Introduction-to-sequencing-data-analysis#12-creating-directories-and-moving-around-on-the-command-line)\
+[1.3 Use wget to download files](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2024-Beginner-Module-1:-Introduction-to-sequencing-data-analysis#13-use-wget-to-download-files)\
+[1.4 Move these files to the directories](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2024-Beginner-Module-1:-Introduction-to-sequencing-data-analysis#14-move-these-files-to-the-directories)\
+[1.5 Zip and unzip these files](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2024-Beginner-Module-1:-Introduction-to-sequencing-data-analysis#15-zip-and-unzip-these-files)\
+[1.6 Create new tar archive of files](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2024-Beginner-Module-1:-Introduction-to-sequencing-data-analysis#16-create-new-tar-archive-of-files)\
+[1.7 Unzip tar archive](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2024-Beginner-Module-1:-Introduction-to-sequencing-data-analysis#17-unzip-tar-archive)\
+[1.8 Look at fasta and fastq files with less](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2024-Beginner-Module-1:-Introduction-to-sequencing-data-analysis#18-look-at-fasta-and-fastq-files-with-less)\
+[1.9 Installing programs to the server](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2024-Beginner-Module-1:-Introduction-to-sequencing-data-analysis#19-installing-programs-to-the-server)\
+[1.10 Conda environments](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2024-Beginner-Module-1:-Introduction-to-sequencing-data-analysis#110-conda-environments)\
+[1.11 Install fastqc and multiqc](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2024-Beginner-Module-1:-Introduction-to-sequencing-data-analysis#111-install-fastqc-and-multiqc)\
+[1.12 Perform quality control on fastq files](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2024-Beginner-Module-1:-Introduction-to-sequencing-data-analysis#112-perform-quality-control-on-fastq-files)\
+[1.13 htop - looking at the number of processes we have available or running](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2024-Beginner-Module-1:-Introduction-to-sequencing-data-analysis#113-htop---looking-at-the-number-of-processes-we-have-available-or-running)\
+[1.14 Back to the quality control](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2024-Beginner-Module-1:-Introduction-to-sequencing-data-analysis#114-back-to-the-quality-control)\
+[1.15 Quality control on the data that we'll be using](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2024-Beginner-Module-1:-Introduction-to-sequencing-data-analysis#115-quality-control-on-the-data-that-well-be-using)\
+[1.16 Install QIIME2](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2024-Beginner-Module-1:-Introduction-to-sequencing-data-analysis#116-install-qiime2)\
+[Answers](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2024-Beginner-Module-1:-Introduction-to-sequencing-data-analysis#answers)
 
 ## Introduction
 
@@ -352,15 +352,15 @@ rm qiime2-amplicon-2024.2-py38-linux-conda.yml
 
 ## Answers
 
-**Question 1**: What happens if you try to do the same thing with "@" for the fastq file? Why is this? 
-**Question 2**: What is the GC% of the samples?
-**Question 3**: What % of the samples are duplicate reads? Is this what you expected?
-**Question 4**: Now look at the Sequence Counts section. Which sample has the most reads?
-**Question 5**: How many unique and duplicate reads are in sample 206536?
-**Question 6**: Look at the Sequence Quality Histograms. Do these seem good to you? Why or why not? Does this seem normal?
-**Question 7**: Look at the top overrepresented sequence. If you want to see what it is, paste it into the "Enter accession number(s), gi(s), or FASTA sequence(s)" box [here](https://blast.ncbi.nlm.nih.gov/Blast.cgi?PROGRAM=blastn&PAGE_TYPE=BlastSearch&LINK_LOC=blasthome) and click on the blue "BLAST" button at the bottom of the page. All of the top hits are Bacteroides (finegoldii, caccae, stercoris, etc). These samples are from HMP2 IBD gut samples, so this seems normal!
-**Question 8**: Adapter Content - these samples have already been QC filtered and had the adapters removed, so this is not unexpected, but in normal samples you might expect to see these.
-**Question 9**: What do you notice between the R1 and R2 files? Why do you think that might be?
-**Question 10**: Do all of the samples have the same number of reads in the forward and reverse files?
-**Question 11**: When you look at the Sequence Quality Histograms you'll see two clusters. If you hover over the lines you can see the sample names. What do you notice?
-**Question 12**: Have a look again at the top overrepresented sequence. What is it?
+**Question 1**: What happens if you try to do the same thing with "@" for the fastq file? Why is this?\
+**Question 2**: What is the GC% of the samples?\
+**Question 3**: What % of the samples are duplicate reads? Is this what you expected?\
+**Question 4**: Now look at the Sequence Counts section. Which sample has the most reads?\
+**Question 5**: How many unique and duplicate reads are in sample 206536?\
+**Question 6**: Look at the Sequence Quality Histograms. Do these seem good to you? Why or why not? Does this seem normal?\
+**Question 7**: Look at the top overrepresented sequence. If you want to see what it is, paste it into the "Enter accession number(s), gi(s), or FASTA sequence(s)" box [here](https://blast.ncbi.nlm.nih.gov/Blast.cgi?PROGRAM=blastn&PAGE_TYPE=BlastSearch&LINK_LOC=blasthome) and click on the blue "BLAST" button at the bottom of the page. All of the top hits are Bacteroides (finegoldii, caccae, stercoris, etc). These samples are from HMP2 IBD gut samples, so this seems normal!\
+**Question 8**: Adapter Content - these samples have already been QC filtered and had the adapters removed, so this is not unexpected, but in normal samples you might expect to see these.\
+**Question 9**: What do you notice between the R1 and R2 files? Why do you think that might be?\
+**Question 10**: Do all of the samples have the same number of reads in the forward and reverse files?\
+**Question 11**: When you look at the Sequence Quality Histograms you'll see two clusters. If you hover over the lines you can see the sample names. What do you notice?\
+**Question 12**: Have a look again at the top overrepresented sequence. What is it?\
