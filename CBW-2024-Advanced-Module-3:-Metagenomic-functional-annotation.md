@@ -16,7 +16,7 @@ This tutorial is part of the 2024 Canadian Bioinformatics Workshops [Advanced Mi
 [3.7 Combine HUMAnN output](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2024-Advanced-Module-3:-Metagenomic-functional-annotation#37-combine-humann-output)\
 [3.8 Visualise HUMAnN output](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2024-Advanced-Module-3:-Metagenomic-functional-annotation#38-visualise-humann-output)\
 [3.9 AMR annotation of reads using CARD RGI](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2024-Advanced-Module-3:-Metagenomic-functional-annotation#39-amr-annotation-of-reads-using-card-rgi)\
-Answers
+[Answers](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2024-Advanced-Module-3:-Metagenomic-functional-annotation#answers)
 
 ## Introduction
 
