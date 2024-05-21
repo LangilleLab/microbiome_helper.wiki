@@ -1,4 +1,4 @@
-This page is currently a work in progress. It will contain information about the [2024 CBW Beginner Microbiome Analysis: St John's, NL](https://bioinformatics.ca/workshops-all/2024-beginner-microbiome-analysis-st-johns-nl/)
+This page is currently a work in progress. It will contain information about the [2024 CBW Beginner Microbiome Analysis: St John's, NL, May 27-28](https://bioinformatics.ca/workshops-all/2024-beginner-microbiome-analysis-st-johns-nl/). There is also an [Advanced Microbiome Analysis](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-workshop-2024-advanced) workshop being run May 29-30.
 
 **[Module 1: Introduction to sequencing data analysis](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2024-Beginner-Module-1:-Introduction-to-sequencing-data-analysis)**
 - Introduction to Unix
