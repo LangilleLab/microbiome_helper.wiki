@@ -1,6 +1,6 @@
 # Module 4: Functional prediction and additional analyses
 
-This tutorial is part of the 2024 Canadian Bioinformatics Workshops Beginner Microbiome Analysis (St John's, NL, May 27-28).
+This tutorial is part of the 2024 Canadian Bioinformatics Workshops [Beginner Microbiome Analysis](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-workshop-2024-beginner) (St John's, NL, May 27-28).
 
 **Author**: Robyn Wright
 
