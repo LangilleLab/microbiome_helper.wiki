@@ -7,9 +7,14 @@
   * [Filtering with Kneaddata](#filtering-with-kneaddata)
 * [Generating Taxonomic Profiles](#generating-taxonomic-profiles)
   * [Annotation with Kraken2/Bracken](#annotation-with-kraken2bracken)
+  * [Preparing our Files for Analysis](#preparing-our-files-for-analysis)
 
 
-[Working in R Studio](#working-in-r-studio)
+
+[Working in RStudio](#working-in-rstudio)
+* [Setup, Importing and Formatting Data](#setup-importing-and-formatting-data)
+* [Remove Rare Taxa and Rarefy](#remove-rare-taxa-and-rarefy)
+* [Alpha Diversity](#alpha-diversity)
 
 
 
@@ -38,7 +43,7 @@ cp -r ~/CourseData/MIC_data/AMB_data/raw_data/ .
 
 
 
-## A Crash Course in GNU Parallel
+# A Crash Course in GNU Parallel
 
 Sometimes in bioinformatics, the number of tasks you have to complete can get VERY large. Fortunately, there are several tools that can help us with this. One such tool is [GNU Parallel](https://www.gnu.org/software/parallel/parallel_tutorial.html). This tool can simplify the way in which we approach large tasks, and as the name suggests, it can iterate though many tasks in _parallel_, i.e. concurrently. We can use a simple command to demonstrate this.
 
@@ -87,9 +92,9 @@ parallel --link 'echo {2} {1}' :::: test.txt ::: 1 2 3
 
 And with that, you're ready to use parallel for all of your bioinformatic needs! We will continue to use it throughout this tutorial and show some additional features along the way. There is also a cheat-sheet [here](https://www.gnu.org/software/parallel/parallel_cheat.pdf) for quick reference.
 
-## Quality Control
+# Quality Control
 
-### Visualization with FastQC
+## Visualization with FastQC
 
 First, make your desired output directory (if it doesn't already exist). Then, run FastQC as follows:
 
@@ -114,7 +119,7 @@ This specific module plots out the proportion of each base position in a file, a
 The other modules are explained in depth in the [FastQC Module Help Documentation](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/Help/3%20Analysis%20Modules/)
 
 
-### Filtering with KneadData
+## Filtering with KneadData
 
 KneadData is a tool which "wraps" several programs to create a pipeline that can be executed with one command. Remember that these reads have already been trimmed for you - this is in fact one of KneadData's functionalities. For this tutorial though, we will use KneadData to filter our reads for contaminant sequences against a human database.
 
@@ -168,7 +173,7 @@ conda install bioconda::perl-parallel-forkmanager
 
 ```
 
-## Generating Taxonomic Profiles
+# Generating Taxonomic Profiles
 
 First, we should see how many reads are in our concatenated samples. Since `.fastq` files have 4 lines per read, we can divide the number of lines in the file by 4 to count the reads. Use the following command to check number of lines in the output files:
 ```
@@ -192,7 +197,7 @@ wc -l cat_reads_full/*
 How many reads are in each sample?
 
 
-### Annotation with Kraken2/Bracken
+## Annotation with Kraken2/Bracken
 
 Now that we have our reads of interest, we want to understand _what_ these reads are. To accomplish this, we use tools which **annotate** the reads based on different methods and databases. There are many tools which are capable of this, with varying degrees of speed and precision. For this tutorial, we will be using Kraken2 for fast exact k-mer matching against a database. 
 
@@ -225,6 +230,8 @@ Let's run Bracken on our Kraken2 outputs!
 parallel -j 2 --eta 'bracken -d ~/CourseData/MIC_data/tools/kraken2_standard_08gb -i {} -o bracken_out{/.}.species.bracken -r 100 -l S -t 1' ::: kraken2_kreport/*.kreport
 ```
 
+## Preparing our files for Analysis
+
 After all of this, we are almost ready to create some profiles from our samples! The last step is to put everything into a format that R can easily handle. One standard format is the `.biom` format, which is a recognized standard for the [Earth Microbiome Project](http://www.earthmicrobiome.org/) and is supported by the [Genomics Standards Consortium](http://gensc.org/).
 
 To transform our data, we will use **kraken-biom**, a tool which takes the `.kreport` files output by `bracken` and creates a new, combined file in the `.biom` format. This tool can also incorporate our sample metadata, and it is easier to merge this information now versus later.
@@ -250,6 +257,240 @@ kraken-biom kraken2_kreport/*bracken_species.kreport -m mgs_metadata.tsv -o mgs.
 Now, with all of that, we should have our final `mgs.biom` file ready to go! You can check out what this file looks like (it's a single line so `head` will not work here). It can be cumbersome to look at, but there are patterns. Fortunately, R is much better at reading these files than we are!
 
 
-# Working in R
+# Working in RStudio
+
+# Setup, Importing and Formatting Data
+
+```
+knitr::opts_chunk$set(echo = TRUE)
+library(phyloseq)
+library(vegan)
+library(ggplot2)
+library(taxonomizr)
+
+#setwd("~/workspace/")
+#data<-import_biom("~/CourseData/MIC_data/AMB_data/amb_module1/mgs.biom", header = TRUE)
+data<-import_biom("ben/mgs_correction.biom", header = TRUE)
+
+```
+We can see what the phyloseq object looks like by using:
+```
+View(data)
+```
+With this, we can see that it is a special object that should contain `otu_table`, `tax_table`, and `sam_data` objects within it. What do each of these objects within `data` represent?
+
+Next, we will do some housekeeping with the phyloseq object we have created with the `import-biom()` function. If we look at the `tax_table` with the following:
+```
+View(data@tax_table)
+```
+We get something like this:
+
+| | Rank1 | Rank2 | Rank3 | Rank4 | Rank5 | Rank6 | Rank7 |
+|---|---|---|---|---|---|---|---|
+820 | k__Bacteria | p__Bacteroidota | c__Bacteroidia | o__Bacteroidales | f__Bacteroidaceae | g__Bacteroides | s__uniformis
+2755405 | k__Bacteria | p__Bacteroidota | c__Bacteroidia | o__Bacteroidales | f__Bacteroidaceae | g__Bacteroides | s__sp. CACC 737
+2528203 | k__Bacteria | p__Bacteroidota | c__Bacteroidia | o__Bacteroidales | f__Bacteroidaceae | g__Bacteroides | s__sp. A1C1
+|...|...|...|...|...|...|...|...|
+
+We can see that the table contains all of our information, but the labels need some work. So, we can modify the contents of the `tax_table` as follows:
+
+```
+#Rename the taxa names in the taxa table.
+data@tax_table@.Data <- substring(data@tax_table@.Data, 4)
+#Rename columns of taxa table.
+colnames(data@tax_table@.Data)<- c("Kingdom", "Phylum", "Class", "Order", "Family", "Genus", "Species")
+bacteria<-subset_taxa(data, Kingdom == "Bacteria")
+```
+* The first command strips all the taxonomic names of their first 3 characters, which removes those pesky leading `k__` strings. 
+* The second command creates a character vector of the taxonomic levels to replace the "Ranks" in the table, and replaces those column names. 
+* The third command subsets all of the taxa in our data to only bacteria, by selecting only taxa with `"Bacteria"` as their `Kingdom` column entry in the `tax_table`. 
+Now if you run `View(data@tax_table)`, the resulting output should look much cleaner!
+
+# Remove Rare Taxa and Rarefy
+
+An important step in analyzing sequencing data is rarefaction. Rarefaction involves randomly subsetting samples so that all samples have **even sequencing depth**
+
+<details>
+  <summary><b>A quick note on rarefying and rarefaction: </b>(<i>click to expand</i>)</summary>
+  <!-- have to be followed by an empty line! -->
+<br>
+<i>It is worth knowing that the practice of rarefaction has been <a href="https://pubmed.ncbi.nlm.nih.gov/24699258/">called into question</a> in the past. However, the current thinking is that "<a href="https://journals.asm.org/doi/10.1128/msphere.00355-23">rarefaction is the most robust approach to control for uneven sequencing effort when considered across a variety of alpha and beta diversity metrics</a>."</i><br>
+<br>
+</details>
+
+Generally, it is a good idea to start by manually removing rare taxa. It is common to remove taxa that have less than 20 reads across all samples in our dataset. To do this, we will use the `prune_taxa()` command from phyloseq.
+
+
+
+If we view the `otu_table` of `Bacteria`, we will see as we scroll through that there are many taxa that appear sparsely across the different samples.
+```
+View(bacteria@otu_table)
+```
+We are not particularly interested in these rare taxa, so a quick way to deal with them is to "prune" taxa from our samples that have less than "n" reads across all samples. We can first look at the taxa sums in the form of a histogram.
+
+```
+#View the histogram of taxa sums in our "Bacteria" dataset.
+hist(taxa_sums(bacteria), breaks = 2000, xlim = c(0,1000), main = "Taxa Sums before Pruning")
+```
+With this, we see that most frequently, the sum of all reads for a given taxa is in the 0-20 bin. This means that there are lots of taxa with low abundances (less than 20 reads total) in our dataset. So, we can prune these rare taxa with a built-in phyloseq command called `prune_taxa`:
+
+```
+#Prune rare taxa from the dataset. This removes taxa that have less than 20 occurances across all samples.
+bacteria<-prune_taxa(taxa_sums(bacteria)>=20,bacteria)
+```
+Some notes about this command:
+* The first argument we give to `prune_taxa()` is the condition we want met for the taxa to 'pass' this filtering.
+* We are looking for the sum of the taxa (found by `taxa_sums`) in our phyloseq object `bacteria` to be greater than 20.
+* The second argument is the phyloseq object we are pruning, which will still be `bacteria`.
+* The result of this command is overwrites our previous `bacteria` R object.
+
+With that, we can re-visit our histogram and see what this pruning has done:
+
+```
+
+#View the histogram of taxa sums after we remove the rare taxa.
+hist(taxa_sums(bacteria), breaks = 2000, xlim = c(0,1000), main = "Taxa Sums after Pruning")
+```
+![image](https://github.com/LangilleLab/microbiome_helper/assets/106988687/76c9e1bd-2e97-47e6-8352-5abc2bd0a709)
+From the scale of the y-axes, we can see that this has pruned many of the rare taxa. This can be verified by viewing the `otu_table` with `View(bacteria@otu_table)`.
+
+
+Generating the Rarefaction Curve
+To rarefy our dataset, we must first visualize the _rarefaction curve_ of our samples using the **vegan** package. To do this, we need to create a dataframe that vegan can work with from our Phyloseq object `bacteria`.
+
+```
+#Visualize the rarefaction curve of our data.
+rarecurve(as.data.frame(t(otu_table(bacteria))), step=50,cex=0.5,label=TRUE, ylim = c(1,150))
+```
+Some notes about this command:
+* We apply a number of transformations to `bacteria` before `rarecurve` works on it:
+  * the otu_table of `bacteria` is returned by the `otu_table(bacteria)` command;
+  * the otu_table is then tranposed by `t()` such that the rows and columns are switched, because this is the format `rarecurve` expects;
+  * this transposed otu_table is then coerced to a dataframe by `as.data.frame()` so that `rarecurve` can read it.
+* The remainder of the `rarecurve` parameters control how the output is displayed.
+
+Looking at the rarefaction curve, we can see that the number of species for all of the samples eventually begins to plateau, which is a good sign! This tells us that we have reached a sequencing depth where more reads does not improve the number of taxa we find in our sample. However, with the labels, it can be difficult to see exactly what these sample sizes are, so the following code will print it out for us:
+
+```
+print(c("Minimum sample size:",min(sample_sums(bacteria)), "Maximum sample size:", max(sample_sums(bacteria))))
+```
+
+So, we know that at a minimum we must rarefy to the smaller number. However, considering some samples plateau much before this number, we should choose a smaller cutoff. There is not a strict method to choosing a cutoff, but we should remember we want to include abundant taxa and exclude rare taxa. With this in mind, it is acceptable to rarefy our samples to a size of `10000` reads. Use the following lines of code to achieve this:
+
+```{r}
+#Set seed for reproducibility. Rarefy to a sample size equal to or smaller than the minimum sample sum.
+set.seed(711)
+rarefied<-rarefy_even_depth(bacteria, rngseed = FALSE, sample.size = 16000,trimOTUs = TRUE)
+
+#See that the samples are all the same size now.
+rarecurve(as.data.frame(t(otu_table(rarefied))), step=50,cex=0.5,label=TRUE, ylim = c(1,150))
+```
+Some notes about these commands:
+* We first set the seed to some number, in this case `711`. This is for **reproducibility**, since otherwise, `rarefy_even_depth()` would use a random seed by default. This means that if you ran the same code twice without setting the seed, you would get two different rarefied subsets.
+* The `rarefy_even_depth()` command needs to know to **not** use a random seed (`rngseed = FALSE`), that our cutoff is 20000 (`sample.size = 20000`), and that we are rarefying the `bacteria_pruned` phyloseq object.
+* The `trimOTUs = TRUE` parameter of `rarefy_even_depth()` means that if a taxa is subsampled to an abundance of 0 across all samples, that taxa is removed from the OTU table. Having taxa with 0 reads can mess things up later in the analysis. 
+
+Excellent! Now that our data is imported, formatted, and rarefied, we can finally look at some diversity metrics!
+
+# Alpha Diversity
+
+```{r}
+
+#Plot alpha diversity with several metrics.
+#Try changing value of "x" to different (categorical) metadata variables.
+plot_richness(physeq = rarefied, x="diagnosis", color = "diagnosis", measures = c("Observed", "Shannon", "Fisher")) + geom_boxplot() +theme(axis.text.x = element_text(angle = 45, vjust = 1, hjust=1))
+```
+```{r}
+#Transforms our phyloseq otu table; we are normalizing to a percent of 1.
+percentages <- transform_sample_counts(rarefied, function(x) x*100 / sum(x))
+
+#Plot the beta diversity graph
+#First make the ordination table.
+ordination<-ordinate(physeq = percentages, method = "PCoA", distance = "bray")
+#Then using the table, plot the graph.
+plot_ordination(physeq = percentages, ordination = ordination, color="diagnosis") +
+  geom_point(size=10, alpha=0.1) + geom_point(size=5) + stat_ellipse(type = "t", linetype = 2) 
+```
+
+
+
+```{r}
+
+#convert to percentages
+#percentages <- transform_sample_counts(rarefied, function(x) x*100 / sum(x))
+#agglomerate taxa up to Family level. Then, convert to df with psmelt.
+percentages_glom <- tax_glom(percentages, taxrank = 'Family')
+percentages_df <- psmelt(percentages_glom)
+percentages_df$Family[percentages_df$Abundance < 1] <- "Family < 1.0 abundance"
+percentages_df$Family <- as.factor(percentages_df$Family)
+
+#select colours
+phylum_colors_rel<- colorRampPalette(brewer.pal(11,"Spectral"))(length(levels(percentages_df$Family)))
+
+#Plot relative abundance 
+relative_plot <- ggplot(data=percentages_df, aes(x=ID, y=Abundance, fill=Family))+
+  ggtitle("Relative Abundance", subtitle = "Family Level")+
+  xlab("Sample ID")+
+  ylab("Abundance (%)")+
+  geom_bar(aes(), stat="identity", position="stack")+
+  scale_fill_manual(values = phylum_colors_rel)+
+  theme(axis.text.x = element_text(angle = 45, vjust = 1, hjust=1))
+
+relative_plot
+
+
+```
+
+```{r}
+
+#prepareDatabase(sqlFile = 'accessionTaxa.sql', tmpDir = "ben/", getAccessions = FALSE)
+prepareDatabase(sqlFile = 'accessionTaxa.sql', tmpDir = "/scratch/benfish/", getAccessions = FALSE)
+
+#Agglomerate taxa of the same type to the genus level.
+hm <- tax_glom(rarefied, taxrank = "Genus")
+
+#Reduce our dataset to the top 20 taxa.
+hm<-prune_taxa(names(sort(taxa_sums(hm),TRUE)[1:20]), hm)
+
+#Get the genus name corresponding to the TaxID in the phyloseq object
+genera<-getTaxonomy(ids = taxa_names(hm), sqlFile = "accessionTaxa.sql", desiredTaxa = c("genus"))
+
+#To create the heatmap, get the otu table into dataframe format. 
+hm<-as.matrix(otu_table(hm))
+
+#Change the taxonomy labels from TaxIDs to scientific names.
+for(i in 1:length(rownames(hm))){
+  rownames(hm)[i]<-genera[i]
+}
+
+#change column names to sample IDs
+colnames(hm)<-rarefied@sam_data$ID
+
+#format hm to logarithmic scale.
+hm<-log2(hm)
+#remove "-Inf" values and replace with 0.
+hm[hm=="-Inf"]<-0
+
+#define colour palette for heatmap.
+col <- colorRampPalette(brewer.pal(9, "RdPu"))(256)
+#define colours for heatmap "annotation," which will indicate some metadata category. Each value must have a corresponding character and colour in the character vector.
+colha <- list(Diagnosis = c("CD" = "#E41A1C", "nonIBD" = "#377EB8"))
+
+#generate the annotation bar for the heatmap.
+ha <- HeatmapAnnotation(Diagnosis = rarefied@sam_data$diagnosis, col = colha, show_legend = TRUE)
+
+#ha<-HeatmapAnnotation(foo = anno_block(gp = gpar(fill = 1:10)),
+    #column_km = 2)
+
+#sort the dendrogram that accompanies the heatmap.
+col_dend = dendsort(hclust(dist(t(hm))))
+
+Heatmap(hm, cluster_columns = col_dend, show_row_dend = FALSE, col = col,
+                 row_names_gp = gpar(fontsize = 25),
+                 top_annotation = ha,
+                 row_dend_width = unit(30,"mm"),
+                 heatmap_legend_param = list(title = "Log(2)\nAbundance", at = c(0,5,10,15), labels = c("0","5","10","15")))
+```
+
 
 
