@@ -14,8 +14,8 @@
 [Working in RStudio](#working-in-rstudio)
 * [Setup, Importing and Formatting Data](#setup-importing-and-formatting-data)
 * [Remove Rare Taxa and Rarefy](#remove-rare-taxa-and-rarefy)
-  *[Pruning](#pruning)
-  *[Rarefaction](#rarefaction)
+  * [Pruning](#pruning)
+  * [Rarefy](#rarefy)
 * [Alpha Diversity](#alpha-diversity)
 
 
