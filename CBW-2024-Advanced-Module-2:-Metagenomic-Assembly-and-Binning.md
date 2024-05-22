@@ -353,7 +353,7 @@ Open a new Putty window.
 
 Click on "Session" and under "Saved Sessions", click on the "Amazon node" and then click "Load".
 
-Now go to "Connection" > "SSH" > "Tunnels". In "Source port" type in 8081. In "Destination" type in "90.uhn-hpc.ca:8081".
+Now go to "Connection" > "SSH" > "Tunnels". In "Source port" type in ```8081```. In "Destination" type in ```90.uhn-hpc.ca:8081```.
 
 Click "Add" and then click "Open". You should see a new Putty window open. Now go to http://localhost:8081/ in your browser. This should have an Anvi'o page loaded up.
 
