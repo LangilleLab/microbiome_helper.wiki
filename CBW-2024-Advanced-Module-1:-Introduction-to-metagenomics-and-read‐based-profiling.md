@@ -380,15 +380,17 @@ So, we know that at a minimum we must rarefy to the smaller number. However, con
 ```{r}
 #Set seed for reproducibility. Rarefy to a sample size equal to or smaller than the minimum sample sum.
 set.seed(711)
-rarefied<-rarefy_even_depth(bacteria, rngseed = FALSE, sample.size = 16000,trimOTUs = TRUE)
+rarefied<-rarefy_even_depth(bacteria, rngseed = FALSE, sample.size = 10000, trimOTUs = TRUE)
 
 #See that the samples are all the same size now.
 rarecurve(as.data.frame(t(otu_table(rarefied))), step=50,cex=0.5,label=TRUE, ylim = c(1,150))
 ```
 Some notes about these commands:
 * We first set the seed to some number, in this case `711`. This is for **reproducibility**, since otherwise, `rarefy_even_depth()` would use a random seed by default. This means that if you ran the same code twice without setting the seed, you would get two different rarefied subsets.
-* The `rarefy_even_depth()` command needs to know to **not** use a random seed (`rngseed = FALSE`), that our cutoff is 20000 (`sample.size = 20000`), and that we are rarefying the `bacteria_pruned` phyloseq object.
+* The `rarefy_even_depth()` command needs to know to **not** use a random seed (`rngseed = FALSE`), that our cutoff is 10000 (`sample.size = 10000`), and that we are rarefying the `bacteria_pruned` phyloseq object.
 * The `trimOTUs = TRUE` parameter of `rarefy_even_depth()` means that if a taxa is subsampled to an abundance of 0 across all samples, that taxa is removed from the OTU table. Having taxa with 0 reads can mess things up later in the analysis. 
+
+Why do we prune rare taxa before rarefying?
 
 Excellent! Now that our data is imported, formatted, and rarefied, we can finally look at some diversity metrics!
 
