@@ -124,7 +124,13 @@ Kneaddata outputs many files for each sample we provide it. These include:
 * singletons that **do not** match our database;
 * and some others.
 
-Run KneadData, using parallel, with the following command:
+First, we want to activate our `conda` environment where KneadData and our other tools for this tutorial are installed:
+
+```
+conda activate taxonomic
+```
+
+Then, run KneadData, using parallel, with the following command:
 
 ```
 parallel -j 1 --eta --link 'kneaddata -i1 {1} -i2 {2} -o kneaddata_out -db ~/CourseData/MIC_data/tools/GRCh38_PhiX --bypass-trim --remove-intermediate-output' ::: raw_data/*R1_subsampled.fastq.gz ::: raw_data/*R2_subsampled.fastq.gz
