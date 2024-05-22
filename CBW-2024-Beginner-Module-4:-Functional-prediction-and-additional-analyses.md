@@ -499,7 +499,7 @@ maaslin$feature = gsub("\\RCP2.54", "RCP2-54", maaslin$feature) #replace anythin
 maaslin$feature = gsub("\\.", ";", maaslin$feature) #replace any remaining . with ;
 maaslin = maaslin[maaslin$qval <= 0.1, ]
 ```
-**Hint**: It should just be within the ```read.csv``` function that you need to make changes!
+**Hint**: Make sure that you check the names that you have in the maaslin table! You might need to replace some other taxon names like we have for RCP2.54. 
 
 Now we'll do the same for ALDEx2:
 ```
@@ -825,6 +825,8 @@ Read in MaAsLin2 results:
 maaslin = read.csv(paste(folder, "MaAsLin2_out_taxa_Description_3/significant_results.tsv", sep=""), sep="\t")
 maaslin$feature = gsub("\\g__Burkholderia.Caballeronia.Paraburkholderia", "g__Burkholderia-Caballeronia-Paraburkholderia", maaslin$feature)
 maaslin$feature = gsub("\\RCP2.54", "RCP2-54", maaslin$feature)
+maaslin$feature = gsub("\\__WPS.2", "__WPS-2", maaslin$feature)
+maaslin$feature = gsub("\\JG36.TzT.191", "JG36-TzT-191", maaslin$feature)
 maaslin$feature = gsub("\\.", ";", maaslin$feature)
 maaslin = maaslin[maaslin$qval <= 0.1, ]
 ```
@@ -857,8 +859,8 @@ microbiome::boxplot_abundance(physeq_relabun, x='Description_3', y=single_taxon,
 
 Plot all taxa:
 ```
-for(i in 1:length(taxa_d3)) {
-  print(microbiome::boxplot_abundance(physeq_relabun, x='Description_3', y=taxa_d3[i]) + ggtitle(str_replace(taxa_d3[i], ';f__', '\nf__')) + ylab('Relative abundance (%)'))
+for (i in 1:length(taxa_d3)) {
+  print(microbiome::boxplot_abundance(physeq_relabun, x='Description_1', y=taxa_d3[i]) + ggtitle(str_replace(taxa_d3[i], ';f__', '\nf__')) + ylab('Relative abundance (%)'))
 }
 ```
 
