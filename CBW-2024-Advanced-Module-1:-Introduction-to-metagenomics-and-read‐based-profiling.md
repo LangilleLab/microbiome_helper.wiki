@@ -322,7 +322,7 @@ An important step in analyzing sequencing data is rarefaction. Rarefaction invol
 
 Generally, it is a good idea to start by manually removing rare taxa. It is common to remove taxa that have less than 20 reads across all samples in our dataset. To do this, we will use the `prune_taxa()` command from phyloseq.
 
-##Pruning
+## Pruning
 
 If we view the `otu_table` of `Bacteria`, we will see as we scroll through that there are many taxa that appear sparsely across the different samples.
 ```
@@ -357,7 +357,7 @@ hist(taxa_sums(bacteria), breaks = 2000, xlim = c(0,1000), main = "Taxa Sums aft
 From the scale of the y-axes, we can see that this has pruned many of the rare taxa. This can be verified by viewing the `otu_table` with `View(bacteria@otu_table)`.
 
 
-##Rarefy
+## Rarefy
 To rarefy our dataset, we must first visualize the _rarefaction curve_ of our samples using the **vegan** package. To do this, we need to create a dataframe that vegan can work with from our Phyloseq object `bacteria`.
 
 ```
