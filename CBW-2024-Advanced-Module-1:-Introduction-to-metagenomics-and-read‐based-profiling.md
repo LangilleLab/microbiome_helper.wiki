@@ -6,6 +6,7 @@
   * [Visualization with FastQC](#visualization-with-fastqc)
   * [Filtering with Kneaddata](#filtering-with-kneaddata)
 * [Generating Taxonomic Profiles](#generating-taxonomic-profiles)
+  * [Annotation with Kraken2/Bracken](#annotation-with-kraken2bracken)
 
 
 [Working in R Studio](#working-in-r-studio)
@@ -169,36 +170,85 @@ conda install bioconda::perl-parallel-forkmanager
 
 ## Generating Taxonomic Profiles
 
-Check number of reads in output:
+First, we should see how many reads are in our concatenated samples. Since `.fastq` files have 4 lines per read, we can divide the number of lines in the file by 4 to count the reads. Use the following command to check number of lines in the output files:
 ```
 wc -l cat_reads/*
 ```
 
-concatenate the raw data, then unzip it (the ";" lets you enter multiple command lines that will execute in series).
+Woah! There's almost nothing left in most of these files! One even has zero reads! From this, we can infer that KneadData found the majority of our reads aligned to the human genome, leaving us with very few sequences to look for microbial reads. This is not entirely uncommon, however the fact that our input reads are actually subsets of _much_ larger samples exacerbated this effect.
+
+For the purpose of this tutorial, we will instead continue with the **raw data** instead of our filtered data. **We are only doing this to demonstrate the tools for the purposes of this tutorial. This is NOT standard practice. In practice, you SHOULD NOT use unfiltered metagenomic data for taxonomic annotation.**
+
+To continue, we will concatenate the raw data, then unzip it (the `;` lets you enter multiple command lines that will execute in series when you press enter).
 ```
-perl ~/CourseData/MIC_data/AMB_data/scripts/concat_paired_end.pl -p 4 -o cat_reads_full raw_data/*.fastq.gz
+perl ~/CourseData/MIC_data/AMB_data/scripts/concat_paired_end.pl -p 4 -o cat_reads_full raw_data/*.fastq.gz;
 gunzip cat_reads_full/*.gz
 ```
 
-Run Kraken.
+Now let's check how many reads we are dealing with:
+```
+wc -l cat_reads_full/*
+```
+How many reads are in each sample?
+
+
+### Annotation with Kraken2/Bracken
+
+Now that we have our reads of interest, we want to understand _what_ these reads are. To accomplish this, we use tools which **annotate** the reads based on different methods and databases. There are many tools which are capable of this, with varying degrees of speed and precision. For this tutorial, we will be using Kraken2 for fast exact k-mer matching against a database. 
+
+Our lab has also investigated which parameters impact tool performance in [this Microbial Genomics paper](https://pubmed.ncbi.nlm.nih.gov/36867161/). One of the most important factors is the contents of the database, which should include as many taxa as possible to avoid the reads being assigned an incorrect taxonomic label. Generally, the bigger and more inclusive database, the better. However, due to the constraints of our cloud instance, we will be using a "Standard 8GB" index [provided by the Kraken2 developers](https://benlangmead.github.io/aws-indexes/k2). For your convenience, the database is already available on your instance.
+
+First, you must create the appropriate output directories, or Kraken2 will not write any files. Using `parallel`, we will then run Kraken2 for our concatenated reads as shown below:
 
 ```
-parallel -j 2 --eta 'kraken2 --db ~/CourseData/MIC_data/tools/k2_standard_08gb --output kraken2_outraw/{/.}.kraken --report kraken2_kreport/{/.}.kreport' {} ::: cat_reads/*.fastq.gz
+parallel -j 1 --eta 'kraken2 --db ~/CourseData/MIC_data/tools/k2_standard_08gb --output kraken2_outraw/{/.}.kraken --report kraken2_kreport/{/.}.kreport --confidence 0 {}' ::: cat_reads_full/*.fastq
 ```
+This process can take some time. While this runs, let's learn about what our command is doing!
+* We first specify our options for parallel, where:
+  * the `-j 1` option specifies that we want to run two jobs concurrently;
+  * the `--eta` option will count down the jobs are they are completed;
+  * after the program contained in quotation marks, we specify our input files with `:::`, and use a regex to match all of the concatenated, unzipped `.fastq` files.
+* We then describe how we want `kraken` to run:
+  * by first specifying the location of the database with the `--db` option;
+  * then specifying the output directory for the raw kraken annotated reads;
+    * notice that we use a special form of the brackets here, `{/.}`, this is a special function of `parallel` that will remove both the file path and extension when substituting the input into our `kraken` command. This is useful when files are going into different directories, and when we want to change the extension.
+  * similarly, we also specify the output of our "report" files with the `--report` option;
+  * the `-confidence` option allows us to filter annotations below a certain threshold (a float between 0 and 1) into the unclassified node. We are using `0` because our samples are already subset, however this should generally be higher. See [our paper](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10132073/#:~:text=Comparison%20of%20key%20performance%20metrics%20at%20the%20read%20level) for more information.
+  * and finally, we use the empty brackets `{}` for `parallel` to tell `kraken` what our desired input file is.
 
-Run Bracken.
+
+With Kraken2, we have annotated the reads in our sample with taxonomy information. If we want to use this to investigate diversity metrics, we need to find the abundances of taxa in our samples. This is done with Kraken2's companion tool, Bracken (Bayesian Reestimation of Abundance with KrakEN). 
+
+Let's run Bracken on our Kraken2 outputs!
 
 ```
 parallel -j 2 --eta 'bracken -d ~/CourseData/MIC_data/tools/kraken2_standard_08gb -i {} -o bracken_out{/.}.species.bracken -r 100 -l S -t 1' ::: kraken2_kreport/*.kreport
 ```
 
+After all of this, we are almost ready to create some profiles from our samples! The last step is to put everything into a format that R can easily handle. One standard format is the `.biom` format, which is a recognized standard for the [Earth Microbiome Project](http://www.earthmicrobiome.org/) and is supported by the [Genomics Standards Consortium](http://gensc.org/).
 
-run kraken-biom:
+To transform our data, we will use **kraken-biom**, a tool which takes the `.kreport` files output by `bracken` and creates a new, combined file in the `.biom` format. This tool can also incorporate our sample metadata, and it is easier to merge this information now versus later.
 
+First, we will have to copy the metadata file to our working directory:
 
 ```
-kraken-biom.py kraken2_kreport/*bracken_species.kreport -m mgs_metadata.tsv -o mgs.biom --fmt json
+cp ~/CourseData/MIC_data/AMB_data/amb_module1/mgs_metadata.tsv .
 ```
+
+Let's have a look at this file, try reading it with `cat`
+
+Now that we have our metadata, let's run `kraken-biom` and merge our samples to one organized output file:
+
+```
+kraken-biom kraken2_kreport/*bracken_species.kreport -m mgs_metadata.tsv -o mgs.biom --fmt json
+```
+* The inputs are a positional argument, and `kraken-biom` will accept lists. We can match all of our desired bracken-corrected `.kreport` files with the regex `kraken2_kreport/*bracken_species.kreport`
+* the `-m` option is for specifying our metadata file. Note that `kraken-biom` is picky about the order of the metadata, so the entries in the list should be in the same order that your files are found. Typically this is in alphanumeric/dictionary order.
+* the `-o` option specifies our output file.
+* the `--fmt` option specifies that we want the output to be in `json` format, which is not the default behavior of the program. JSON is a text-based version of the BIOM format, as opposed to HDF5 which is a binary file format.
+
+Now, with all of that, we should have our final `mgs.biom` file ready to go! You can check out what this file looks like (it's a single line so `head` will not work here). It can be cumbersome to look at, but there are patterns. Fortunately, R is much better at reading these files than we are!
+
 
 # Working in R
 
