@@ -7,6 +7,7 @@
   * [Filtering with Kneaddata](#filtering-with-kneaddata)
 * [Generating Taxonomic Profiles](#generating-taxonomic-profiles)
   * [Annotation with Kraken2/Bracken](#annotation-with-kraken2bracken)
+  * [Annotation with MetaPhlAn](#annotation-with-metaphlan)
   * [Preparing our Files for Analysis](#preparing-our-files-for-analysis)
 
 
@@ -17,6 +18,7 @@
   * [Pruning](#pruning)
   * [Rarefy](#rarefy)
 * [Alpha Diversity](#alpha-diversity)
+* [Beta Diversity](#beta-diversity)
 
 
 
@@ -231,6 +233,34 @@ Let's run Bracken on our Kraken2 outputs!
 ```
 parallel -j 2 --eta 'bracken -d ~/CourseData/MIC_data/tools/kraken2_standard_08gb -i {} -o bracken_out{/.}.species.bracken -r 100 -l S -t 1' ::: kraken2_kreport/*.kreport
 ```
+Some notes about this command:
+* `-d` specifies the database we want to use. It should be the same database we used when we ran Kraken2;
+* `-i` is our input file(s);
+* `-o` is where and what we want the output files to be;
+* `-r` is the read length to get all classifications for, the default is 100;
+* `-l` is the taxonomic level at which we want to estimate abundances;
+* `-t` is the number of reads required prior to abundance estimation to perform re-estimation
+
+## Annotation with MetaPhlAn
+
+Another tool that is commonly used for taxonomic annotation of metagenomic sequences is MetaPhlAn. This tool is different from Kraken2 in that it uses a database of marker genes, instead of a collection of genomes. We will use MetaPhlAn 3 for this tutorial, but a newer version (4) utilizing a larger database is available. First, let's make an output folder. Then, we can run the following:
+
+```
+parallel -j 2 --eta 'metaphlan --input_type fastq --bowtie2db ~/CourseData/MIC_data/tools/CHOCOPhlAn_201901 --no_map -o metaphlan_out/{/.}.mpa {}' ::: cat_reads/*.fastq
+```
+
+
+Similar to Kraken2, MetaPhlAn will output individual files for each sample. We can use a utility script from MetaPhlAn to merge our outputs into one table.
+
+```
+python ~/CourseData/MIC_data/AMB_data/scripts/merge_metaphlan_tables.py metaphlan_out/*.mpa > metaphlan_out/mpa_merged_table.txt
+```
+
+If we view this new combined table, we will see three key things: 
+1. First, the output format is different to that of Kraken2, where the full taxonomic lineages are expanded line by line. 
+2. Second, MetaPhlAn only outputs relative abundances for each taxonomic node, whereas Kraken2 (before re-analysis with Bracken) will output absolute numbers of reads assigned to each taxonomic node.
+3. Third, the number of taxa that MetaPhlAn finds is _much_ smaller than Kraken2. This is partially due to us using a low confidence threshold with Kraken2, but this discrepancy between the two tools tends to hold true at higher confidence thresholds as well. [See our paper](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10132073/#:~:text=Classification%20of%20real%20metagenome%20datasets) for more info about how these tools perform compared to each other.
+
 
 ## Preparing our files for Analysis
 
@@ -303,10 +333,22 @@ data@tax_table@.Data <- substring(data@tax_table@.Data, 4)
 colnames(data@tax_table@.Data)<- c("Kingdom", "Phylum", "Class", "Order", "Family", "Genus", "Species")
 bacteria<-subset_taxa(data, Kingdom == "Bacteria")
 ```
-* The first command strips all the taxonomic names of their first 3 characters, which removes those pesky leading `k__` strings. 
-* The second command creates a character vector of the taxonomic levels to replace the "Ranks" in the table, and replaces those column names. 
+So, what's this doing to our data?
+* The first command strips all the taxonomic names of their first 3 characters, which removes those pesky leading `k__` strings. We are directly modifying the vectors within the data frame with the `substr()` command. The parameters of this command tell R we only want the strings starting at the 4th character, which skips the letter and two underscores (i.e. `k__).
+* The second command creates a character vector of the taxonomic levels to replace the "Ranks" in the table, and replaces those column names.
 * The third command subsets all of the taxa in our data to only bacteria, by selecting only taxa with `"Bacteria"` as their `Kingdom` column entry in the `tax_table`. 
+
 Now if you run `View(data@tax_table)`, the resulting output should look much cleaner!
+
+And, a quick way to check if this worked is to execute the following command in your console. This looks for unique values in the "Kingdom" row of the taxonomy table, after coercing it to a data frame:
+```
+unique(as.data.frame(bacteria@tax_table@.Data)$Kingdom)
+```
+Which should only return 1 unique string:
+```
+[1] "Bacteria"
+```
+
 
 # Remove Rare Taxa and Rarefy
 
@@ -349,7 +391,6 @@ Some notes about this command:
 With that, we can re-visit our histogram and see what this pruning has done:
 
 ```
-
 #View the histogram of taxa sums after we remove the rare taxa.
 hist(taxa_sums(bacteria), breaks = 2000, xlim = c(0,1000), main = "Taxa Sums after Pruning")
 ```
@@ -398,12 +439,44 @@ Excellent! Now that our data is imported, formatted, and rarefied, we can finall
 
 # Alpha Diversity
 
-```{r}
+Alpha diversity is a metric that evaluates the different types of taxa in a given sample. Different alpha diversity methods typically use calculations based on different components of the sample, which are:
 
+* _Richness:_ the number of taxa in a sample.
+* _Evenness:_ the distribution of abundances of the taxa in a sample (i.e. similarities/differences in read quantity per taxa).
+
+Some methods use only one of these components, some will use a combination of both, and others use neither. There are many indices to choose from, but some common ones are:
+* Observed taxa: The number of different taxa (richness)
+* Chao1 index: another measure of richness, more sensitive to rare taxa
+* Shannon index: a combination of richness and evenness, with more weight to the richness component.
+* Simpson index: a combination of richness and evenness, with more weight to the evenness component.
+* Fisher's diversity index / Fisher's alpha was one of the first methods to calculate the relationship between the number of different taxa and the abundance of individual taxa
+
+Try adding or changing the measures to see how they compare to one another. Also, try changing value of "x" to different (categorical) metadata variables. How can you use the `View()` command to see what metadata you can choose from?
+
+```{r}
 #Plot alpha diversity with several metrics.
-#Try changing value of "x" to different (categorical) metadata variables.
 plot_richness(physeq = rarefied, x="diagnosis", color = "diagnosis", measures = c("Observed", "Shannon", "Fisher")) + geom_boxplot() +theme(axis.text.x = element_text(angle = 45, vjust = 1, hjust=1))
 ```
+
+Your plots will look something like the following:
+
+![image](https://github.com/LangilleLab/microbiome_helper/assets/106988687/2c9dd861-585f-4926-a80c-0e1bd0cac0cb)
+
+We can see that the groups are not identical, and that the different indices yield different plots. As well, some indices are similar to each other (like observed taxa and Fisher's alpha). Since we see differences in both the Shannon and Simpson plots, we can say that there are differences in both richness and evenness between our CD and non-IDB sample groups.
+
+
+# Beta Diversity
+
+Beta diversity is another useful metric we use to compare microbiome compositions. Specifically, beta diversity is used to evaluate the differences between entire samples in a dataset. You can imagine that each sample is compared to one another, and the "distance" between these samples is calculated, such that we get a symmetric matrix of pairwise comparisons.
+
+| | Sample A | Sample B | Sample C |
+|---|:---:|:---:|:---:|
+Sample A | 1 | A vs B | A vs C |
+Sample B | B vs A | 1 | B vs C |
+Sample C | C vs A | C vs B | 1 | 
+
+
+
 ```{r}
 #Transforms our phyloseq otu table; we are normalizing to a percent of 1.
 percentages <- transform_sample_counts(rarefied, function(x) x*100 / sum(x))
