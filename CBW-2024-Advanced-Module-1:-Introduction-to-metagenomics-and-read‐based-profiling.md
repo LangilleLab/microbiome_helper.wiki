@@ -309,7 +309,7 @@ We can see what the phyloseq object looks like by using:
 ```
 View(data)
 ```
-With this, we can see that it is a special object that should contain `otu_table`, `tax_table`, and `sam_data` objects within it. What do each of these objects within `data` represent?
+With this, we can see that it is a special object that should contain `otu_table`, `tax_table`, and `sam_data` objects within it. We can additionally inspect each of these elements with the `View()` function, specifying what we are looking for inside the phyloseq object. This command takes the form: `View(data@sam_data)`, where the string following the `@` sign is what we want to see. What do each of these objects within `data` represent?
 
 Next, we will do some housekeeping with the phyloseq object we have created with the `import-biom()` function. If we look at the `tax_table` with the following:
 ```
@@ -481,7 +481,7 @@ To capture beta diversity, we use some metric to calculate these pairwise distan
 * Weighted UniFrac: accounts for phylogenetic distances between present and absent taxa, weighted by taxa abundance
 * Unweighted UniFrac: accounts for phylogenetic distances between present and absent taxa
 
-Once we decide on the metric(s) to use, we then have to consider how to ordinate our data. Ordination is the method by which we take our data points in multidimensional space and project them them to lower dimensional, i.e. 2D space. This allows us to mo re intuitively 
+Once we decide on the metric(s) to use, we then have to consider how to ordinate our data. Ordination is the method by which we take our data points in multidimensional space and project them them to lower dimensional, i.e. 2D space. This allows us to more intuitively visualize our data and the differences between groups.
 
 Common ordination methods include:
 * Principal Coordinate Analysis (PCoA) uses eigenvalue decomposition of the distance matrix for normally distributed data
@@ -512,13 +512,17 @@ plot_ordination(physeq = percentages, ordination = ordination, color="diagnosis"
 ```
 
 Your plot should look something like the following:
+
 ![image](https://github.com/LangilleLab/microbiome_helper/assets/106988687/200623fd-fc27-4999-a64d-c94ea351ce2c)
 
-
-Try substituting the `color` parameter with some different categories from our metadata. What does this do to the plot?
+Now, try substituting the `color` parameter with some different categories from our metadata. Recall how to view the metadata. What does this do to the plot?
 
 As well, you can change the parameters of the ordination, then run the `plot_ordination()` function again. How does this change the plot?
 
+
+# Relative Abundances
+
+Another useful way to visualize the microbial composition of our samples is through the use of stacked bar charts. These charts break down the relative abundances of different taxa in our samples, informing us more about _who_ is making up the communities. Additionally, we can compare our samples side-by-side to see if there are distinct separations between our groups.
 
 
 ```{r}
