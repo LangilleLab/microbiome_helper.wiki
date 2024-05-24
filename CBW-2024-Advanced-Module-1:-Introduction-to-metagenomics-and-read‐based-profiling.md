@@ -554,7 +554,7 @@ Our `Family` data is categorical, so we have essentially just created a new "Fam
 percentages_df$Family <- as.factor(percentages_df$Family)
 ```
 
-# Selecting our Colours
+## Selecting our Colours
 
 Additionally, we can choose the colours of our chart. By default, it will be grayscale, and that's no fun! The RColorBrewer package [provides many palettes](https://r-graph-gallery.com/38-rcolorbrewers-palettes.html) to choose from for different types of data. We can use the "Spectral" palette, but have a problem: "Spectral" only has 11 colours, but we have more than 11 families! We can fix this by using the `colorRampPalette()` function from the "grDevices" package, which interpolates new colours with a given palette.
 
@@ -606,7 +606,6 @@ So far, we have looked at how the groups differ from each other at different lev
 With taxonomic annotation tools, it can sometimes be difficult to accurately resolve the taxonomy at species and strain levels. For our demonstration, we will again agglomerate the taxa in our dataset, but to the Genus level instead of Family. We will create a new object using use the same `tax_glom()` function as before, but this time start with our `rarefied` phyloseq object. This is because it has not been transformed to relative abundances.
 
 ```{r}
-#Agglomerate taxa of the same type to the genus level.
 hm <- tax_glom(rarefied, taxrank = "Genus")
 ```
 
@@ -618,6 +617,13 @@ The following command will use the `taxa_sums()` function to first sum up how ma
 hm<-prune_taxa(names(sort(taxa_sums(hm),decreasing=TRUE)[1:20]), hm)
 ```
 
+Let's also change the column names of our matrix. Currently, they are the names of our bracken output files, but we can swap them with the values from `ID` stored in the phyloseq object.
+
+```
+#change column names to sample IDs
+colnames(hm)<-rarefied@sam_data$ID
+```
+
 Now, we should format our reduced dataset into a matrix, so our `Heatmap()` function will be able to handle it. We only need the `otu_table` from `hm`, so we can extract it and then coerce it to the matrix class. Doing this converts all of the numbers in the dataframe to the numeric class.
 
 ```
@@ -626,23 +632,37 @@ hm<-as.matrix(otu_table(hm))
 
 If we inspect our matrix with `View()`, we will see that the row names are not actually taxonomic names, but the taxID's. This is not particularly useful for us because taking the time to look up what each of these taxIDs are on the NCBI taxonomy browser is very inefficient. So, we should interchange these taxIDs with the corresponding genus name.
 
-A quick note, the `tax_glom()` function works somewhat counterintuitively with the taxIDs. 
+A quick note, the `tax_glom()` function works somewhat counterintuitively with the taxIDs. If several species get collapsed into one genera, the taxID of the first species in that genera gets assigned. So, the taxIDs we have do not correspond to a genus node in NCBI, but one of the original species. This is ok though, because we can still get the genus name from this taxID using the taxonomizr package from NCBI. 
 
+The first time you use this package, you will build and store a SQL database that the functions will rely on. In our case, however, the database is already stored on your virtual instance, so this command will just tell R where to look for it.
 
-prepareDatabase(sqlFile = 'accessionTaxa.sql', tmpDir = "/scratch/benfish/", getAccessions = FALSE)
+```
+prepareDatabase(sqlFile = 'accessionTaxa.sql', tmpDir = "~/CourseData/MIC_data/tools/", getAccessions = FALSE)
+```
 
-#Get the genus name corresponding to the TaxID in the phyloseq object
+Now, using the `taxa_names()` function we can get the 20 top taxIDs from our `hm` object. This provides a character vector to the `getTaxonomy()` function, which will return the genus name for each taxID, and store them in a new matrix `genera` like so:
+
+```
 genera<-getTaxonomy(ids = taxa_names(hm), sqlFile = "accessionTaxa.sql", desiredTaxa = "genus")
+```
 
+With this, we can replace the taxIDs with their corresponding genera names. This works because we obtained the genera in the same order that the IDs are in the matrix.
+
+```
 rownames(hm)<-genera
+```
 
-#change column names to sample IDs
-colnames(hm)<-rarefied@sam_data$ID
+Finally, we are going to transform our data by taking the base 2 logarithm of all of the abundance values in our matrix. This will allow us to discern more easily between the values that fall in the middle of the range of abundances.
 
-#format hm to logarithmic scale.
+```
 hm<-log2(hm)
-#remove "-Inf" values and replace with 0.
+```
+
+Now if we inspect `hm` with `View()`, there are some new values in our matrix. As well, you may notice that `-Inf` has appeared in several places. This is because any logarithm of 0 is undefined, so R substituted this value when doing the transformation. We can fix this by simply replacing `-Inf` with `0` in our matrix.
+
+```
 hm[hm=="-Inf"]<-0
+```
 
 
 #generate the annotation bar for the heatmap.
