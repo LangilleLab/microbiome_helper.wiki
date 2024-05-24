@@ -475,19 +475,49 @@ Sample A | 1 | A vs B | A vs C |
 Sample B | B vs A | 1 | B vs C |
 Sample C | C vs A | C vs B | 1 | 
 
+To capture beta diversity, we use some metric to calculate these pairwise distances between samples. There are several to choose from, but the most common include:
+* Bray-Curtis dissimilarity: takes into account presence/absence and abundance of taxa 
+* Jaccard distance: takes into account only presence/absence of taxa
+* Weighted UniFrac: accounts for phylogenetic distances between present and absent taxa, weighted by taxa abundance
+* Unweighted UniFrac: accounts for phylogenetic distances between present and absent taxa
 
+Once we decide on the metric(s) to use, we then have to consider how to ordinate our data. Ordination is the method by which we take our data points in multidimensional space and project them them to lower dimensional, i.e. 2D space. This allows us to mo re intuitively 
+
+Common ordination methods include:
+* Principal Coordinate Analysis (PCoA) uses eigenvalue decomposition of the distance matrix for normally distributed data
+* Non-metric Multidimensional Scaling (NMDS) uses iterative rank-order calculations of the distance matrix for non-normally distributed data
+
+Any combinations of the above metrics and methods can be used, depending on the type of data to be analyzed. For our dataset, we will be using the Bray-Curtis dissimilarity and PCoA method. Fortunately, all of these can easily be implemented in R.
+
+## Preparing the Data
+
+First, we will create a relative abundance table from our OTU table. This can be done by transforming our sample counts to a percentage (float) between 0 and 1 using the `transform_sample_counts()` function from phyloseq:
 
 ```{r}
-#Transforms our phyloseq otu table; we are normalizing to a percent of 1.
 percentages <- transform_sample_counts(rarefied, function(x) x*100 / sum(x))
-
-#Plot the beta diversity graph
-#First make the ordination table.
-ordination<-ordinate(physeq = percentages, method = "PCoA", distance = "bray")
-#Then using the table, plot the graph.
-plot_ordination(physeq = percentages, ordination = ordination, color="diagnosis") +
-  geom_point(size=10, alpha=0.1) + geom_point(size=5) + stat_ellipse(type = "t", linetype = 2) 
 ```
+Now, we have a new phyloseq object `percentages` in which the abundances are relative. With this object we can create an ordination by selecting our `method` and `distance` metric. Fortunately, the `ordinate` function from phyloseq can do this transformation in one step:
+
+```
+ordination<-ordinate(physeq = percentages, method = "PCoA", distance = "bray")
+```
+
+## Plot the Data
+
+We are ready to plot our ordination! In this step, we have to specify what data we are using and what our ordination object is. Additionally, we can select our metadata group of interest with the `color` parameter.
+
+```
+plot_ordination(physeq = percentages, ordination = ordination, color="diagnosis") +
+  geom_point(size=10, alpha=0.1) + geom_point(size=5) + stat_ellipse(type = "t", linetype = 2) + theme(text = element_text(size = 20)) +  ggtitle("Beta Diversity", subtitle = "Bray-Curtis dissimilarity")
+```
+
+Your plot should look something like the following:
+![image](https://github.com/LangilleLab/microbiome_helper/assets/106988687/200623fd-fc27-4999-a64d-c94ea351ce2c)
+
+
+Try substituting the `color` parameter with some different categories from our metadata. What does this do to the plot?
+
+As well, you can change the parameters of the ordination, then run the `plot_ordination()` function again. How does this change the plot?
 
 
 
