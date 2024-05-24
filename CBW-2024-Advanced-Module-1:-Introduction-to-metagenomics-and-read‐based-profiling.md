@@ -1,5 +1,5 @@
 
-
+## Part 1:
 [Working on the Command line](#working-on-the-command-line)
 * [A Crash Course in GNU Parallel](#a-crash-course-in-gnu-parallel)
 * [Quality Control](#quality-control)
@@ -9,9 +9,7 @@
   * [Annotation with Kraken2/Bracken](#annotation-with-kraken2bracken)
   * [Annotation with MetaPhlAn](#annotation-with-metaphlan)
   * [Preparing our Files for Analysis](#preparing-our-files-for-analysis)
-
-
-
+## Part 2:
 [Working in RStudio](#working-in-rstudio)
 * [Setup, Importing and Formatting Data](#setup-importing-and-formatting-data)
 * [Remove Rare Taxa and Rarefy](#remove-rare-taxa-and-rarefy)
@@ -20,10 +18,12 @@
 * [Alpha Diversity](#alpha-diversity)
 * [Beta Diversity](#beta-diversity)
 * [Visualization with Stacked Bar Charts](#visualization-with-stacked-bar-charts)
+  * [Formatting the Data](#formatting-the-data)  
+  * [Selecting our Colours](#selecting-our-colours)  
+  * [Creating the Plot](#creating-the-plot)
 * [Visualization with Heatmaps](#visualization-with-heatmaps)
-
-
-
+  * [Formatting the Data](#formatting-the-data-1)
+  * [Annotate and Generate the Heatmap](#annotate-and-generate-the-heatmap)
 
 Bioinformatic Tool Citations
 * [Parallel](https://www.gnu.org/software/parallel/parallel_tutorial.html)
@@ -34,9 +34,6 @@ Bioinformatic Tool Citations
 * Bracken
 * Kraken-biom
 * MetaPhlAn 3.1
-
-
-
 
 
 # Working on the Command Line
@@ -674,15 +671,32 @@ The annotation will be a bar that sits on top of the heatmap, and indicates whic
 ha <- HeatmapAnnotation(Diagnosis = rarefied@sam_data$diagnosis, show_legend = TRUE)
 ```
 
-#sort the dendrogram that accompanies the heatmap.
-col_dend = dendsort(hclust(dist(t(hm))))
+Another useful step in preparation of the heatmap is sorting the dendrogram that accompanies it. `Heatmap()` will do hierarchical clustering by default and sort the nodes of the resulting dendrogram. However, we can elect to use a different sorting algorithm, such as `dendsort()`. To do this, we have to generate our own hierarchical cluster of the data with `hclust()`, then apply `dendsort()` to the product and save it as an object.
 
+```
+col_dend = dendsort(hclust(dist(t(hm))))
+```
+
+One last preparation step! We should pick what colour gradient we want the heatmap to use. Again, we can use the RColorBrewer package, but this time using a palette that is good for continuous data, called a [sequential palette](https://r-graph-gallery.com/38-rcolorbrewers-palettes.html#:~:text=types%20of%20palettes%20%3A-,Sequential%20palettes,-are%20suited%20to). We will then ramp the colours to a larger number so that we create a nice gradient. I like "RdPu" as a palette, but you could choose your own as well!
+
+```
+colours<- colorRampPalette(brewer.pal(9,"RdPu"))(256)
+```
+
+We're finally there! now we can put it all together with the `Heatmap()` function from ComplexHeatmap. In this command, we will use the parameters to specify our matrix containing the data, our custom dendrogram, and our annotation bar. You can also elect whether to show the row dendrogram by changing/removing the `show_row_dend` parameter. Let's plot it!
+
+```
 Heatmap(hm, cluster_columns = col_dend,
-                show_row_dend = FALSE, col = col,
+                show_row_dend = FALSE, col = colours,
                 top_annotation = ha,
                 row_dend_width = unit(30,"mm"),
                 heatmap_legend_param = list(title = "Log(2)\nAbundance"))
 ```
 
+And your resulting heatmap should look something like the following:
 
+![image](https://github.com/LangilleLab/microbiome_helper/assets/106988687/e0bbfd25-7cf3-4438-864f-1e611b830bc5)
+
+Try changing your heatmap annotation to be another metadata variable. Does this cluster better or worse than `diagnosis`?
+Try changing the command at near the beginning of this module to create a different heatmap. Maybe look at the least abundant taxa? Or the top 30?
 
