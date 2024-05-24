@@ -522,21 +522,51 @@ As well, you can change the parameters of the ordination, then run the `plot_ord
 
 # Relative Abundances
 
-Another useful way to visualize the microbial composition of our samples is through the use of stacked bar charts. These charts break down the relative abundances of different taxa in our samples, informing us more about _who_ is making up the communities. Additionally, we can compare our samples side-by-side to see if there are distinct separations between our groups.
+Another useful way to visualize the microbial composition of our samples is through the use of stacked bar charts. These charts break down the relative abundances of different taxa in our samples, informing us more about _who_ is making up the communities. Additionally, we can compare our samples side-by-side to see if there are differences in the taxa abundances between samples. We will start by using the `percentages` object that we created in the beta diversity step.
 
+## Formatting the Data
+
+We can visualize any taxonomic level with stacked bar charts by collapsing the taxa to their respective nodes at that level. This is done by the `tax_glom()` phyloseq function, which "agglomerates" all of the taxa to the level we specify. Let's start by looking at the different families in our samples.
 
 ```{r}
-
-#convert to percentages
-#percentages <- transform_sample_counts(rarefied, function(x) x*100 / sum(x))
-#agglomerate taxa up to Family level. Then, convert to df with psmelt.
 percentages_glom <- tax_glom(percentages, taxrank = 'Family')
-percentages_df <- psmelt(percentages_glom)
-percentages_df$Family[percentages_df$Abundance < 1] <- "Family < 1.0 abundance"
-percentages_df$Family <- as.factor(percentages_df$Family)
+```
 
-#select colours
-phylum_colors_rel<- colorRampPalette(brewer.pal(11,"Spectral"))(length(levels(percentages_df$Family)))
+We can verify that this worked by viewing the `tax_table`. What happened to the data "below" the family level?
+
+Next, we want to "melt" our phyloseq object `percentages_glom` into a new dataframe for constructing our plot with ggplot2. We can do this with the `psmelt()` function and create a new data frame like so:
+
+```
+percentages_df <- psmelt(percentages_glom)
+```
+
+If we were to keep the data as is, we would be including every Family in our visualization. However, many of the families in our dataframe appear at low abundances across our dataset. This will make our bars look very cluttered, which is contrary to our objective of creating intuitive visualizations. So, it is useful to further collapse all of the families that occur below a certain abundance threshold. Let's try this with an arbitrary value of 1 percent. We can do this by checking all of the `Abundance` values in `percentages_df`, and if the value is less than 1 (i.e. 1 percent) the `Family` value will be replaced with the character string `Family < 1% abundance`.
+
+```
+percentages_df$Family[percentages_df$Abundance < 1] <- "Family < 1% abundance"
+```
+
+Our `Family` data is categorical, so we have essentially just created a new "Family" category for simplicity. In fact, nearly all of the data in our `percentages_df` dataframe is categorical, which presents a problem. Ggplot2 will want to separate our data by factor levels, so we have to coerce our metadata column of interest to the factor class. We can do this easily with the `as.factor()` function:
+
+```
+percentages_df$Family <- as.factor(percentages_df$Family)
+```
+
+#Selecting our Colours
+
+Additionally, we can choose the colours of our chart. By default, it will be grayscale, and that's no fun! The RColorBrewer package [provides many palettes](https://r-graph-gallery.com/38-rcolorbrewers-palettes.html) to choose from for different types of data. We can use the "Spectral" palette, but have a problem: "Spectral" only has 11 colours, but we have more than 11 families! We can fix this by using the `colorRampPalette()` function from the "grDevices" package, which interpolates new colours with a given palette.
+
+This command works by first using `brewer.pal(11,"Spectral")`, which returns a character vector of 11 colours in hexadecimal form. Then, we specify how many colours we want to "ramp" to by finding the number of unique factor levels, or Families, in our dataframe with `length(levels(percentages_df$Family))` which returns a numerical value. Finally, `colorRampPalette()(n)` creates a function that returns a new character vector of `n` hexadecimal colour codes, which we store in a new vector `colours`. Funny enough, we have exactly 11 factor levels within `Family`. However this method is useful when we want to look at more or less factors, like if we agglomerated the data to the Fhylum or Genus levels instead.
+
+```
+colors<- colorRampPalette(brewer.pal(11,"Spectral"))(length(levels(percentages_df$Family)))
+```
+
+Additionally, it will be helpful to see which samples come from each metadata group. Let's consider the `Diagnosis` column of our dataframe. We can differentiate between them by creating another character vector containing colours assigned to each group
+
+```
+c <- ifelse(percentages@sam_data$diagnosis == "CD", "red", "blue")
+```
 
 #Plot relative abundance 
 relative_plot <- ggplot(data=percentages_df, aes(x=ID, y=Abundance, fill=Family))+
@@ -544,13 +574,17 @@ relative_plot <- ggplot(data=percentages_df, aes(x=ID, y=Abundance, fill=Family)
   xlab("Sample ID")+
   ylab("Abundance (%)")+
   geom_bar(aes(), stat="identity", position="stack")+
-  scale_fill_manual(values = phylum_colors_rel)+
-  theme(axis.text.x = element_text(angle = 45, vjust = 1, hjust=1))
+  scale_fill_manual(values = colors)+
+  theme(axis.text.x = element_text(angle = 45, vjust = 1, hjust=1, colour = c))
 
 relative_plot
 
 
 ```
+
+![image](https://github.com/LangilleLab/microbiome_helper/assets/106988687/7c1e5950-6fbf-482e-9f2e-b34e786508d3)
+
+
 
 ```{r}
 
