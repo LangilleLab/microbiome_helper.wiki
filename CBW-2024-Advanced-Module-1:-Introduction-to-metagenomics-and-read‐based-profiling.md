@@ -282,7 +282,7 @@ Now that we have our metadata, let's run `kraken-biom` and merge our samples to 
 kraken-biom kraken2_kreport/*bracken_species.kreport -m mgs_metadata.tsv -o mgs.biom --fmt json
 ```
 * The inputs are a positional argument, and `kraken-biom` will accept lists. We can match all of our desired bracken-corrected `.kreport` files with the regex `kraken2_kreport/*bracken_species.kreport`
-* the `-m` option is for specifying our metadata file. Note that `kraken-biom` is picky about the order of the metadata, so the entries in the list should be in the same order that your files are found. Typically this is in alphanumeric/dictionary order.
+* the `-m` option is for specifying our metadata file. Note that `kraken-biom` is picky about the order of the metadata, so the entries in the list should be in the same order that your files are found. Typically this is in lexicographic order.
 * the `-o` option specifies our output file.
 * the `--fmt` option specifies that we want the output to be in `json` format, which is not the default behavior of the program. JSON is a text-based version of the BIOM format, as opposed to HDF5 which is a binary file format.
 
@@ -552,7 +552,7 @@ Our `Family` data is categorical, so we have essentially just created a new "Fam
 percentages_df$Family <- as.factor(percentages_df$Family)
 ```
 
-#Selecting our Colours
+# Selecting our Colours
 
 Additionally, we can choose the colours of our chart. By default, it will be grayscale, and that's no fun! The RColorBrewer package [provides many palettes](https://r-graph-gallery.com/38-rcolorbrewers-palettes.html) to choose from for different types of data. We can use the "Spectral" palette, but have a problem: "Spectral" only has 11 colours, but we have more than 11 families! We can fix this by using the `colorRampPalette()` function from the "grDevices" package, which interpolates new colours with a given palette.
 
@@ -567,6 +567,7 @@ Additionally, it will be helpful to see which samples come from each metadata gr
 ```
 c <- ifelse(percentages@sam_data$diagnosis == "CD", "red", "blue")
 ```
+## Creating the Plot
 
 Finally, we can plot our stacked bar chart! Using the `ggplot()` function, we will combine all of the data and objects we have prepared. We must specify our dataframe with the `data` parameter. As well, we must tell ggplot how we want the graph to look with `aes()`, or the aesthetic map. First, we have to specify what our axes are. Then, we must specify how the bars are to be "filled", or separated. And, we want to add a `theme()` which colours our X-axis labels by the `Diagnosis` group, using the character vector we made above.
 
@@ -593,27 +594,35 @@ Try using the `high_dysbiosis` metadata group. How do you have to change the `if
 
 
 # Visualization with Heatmaps
+
+
+
+So far, we have looked at how the groups differ from each other at different levels by diversity between `Diagnosis` groups, by comparing the distances between samples, and looking at how they differ taxonomically. However, we have yet to comprehensively look at the taxa inside of our samples. Heatmaps are a great way to visualize this information, and you will see that it allows us to easily directly compare the taxa making up the samples.
+
+## Formatting the data
+
+With taxonomic annotation tools, it can sometimes be difficult to accurately resolve the taxonomy at species and strain levels. For our demonstration, we will again agglomerate the taxa in our dataset, but to the Genus level instead of Family. We will use the same `tax_glom()` function as before, but this time start with our `rarefied` phyloseq object. This is because it has not been transformed to relative abundances.
+
 ```{r}
-
-#prepareDatabase(sqlFile = 'accessionTaxa.sql', tmpDir = "ben/", getAccessions = FALSE)
-prepareDatabase(sqlFile = 'accessionTaxa.sql', tmpDir = "/scratch/benfish/", getAccessions = FALSE)
-
 #Agglomerate taxa of the same type to the genus level.
 hm <- tax_glom(rarefied, taxrank = "Genus")
+```
+
+This still leaves us with lots of genera, which we can count with the following command: `length(get_taxa_unique(rarefied, taxonomic.rank = "Genus"))`. This returns 64! We should now consider how we want our geatmap to look
 
 #Reduce our dataset to the top 20 taxa.
 hm<-prune_taxa(names(sort(taxa_sums(hm),TRUE)[1:20]), hm)
 
-#Get the genus name corresponding to the TaxID in the phyloseq object
-genera<-getTaxonomy(ids = taxa_names(hm), sqlFile = "accessionTaxa.sql", desiredTaxa = c("genus"))
 
 #To create the heatmap, get the otu table into dataframe format. 
 hm<-as.matrix(otu_table(hm))
 
-#Change the taxonomy labels from TaxIDs to scientific names.
-for(i in 1:length(rownames(hm))){
-  rownames(hm)[i]<-genera[i]
-}
+prepareDatabase(sqlFile = 'accessionTaxa.sql', tmpDir = "/scratch/benfish/", getAccessions = FALSE)
+
+#Get the genus name corresponding to the TaxID in the phyloseq object
+genera<-getTaxonomy(ids = taxa_names(hm), sqlFile = "accessionTaxa.sql", desiredTaxa = "genus")
+
+rownames(hm)<-genera
 
 #change column names to sample IDs
 colnames(hm)<-rarefied@sam_data$ID
@@ -623,25 +632,19 @@ hm<-log2(hm)
 #remove "-Inf" values and replace with 0.
 hm[hm=="-Inf"]<-0
 
-#define colour palette for heatmap.
-col <- colorRampPalette(brewer.pal(9, "RdPu"))(256)
-#define colours for heatmap "annotation," which will indicate some metadata category. Each value must have a corresponding character and colour in the character vector.
-colha <- list(Diagnosis = c("CD" = "#E41A1C", "nonIBD" = "#377EB8"))
 
 #generate the annotation bar for the heatmap.
-ha <- HeatmapAnnotation(Diagnosis = rarefied@sam_data$diagnosis, col = colha, show_legend = TRUE)
+ha <- HeatmapAnnotation(Diagnosis = rarefied@sam_data$diagnosis, show_legend = TRUE)
 
-#ha<-HeatmapAnnotation(foo = anno_block(gp = gpar(fill = 1:10)),
-    #column_km = 2)
 
 #sort the dendrogram that accompanies the heatmap.
 col_dend = dendsort(hclust(dist(t(hm))))
 
-Heatmap(hm, cluster_columns = col_dend, show_row_dend = FALSE, col = col,
-                 row_names_gp = gpar(fontsize = 25),
-                 top_annotation = ha,
-                 row_dend_width = unit(30,"mm"),
-                 heatmap_legend_param = list(title = "Log(2)\nAbundance", at = c(0,5,10,15), labels = c("0","5","10","15")))
+Heatmap(hm, cluster_columns = col_dend,
+                show_row_dend = FALSE, col = col,
+                top_annotation = ha,
+                row_dend_width = unit(30,"mm"),
+                heatmap_legend_param = list(title = "Log(2)\nAbundance"))
 ```
 
 
