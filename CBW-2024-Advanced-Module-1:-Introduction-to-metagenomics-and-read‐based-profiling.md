@@ -664,10 +664,15 @@ Now if we inspect `hm` with `View()`, there are some new values in our matrix. A
 hm[hm=="-Inf"]<-0
 ```
 
+## Annotate and Generate the Heatmap
 
-#generate the annotation bar for the heatmap.
+We are nearly ready to build the heatmap, however we should prepare some additional information to include. If we want to show which samples belong to particular metadata groups, we need to make an annotation. The ComplexHeatmap package has [extensive documentation and examples](https://jokergoo.github.io/ComplexHeatmap-reference/book/heatmap-annotations.html) to help us add elements to our visualization, but fortunately, adding a simple annotation to our heatmap is a relatively straightforward process.
+
+The annotation will be a bar that sits on top of the heatmap, and indicates which `diagnosis` group the sample belongs to. This should make it apparent if these samples are clustering together in our plot! To do this, we will use the `HeatmapAnnotation()` function. The first parameter we provide is what our categorical variable is and where to find it. You may notice that we are going back to the `sam_data` table of `rarefied`, because `rarefied` contains our sample metadata while the `hm` matrix does not. This works though, as we generated `hm` from `rarefied` above. The function will also assign random colours to indicate the groups, and will include a legend in our final heatmap because we specify the `shoe_legend` parameter.
+
+```
 ha <- HeatmapAnnotation(Diagnosis = rarefied@sam_data$diagnosis, show_legend = TRUE)
-
+```
 
 #sort the dendrogram that accompanies the heatmap.
 col_dend = dendsort(hclust(dist(t(hm))))
