@@ -411,6 +411,10 @@ Some notes about this command:
   * this transposed otu_table is then coerced to a dataframe by `as.data.frame()` so that `rarecurve` can read it.
 * The remainder of the `rarecurve` parameters control how the output is displayed.
 
+Your rarefaction curve should look similar to the following:
+
+![image](https://github.com/LangilleLab/microbiome_helper/assets/106988687/f900f6f3-1d0a-44e2-8673-1920d728541c)
+
 Looking at the rarefaction curve, we can see that the number of species for all of the samples eventually begins to plateau, which is a good sign! This tells us that we have reached a sequencing depth where more reads does not improve the number of taxa we find in our sample. However, with the labels, it can be difficult to see exactly what these sample sizes are, so the following code will print it out for us:
 
 ```
