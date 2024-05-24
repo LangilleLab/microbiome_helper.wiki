@@ -19,6 +19,8 @@
   * [Rarefy](#rarefy)
 * [Alpha Diversity](#alpha-diversity)
 * [Beta Diversity](#beta-diversity)
+* [Visualization with Stacked Bar Charts](#visualization-with-stacked-bar-charts)
+* [Visualization with Heatmaps](#visualization-with-heatmaps)
 
 
 
@@ -601,21 +603,31 @@ So far, we have looked at how the groups differ from each other at different lev
 
 ## Formatting the data
 
-With taxonomic annotation tools, it can sometimes be difficult to accurately resolve the taxonomy at species and strain levels. For our demonstration, we will again agglomerate the taxa in our dataset, but to the Genus level instead of Family. We will use the same `tax_glom()` function as before, but this time start with our `rarefied` phyloseq object. This is because it has not been transformed to relative abundances.
+With taxonomic annotation tools, it can sometimes be difficult to accurately resolve the taxonomy at species and strain levels. For our demonstration, we will again agglomerate the taxa in our dataset, but to the Genus level instead of Family. We will create a new object using use the same `tax_glom()` function as before, but this time start with our `rarefied` phyloseq object. This is because it has not been transformed to relative abundances.
 
 ```{r}
 #Agglomerate taxa of the same type to the genus level.
 hm <- tax_glom(rarefied, taxrank = "Genus")
 ```
 
-This still leaves us with lots of genera, which we can count with the following command: `length(get_taxa_unique(rarefied, taxonomic.rank = "Genus"))`. This returns 64! We should now consider how we want our geatmap to look
+This still leaves us with lots of genera, which we can count with the following command: `length(get_taxa_unique(rarefied, taxonomic.rank = "Genus"))`. This returns 64! We should now consider how we want our heatmap to look. With that many taxa, it will become more difficult to interpret. So, let's represent only the top `n` taxa in our dataset. 
 
-#Reduce our dataset to the top 20 taxa.
-hm<-prune_taxa(names(sort(taxa_sums(hm),TRUE)[1:20]), hm)
+The following command will use the `taxa_sums()` function to first sum up how many reads we have for each genus. Then, the `sort()` function will sort the taxa - to do this we have to specify `TRUE` for the `decreasing` parameter to indicate we want to go from largest to smallest. This results in a named numeric vector, from which we want the names of these top 20 taxa. This is extracted with the `names()` function, which returns a character vector of taxa names. Finally, the `prune_taxa()` function takes this character vector and takes those taxa out of `hm`, and overwrites our original `hm` object.
 
+```
+hm<-prune_taxa(names(sort(taxa_sums(hm),decreasing=TRUE)[1:20]), hm)
+```
 
-#To create the heatmap, get the otu table into dataframe format. 
+Now, we should format our reduced dataset into a matrix, so our `Heatmap()` function will be able to handle it. We only need the `otu_table` from `hm`, so we can extract it and then coerce it to the matrix class. Doing this converts all of the numbers in the dataframe to the numeric class.
+
+```
 hm<-as.matrix(otu_table(hm))
+```
+
+If we inspect our matrix with `View()`, we will see that the row names are not actually taxonomic names, but the taxID's. This is not particularly useful for us because taking the time to look up what each of these taxIDs are on the NCBI taxonomy browser is very inefficient. So, we should interchange these taxIDs with the corresponding genus name.
+
+A quick note, the `tax_glom()` function works somewhat counterintuitively with the taxIDs. 
+
 
 prepareDatabase(sqlFile = 'accessionTaxa.sql', tmpDir = "/scratch/benfish/", getAccessions = FALSE)
 
