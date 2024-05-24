@@ -520,7 +520,7 @@ Now, try substituting the `color` parameter with some different categories from 
 As well, you can change the parameters of the ordination, then run the `plot_ordination()` function again. How does this change the plot?
 
 
-# Relative Abundances
+# Visualization with Stacked Bar Charts
 
 Another useful way to visualize the microbial composition of our samples is through the use of stacked bar charts. These charts break down the relative abundances of different taxa in our samples, informing us more about _who_ is making up the communities. Additionally, we can compare our samples side-by-side to see if there are differences in the taxa abundances between samples. We will start by using the `percentages` object that we created in the beta diversity step.
 
@@ -562,13 +562,15 @@ This command works by first using `brewer.pal(11,"Spectral")`, which returns a c
 colors<- colorRampPalette(brewer.pal(11,"Spectral"))(length(levels(percentages_df$Family)))
 ```
 
-Additionally, it will be helpful to see which samples come from each metadata group. Let's consider the `Diagnosis` column of our dataframe. We can differentiate between them by creating another character vector containing colours assigned to each group
+Additionally, it will be helpful to see which samples come from each metadata group. Let's consider the `Diagnosis` column of our dataframe. We can differentiate between them by creating another character vector containing colours assigned to each group. To do this quickly, we can use an `ifelse()` function that checks whether the value of each cell in the `Diagnosis` column is equal to `CD`. If this is true, we set the colour to red. If it is false, we know that it must be equal to `nonIDB` instead, and set the colour to blue. R natively supports hundreds of named colours too, which you can view with `colours()`; feel free to pick your favourites! This works for any category that contains two different values.
 
 ```
 c <- ifelse(percentages@sam_data$diagnosis == "CD", "red", "blue")
 ```
 
-#Plot relative abundance 
+Finally, we can plot our stacked bar chart! Using the `ggplot()` function, we will combine all of the data and objects we have prepared. We must specify our dataframe with the `data` parameter. As well, we must tell ggplot how we want the graph to look with `aes()`, or the aesthetic map. First, we have to specify what our axes are. Then, we must specify how the bars are to be "filled", or separated. And, we want to add a `theme()` which colours our X-axis labels by the `Diagnosis` group, using the character vector we made above.
+
+```
 relative_plot <- ggplot(data=percentages_df, aes(x=ID, y=Abundance, fill=Family))+
   ggtitle("Relative Abundance", subtitle = "Family Level")+
   xlab("Sample ID")+
@@ -578,14 +580,19 @@ relative_plot <- ggplot(data=percentages_df, aes(x=ID, y=Abundance, fill=Family)
   theme(axis.text.x = element_text(angle = 45, vjust = 1, hjust=1, colour = c))
 
 relative_plot
-
-
 ```
 
-![image](https://github.com/LangilleLab/microbiome_helper/assets/106988687/7c1e5950-6fbf-482e-9f2e-b34e786508d3)
+Your plot will look similar to the following:
+
+![image](https://github.com/LangilleLab/microbiome_helper/assets/106988687/0a633076-b8d9-4052-a319-d10977eec2e9)
 
 
+Try agglomerating to different taxonomic levels. Doing so, you will have to change _a few_ lines of code and run them before building and viewing the `relative_plot`.
 
+Try using the `high_dysbiosis` metadata group. How do you have to change the `ifelse()` function to make this work?
+
+
+# Visualization with Heatmaps
 ```{r}
 
 #prepareDatabase(sqlFile = 'accessionTaxa.sql', tmpDir = "ben/", getAccessions = FALSE)
