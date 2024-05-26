@@ -236,7 +236,7 @@ Next, we've given the ```sep='\t'``` variable - this time, we're telling the ```
 
 We often find in programming that things are not quite in the format that is expected by the packages that we're using, so we'll make a few modifications to ```asv_table```:
 ```
-asv_table_num = data.matrix(asv_table[,2:13]) #convert the ASV table to a numeric matric
+asv_table_num = data.matrix(asv_table[,2:13]) #convert the ASV table to a numeric matrix
 rownames(asv_table_num) = asv_table[,1] #give the matrix row names
 ```
 You can see here that I've added ```#``` after the code and have written what each line does. You can use ```#``` to make comments through your code documents, to explain what each line is doing. Here you should also notice that we didn't save over the previous ```asv_table```, but created a new one called ```asv_table_num```. Now, we've just told R that it should be expecting numberic data within this table, and then we gave it the same row names as our previous ```asv_table``` object. 
@@ -584,7 +584,7 @@ You will probably also want to name this something
 
 Manipulate the feature table:
 ```
-asv_table_num = data.matrix(asv_table[,2:13]) #convert the ASV table to a numeric matric
+asv_table_num = data.matrix(asv_table[,2:13]) #convert the ASV table to a numeric matrix
 rownames(asv_table_num) = asv_table[,1] #give the matrix row names
 ```
 **Hint**: Remember to change the table/object names everywhere that they occur!
@@ -876,7 +876,7 @@ Read in the pathways table to R:
 folder = '/home/ubuntu/workspace/bmb_module4/'
 
 pwy_table <- read.csv(paste(folder, "picrust2_out_pipeline_filtered/pathways_out/path_abun_unstrat.tsv", sep=""), sep='\t', header=T)
-pwy_table_num = data.matrix(pwy_table[,2:13]) #convert the ASV table to a numeric matric
+pwy_table_num = data.matrix(pwy_table[,2:13]) #convert the ASV table to a numeric matrix
 rownames(pwy_table_num) = pwy_table[,1] #give the matrix row names
 ```
 
