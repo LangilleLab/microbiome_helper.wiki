@@ -338,9 +338,9 @@ Now we'll run ANCOM2 - ANCOM2 performs normalisations within the package and it 
 ```
 ancom_out = ancombc(phyloseq=physeq_genus, formula="Description_1+Description_3", alpha=0.1)
 ```
-You'll see that here we can add in both metadata variables at the same time, and if we added them as "Description_1*Description_3" then this would also look at the interaction between the variables, as well as each of the variables separately.
+You'll see that here we can add in both metadata variables at the same time, and if we added them as ```Description_1*Description_3``` then this would also look at the interaction between the variables, as well as each of the variables separately.
 
-ANCOM does save some other variables to ancom_out, but what tells us the most is in ancom_out$res - this gives us a load of different tables: ancom_out$res$beta, ancom_out$res$se, ancom_out$res$W, ancom_out$res$p_val, ancom_out$res$q_val and ancom_out$res$diff_abn, where beta shows an indication of the effect size of the differences between groups, se is the standard errors of these differences, W is the test statistic, p_val is the p-values for tests and q_val is the adjusted p-values for tests. diff_abn indicates whether the tests were significant based on the alpha value given to the function (```alpha=0.1```). 
+ANCOM does save some other variables to ```ancom_out```, but what tells us the most is in ```ancom_out$res``` - this gives us a load of different tables: ```ancom_out$res$beta```, ```ancom_out$res$se```, ```ancom_out$res$W```, ```ancom_out$res$p_val```, ```ancom_out$res$q_val``` and ```ancom_out$res$diff_abn```, where beta shows an indication of the effect size of the differences between groups, se is the standard errors of these differences, W is the test statistic, p_val is the p-values for tests and q_val is the adjusted p-values for tests. diff_abn indicates whether the tests were significant based on the alpha value given to the function (```alpha=0.1```). 
 
 In this workshop, we'll just be making a new table that contains the W test statistics, p-values and q-values for tests, but if you're using this in your own research then you should think about whether you want to include some kind of effect size filter. 
 
