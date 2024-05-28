@@ -1,3 +1,14 @@
+#Module 1: Introduction to metagenomics and read‐based profiling
+
+This tutorial is part of the 2024 Canadian Bioinformatics Workshops [Advanced Microbiome Analysis](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-workshop-2024-advanced) (St John's, NL, May 29-30).
+
+Author: Ben Fisher
+
+
+The goal of this tutorial is to familiarize students with processes by which we analyze metagenomic data. Shotgun Metagenomic Sequencing, sometimes called MGS or WGS, is capable of capturing any DNA extracted from a given sample (however, this does not necessarily mean it captures ALL of the DNA). With MGS reads, we must consider that there will be significant host contamination, so we must filter against host sequences in our pipeline. There are many tools that can work to produce similar results, and this is not a one-size-fits-all solution. This is instead a foray into popular tools and processes, and how to appropriately use them for our analyses.
+
+Throughout this module, there are some questions aimed to help your understanding of some of the key concepts. You'll find the answers at the bottom of this page, but no one will be marking them.
+
 
 ## Part 1:
 [Working on the Command line](#working-on-the-command-line)
@@ -110,8 +121,8 @@ More often, per base sequence quality will look like the following. The FastQC d
 
 ![image](https://github.com/LangilleLab/microbiome_helper/assets/106988687/1ceec41e-f7ae-4763-889d-a24e95384d57)
 
-Which of the graphs does your data resemble more closely?
-What can we do if data fails the Per Base Sequence Quality module?
+**Question 1: **Which of the graphs does your data resemble more closely?
+**Question 2: **What can we do if data fails the Per Base Sequence Quality module?
 
 Now, you may have also noticed that most of the samples fail the "Per Base Sequence Content" module of FastQC. Let's look at our visualization:
 
@@ -704,3 +715,11 @@ And your resulting heatmap should look something like the following:
 Try changing your heatmap annotation to be another metadata variable. Does this cluster better or worse than `diagnosis`?
 Try changing the command at near the beginning of this module to create a different heatmap. Maybe look at the least abundant taxa? Or the top 30?
 
+
+**Question 1: **Which of the graphs does your data resemble more closely?
+**Question 2: **What can we do if data fails the Per Base Sequence Quality module?
+**Question 2: **
+**Question 2: **
+**Question 2: **
+**Question 2: **
+**Question 2: **
