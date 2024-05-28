@@ -157,7 +157,9 @@ parallel -j 1 --eta --link 'kneaddata -i1 {1} -i2 {2} -o kneaddata_out -db ~/Cou
 ```
 
 While `kneaddata` is running, consider the following:
-The GRCh38_PhiX database is made up of the human genome. Of the four output files specified above, which should we choose for analyzing the microbiome?
+The GRCh38_PhiX database is made up of the human genome. 
+
+**Question 3:** Of the four output files specified above, which should we choose for analyzing the microbiome?
 
 You can check out all of the files that `kneaddata` has produced by listing the contents of the output directory (there is a lot!). Take note of how the files are differentiated from one another, and try to identify some of the files we are interested in. Once `kneaddata` is complete, we want to stitch our reads together into a single file. This is accomplished with a Perl script from our very own [Microbiome Helper](https://github.com/LangilleLab/microbiome_helper/blob/master/concat_paired_end.pl). For your convenience, it is already on your student instance.
 
@@ -208,7 +210,7 @@ Now let's check how many reads we are dealing with:
 ```
 wc -l cat_reads_full/*
 ```
-How many reads are in each sample?
+**Question 4:** How many reads are in each sample?
 
 
 ## Annotation with Kraken2/Bracken
@@ -319,7 +321,8 @@ We can see what the phyloseq object looks like by using:
 ```
 View(data)
 ```
-With this, we can see that it is a special object that should contain `otu_table`, `tax_table`, and `sam_data` objects within it. We can additionally inspect each of these elements with the `View()` function, specifying what we are looking for inside the phyloseq object. This command takes the form: `View(data@sam_data)`, where the string following the `@` sign is what we want to see. What do each of these objects within `data` represent?
+With this, we can see that it is a special object that should contain `otu_table`, `tax_table`, and `sam_data` objects within it. We can additionally inspect each of these elements with the `View()` function, specifying what we are looking for inside the phyloseq object. This command takes the form: `View(data@sam_data)`, where the string following the `@` sign is what we want to see. 
+**Question 5:** What do each of these objects within `data` represent?
 
 Next, we will do some housekeeping with the phyloseq object we have created with the `import-biom()` function. If we look at the `tax_table` with the following:
 ```
@@ -447,7 +450,7 @@ Some notes about these commands:
 * The `rarefy_even_depth()` command needs to know to **not** use a random seed (`rngseed = FALSE`), that our cutoff is 10000 (`sample.size = 10000`), and that we are rarefying the `bacteria_pruned` phyloseq object.
 * The `trimOTUs = TRUE` parameter of `rarefy_even_depth()` means that if a taxa is subsampled to an abundance of 0 across all samples, that taxa is removed from the OTU table. Having taxa with 0 reads can mess things up later in the analysis. 
 
-Why do we prune rare taxa before rarefying?
+**Question 6:** Why do we prune rare taxa before rarefying?
 
 Excellent! Now that our data is imported, formatted, and rarefied, we can finally look at some diversity metrics!
 
@@ -465,7 +468,9 @@ Some methods use only one of these components, some will use a combination of bo
 * Simpson index: a combination of richness and evenness, with more weight to the evenness component.
 * Fisher's diversity index / Fisher's alpha was one of the first methods to calculate the relationship between the number of different taxa and the abundance of individual taxa
 
-Try adding or changing the measures to see how they compare to one another. Also, try changing value of "x" to different (categorical) metadata variables. How can you use the `View()` command to see what metadata you can choose from?
+Try adding or changing the measures to see how they compare to one another. Also, try changing value of "x" to different (categorical) metadata variables. 
+
+**Question 7:** How can you use the `View()` command to see what metadata you can choose from?
 
 ```{r}
 #Plot alpha diversity with several metrics.
@@ -531,7 +536,7 @@ Your plot should look something like the following:
 
 Now, try substituting the `color` parameter with some different categories from our metadata. Recall how to view the metadata. What does this do to the plot?
 
-As well, you can change the parameters of the ordination, then run the `plot_ordination()` function again. How does this change the plot?
+As well, you can change the parameters of the ordination like `distance` or `method`, then run the `plot_ordination()` function again. How does this change the plot?
 
 
 # Visualization with Stacked Bar Charts
@@ -546,7 +551,8 @@ We can visualize any taxonomic level with stacked bar charts by collapsing the t
 percentages_glom <- tax_glom(percentages, taxrank = 'Family')
 ```
 
-We can verify that this worked by viewing the `tax_table`. What happened to the data "below" the family level?
+We can verify that this worked by viewing the `tax_table`. 
+**Question 8:** What happened to the data "below" the family level?
 
 Next, we want to "melt" our phyloseq object `percentages_glom` into a new dataframe for constructing our plot with ggplot2. We can do this with the `psmelt()` function and create a new data frame like so:
 
@@ -604,7 +610,7 @@ Your plot will look similar to the following:
 
 Try agglomerating to different taxonomic levels. Doing so, you will have to change _a few_ lines of code and run them before building and viewing the `relative_plot`.
 
-Try using the `high_dysbiosis` metadata group. How do you have to change the `ifelse()` function to make this work?
+Try using the `high_dysbiosis` metadata group. **Question 9:** How do you have to change the `ifelse()` function to make this work?
 
 
 # Visualization with Heatmaps
@@ -716,10 +722,31 @@ Try changing your heatmap annotation to be another metadata variable. Does this 
 Try changing the command at near the beginning of this module to create a different heatmap. Maybe look at the least abundant taxa? Or the top 30?
 
 
-**Question 1: **Which of the graphs does your data resemble more closely?
-**Question 2: **What can we do if data fails the Per Base Sequence Quality module?
-**Question 2: **
-**Question 2: **
-**Question 2: **
-**Question 2: **
-**Question 2: **
+**Question 1:** Which of the graphs does your data resemble more closely?
+_The FastQC plots for our samples should look more like the "good" Illumina data. The quality scores do not decrease rapidly like in the "bad" example._
+
+**Question 2:** What can we do if data fails the Per Base Sequence Quality module?
+_See [this documentation](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/Help/3%20Analysis%20Modules/2%20Per%20Base%20Sequence%20Quality.html#:~:text=Failure,is%20often%20employed.) from FastQC for an explanation. One possibility would be trimming the adapter sequence and the low quality part of the read._
+
+**Question 3:** Of the four output files specified above, which should we choose for analyzing the microbiome?
+_We should use the _`*paired_contam*.fastq` _output files. This is because they contain the reads that 1) do not align to the human genome; and 2) are not singletons. If the reads do not align to the human reference, there is a chance they are microbial in origin, and we can use them for the next step._
+
+**Question 4:** How many reads are in each sample?
+_Using the _`wc` _program, we can see that there are 20000 reads in each of the concatenated .fastq files. Since we know that .fastq files have one read for every four lines, we divide 20000 by 4 to get 5000 reads.
+
+**Question 5:** What do each of these objects within `data` represent?
+`otu_table()` _contains the counts for each taxa in our sample._
+`tax_table()` _contains the full taxonomy, as given by Kraken2, for each taxa sample._
+`otu_table()` _contains the metadata for our samples._
+
+**Question 6:** Why do we prune rare taxa before rarefying?
+_We prune the rare taxa first because rarefying randomly subsamples the data to our specified read depth. If these rare taxa are not removed beforehand, they may be included in the rarefied dataset. Why is this bad? Well, rarefying changes the absolute abundances of our samples. When we rarefy, we also round to an integer. So, if a rare taxa with 10 reads in the original sample is rarefied to 0.01 and gets rounded to 1, its abundance is inflated by 100x. We can prune to an arbitrary cutoff, or pick one that is 1/1000th of the mean read depth._
+
+**Question 7:** How can you use the `View()` command to see what metadata you can choose from?
+_Try _`View(rarefied@sam_data)` _to view the metadata table_
+
+**Question 8:** What happened to the data "below" the family level?
+_It gets collapsed, or "agglomerated", up to the family level, so if family A has genera B, C, and D, the sum of the B, C, and D abundances becomes the abundance of A. So it is not removed, instead it is combined. Interestingly, taxa that have _`NA` _at the family level (or above) are actually removed._
+
+**Question 9:** How do you have to change the `ifelse()` function to make this work?
+_Try_ `c <- ifelse(percentages@sam_data$high_dysbiosis=="FALSE", "red", "blue")`
