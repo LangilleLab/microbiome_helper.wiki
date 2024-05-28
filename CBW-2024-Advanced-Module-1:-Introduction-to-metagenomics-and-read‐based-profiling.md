@@ -36,17 +36,6 @@ Throughout this module, there are some questions aimed to help your understandin
   * [Formatting the Data](#formatting-the-data-1)
   * [Annotate and Generate the Heatmap](#annotate-and-generate-the-heatmap)
 
-Bioinformatic Tool Citations
-* [Parallel](https://www.gnu.org/software/parallel/parallel_tutorial.html)
-* FastQC
-* Kneaddata
-* Bowtie2
-* Kraken2
-* Bracken
-* Kraken-biom
-* MetaPhlAn 3.1
-
-
 # Working on the Command Line
 
 Copy the files to your working directory.
@@ -107,6 +96,8 @@ parallel --link 'echo {2} {1}' :::: test.txt ::: 1 2 3
 And with that, you're ready to use parallel for all of your bioinformatic needs! We will continue to use it throughout this tutorial and show some additional features along the way. There is also a cheat-sheet [here](https://www.gnu.org/software/parallel/parallel_cheat.pdf) for quick reference.
 
 # Quality Control
+
+Quality control is an important step in any pipeline. For this tutorial, we will use FastQC to inspect the quality of our samples.
 
 ## Visualization with FastQC
 
@@ -305,6 +296,8 @@ Now, with all of that, we should have our final `mgs.biom` file ready to go! You
 
 # Setup, Importing and Formatting Data
 
+It would be best to create a new R markdown document for this section. You can then paste the following lines of code into the first chunk and clink "Run". If you are not using a markdown document, omit the first line.
+
 ```
 knitr::opts_chunk$set(echo = TRUE)
 library(phyloseq)
@@ -337,7 +330,7 @@ We get something like this:
 2528203 | k__Bacteria | p__Bacteroidota | c__Bacteroidia | o__Bacteroidales | f__Bacteroidaceae | g__Bacteroides | s__sp. A1C1
 |...|...|...|...|...|...|...|...|
 
-We can see that the table contains all of our information, but the labels need some work. So, we can modify the contents of the `tax_table` as follows:
+We can see that the table contains all of our information, but the labels need some work. So, we can modify the contents of the `tax_table` as follows. Let's create a new chunk in our document and start pasting this code to run:
 
 ```
 #Rename the taxa names in the taxa table.
@@ -379,7 +372,7 @@ Generally, it is a good idea to start by manually removing rare taxa. It is comm
 
 ## Pruning
 
-If we view the `otu_table` of `Bacteria`, we will see as we scroll through that there are many taxa that appear sparsely across the different samples.
+Create a new chunk. If we view the `otu_table` of `Bacteria`, we will see as we scroll through that there are many taxa that appear sparsely across the different samples.
 ```
 View(bacteria@otu_table)
 ```
@@ -412,7 +405,7 @@ From the scale of the y-axes, we can see that this has pruned many of the rare t
 
 
 ## Rarefy
-To rarefy our dataset, we must first visualize the _rarefaction curve_ of our samples using the **vegan** package. To do this, we need to create a dataframe that vegan can work with from our Phyloseq object `bacteria`.
+Create a new chunk. To rarefy our dataset, we must first visualize the _rarefaction curve_ of our samples using the **vegan** package. To do this, we need to create a dataframe that vegan can work with from our Phyloseq object `bacteria`.
 
 ```
 #Visualize the rarefaction curve of our data.
@@ -468,9 +461,7 @@ Some methods use only one of these components, some will use a combination of bo
 * Simpson index: a combination of richness and evenness, with more weight to the evenness component.
 * Fisher's diversity index / Fisher's alpha was one of the first methods to calculate the relationship between the number of different taxa and the abundance of individual taxa
 
-Try adding or changing the measures to see how they compare to one another. Also, try changing value of "x" to different (categorical) metadata variables. 
-
-**Question 7:** How can you use the `View()` command to see what metadata you can choose from?
+First, make a new chunk. Then, try running the following lines of code:
 
 ```{r}
 #Plot alpha diversity with several metrics.
@@ -482,6 +473,10 @@ Your plots will look something like the following:
 ![image](https://github.com/LangilleLab/microbiome_helper/assets/106988687/2c9dd861-585f-4926-a80c-0e1bd0cac0cb)
 
 We can see that the groups are not identical, and that the different indices yield different plots. As well, some indices are similar to each other (like observed taxa and Fisher's alpha). Since we see differences in both the Shannon and Simpson plots, we can say that there are differences in both richness and evenness between our CD and non-IDB sample groups.
+
+Try adding or changing the measures to see how they compare to one another. Also, try changing value of "x" to different (categorical) metadata variables. 
+
+**Question 7:** How can you use the `View()` command to see what metadata you can choose from?
 
 
 # Beta Diversity
@@ -510,7 +505,7 @@ Any combinations of the above metrics and methods can be used, depending on the 
 
 ## Preparing the Data
 
-First, we will create a relative abundance table from our OTU table. This can be done by transforming our sample counts to a percentage (float) between 0 and 1 using the `transform_sample_counts()` function from phyloseq:
+Create a new chunk. First, we will create a relative abundance table from our OTU table. This can be done by transforming our sample counts to a percentage (float) between 0 and 1 using the `transform_sample_counts()` function from phyloseq:
 
 ```{r}
 percentages <- transform_sample_counts(rarefied, function(x) x*100 / sum(x))
@@ -545,7 +540,7 @@ Another useful way to visualize the microbial composition of our samples is thro
 
 ## Formatting the Data
 
-We can visualize any taxonomic level with stacked bar charts by collapsing the taxa to their respective nodes at that level. This is done by the `tax_glom()` phyloseq function, which "agglomerates" all of the taxa to the level we specify. Let's start by looking at the different families in our samples.
+Create a new chunk. We can visualize any taxonomic level with stacked bar charts by collapsing the taxa to their respective nodes at that level. This is done by the `tax_glom()` phyloseq function, which "agglomerates" all of the taxa to the level we specify. Let's start by looking at the different families in our samples.
 
 ```{r}
 percentages_glom <- tax_glom(percentages, taxrank = 'Family')
@@ -622,6 +617,8 @@ So far, we have looked at how the groups differ from each other at different lev
 ## Formatting the data
 
 With taxonomic annotation tools, it can sometimes be difficult to accurately resolve the taxonomy at species and strain levels. For our demonstration, we will again agglomerate the taxa in our dataset, but to the Genus level instead of Family. We will create a new object using use the same `tax_glom()` function as before, but this time start with our `rarefied` phyloseq object. This is because it has not been transformed to relative abundances.
+
+Create a new chunk, then paste and run the following line.
 
 ```{r}
 hm <- tax_glom(rarefied, taxrank = "Genus")
