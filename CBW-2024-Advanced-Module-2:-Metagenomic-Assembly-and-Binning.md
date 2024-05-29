@@ -6,19 +6,19 @@ This tutorial is part of the 2024 Canadian Bioinformatics Workshops [Advanced Mi
 
 ## Table of Contents
 
-[Introduction](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2024-Advanced-Module-2:-Metagenomic-Assembly-and-Binning#introduction)\
-[2.1 Initial setup](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2024-Advanced-Module-2:-Metagenomic-Assembly-and-Binning#21-initial-setup)\
-[2.2 Assembly of raw reads with MEGAHIT](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2024-Advanced-Module-2:-Metagenomic-Assembly-and-Binning#22-assembly-of-raw-reads-with-megahit)\
-[2.3 Make an Anvi'o contigs databases](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2024-Advanced-Module-2:-Metagenomic-Assembly-and-Binning#23-make-an-anvio-contigs-databases)\
-[2.4 Run HMMs to identify genes](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2024-Advanced-Module-2:-Metagenomic-Assembly-and-Binning#24-run-hmms-to-identify-single-copy-genes)\
-[2.5 Map samples onto contigs with Bowtie2](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2024-Advanced-Module-2:-Metagenomic-Assembly-and-Binning#25-map-samples-onto-contigs-with-bowtie2)\
-[2.6 Cluster contigs into bins](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2024-Advanced-Module-2:-Metagenomic-Assembly-and-Binning#26-cluster-contigs-into-bins)\
-[2.7 Interactive refinement of bins](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2024-Advanced-Module-2:-Metagenomic-Assembly-and-Binning#27-interactive-refinement-of-bins)\
-[2.8 Export the final bins into MAGs](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2024-Advanced-Module-2:-Metagenomic-Assembly-and-Binning#28-export-the-final-bins-into-mags)\
-[2.9 Run CheckM](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2024-Advanced-Module-2:-Metagenomic-Assembly-and-Binning#29-run-checkm)\
-[2.10 Run CARD RGI annotation](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2024-Advanced-Module-2:-Metagenomic-Assembly-and-Binning#210-run-card-rgi-annotation)\
-[Other things that we do with MAGs](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2024-Advanced-Module-2:-Metagenomic-Assembly-and-Binning#other-things-that-we-frequently-do-with-mags)\
-[Answers](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2024-Advanced-Module-2:-Metagenomic-Assembly-and-Binning#answers)
+[Introduction](#introduction)\
+[2.1 Initial setup](#21-initial-setup)\
+[2.2 Assembly of raw reads with MEGAHIT](#22-assembly-of-raw-reads-with-megahit)\
+[2.3 Make an Anvi'o contigs databases](#23-make-an-anvio-contigs-databases)\
+[2.4 Run HMMs to identify genes](#24-run-hmms-to-identify-single-copy-genes)\
+[2.5 Map samples onto contigs with Bowtie2](#25-map-samples-onto-contigs-with-bowtie2)\
+[2.6 Cluster contigs into bins](#26-cluster-contigs-into-bins)\
+[2.7 Interactive refinement of bins](#27-interactive-refinement-of-bins)\
+[2.8 Export the final bins into MAGs](#28-export-the-final-bins-into-mags)\
+[2.9 Run CheckM](#29-run-checkm)\
+[2.10 Run CARD RGI annotation](#210-run-card-rgi-annotation)\
+[Other things that we do with MAGs](#other-things-that-we-frequently-do-with-mags)\
+[Answers](#answers)
 
 ## Introduction
 
@@ -173,6 +173,8 @@ anvi-get-sequences-for-gene-calls -c anvio/anvio_databases/CONTIGS.db \
                               -o anvio/anvio_databases/gene_calls.fa
 ```
 
+**Question 2**: How many genes were identified?
+
 ## 2.5 Map samples onto contigs with Bowtie2
 
 The next steps are going to generate abundance profiles of our contigs within the samples - these will help us to bin the contigs together into groups that have similar abundance profiles and are therefore likely to come from the same genome. 
@@ -265,6 +267,9 @@ If you take a look at the ```contigs_stats.txt``` file, you'll see (you can also
 
 As long as we're satisfied with all of this, then we can carry on to the clustering.
 
+**Question 3**: How many contigs are there? Is this the same as what we started with? Why or why not?\
+**Question 4**: What are the longest and shortest contigs? What do you think of this? 
+
 ## 2.6 Cluster contigs into bins
 
 Next we will bin - or cluster - the contigs to create genome "bins", or MAGs. To do this, we typically use information on the coverage, or abundance, of contigs within samples (that we generated in step two) and the binning algorithms will usually identify patterns in nucleotide composition or k-mer frequencies in order to group together contigs that they think are likely to have originated from the same genome. We are using ```CONCOCT``` for this, but as with every step of this pipeline, there are multiple tools that are capable of carrying this out and may be better or worse in different circumstances.
@@ -315,6 +320,10 @@ Looking through the bins (the rows), you should see that there are a number of c
 - ```percent_completion``` and ```percent_redundancy``` - completeness and contamination (also called redundancy) are both important when we're assessing the quality of the MAGs that we've assembled. Both scores are calculated based on the presence of the ubiquitous, single-copy marker genes - ones that all bacteria are known to possess - and the completion is a prediction of how complete the genome is likely to be, so whether it possesses a copy of all of the marker genes that are expected. The contamination/redundancy is a measure of whether those marker genes that are expected to be present in only a single copy are duplicated. Typically speaking, a MAG that has >50% completeness and <10% contamination/redundancy is considered to be reasonable, although >90% completeness is desirable. There is a good explanation on completeness and redundancy [here](https://merenlab.org/2016/06/09/assessing-completion-and-contamination-of-MAGs/).
 
 You'll see that we have quite a lot of bins that are 0% completion (also 0% reduncancy), and typically these are made up of a single contig. Now, we'll just be focussing on the bins that have completion >50% and we'll be trying to refine them so that their redundancy is <10%. 
+
+**Question 5**: How many bins are there?\
+**Question 6**: How many bins >50% completion are there?\
+**Question 7**: What is the redundancy in these bins?\
 
 ## 2.7 Interactive refinement of bins
 
@@ -462,7 +471,9 @@ checkm tree_qa MAGs-CHECKM-lineage -f MAGs-CHECKM-tax.txt --tab_table
 
 And then take a look at ```MAGs-CHECKM-tax.txt``` (either with ```less``` or in the file viewer).
 
-This output is a little more straight-forward to understand, and you can see that it gives the taxonomy down to the genus level for each of our MAGs. Are these taxa what you would have expected based on the read-based taxonomy of the samples?
+This output is a little more straight-forward to understand, and you can see that it gives the taxonomy down to the genus level for each of our MAGs. 
+
+**Question 8**: Are these taxa what you would have expected based on the read-based taxonomy of the samples?
 
 ## 2.10 Run CARD RGI annotation
 
@@ -556,6 +567,8 @@ If you take a look at the output file, ```card_heatmap-4.png```, then you can se
 
 Try searching for some of these genes on the [CARD website](https://card.mcmaster.ca/browse) to find out some more information about them.
 
+**Question 9**: How many different ARGs are there?
+
 ## Other things that we frequently do with MAGs
 
 While I hope that you now have a reasonable idea of the steps that go into assembling MAGs, how to assess their quality, and some of the ways in which we might annotate their functions, this has really only scratched the surface of what they might be used for. 
@@ -577,3 +590,33 @@ If you still have time in the workshop and want to have a look, I've added some 
 - [METABOLIC](https://microbiomejournal.biomedcentral.com/articles/10.1186/s40168-021-01213-8)
 
 ## Answers
+
+**Question 1**: How many contigs are there in the ```anvio/megahit_out/final.contigs.fa``` file?\
+5,535 contigs (sequences in the file)
+	
+**Question 2**: How many genes were identified?\
+20,213 identified (sequences in the file)
+	
+**Question 3**: How many contigs are there? Is this the same as what we started with? Why or why not?\
+There are 2,185 contigs. This is less than we started with because we only kept contigs with >2500 bp. 
+	
+**Question 4**: What are the longest and shortest contigs? What do you think of this?\
+171,697 and 2,501 bp, respectively. This seems pretty good!
+	
+**Question 5**: How many bins are there?\
+34
+	
+**Question 6**: How many bins >50% completion are there?\
+4
+	
+**Question 7**: What is the redundancy in these bins?\
+0%, 4.23%, 54.93% and 7.04%
+	
+**Question 8**: Are these taxa what you would have expected based on the read-based taxonomy of the samples?\
+Yes! These are similar to the abundant taxa in the read-based analyses. 
+	
+**Question 9**: How many different ARGs are there?\
+There are 5 shown in the plot. 
+	
+**Question 10**: What are they?\
+CfiA14, adeF, vanT gene in vanG cluster, qacJ, vanW gene in vanI cluster
