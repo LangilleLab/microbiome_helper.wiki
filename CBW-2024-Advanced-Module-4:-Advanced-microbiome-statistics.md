@@ -2,8 +2,7 @@
 
 This tutorial is part of the 2024 Canadian Bioinformatics Workshops [Advanced Microbiome Analysis](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-workshop-2024-advanced) (St John's, NL, May 29-30).
 
-Author: <a href="benfisher@dal.ca">Ben Fisher</a></p> for 
-
+Author: <a href="benfisher@dal.ca">Ben Fisher</a></p>
 
 
 
@@ -48,7 +47,7 @@ Just by visual inspection, we can see that there is not much separation in all t
 
 The Mann-Whitney U Test, also called Wilcoxon Rank Sum Test, is a non-parametric statistical test that is used to compare two groups, as we have here in our dataset. Being a non-parametric test, it does not assume normalcy in our data. The test assesses if the two groups are from the same population, i.e. whether they are equal. You can think of it as an extension of the unpaired Student's t-test, which does assume that the data follows a normal distribution. 
 
-First, calculate the alpha diversity of our groups using the metrics we visualized above:
+First, calculate the alpha diversity of our groups with `estimate_richness()` using the metrics we visualized above:
 
 ```
 alpha_div<-estimate_richness(data, measures = c("Observed","Chao1","Shannon"))
@@ -87,13 +86,15 @@ Now, we can view each of the test results separately by just executing the list 
 mwu_summary<-cbind(mwu_observed,mwu_chao1,mwu_shannon)
 ```
 
+**Question #:** What does the `cbind()` function do? Why would a similar function, `rbind()`, not work here?
+
 If you view the `mwu_summary` list, you will see that although it is not a perfect solution, we can see the p-values for each of the Mann-Whitney U tests that we ran for our chosen alpha diversity metrics. 
 
 **Question #** Think back to the boxplots. Are the results of our statistical tests expected?
 
 ## Alpha Diversity for Three or More Groups
 
-Often, we may want to compare more than two groups. Since the Mann-Whiteny U test is similar to the unpaired t-test, it is only designed for making comparisons between two populations. If we want to go beyond this, we have to use a different test. Instead, we are going to employ the Kruskall-Wallis test, which is a further extension of the Mann-Whiteny U test for three or more groups. Again, we want to find out if the sample groups are representative of different populations, and therefore different from each other. Fortunately, we can apply a similar methodology to before with some additions.
+Often, we may want to compare more than two groups. Since the Mann-Whiteny U test is similar to the unpaired t-test, it is only designed for making comparisons between two populations. If we want to go beyond this, we have to use a different test. Instead, we are going to employ the Kruskal-Wallis test, which is a further extension of the Mann-Whiteny U test for three or more groups. Again, we want to find out if the sample groups are representative of different populations, and therefore different from each other. Fortunately, we can apply a similar methodology to before with some additions.
 
 First, to generate our three groups from the existing data, use the following command to create a vector which we coerce to the factor class, then append as a new column to the sample metadata. This assigns the groups in a specific order for the purposes of this tutorial:
 
@@ -108,3 +109,52 @@ And again, we should visualize our data. We will use the same alpha diversity bo
 ```
 plot_richness(physeq = data, x="group", color = "gruop", measures = c("Observed", "Chao1", "Shannon")) + geom_boxplot() +theme(axis.text.x = element_text(angle = 45, vjust = 1, hjust=1))
 ```
+
+Once you have your plot, take a look at our data. Does it look like there are differences between the groups? To find out, we will again use the `estimate_richness()` function to create a dataframe for our statistical tests, then append the `group` factors to the result.
+
+
+```
+alpha_div<-estimate_richness(data, measures = c("Observed","Chao1","Shannon"))
+alpha_div$group<-group
+```
+
+**Question #:** Ignoring the fact that we are appending `diagnosis` or `group` to our `alpha_div` dataframes, would this step produce the same dataframe that we generated for our Mann-Whitney U test? Look at the code to find out.
+
+Now, we can conduct our Kruskal-Wallis tests. We will do this separately, and you can see the individual outputs as they are stored in our lists. We can also summarize the results quickly using the `cbind()` function, since our three output lists have the same columns.
+
+```
+kw_observed<-kruskal.test(Observed ~ group, data = alpha_div)
+kw_chao1<-kruskal.test(Chao1 ~ group, data = alpha_div)
+kw_shannon<-kruskal.test(Shannon ~ group, data = alpha_div)
+kw_summary<-cbind(kw_observed,kw_chao1,kw_shannon)
+```
+
+Let's see what the summary says. Look at the p-values once you inspect the `kw_summary` dataframe with the `View()` command. You should see that the p-value is below 0.05 for all three diversity metrics in our summary table.
+
+### Post-hoc Testing and Multiple Test Correction
+
+What conclusions can we make about the three groups if the p-value is less than 0.05 for the Kruskal-Wallis test? We can only go so far as to say that there are differences between the groups. However, we don't know exactly _which_ groups are different. And, because we are comparing more than 2 groups, we must incorporate [multiple test correction](https://geneviatechnologies.com/blog/what-is-multiple-testing-correction/) as well. Because the Kruskal-Wallis test uses a rank-sum approach, it is appropriate to use a post-hoc test which preserves these ranks, such as Dunn's test (but an alternative could be the Conover-Iman test).
+
+Instead of evaluating whether the groups are different, Dunn's test uses pairwise comparisons to evaluate which groups might be significantly different from each other. And, we will use the Benjamini–Hochberg multiple test correction method to mitigate the false-discovery rate that is inherent to a series of pairwise tests.
+
+We will begin by conducting Dunn's test for each of the diversity metrics we are looking at:
+
+```
+d_observed<-dunn_test(data = alpha_div, Observed ~ group, p.adjust.method = "BH")
+d_chao1<-dunn_test(data = alpha_div, Chao1 ~ group, p.adjust.method = "BH")
+d_shannon<-dunn_test(data = alpha_div, Shannon ~ group, p.adjust.method = "BH")
+```
+
+And again, we can conveniently create a summary dataframe. Why might we be using `rbind()` instead of `cbind()` to do this?
+
+```
+dunn_summary<-rbind(d_observed, d_chao1, d_shannon)
+```
+
+Finally, we can inspect the `dunn_summary` table. Take note that there are p-values and adjusted p-values; we are interested in the adjusted p-values, because these have been corrected with the Benjamini–Hochberg method.
+
+**Question #:** Which groups, if any, are significantly different from one another? Is this the same for more than one diversity metric?
+
+**Question #:** Why do we not have to do a post-hoc test for the Mann-Whitney U test, but follow up our Kruskal-Wallis test with the Dunn test?
+
+
