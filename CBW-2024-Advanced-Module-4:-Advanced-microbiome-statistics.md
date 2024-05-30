@@ -36,6 +36,7 @@ library(caret)
 library(Maaslin2, lib.loc="/home/ubuntu/CourseData/MIC_data/.conda/envs/r-env/lib/R/library")
 library(ROCR)
 library(pdp)
+library(RColorBrewer)
 ```
 
 Next, we should set our working directory to the `amb_module4` folder using `setwd()` or the dialog box under the "session" tab.
@@ -355,100 +356,138 @@ Maaslin2 will create several outputs. To view these, connect to your directory i
 
 # Random Forest Classification
 
-We can construct a random forest model to attempt to classify our data into categories based on features of our dataset. In this case, we want to see if by using bacteria abundances, we can predict which `diagnosis` our data would fall into. 
+We can construct a random forest model to attempt to classify our data into categories based on features of our dataset. In this case, we want to see if by using bacteria abundances, we can predict which `diagnosis` our data would fall into.
+
+To begin, import our `rf_data.tsv` file:
 
 ```{r}
-#import the data for random forest analysis
-data<-read.delim("~/CourseData/MIC_data/AMB_data/amb_module4/rf_data.tsv", header = TRUE)
+data<-read.delim("~/CourseData/MIC_data/AMB_data/amb_module4/rf_data.tsv", header = TRUE, row.names = 1)
+```
 
+If you view the `data` dataframe, you will see that we have three metadata columns. Since we are actually only interested in how the features, and not the metadata, may inform our `diagnosis` factor, we need to remove the other columns. One way to do this is by sub-setting the data frame and keeping only our columns of interest. The first value in the character vector in our `data[]` function corresponds to the index of the column we will keep.
+
+```
 #subset the data to the metadata variable we are interested in
-#2 = dysbiosis_score
-#3 = high_dysbiosis
-#4 = diagnosis
-data<-data[,c(3,5:ncol(data))]
+#1 = dysbiosis_score
+#2 = high_dysbiosis
+#3 = diagnosis
+data<-data[,c(2,4:ncol(data))]
+```
+
+We want to ensure all of our data is numeric, and a quick way to do this is by coercing it to a matrix and changing it back. The two commands below will accomplish this, however you should try to see if you can do it in one line by "nesting" the functions.
+
+```
 mx<-data.matrix(data)
 df<-as.data.frame(mx)
-#change the class of our metadata from character to factor.
-df[,1]<-as.factor(df[,1])
+```
 
-#Separate our dataset into 70% training data and 30% validation data.
+We also want to make sure that our metadata column is in the `factor` form, as the matrix transformation turned them into binary values as the integers 0 and 1. Change the class like so:
+
+```
+df[,1]<-as.factor(df[,1])
+```
+
+Now, if we want to validate our random forest classifier, we have to create a "training" and "test" dataset. To do this, we will create an index of random integers where 70% will = 1 and 30% will = 2. Then, we will append the `ind` object to our data and use it to create our two subsets.
+
+```
 set.seed(222)
 ind <- sample(2, nrow(df), replace = TRUE, prob = c(0.7, 0.3))
 train <- df[ind==1,]
 test <- df[ind==2,]
+```
 
-#train the random forest classifier
+Using our training data, we can "train" the classifier to find features that correspond with a high dysbiosis score (as our categorical variable).
+
+```
 rf <- randomForest(train[,2:ncol(train)], train[,"high_dysbiosis"], ntree = 501, proximity=TRUE, importance = TRUE)
+```
 
-rf
+Now, we can use our model to predict whether our data will fall into the `high_dysbiosis` category or not. We will predict using both the training and test data.
 
-
-#view predictions for our data by the classifier
+```
 p1 <- predict(rf, train)
 p2 <- predict(rf, test)
+```
 
-library(caret)
-confusionMatrix(p2, test$high_dysbiosis)
+If you were to view the objects resulting from the above commands, you are given a list (in factor form) of each of the samples and their boolean value (0 or 1) corresponding to TRUE or FALSE for being classified as `high_dysbiosis`. We can use the following commands to generate a confusion matrix for our training and testing datasets, which indicate how well the model performed on our data.
 
-#summarize the predictions in a table
-table<-table(observed = test$high_dysbiosis, predicted = p2)
-table
-
-#view the confusion matrices for the predicions. Uses caret
+```
 #what is the model accuracy?
 confusionMatrix(p1, train$high_dysbiosis)
 #what is the accuracy with the test data?
 confusionMatrix(p2, test$high_dysbiosis)
+```
+
+**Question #:** Does the model accuracy differ between the `train` and `test` data? What does the accuracy value for each mean?
 
 
-#view which factors are important in our model
+A useful step in evaluating our model is seeing which features contribute the most to the classification. The object resulting from `randomForest` will contain `importance` data. If we view this, we can sort by the parameters to see the most and least important factors.
+
+```
 View(rf$importance)
+```
+
+To more easily compare the features, let's create a visualization:
+
+```
 varImpPlot(rf, sort = TRUE, n.var = 15)
+```
 
+Using these features, we can gain a sense of how the model works. Check out the partial plots for some of these features to see how the abundance (x-axis) informs the `high_dysbiosis` category (y-axis). If you do this for several features, you will begin to see how the random forest classifier considers each of the feature values for a given sample. The combination of all of these partial plots is a representation of the entire model.
+
+```
 pd<-partial(rf, pred.var = "Negativicutes")
-
 plotPartial(pd)
+```
 
-#MDSplot(rf, train$high_dysbiosis)
+We can permutationally evaluate the significance of our model using functions from the rfUtilities package. This command will take some time to run as it is randomly subsetting the data to calculate the test statistic.
 
-
-
-
-#test model significance
+```
 sig<-rf.significance(rf, xdata = train[,2:ncol(train)], ntree = 501, nperm = 11)
 sig
+```
 
-#cross-validate the model
+We can additionally use cross-validation on our model, which is another permutational approach.
+
+```
 cv<-rf.crossValidation(rf, xdata = train[,2:ncol(train)], ntree = 501, n = 11, p=0.1)
 cv
+```
 
+And, to generate a summary of our model, we can use the `rpart.plot()` function from rpart.plot. This may not be installed on your system, so if you get an error with the `library()` function importing this package, remove the hashtag (#) from the `install.packages()` line and run it again.
 
+```
 #install.packages("rpart.plot")
 library(rpart.plot)
 tree <- rpart(high_dysbiosis ~., data = data, method = "class")
 rpart.plot(tree)
-
-
-#Build a ROC plot
-pred1<-predict(rf, type = "prob")
-
-pred1[,2]
-perf<-prediction(pred1[,2], train$high_dysbiosis)
-auc = performance(perf, "auc")
-
-pred3 = performance(perf, "tpr","fpr")
-plot(pred3,main="ROC Curve for Random Forest",col=2,lwd=2)
 ```
 
+Another common plot you will likely come across is the Reciever Operator Curve, or ROC plot. This plot shows the performance of the model at all classification thresholds by plotting true positives vs false positives. This is therefore an extension of the confusion matrices we generated before. For a model to operate well, you want the area under the curve (AUC) to be higher than 0.5, which represents out-of-bag error, or random chance.
+
+To do this, we will use functions from the caret and ROCR packages.
+
+```
+pred1<-predict(rf, type = "prob")
+pred1[,2]
+perf<-prediction(pred1[,2], test$high_dysbiosis)
+auc = performance(perf, "auc")
+pred2 = performance(perf, "tpr","fpr")
+plot(pred2,main="ROC Curve for Random Forest",col=2,lwd=2)
+```
+
+And with that, you can see that our model does in fact seem to perform better than random!
 
 
-# Random Forest for Regression
+# Random Forest Regression
+
+Another approach to random forest is using it to predict a continuous variable. This is achieved by regression instead of classification. We just completed a model for finding whether our samples would fit into one of two categories. Now, we want to actually predict the value of our response variable. This is a powerful application of random forests which will allow us to attempt to predict the `dysbiosis_score` from the feature abundances in our samples. Since much of this section is a repeat of the previous, less commentary will follow.
+
+We want to use the following chunk to import and format our dataframe for our model. This time, we are electing to keep the `dysbiosis_score` column as our response variable for regression.
 
 ```{r}
 #import the data for random forest 
 data <- read.delim("~/CourseData/MIC_data/AMB_data/amb_module4/rf_data.tsv", header=TRUE)
-
-#data$dysbiosis_score<-round(data$dysbiosis_score, digits = 2)
 
 #subset the data to the metadata variable we are interested in
 dysbiosis_df<-data$dysbiosis_score
@@ -466,34 +505,44 @@ set.seed(222)
 ind <- sample(2, nrow(df), replace = TRUE, prob = c(0.7, 0.3))
 train <- df[ind==1,]
 test <- df[ind==2,]
+```
 
-#train the random forest classifier
+Now, we will use our training data to construct the model. Similar to before, we are specifying our "x" (feature abundances) and "y" (dysbiosis score) parameters.
+
+```
 rf <- randomForest(train[,2:ncol(train)], train$dysbiosis_score, ntree = 501, proximity=TRUE, importance = TRUE)
-
-rf
+```
 
 plot(rf)
 which.min(rf$mse)
 
-#view predictions for our data by the classifier
+Since we are not using a categorical response variable, we cannot use a confusion matrix. Instead, we could look at the model's predictive abilities:
+```
 p1 <- predict(rf, train)
 p2 <- predict(rf, test)
+```
+
+Which will return the sample name and dysbiosis scores. Try to find a couple of samples in `data` that are also in `p2` (which is our predictions for the `test` subset). Are they similar?
 
 
+Again, we can see which features are important to our model's performance. If the output is small, you may need to enlarge your viewing window.
 
-
-#view which factors are important in our model
-head(importance(rf))
-
+```
 varImpPlot(rf, sort = TRUE, n.var = 15)
+```
 
 
+Let's create some visualizations for our model. These will be different than before because we don't have categories, but a continuous range of response variables. This means that we cannot use ROC plots. Instead, let's see if we can view some partial importance plots with the pdp package. This may not be installed on your system, so if you get an error with the `library()` function importing this package, remove the hashtag (#) from the `install.packages()` line and run it again.
+
+```
 #install.packages("pdp")
 library(pdp)
+```
 
+Using the importance plot you previously generated, pick a couple of the features to substitute into the following command. The first `partial()` function may take a moment to run:
 
+```
 pd <- partial(rf, pred.var = c("Alistipes", "Rikenellaceae"))
-
 pdp1 <- plotPartial(pd, pred.var = c("Alistipes"))
 
 rwb <- colorRampPalette(c("red", "white", "blue"))
