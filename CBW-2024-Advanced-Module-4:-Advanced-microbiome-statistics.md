@@ -14,18 +14,32 @@ While we use specific tests for the following tutorial, they will not be applica
 
 We have seen previously how to use different methods of visualizing diversity in microbiome analyses. Visualizations are an important tool in presenting our findings, however to quantitatively evaluate the differences we observe, we must employ statistics. The following will be an introduction to statistical tests that may be used following measures of alpha and beta diversity in microbiome samples.
 
-To begin, import the following packages, ideally by creating an R Markdown Document and pasting the following in the setup chunk:
+We should begin by logging into the AWS instance and creating a new folder called `amb_module4`. This is where we will be working for the remainder of the tutorial.
+
+To begin, import the following packages, ideally by creating an R Markdown Document and pasting the following in the setup chunk. If you are not using a markdown document, you can omit the `knittr::` line.
 
 ```
 knitr::opts_chunk$set(echo = TRUE)
+
 library(phyloseq)
+library(stats)
+library(FSA)
 library(vegan)
 library(pairwiseAdonis)
-
-
-
-
+library(ggplot2)
+library(rstatix)
+library(randomForest)
+library(rfUtilities)
+library(dplyr)
+library(car)
+library(caret)
+library(Maaslin2, lib.loc="/home/ubuntu/CourseData/MIC_data/.conda/envs/r-env/lib/R/library")
+library(ROCR)
+library(pdp)
 ```
+
+Next, we should set our working directory to the `amb_module4` folder using `setwd()` or the dialog box under the "session" tab.
+
 
 # Alpha Diversity
 
@@ -229,103 +243,126 @@ pairwise<-pairwise.adonis(bray_dist, sample_data(data)$group)
 Now, inspect the `pairwise` object. Are there any significant differences? Is this expected?
 
 
+# Covariates
 
+In biological studies, covariates are continuous numerical factors that are not implicitly part of the study design, but may contribute to differences we observe between groups. In microbiome studies, common covariates would be Age, BMI, and other numerical factors that have previously been shown to contribute to differences we observe in our measured variable of interest.
+
+First, we will download our data containing covariates. The HMP metadata does not contain BMI from all samples, so we extrapolated the values between diagnosis groups for the sake of this tutorial. **This is not actual BMI data provided by the HMP, it has been added and manipulated for demonstration purposes.** We can use the base r `download_file()` function to get the .csv file from pastebin:
 
 ```{r}
-#covariates
+download.file("https://pastebin.com/raw/v6z0WMCK",destfile = "~/workspace/amb_module4/covariates.csv")
+```
 
+Now, the file is stored on our instance, but we still need to read it into R. We will also ensure that our factors are correctly read as so. Let's do that with the following:
 
-
-##install.packages("rstatix")
-
-
-#download file from pastebin
-download.file("https://pastebin.com/raw/v6z0WMCK",destfile = "covariates.csv")
-
+```
 covariates<-read.csv("covariates.csv", header = TRUE, row.names = 1)
-
 covariates$sex <- as.factor(covariates$sex)
+```
 
+To take a first look at our covariates, we can see how dysbiosis score might differ between `sex` factor levels. We will do this with boxplots. Additionally, we will use the `facet_grid()` "geom" from ggplot2 to separate our plots into different facets. This way, we can see if there are any differences between sexes for each diagnosis group.
+
+```
 box<-ggplot(covariates, aes(x=sex, y=dysbiosis_score, color=diagnosis)) + geom_boxplot() + facet_grid(diagnosis ~ .)
+```
 
+Another intuitive way to look at our data is with a scatter plot. We will add regression lines to our plots to see if they are collinear or not. If we do not see multicollinearity, it may indicate that there is an effect of our covariates on our `dysbiosis_score` measurement.
+
+```
 scatter<-ggplot(covariates, aes(x=BMI, y=dysbiosis_score, color=diagnosis)) + geom_point() + geom_smooth(method = "lm", se = FALSE, fullrange = TRUE)  + facet_grid(sex ~ .)
+```
 
+The following is not necessary, but is a demonstration of the `facet_rid()` geom. We can additionally separate our boxplots by an additional factor, `high_dysbiosis_score`. This would not be a practical covariate as it is a categorical interpretation of our measured variable, `dysbiosis_score`, but it is interesting to see as a summary.
+
+
+```
 scatter<-ggplot(covariates, aes(x=BMI, y=dysbiosis_score, color=diagnosis)) + geom_point() + geom_smooth(method = "lm", se = FALSE, fullrange = TRUE)  + facet_grid(sex ~ high_dysbiosis_score)
+```
 
-#covariates<-within(covariates, nonhuman_reads<-(reads_filtered / reads_raw))
-#compare score vs nonhuman reads
-scatter<-ggplot(covariates, aes(x=nonhuman_reads, y=dysbiosis_score, color=diagnosis)) + geom_point() + geom_smooth(method = "lm", se = FALSE, fullrange = TRUE)  + facet_grid(sex ~ .)
+To assess the effect of our treatment groups and covariates on our response variable, we will do an analysis of variance, or ANOVA. First, for demonstration, we will do a two-way ANOVA for our data with the following. Our groups will be `sex` and `diagnosis`, and our response variable is `dysbiosis_score`.
 
-
-
-lm<-lm(dysbiosis_score ~ BMI, data = filter(covariates, covariates$diagnosis == "UC"))
-
-
-covariates %>% group_by(diagnosis) %>% lm(dysbiosis_score ~ BMI, data = .)
-
-box<-ggplot(covariates, aes(x=sex, y=dysbiosis_score, color=diagnosis)) + geom_boxplot() + facet_grid(diagnosis ~ .)
-
-
-
-##two-way anova
+```
 aov <- aov(dysbiosis_score ~ sex + diagnosis, data = covariates)
 summary(aov)
+```
 
+We can see that there are in fact significant differences. However, it is not clear what contribution our covariates are making to these differences. Additionally, we cannot use continuous variables as treatment levels with the ANOVA. So, we must run a variation of the ANOVA called the ANCOVA, or analysis of co-variance, with which our numerical data can be used. The setup is similar to an anova, but we will construct a linear regression and give it to the `Anova()` function.
 
-#one-way ancova
+We will begin by conducting a one-way ANCOVA, to see how `BMI` contributes to the variance. It is a one-way ANCOVA because we are only using one "treatment" category, `sex`.
+
+```
 ancova <- lm(dysbiosis_score ~ BMI + sex, data = covariates)
-Anova(ancova, type="II")
+1_anc_result <- Anova(ancova, type="II")
+```
 
+Here, we've stored our results in a new object. Inspect it to see the results of our ANCOVA. We should see a significant contribution of `BMI` to our observed variance in `dysbiosis_score`. 
 
+The ANCOVA actually conduct multiple tests to generate its test statistic. So, we must incorporate multiple test correction. We can do this by using pipes from the `dplyr` package to supply our data to `emmeans_test()` for Benjamini–Hochberg multiple test correction.
+
+```
 pwc <- covariates %>% 
   emmeans_test(dysbiosis_score ~ sex, covariate = BMI,
     p.adjust.method = "BH"
     )
+```
 
+Now, let's view the `pwc` object that stores our results. You should see that the adjusted p value is now above our significance threshold of 0.05. This can be disappointing, but highlights the importance of these corrections in statistical analyses so we are not mislead by our tests.
 
-#two way ancova
+We can also conduct a two-way ANCOVA with our `BMI` covariate. This follows the same procedure as before, but we must specify our second categorical factor, `diagnosis`, in this model. Go ahead and run the chunk below to generate the results.
+
+```
+#Compute 2-way ANCOVA
 ancova <- lm(dysbiosis_score ~ BMI + sex * diagnosis, data = covariates)
 Anova(ancova, type="II")
-
-#Analyze the simple main effect of sex at each level of diagnosis
-test2<-covariates %>%
-  group_by(diagnosis) %>%
-  anova_test(dysbiosis_score ~ BMI + sex)
-
 
 #Compute pairwise comparisons between treatment groups, using multiple test correction
 pwc <- covariates %>% 
   group_by(diagnosis) %>%
   emmeans_test(dysbiosis_score ~ sex, covariate = BMI, p.adjust.method = "BH")
+```
 
+Again, we should see that the adjusted p value shows no significance between categories with our covariate. In practice, you would not want to add additional factor levels if your design with less factors and/or covariates does not produce significance. This is just to demonstrate use cases of the ANCOVA. If you DID see significant differences following the multiple test correction, you would want to investigate the simple main effect.
 
+# Visualizing Taxa Contributions
 
-#re-import the data for Maaslin2
+You may remember using Maaslin2 for differential abundance in our previous modules. Another useful feature of Maaslin2 is its ability to calculate and visualize the contributions of individual taxa to our response variable. To being, import our `rf_data.tsv` file.
+
+```
 data<-read.delim("~/CourseData/MIC_data/AMB_data/amb_module4/rf_data.tsv", header = TRUE, sep = "\t", row.names = 1)
-#remove the metadata from this file.
+```
+
+This file contains metadata that we want to extract. So, we will create a metadata object that is a subset of the dataframe, then remove the metadata from our original data. We can accomplish this by specifying which columns to extract and subsequently remove.
+
+```
+input_metadata <- data[,1:3]
 data<-data[,-1:-3]
+```
 
-#download file from pastebin
-download.file("https://pastebin.com/raw/4xYQQDC3",destfile = "maaslin2_metadata.csv")
+And with that, we're ready to go! Use the following to run Maaslin2 and generate our visualizations.
 
-input_metadata<-read.csv("maaslin2_metadata.csv", header = TRUE, row.names = 1)
-
+```
 fit_data = Maaslin2(input_data     = data, 
                     input_metadata = input_metadata, 
                     min_prevalence = 0,
                     normalization  = "NONE",
-                    output         = "Maaslin2_out", 
+                    output         = "~/workspace/amb_module4/Maaslin_output", 
                     fixed_effects  = c("diagnosis", "dysbiosis_score"),
                     reference      = c("diagnosis,nonIBD"))
 ```
 
+Maaslin2 will create several outputs. To view these, connect to your directory in the browser with `http://##.uhn-upc.ca`, and navigate to the output folder. You will be able to view the PDF files in your browser, and the TSV files will download to your machine when you click them. One of the output files is called `significant_results.tsv`. This contains the features that Maaslin identifies as being significant to accurately predicting our `dysbiosis_score`. Look for these features in the boxplots and scatterplots to see the magnitude of their contribution, and view the heatmap to see whether they contribute to high or low scores, as well as which diagnosis they may be positively or negatively assosciated with.
+
+
+# Random Forest Classification
+
+We can construct a random forest model to attempt to classify our data into categories based on features of our dataset. In this case, we want to see if by using bacteria abundances, we can predict which `diagnosis` our data would fall into. 
 
 ```{r}
 #import the data for random forest analysis
 data<-read.delim("~/CourseData/MIC_data/AMB_data/amb_module4/rf_data.tsv", header = TRUE)
 
 #subset the data to the metadata variable we are interested in
-#2 = dysbiosis score
+#2 = dysbiosis_score
 #3 = high_dysbiosis
 #4 = diagnosis
 data<-data[,c(3,5:ncol(data))]
@@ -405,6 +442,7 @@ plot(pred3,main="ROC Curve for Random Forest",col=2,lwd=2)
 
 
 
+# Random Forest for Regression
 
 ```{r}
 #import the data for random forest 
