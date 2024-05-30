@@ -197,7 +197,253 @@ adonis<-adonis2(bray_dist ~ sample_data(data)$group, permutations = 100)
 pairwise<-pairwise.adonis(bray_dist, sample_data(data)$group)
 ```
 
+```
+
+
+```{r}
+#covariates
+
+
+
+##install.packages("rstatix")
+
+
+#download file from pastebin
+download.file("https://pastebin.com/raw/v6z0WMCK",destfile = "covariates.csv")
+
+covariates<-read.csv("covariates.csv", header = TRUE, row.names = 1)
+
+covariates$sex <- as.factor(covariates$sex)
+
+box<-ggplot(covariates, aes(x=sex, y=dysbiosis_score, color=diagnosis)) + geom_boxplot() + facet_grid(diagnosis ~ .)
+
+scatter<-ggplot(covariates, aes(x=BMI, y=dysbiosis_score, color=diagnosis)) + geom_point() + geom_smooth(method = "lm", se = FALSE, fullrange = TRUE)  + facet_grid(sex ~ .)
+
+scatter<-ggplot(covariates, aes(x=BMI, y=dysbiosis_score, color=diagnosis)) + geom_point() + geom_smooth(method = "lm", se = FALSE, fullrange = TRUE)  + facet_grid(sex ~ high_dysbiosis_score)
+
+#covariates<-within(covariates, nonhuman_reads<-(reads_filtered / reads_raw))
+#compare score vs nonhuman reads
+scatter<-ggplot(covariates, aes(x=nonhuman_reads, y=dysbiosis_score, color=diagnosis)) + geom_point() + geom_smooth(method = "lm", se = FALSE, fullrange = TRUE)  + facet_grid(sex ~ .)
+
+
+
+lm<-lm(dysbiosis_score ~ BMI, data = filter(covariates, covariates$diagnosis == "UC"))
+
+
+covariates %>% group_by(diagnosis) %>% lm(dysbiosis_score ~ BMI, data = .)
+
+box<-ggplot(covariates, aes(x=sex, y=dysbiosis_score, color=diagnosis)) + geom_boxplot() + facet_grid(diagnosis ~ .)
+
+
+
+##two-way anova
+aov <- aov(dysbiosis_score ~ sex + diagnosis, data = covariates)
+summary(aov)
+
+
+#one-way ancova
+ancova <- lm(dysbiosis_score ~ BMI + sex, data = covariates)
+Anova(ancova, type="II")
+
+
+pwc <- covariates %>% 
+  emmeans_test(dysbiosis_score ~ sex, covariate = BMI,
+    p.adjust.method = "BH"
+    )
+
+
+#two way ancova
+ancova <- lm(dysbiosis_score ~ BMI + sex * diagnosis, data = covariates)
+Anova(ancova, type="II")
+
+#Analyze the simple main effect of sex at each level of diagnosis
+test2<-covariates %>%
+  group_by(diagnosis) %>%
+  anova_test(dysbiosis_score ~ BMI + sex)
+
+
+#Compute pairwise comparisons between treatment groups, using multiple test correction
+pwc <- covariates %>% 
+  group_by(diagnosis) %>%
+  emmeans_test(dysbiosis_score ~ sex, covariate = BMI, p.adjust.method = "BH")
+
+
+
+#re-import the data for Maaslin2
+data<-read.delim("rf_data.tsv", header = TRUE, sep = "\t", row.names = 1)
+#remove the metadata from this file.
+data<-data[,-1:-3]
+
+
+fit_data = Maaslin2(input_data     = data, 
+                    input_metadata = input_metadata, 
+                    min_prevalence = 0,
+                    normalization  = "NONE",
+                    output         = "demo_output", 
+                    fixed_effects  = c("diagnosis", "dysbiosis"),
+                    reference      = c("diagnosis,nonIBD"))
+```
+
+
+```{r}
+#import the data for random forest analysis
+data<-read.delim("~/CourseData/MIC_data/AMB_data/amb_module4/rf_data.tsv", header = TRUE)
+
+#subset the data to the metadata variable we are interested in
+#2 = dysbiosis score
+#3 = high_dysbiosis
+#4 = diagnosis
+data<-data[,c(3,5:ncol(data))]
+mx<-data.matrix(data)
+df<-as.data.frame(mx)
+#change the class of our metadata from character to factor.
+df[,1]<-as.factor(df[,1])
+
+#Separate our dataset into 70% training data and 30% validation data.
+set.seed(222)
+ind <- sample(2, nrow(df), replace = TRUE, prob = c(0.7, 0.3))
+train <- df[ind==1,]
+test <- df[ind==2,]
+
+#train the random forest classifier
+rf <- randomForest(train[,2:ncol(train)], train[,"high_dysbiosis"], ntree = 501, proximity=TRUE, importance = TRUE)
+
+rf
+
+
+#view predictions for our data by the classifier
+p1 <- predict(rf, train)
+p2 <- predict(rf, test)
+
+confusionMatrix(p2, test$high_dysbiosis)
+
+#summarize the predictions in a table
+table<-table(observed = test$high_dysbiosis, predicted = p2)
+table
+
+#view the confusion matrices for the predicions. Uses caret
+#what is the model accuracy?
+confusionMatrix(p1, train$high_dysbiosis)
+#what is the accuracy with the test data?
+confusionMatrix(p2, test$high_dysbiosis)
+
+
+#view which factors are important in our model
+View(rf$importance)
+varImpPlot(rf, sort = TRUE, n.var = 15)
+
+pd<-partial(rf, pred.var = "Negativicutes")
+
+plotPartial(pd)
+
+#MDSplot(rf, train$high_dysbiosis)
 
 
 
 
+#test model significance
+sig<-rf.significance(rf, xdata = train[,2:ncol(train)], ntree = 501, nperm = 11)
+sig
+
+#cross-validate the model
+cv<-rf.crossValidation(rf, xdata = train[,2:ncol(train)], ntree = 501, n = 11, p=0.1)
+cv
+
+
+#install.packages("rpart.plot")
+library(rpart.plot)
+tree <- rpart(high_dysbiosis ~., data = data, method = "class")
+rpart.plot(tree)
+
+
+#Build a ROC plot
+pred1<-predict(rf, type = "prob")
+
+pred1[,2]
+perf<-prediction(pred1[,2], train$high_dysbiosis)
+auc = performance(perf, "auc")
+
+pred3 = performance(perf, "tpr","fpr")
+plot(pred3,main="ROC Curve for Random Forest",col=2,lwd=2)
+```
+
+
+
+
+```{r}
+#import the data for random forest 
+data <- read.delim("~/CourseData/MIC_data/AMB_data/amb_module4/rf_data.tsv", header=TRUE)
+
+#data$dysbiosis_score<-round(data$dysbiosis_score, digits = 2)
+
+#subset the data to the metadata variable we are interested in
+dysbiosis_df<-data$dysbiosis_score
+data<-data[,c(5:ncol(data))]
+mx<-data.matrix(data)
+df<-as.data.frame(mx)
+df<-data.frame(dysbiosis_df, mx)
+colnames(df)[1]<-"dysbiosis_score"
+
+#change the class of our metadata from character to factor.
+#df[,1]<-as.factor(df[,1])
+
+#Separate our dataset into 70% training data and 30% validation data.
+set.seed(222)
+ind <- sample(2, nrow(df), replace = TRUE, prob = c(0.7, 0.3))
+train <- df[ind==1,]
+test <- df[ind==2,]
+
+#train the random forest classifier
+rf <- randomForest(train[,2:ncol(train)], train$dysbiosis_score, ntree = 501, proximity=TRUE, importance = TRUE)
+
+rf
+
+plot(rf)
+which.min(rf$mse)
+
+#view predictions for our data by the classifier
+p1 <- predict(rf, train)
+p2 <- predict(rf, test)
+
+
+
+
+#view which factors are important in our model
+head(importance(rf))
+
+varImpPlot(rf, sort = TRUE, n.var = 15)
+
+
+#install.packages("pdp")
+library(pdp)
+
+
+pd <- partial(rf, pred.var = c("Alistipes", "Rikenellaceae"))
+
+pdp1 <- plotPartial(pd, pred.var = c("Alistipes"))
+
+rwb <- colorRampPalette(c("red", "white", "blue"))
+pdp2 <- plotPartial(pd, contour = TRUE, col.regions = rwb)
+
+
+library(gridExtra)
+grid.arrange(pdp1, pdp2, ncol = 2)
+
+
+
+
+#grid.arrange(pdp1, pdp2)
+
+
+
+
+
+#test model significance
+sig<-rf.significance(rf, xdata = train[,2:ncol(train)], ntree = 501, nperm = 11)
+sig
+
+#cross-validate the model
+cv<-rf.crossValidation(rf, xdata = train[,2:ncol(train)], ntree = 501, n = 11, p=0.1)
+cv
+
+```
