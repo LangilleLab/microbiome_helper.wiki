@@ -490,12 +490,10 @@ We want to use the following chunk to import and format our dataframe for our mo
 data <- read.delim("~/CourseData/MIC_data/AMB_data/amb_module4/rf_data.tsv", header=TRUE)
 
 #subset the data to the metadata variable we are interested in
-dysbiosis_df<-data$dysbiosis_score
-data<-data[,c(5:ncol(data))]
+data<-data[,c(1,4:ncol(data))]
 mx<-data.matrix(data)
 df<-as.data.frame(mx)
-df<-data.frame(dysbiosis_df, mx)
-colnames(df)[1]<-"dysbiosis_score"
+
 
 #change the class of our metadata from character to factor.
 #df[,1]<-as.factor(df[,1])
@@ -547,20 +545,27 @@ pdp1 <- plotPartial(pd, pred.var = c("Alistipes"))
 
 rwb <- colorRampPalette(c("red", "white", "blue"))
 pdp2 <- plotPartial(pd, contour = TRUE, col.regions = rwb)
+```
 
+Now, we have created two partial plots for viewing. Using the gridExtra package, we can view them simultaneously:
 
+```
 library(gridExtra)
 grid.arrange(pdp1, pdp2, ncol = 2)
+```
+
+The resulting partial dependance plots show how our model will classify a sample based on the abundances of these two taxa. The two plots are just using separate colour schemes to demonstrate how this may change your interpretability of the visualization. You can imagine then how a sample could be represented as a point in this two-dimensional plot. The dysbiosis score, indicated by the colour in the legend, would change depending on its coordinates. Remember that these coordinates correspond to abundances of your features.
+
+So, you can begin to conceptualize how the model is working as a whole. It places a point in n-dimensional space, where n is the number of features, and estimates the `dysbiosis_score` based on its position. To simplify, you can imagine constructing these partial dependance plots for all features in the sample, and by finding its position in each you could estimate the score.
+
+Try constructing another plot using different features. How does the result change?
 
 
 
 
-#grid.arrange(pdp1, pdp2)
+Again, we can test the significance of our model and cross validate with the following:
 
-
-
-
-
+```
 #test model significance
 sig<-rf.significance(rf, xdata = train[,2:ncol(train)], ntree = 501, nperm = 11)
 sig
@@ -568,5 +573,4 @@ sig
 #cross-validate the model
 cv<-rf.crossValidation(rf, xdata = train[,2:ncol(train)], ntree = 501, n = 11, p=0.1)
 cv
-
 ```
