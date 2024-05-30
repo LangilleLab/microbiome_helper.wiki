@@ -19,6 +19,8 @@ To begin, import the following packages, ideally by creating an R Markdown Docum
 ```
 knitr::opts_chunk$set(echo = TRUE)
 library(phyloseq)
+library(vegan)
+library(pairwiseAdonis)
 
 
 
@@ -156,5 +158,45 @@ Finally, we can inspect the `dunn_summary` table. Take note that there are p-val
 **Question #:** Which groups, if any, are significantly different from one another? Is this the same for more than one diversity metric?
 
 **Question #:** Why do we not have to do a post-hoc test for the Mann-Whitney U test, but follow up our Kruskal-Wallis test with the Dunn test?
+
+# Beta Diversity
+
+
+
+```
+percentages <- transform_sample_counts(data, function(x) x*100 / sum(x))
+```
+
+
+
+```
+ordination<-ordinate(physeq = percentages, method = "PCoA", distance = "bray")
+plot_ordination(physeq = percentages, ordination = ordination, color="diagnosis")
+```
+
+
+```
+bray_dist<-distance(data, method = "bray")
+```
+
+```
+adonis<-adonis2(bray_dist ~ sample_data(data)$diagnosis, permutations = 100)
+```
+
+
+```
+plot_ordination(physeq = percentages, ordination = ordination, color="group")
+```
+
+bray_dist<-distance(data, method = "bray")
+adonis<-adonis2(bray_dist ~ sample_data(data)$group, permutations = 100)
+```
+
+```
+pairwise<-pairwise.adonis(bray_dist, sample_data(data)$group)
+```
+
+
+
 
 
