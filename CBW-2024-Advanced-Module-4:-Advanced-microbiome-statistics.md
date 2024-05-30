@@ -218,13 +218,17 @@ bray_dist<-distance(data, method = "bray")
 adonis<-adonis2(bray_dist ~ sample_data(data)$group, permutations = 100)
 ```
 
-Now, unlike when we calculated alpha diversity, we do not see significant differences between the groups when measured by bray-curtis dissimilarity. So, while the taxa 
+Now, unlike when we calculated alpha diversity, we do not see significant differences between the groups when measured by bray-curtis dissimilarity. So, while the taxa are different in richness and evenness, the composition of the samples is comparable.
+
+Normally, we would not need to continue to a post-hoc test. However, for the sake of demonstration, we will do pairwise comparisons between the groups. This can be accomplished with the pairwiseAdonis package, as shown below:
 
 ```
 pairwise<-pairwise.adonis(bray_dist, sample_data(data)$group)
 ```
 
-```
+Now, inspect the `pairwise` object. Are there any significant differences? Is this expected?
+
+
 
 
 ```{r}
@@ -310,8 +314,8 @@ fit_data = Maaslin2(input_data     = data,
                     input_metadata = input_metadata, 
                     min_prevalence = 0,
                     normalization  = "NONE",
-                    output         = "demo_output", 
-                    fixed_effects  = c("diagnosis", "dysbiosis"),
+                    output         = "Maaslin2_out", 
+                    fixed_effects  = c("diagnosis", "dysbiosis_score"),
                     reference      = c("diagnosis,nonIBD"))
 ```
 
