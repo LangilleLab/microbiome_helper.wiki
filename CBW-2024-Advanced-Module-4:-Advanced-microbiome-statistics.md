@@ -161,37 +161,64 @@ Finally, we can inspect the `dunn_summary` table. Take note that there are p-val
 
 # Beta Diversity
 
+Recall that beta diversity measures differences in composition between samples. 
 
+**IF YOU ARE STARTING FROM THIS POINT AND HAVE NOT DONE THE ALPHA DIVERSITY STEP,** you need import and append the data first. Otherwise, skip this step.
+
+```
+data<-readRDS("~/CourseData/MIC_data/AMB_data/amb_module4/bacteria.Rds")
+group<-as.factor(c(3, 2, 2, 1, 3, 1, 3, 2, 1, 3))
+data@sam_data$group <- group
+```
+
+We will transform our absolute abundance data into relative abundance with the following function, which will normalize the entire sample to fraction of 1.
 
 ```
 percentages <- transform_sample_counts(data, function(x) x*100 / sum(x))
 ```
 
+## Beta Diversity with Two Groups
 
+Next, we will create an ordination and plot it to first visualize the differences between our groups. This will look the same as the plot you generated in module 1.
 
 ```
 ordination<-ordinate(physeq = percentages, method = "PCoA", distance = "bray")
 plot_ordination(physeq = percentages, ordination = ordination, color="diagnosis")
 ```
 
+Now, we can visually inspect our plot. From this, it is difficult to tell whether there is much separation between groups. Truthfully, visual inspection of beta diversity can be misleading, and groups that overlap a lot can be significantly different from each other. So, to do a statistical test, we must first create the matrix of bray-curtis dissimilarity between samples.
 
 ```
 bray_dist<-distance(data, method = "bray")
 ```
 
+Now that we have the raw data, we can do a permutational ANOVA (PERMANOVA) to see if there are significant differences. The PERMANOVA is used to analyze multivariate data that uses a dissimilarity metric. It is a consensus-based approach that uses the whole dataset and random subsets of the data to calculate a test statistic. In R, this can be done with the `adonis2()` function from the vegan package. PERMANOVA and Adonis tend to be used interchangeably to talk about the same test. To run our Adonis, use the following code:
+
 ```
-adonis<-adonis2(bray_dist ~ sample_data(data)$diagnosis, permutations = 100)
+adonis<-adonis2(bray_dist ~ sample_data(data)$diagnosis, permutations = 101)
 ```
 
+Now, you can view the results of our test by inspecting the `adonis` object with the `View()` function or the environment browser. Are there significant differences between the groups?
+
+**Question #:** If we were to find a significant difference, would we need to use a post-hoc test?
+
+
+## Beta Diversity with Three or More Samples
+
+Again, let's plot our visualization. We can use the same `ordination` that we created above, and just substitute `"group"` for the `colour` parameter in the following command. You will notice that the ordination of the points in space is the same, but the colors indicating our groups are different.
 
 ```
 plot_ordination(physeq = percentages, ordination = ordination, color="group")
 ```
 
+Like above, we will construct our matrix of bray-curtis dissimilarity, and then conduct our PERMANOVA to compare the three groups.
+
 ```
 bray_dist<-distance(data, method = "bray")
 adonis<-adonis2(bray_dist ~ sample_data(data)$group, permutations = 100)
 ```
+
+Now, unlike when we calculated alpha diversity, we do not see significant differences between the groups when measured by bray-curtis dissimilarity. So, while the taxa 
 
 ```
 pairwise<-pairwise.adonis(bray_dist, sample_data(data)$group)
@@ -270,10 +297,14 @@ pwc <- covariates %>%
 
 
 #re-import the data for Maaslin2
-data<-read.delim("rf_data.tsv", header = TRUE, sep = "\t", row.names = 1)
+data<-read.delim("~/CourseData/MIC_data/AMB_data/amb_module4/rf_data.tsv", header = TRUE, sep = "\t", row.names = 1)
 #remove the metadata from this file.
 data<-data[,-1:-3]
 
+#download file from pastebin
+download.file("https://pastebin.com/raw/4xYQQDC3",destfile = "maaslin2_metadata.csv")
+
+input_metadata<-read.csv("maaslin2_metadata.csv", header = TRUE, row.names = 1)
 
 fit_data = Maaslin2(input_data     = data, 
                     input_metadata = input_metadata, 
@@ -315,6 +346,7 @@ rf
 p1 <- predict(rf, train)
 p2 <- predict(rf, test)
 
+library(caret)
 confusionMatrix(p2, test$high_dysbiosis)
 
 #summarize the predictions in a table
