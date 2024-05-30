@@ -8,7 +8,26 @@ Author: <a href="benfisher@dal.ca">Ben Fisher</a></p>
 
 ## Overview
 
-While we use specific tests for the following tutorial, they will not be applicable across all types of data. This tutorial aims to help you understand why these tests are chosen, as it is important to understand the meaning of the statistical tests you run, and demonstrate a rough framework with which you can conduct your own analyses. This will not be a definitive guide to statistics and machine learning in the microbial ecology field, however it should serve as a good starting point to inform your future endeavors.
+The goal of this module is to help familiarize you with statistical methods, identifying important features, and machine learning for microbiome data in R. While we use specific tests for the following tutorial, they will not be applicable across all types of data. This tutorial aims to help you understand why these tests are chosen, as it is important to understand the meaning of the statistical tests you run, and demonstrate a rough framework with which you can conduct your own analyses. This will not be a definitive guide to statistics and machine learning in the microbial ecology field, however it should serve as a good starting point to inform your future endeavors.
+
+
+## Contents
+
+* [Statistics for Microbial Diversity](#statistics-for-microbial-diversity)
+* [Alpha Diversity](#alpha-diversity)
+  * [Alpha Diversity for Two Groups](#alpha-diversity-for-two-groups)
+  * [Alpha Diversity for Three or More Groups](#alpha-diversity-for-three-or-more-groups)
+* [Post-hoc Testing and Multiple Test Correction](#post-hoc-testing-and-multiple-test-correction)
+* [Beta Diversity](#beta-diversity)
+  * [Beta Diversity with Two Groups](#beta-diversity-with-two-groups)
+  * [Beta Diversity with Three or More Samples](#beta-diversity-with-three-or-more-samples)
+* [Covariates](#covariates)
+  * [One-Way ANCOVA](#one-way-ancova)
+  * [Two-Way ANCOVA](#two-way-ancova)
+* [Visualizing Taxa Contributions](#visualizing-taxa-contributions)
+* [Random Forest Classification](#random-forest-classification)
+* [Random Forest Regression](#random-forest-regression)
+
 
 # Statistics for Microbial Diversity
 
@@ -289,6 +308,8 @@ summary(aov)
 
 We can see that there are in fact significant differences. However, it is not clear what contribution our covariates are making to these differences. Additionally, we cannot use continuous variables as treatment levels with the ANOVA. So, we must run a variation of the ANOVA called the ANCOVA, or analysis of co-variance, with which our numerical data can be used. The setup is similar to an anova, but we will construct a linear regression and give it to the `Anova()` function.
 
+## One-way ANCOVA
+
 We will begin by conducting a one-way ANCOVA, to see how `BMI` contributes to the variance. It is a one-way ANCOVA because we are only using one "treatment" category, `sex`.
 
 ```
@@ -308,6 +329,8 @@ pwc <- covariates %>%
 ```
 
 Now, let's view the `pwc` object that stores our results. You should see that the adjusted p value is now above our significance threshold of 0.05. This can be disappointing, but highlights the importance of these corrections in statistical analyses so we are not mislead by our tests.
+
+## Two-way ANCOVA
 
 We can also conduct a two-way ANCOVA with our `BMI` covariate. This follows the same procedure as before, but we must specify our second categorical factor, `diagnosis`, in this model. Go ahead and run the chunk below to generate the results.
 
