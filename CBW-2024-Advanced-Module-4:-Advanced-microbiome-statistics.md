@@ -188,6 +188,7 @@ adonis<-adonis2(bray_dist ~ sample_data(data)$diagnosis, permutations = 100)
 plot_ordination(physeq = percentages, ordination = ordination, color="group")
 ```
 
+```
 bray_dist<-distance(data, method = "bray")
 adonis<-adonis2(bray_dist ~ sample_data(data)$group, permutations = 100)
 ```
