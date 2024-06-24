@@ -2,7 +2,7 @@ This page has instructions for setting up an Amazon Web Services instance using 
 
 To start this, you will need an [AWS account](https://repost.aws/knowledge-center/create-and-activate-aws-account).
 
-**Please note before starting that using the AWS instances costs money. You can see the associated costs with different types of instances [here]().**
+**Please note before starting that using the AWS instances costs money. You can see the associated costs with different types of instances [here](https://aws.amazon.com/ec2/pricing/on-demand/) (note that we are suggesting you use the t2.xlarge instance for this tutorial).**
 
 **It is therefore really important that you [Stop or Terminate the instance](#Stopping-or-terminating-the-instance) when you aren't using it.**
 
