@@ -34,8 +34,8 @@ Now, we will launch the image (these instructions are modified from [here](https
 4. Enter a name for the security group. Amazon recommends that you add the region that you will use to this name. For example, I have been using the US East region and named my group the following: "RW_SG_useast1-cbw_2024-ami". Also add a description to this, e.g. "allow me to access with SSH"
 5. Select the default VPC.
 6. You now have to add some inbound rules so that you will be able to access an instance that you create with this security group. There is guidance on the suggested rules for different use cases here, but I used the following:
-i. Choose RDP from the drop down list. In source, choose "My IP". Click add rule.
-ii. Choose SSH from the drop down list. In source click "My IP" - this should automatically add your IP address.
+   1. Choose RDP from the drop down list. In source, choose "My IP". Click add rule.
+   2. Choose SSH from the drop down list. In source click "My IP" - this should automatically add your IP address.
 Click "Create security group".
 
 ## Logging into the instance
