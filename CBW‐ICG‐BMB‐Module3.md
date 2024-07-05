@@ -1,3 +1,5 @@
+# Module 3: Microbiome statistics and visualizations
+
 This tutorial is part of the 2024 ICG Beginner Microbiome Analysis workshop (July 8-9 2024). It is modified from the CBW [Beginner Microbiome Analysis](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-workshop-2024-beginner) (held in St John's, NL, May 27-28). It is based on the Amplicon SOP v2 available on the [Microbiome Helper repository](https://github.com/LangilleLab/microbiome_helper/wiki/Amplicon-SOP-v2-(qiime2-2022.11)) and previous workshops designed by Diana Haider and Robert Beiko.
 
 **Author**: Monica Alvaro Fuss
