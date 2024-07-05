@@ -185,14 +185,7 @@ conda create -n bmb_module1
 
 You'll see that here we're using the ```conda``` command first, and then giving it the ```create``` and ```-n bmb_module1``` arguments. We could call this environment anything we like, but it's best to make this descriptive of what it is so that when we collaborate with others or share our code, it'll be obvious what this environment is for. 
 
-Running this command will give you a warning:
-```
-WARNING: A conda environment already exists at '/home/ubuntu/CourseData/MIC_data/.conda/envs/bmb_module1'
-Remove existing environment (y/[n])?
-```
-Type in ```y``` and press enter. 
-
-You'll need to press ```y``` again at some point, to confirm that you want to install new packages. 
+You'll need to press ```y``` at some point, to confirm that you want to install new packages. 
 
 Now we can "activate" this environment like this: ```conda activate bmb_module1```.
 Any time you are logged out and you log back in, you'll need to reactivate the environment if you want to be working from it. If you want to see the other environments that are installed and available, you can run ```conda info --envs```. You'll see that we've already installed a lot of environments that we'll be using over the next few days. While it would be great to be able to get you to install all of this for yourself, it can take quite a long time to install some packages so we've set most of them up already. If you want to see how we did that, you can see that [here](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2024:-Initial-setup-of-environments).
