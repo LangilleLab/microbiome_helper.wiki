@@ -20,7 +20,7 @@ Now, we will launch the image (these instructions are modified from [here](https
 9. Click "Create key pair". This should automatically download the created key pair file - move it to the location on your computer where you want to keep it.
 10. If you will use Mac/Linux then go to the Terminal, navigate to the location of your key pair file and enter the following command:
 ```chmod 400 cbw-2024-ami.pem``` (note: if you gave your key file name a different name, you'll need to modify it in the command)
-11. Now you can choose your existing security group ([see below instructions on how to create one](#Creating-a-security-group)).
+11. Now you can choose your security group ([see below instructions on how to create one](#Creating-a-security-group)). If you just choose to create one and leave the options as default, this will allow access from anywhere. As you still need the key file to login, I don't think this is too concerning, but you can create a security group if you are worried/have more sensitive data/would like to. 
 12. Now go to Configure storage. You will need to add enough storage here that you can store the CourseData here. For BMB, you should be fine with the default 40GB. As this storage costs money, I recommend first launching an image for BMB with lower storage, and then launching a different one with more storage for AMB. Keep gp3 for both of these. 
 13. Now click "Launch instance". 
 14. Choose View all instances to check the status of your instance. It may take a few minutes for the instance to launch. Please get in touch if you are unsure.
