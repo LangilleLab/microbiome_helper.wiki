@@ -1,6 +1,6 @@
 # Module 1: Introduction to sequencing data analysis
 
-This tutorial is part of the 2024 Canadian Bioinformatics Workshops [Beginner Microbiome Analysis](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-workshop-2024-beginner) (St John's, NL, May 27-28).
+This tutorial is part of the 2024 ICG Beginner Microbiome Analysis workshop (July 8-9 2024). It is modified from the CBW [Beginner Microbiome Analysis](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-workshop-2024-beginner) (held in St John's, NL, May 27-28).
 
 **Author**: Robyn Wright
 
