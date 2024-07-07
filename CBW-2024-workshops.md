@@ -30,7 +30,7 @@ Once you have set up an AWS account and launched the instance, you can work thro
 - [Module 1 Lecture Recording](https://youtu.be/FhFlbpoghUQ?si=J8hDoAeXGhqCeGpm)
 - [Module 1 Lecture Slides](https://drive.google.com/file/d/1y-lwkW-uzdPj6PAvs5-zcIdHQE55M1U9/view?usp=sharing)
 - [Module 1 Lab](https://bioinformaticsdotca.github.io/BMB_2024_module1)
-- [Module 1 Lab ICG workshop](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-ICG-BMB-Module1)
+- [Module 1 Lab ICG workshop](https://github.com/LangilleLab/microbiome_helper/wiki/CBW%E2%80%90ICG%E2%80%90BMB%E2%80%90Module1)
 
 ### Module 2: Marker Gene Profiling
 *Robyn Wright & Monica Alvaro Fuss*
@@ -39,7 +39,7 @@ Once you have set up an AWS account and launched the instance, you can work thro
 - [Module 2 Lecture Slides](https://drive.google.com/file/d/1WXwTim4UK60Xq0wQGU5sDylvpASTVyho/view?usp=sharing)
 - [Module 2 Lab](https://bioinformaticsdotca.github.io/BMB_2024_module2)
 - [Module 2 Lab Markdown](https://drive.google.com/file/d/1voGD8uJmZEgU25Y2-fP_bR3WukZGc9k0/view?usp=sharing)
-- [Module 2 Lab ICG workshop](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-ICG-BMB-Module2)
+- [Module 2 Lab ICG workshop](https://github.com/LangilleLab/microbiome_helper/wiki/CBW%E2%80%90ICG%E2%80%90BMB%E2%80%90Module2)
 
 ### Module 3: Microbiome Statistics and Visualizations
 *Morgan Langille & Monica Alvaro Fuss*
@@ -48,7 +48,7 @@ Once you have set up an AWS account and launched the instance, you can work thro
 - [Module 3 Lecture Slides](https://drive.google.com/file/d/1aIfJFPjj8_Hi1PNdgxIJW7rtXpLsDwCR/view?usp=sharing)
 - [Module 3 Lab](https://bioinformaticsdotca.github.io/BMB_2024_module3)
 - [Module 3 Lab Markdown](https://drive.google.com/file/d/1vZecURGwtyFx9Cf7UZXrGs_FvhtqCxnT/view?usp=sharing)
-- [Module 3 Lab ICG workshop](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-ICG-BMB-Module3)
+- [Module 3 Lab ICG workshop](https://github.com/LangilleLab/microbiome_helper/wiki/CBW%E2%80%90ICG%E2%80%90BMB%E2%80%90Module3)
 
 ### Module 4: Functional Prediction and Additional Analyses
 *Morgan Langille & Robyn Wright*
@@ -57,7 +57,7 @@ Once you have set up an AWS account and launched the instance, you can work thro
 - [Module 4 Lecture Slides](https://drive.google.com/file/d/14huoe4vFn4fNPDonp_-h1sOPQomwN3uv/view?usp=sharing)
 - [Module 4 Lab](https://bioinformaticsdotca.github.io/BMB_2024_module4)
 - [Module 4 Lab Markdown](https://drive.google.com/file/d/1JYlziSZK2Mgqnd7YNPKC1mOYAaGaGQz4/view?usp=sharing)
-- [Module 4 Lab ICG workshop](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-ICG-BMB-Module4)
+- [Module 4 Lab ICG workshop](https://github.com/LangilleLab/microbiome_helper/wiki/CBW%E2%80%90ICG%E2%80%90BMB%E2%80%90Module4)
 
 ## [Advanced Microbiome Analysis](https://bioinformaticsdotca.github.io/AMB_2024)
 
@@ -68,7 +68,7 @@ Once you have set up an AWS account and launched the instance, you can work thro
 - [Module 1 Lecture Slides](https://drive.google.com/file/d/1jdx8_ni10RQZepJNOmIVrSOvdx5DyseC/view?usp=sharing)
 - [Module 1 Lab](https://bioinformaticsdotca.github.io/AMB_2024_module1)
 - [Module 1 Lab Markdown](https://drive.google.com/file/d/1dAbP9Dr0p8SAjFalngxg2NhkXqdbJcAD/view?usp=sharing)
-- [Module 1 Lab ICG workshop](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-ICG-AMB-Module1)
+- [Module 1 Lab ICG workshop]()
 
 ### Module 2: MAG Assembly and Binning
 
@@ -78,7 +78,7 @@ Once you have set up an AWS account and launched the instance, you can work thro
 - [Module 2 Lecture Slides](https://drive.google.com/file/d/1YpNeCh1L7w0-Kcdh6O1K9O6wA8_B3-Vv/view?usp=sharing)
 - [Module 2 Lab](https://bioinformaticsdotca.github.io/AMB_2024_module2)
 - [Module 2 Lab Markdown](https://drive.google.com/file/d/1O57dU0zM5w5iTOrhcMF5XZtjNC-M9UKQ/view?usp=sharing)
-- [Module 2 Lab ICG workshop](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-ICG-AMB-Module2)
+- [Module 2 Lab ICG workshop]()
 
 ### Module 3: Metagenomic Functional Annotation
 
@@ -88,7 +88,7 @@ Once you have set up an AWS account and launched the instance, you can work thro
 - [Module 3 Lecture Slides](https://drive.google.com/file/d/1Omvxp4bSEfVcqK_5VHGX2nYwU8067d_R/view?usp=sharing)
 - [Module 3 Lab](https://bioinformaticsdotca.github.io/AMB_2024_module3)
 - [Module 3 Lab Markdown](https://drive.google.com/file/d/1z6THLA0MfM5rB9POvRc-OS3uiq8eKa04/view?usp=sharing)
-- [Module 3 Lab ICG workshop](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-ICG-AMB-Module3)
+- [Module 3 Lab ICG workshop]()
 
 ### Module 4: Advanced Microbiome Statistics
 
@@ -98,4 +98,4 @@ Once you have set up an AWS account and launched the instance, you can work thro
 - [Module 4 Lecture Slides](https://drive.google.com/file/d/12KldaimsQyMwOzFy2e3SegxpPs6iLq6_/view?usp=sharing)
 - [Module 4 Lab](https://bioinformaticsdotca.github.io/AMB_2024_module4)
 - [Module 4 Lab Markdown](https://drive.google.com/file/d/1OYsVDoy2ionVtz0SvtALZWQQzCl9PA_T/view?usp=sharing)
-- [Module 4 Lab ICG workshop](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-ICG-AMB-Module4)
+- [Module 4 Lab ICG workshop]()
