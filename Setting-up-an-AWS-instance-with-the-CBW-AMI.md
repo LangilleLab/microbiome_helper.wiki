@@ -90,21 +90,3 @@ Now that Putty is set up, all you have to do is start putty and double-click on 
 3. Choose "Stop instance" or "Terminate instance" and click "Stop" or "Terminate", respectively. 
 
 When you choose to stop the instance, you can restart this at a later time. Note that you will still pay for any storage used, but you won't pay for the use of the instance itself. If you terminate the instance, you will need to go through the same steps as above to make a new instance if you want to come back to this again.
-
-
-## Download all data needed
-
-BMB:
-```{}
-rm CourseData
-rm workspace
-mkdir CourseData
-mkdir workspace
-cd CourseData
-wget https://hpc4health.ca/cbw/2024/MIC/BMB.tar.gz --no-check-certificate
-tar -xvf BMB.tar.gz
-rm BMB.tar.gz
-mv BMB_data/* .
-```
-
-Now you should be able to start working through the workshop materials, starting with [Beginner](https://bioinformaticsdotca.github.io/BMB_2024) Module 1. 
