@@ -154,20 +154,10 @@ Note that we know it was session 0 because it said that we detached from session
 If we want to re-enter this window, we use:
 ```tmux attach-session -t picrust```
 
-Now, we can run PICRUSt2 inside this tmux session.
-
-In the CBW workshops, this was pre-installed, but we need to install PICRUSt2:
+Now, we can run PICRUSt2 inside this tmux session. First, we'll activate the conda environment:
 ```
-conda create -n picrust2 -c bioconda -c conda-forge python=3.8.0
 conda activate picrust2
-conda install -y -c conda-forge mamba
-mamba install picrust2=2.5.2
 ```
-You'll see that here we are:
-- Creating a new environment called ```picrust2``` and adding the channels ```bioconda``` and ```conda-forge```
-- Activating the environment that we just made
-- Installing mamba - mamba works similarly to conda, but in some cases it is a lot faster! I don't really know why
-- Installing PICRUSt2 with mamba
 
 Now, as we mentioned above, we'll just set PICRUSt2 to run for now, and we'll come back to see the output later:
 ```
@@ -186,43 +176,40 @@ You can move onto the next sections of this module while PICRUSt2 runs.
 
 While PICRUSt2 runs, we're going to run the differential abundance section of this workshop.
 
-If you don't already have RStudio installed on your laptop, download and install it from [here](https://posit.co/download/rstudio-desktop/). Open it up.
-
-
-First, we need to launch RStudio on the server. In a new terminal window, navigate to where your .pem file is stored and run:
+First of all, just exit the tmux session with ```ctrl```+```b``` and then d, as we did above. Next, we're going to set ourselves up with a password. Type in:
 ```
-ssh -i cbw-2024-ami.pem -N -L 8080:localhost:8080 ubuntu@ec2-##-###-##-###.compute-1.amazonaws.com
+sudo passwd ubuntu
 ```
-
-
+You should be prompted to enter a password - you won't see anything get typed in, but you will have to type it in the same twice to be able to set it. 
 
 Now, we'll go to RStudio on the server. Go to your browser and navigate to:
 ```
-http://##.uhn-hpc.ca:8080
+http://##.###.###.###:8080/
 ```
 (where ## is the student number that you have been given).
 
-The username is "ubuntu" and you'll be given the password in class. 
+Enter "ubuntu" as your username and the password that you just set above. It takes a little while to load up the first time but should be quicker on subsequent times!
 
-Everything that you're entering in here should be entered into the "Console" part of the page. This is like the Terminal that we've been using on the Server, but is uses the R programming language. Most statistical analyses in bioinformatics will use either R or Python - many bioinformaticians have a preference for one or the other, but most use both. In my opinion, each has different strengths and weaknesses - R has many built in programs and functions, while Python is much more customisable but perhaps has a steeper learning curve. The syntax varies slightly for both (and both are different from the Terminal that we have been using, which is the bash programming language), but there are also many similarities. RStudio is an Integrated Developing Environment (IDE) for R and Python - it is an application that provides further functionality than the R programming language itself. 
+Everything that you're entering in here should be entered into the "Console" part of the page. This is like the Terminal that we've been using on the Server, but it uses the R programming language. Most statistical analyses in bioinformatics will use either R or Python - many bioinformaticians have a preference for one or the other, but most use both. In my opinion, each has different strengths and weaknesses - R has many built in programs and functions, while Python is much more customisable but perhaps has a steeper learning curve. The syntax varies slightly for both (and both are different from the Terminal that we have been using, which is the bash programming language), but there are also many similarities. RStudio is an Integrated Developing Environment (IDE) for R and Python - it is an application that provides further functionality than the R programming language itself. 
+
+You'll see initially that this has a bunch of things that have already been run. These are saved from when I was setting up and installing things. Press the little broom icon in the top right of the console area to clean this up.
 
 ### Importing packages
 
 First of all, we'll import the packages that we'll be using today:
 ```
-library(reticulate)
-use_condaenv('/home/ubuntu/CourseData/MIC_data/.conda/envs/r-env/')
 library(phyloseq)
-library(Maaslin2, lib.loc="/home/ubuntu/CourseData/MIC_data/.conda/envs/r-env/lib/R/library")
-library(ANCOMBC, lib.loc="/home/ubuntu/CourseData/MIC_data/.conda/envs/r-env/lib/R/library")
-library(microbiome, lib.loc="/home/ubuntu/CourseData/MIC_data/.conda/envs/r-env/lib/R/library")
+library(Maaslin2)
+library(ANCOMBC)
+library(microbiome)
 library(ALDEx2)
 library(ggplot2)
 library(tidyr)
 library(stringr)
 library(vegan)
+library(stats)
 ```
-You'll notice that in each of these, we use the ```library()``` command, and inside the brackets we give the name of the package. In some cases, we also tell R where it can find the files associated with this package - this can be useful if you have multiple versions of something installed, or it is installed in a location that R doesn't know to search for by default. We've already installed these packages for you, but in most cases these could be installed by *e.g.,* ```install.packages("reticulate")```. In some cases, they might be installed using another package, BiocManager, *e.g.,* ```BiocManager::install("ALDEx2")```. If you're unsure, you can always google how to install a package and you can usually find the code to copy and paste, *e.g.,* "r install aldex2". You could also try typing ```??aldex2``` into the console and see what comes up. It should give you some information about that package.
+You'll notice that in each of these, we use the ```library()``` command, and inside the brackets we give the name of the package. We've already installed these packages for you, but in most cases these could be installed by *e.g.,* ```install.packages("tidyr")```. In some cases, they might be installed using another package, BiocManager, *e.g.,* ```BiocManager::install("ALDEx2")```. If you're unsure, you can always google how to install a package and you can usually find the code to copy and paste, *e.g.,* "r install aldex2". You could also try typing ```??aldex2``` into the console and see what comes up. It should give you some information about that package.
 
 ### Setting variables
 
@@ -276,7 +263,7 @@ We want to split this so that we have columns for each of Domain, Phylum, Class,
 ```
 taxonomy_split <- separate(data = taxonomy, col = taxonomy, into = c("Domain", "Phylum", "Class", "Order", "Family", "Genus", "Species"), sep = "\\; ") #separate the taxonomy table so each phylogenetic level is its own column
 ```
-You'll see that we tell the ```separate``` function that the data it should use is in the ```taxonomy``` table, the ```col``` (column) is called "taxonomy". The "into" named argument takes a list as input, which is defined in R with the ```c()```, and the ```taxonomy``` column should be split into a new column each time the ```;``` symbol is found. 
+You'll see that we tell the ```separate``` function that the data it should use is in the ```taxonomy``` table, the ```col``` (column) is called "taxonomy". The "into" named argument takes a list as input, which is defined in R with the ```c()```, and the ```taxonomy``` column should be split into a new column each time the ```;``` symbol is found. You'll see a warning after running this line, but it still ran so that's fine - it's just telling us that there weren't values for all of Domain/Phylum/Class/Order/Family/Genus/Species for every ASV, which makes sense as not all of them will have a species-level classification.
 
 Again, you can take a look at the results in the "Environment" area. 
 
@@ -413,7 +400,6 @@ If you take a look at these results files then you'll see that we have 4 columns
 **Note**: parametric tests make assumptions about the distribution of the population that the samples are taken from (typically that it is normally distributed), while non-parametric tests are distribution free and can be used for non-normal variables. Microbiome data are not typically normally distributed, but we can test this. You don't need to run this next part, but can do if you like.
 
 ```{R}
-library(stats)
 shapiro.test(as.data.frame(otu_table(physeq_genus))$BB197)
 physeq_genus_clr = microbiome::transform(physeq_genus, "clr")
 shapiro.test(as.data.frame(otu_table(physeq_genus_clr))$BB197)
@@ -432,9 +418,13 @@ maaslin = read.csv(paste(folder, "MaAsLin2_out_taxa_Description_1/significant_re
 maaslin$feature = gsub("\\g__Burkholderia.Caballeronia.Paraburkholderia", "g__Burkholderia-Caballeronia-Paraburkholderia", maaslin$feature) #replace anything matching g__Burkholderia.Caballeronia.Paraburkholderia in the feature column with g__Burkholderia-Caballeronia-Paraburkholderia
 maaslin$feature = gsub("\\RCP2.54", "RCP2-54", maaslin$feature) #replace anything matching RCP2.54 in the feature column with RCP2-54
 maaslin$feature = gsub("\\.", ";", maaslin$feature) #replace any remaining . with ;
+```
+
+Now we want to see which taxa have a q-value <0.1. First, take a look at ```maaslin```. Now we'll filter it:
+```
 maaslin = maaslin[maaslin$qval <= 0.1, ]
 ```
-If you now look at the ```maaslin``` object, you'll see that there's only one taxon that had a q-value below 0.1 remaining.
+Are there any taxa left? Is that what you expected? Run the two above chunks from reading in the maaslin table from the csv file if you aren't sure.
 
 Now we'll do the same for ALDEx2 (although here we don't need to do the renaming):
 ```
@@ -448,7 +438,7 @@ And then do the same again for ANCOM2:
 ancom = read.csv(paste(folder, "ANCOM_taxa.csv", sep=""))
 ancom = ancom[ancom$Description_1.q <= 0.1, ]
 ```
-If we look at ```ancom```, then you'll see that there are actually quite a few taxa that ANCOM2 found to be significantly differentially abundant. 
+If we look at ```ancom```, then you'll see that there are actually a few taxa that ANCOM2 found to be significantly differentially abundant. 
 
 I mentioned previously that often we will consider those taxa found by >=2 tests to be significantly differentially abundant as actually being differentially abundant. That isn't really possible to do in this case, because there is no overlap between the taxa identified by the different tests, but hopefully this demonstrates why it's important to look at the results from multiple tools. We'll carry on and have a look at these taxa anyway!
 
