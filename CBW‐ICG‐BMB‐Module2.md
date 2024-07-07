@@ -36,6 +36,11 @@ You will have installed the latest version of QIIME2 in Module 1, so you can act
 conda activate qiime2-amplicon-2024.2
 ```
 
+If you didn't get to that part, you can use this environment instead:
+```
+conda activate qiime2-amplicon-2024.2-backup
+```
+
 When you are finished this tutorial you can deactivate the environment using:
 
 ```         
