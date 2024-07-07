@@ -43,25 +43,6 @@ These are all directories/folders on the server. Think of these like you would t
 
 Next, type in ```pwd``` and press enter. The ```pwd``` command tells you which directory you're currently in, so we can see that we're in ```/home/ubuntu```. 
 
-Because this was initially set up for the CBW workshops, not everything has copied over correctly. So we'll start by deleting and re-making some folders:
-```
-rm -r CourseData
-rm -r workspace
-mkdir CourseData
-mkdir workspace
-mv anaconda3 anaconda3_old
-```
-Note that I've explained these commands below, so we'll just run them here for now. 
-
-We also have some data to download. Again, for now just run these commands so that we're all set up, but I'll explain them later on.
-```
-cd CourseData
-wget https://hpc4health.ca/cbw/2024/MIC/BMB.tar.gz --no-check-certificate
-tar -xvf BMB.tar.gz
-rm BMB.tar.gz
-cd ..
-```
-
 Now we're going to change directory. We can change to any directory that exists here, but since we're mainly going to be working from ```workspace```, we'll change to there. Type in ```cd workspace``` and press enter (you will always need to press enter to run a command). If you type in ```pwd``` again, you should see that you've changed directory. If you type in ```ls```, you should see that the directory is empty. We're going to create directories for each module that we do, so we'll make one called ```bmb_module1```:\
 ```mkdir bmb_module1```\
 Note that it doesn't really matter what we call this directory, but if you name it something different then you'll need to remember that when we run things later on so it's easier to keep it consistent.
@@ -166,6 +147,8 @@ In most programming languages, you have "positional" arguments and "named" argum
 ## 1.9 Installing programs to the server
 
 Now we're going to learn how to install programs to the server. A lot of the commands we have just used (like ```grep``` and ```less```) are standard ones that will be installed on most servers, but frequently we will need to install other programs (usually called "packages"), too. The packages that we use are often not as stable as those that we download and use on our laptops (like Microsoft Word or Adobe Acrobat Reader) and so they sometimes depend on a particular version of another package. It frequently takes more time to install packages than it does to run them, and any bioinformatician will tell you how frustrating it can be. Anaconda can help to manage this, although it doesn't overcome these problems entirely! 
+
+Note that Anaconda is already installed here so you don't need to run this, but it could be installed like this:
 ```
 curl -O https://repo.anaconda.com/archive/Anaconda3-2024.02-1-Linux-x86_64.sh
 bash Anaconda3-2024.02-1-Linux-x86_64.sh
