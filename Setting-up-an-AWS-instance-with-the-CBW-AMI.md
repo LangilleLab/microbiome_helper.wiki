@@ -12,7 +12,7 @@ Now, we will launch the image (these instructions are modified from [here](https
 1. Go to the [EC2 console](https://console.aws.amazon.com/ec2/)
 2. Choose EC2 Dashboard and then click "Launch Instance".
 3. Under Names and tags, for Name, enter a name for your instance, e.g. "CBW-2024-AMI" (note that it doesn't matter what this is as long as you can identify it)
-4. In Application and OS Images (Amazon Machine Image), search "CBW_MIC_240503". Click on "Select" when this comes up. 
+4. In Application and OS Images (Amazon Machine Image), search "CBW_MIC_240503". Click on "Select" when this comes up. (If you are in the ICG workshop, search for and choose "CBW-ICG-2024-AMI".
 5. In the instance type select "t2.xlarge" - this is the type of instance that we used in the workshop and has 4 vCPU and 16GB memory. 
 6. Under Key pair (login), click on "Create new key pair". 
 7. Add a name for your key pair (I went with "cbw-2024-ami"). 
@@ -21,7 +21,7 @@ Now, we will launch the image (these instructions are modified from [here](https
 10. If you will use Mac/Linux then go to the Terminal, navigate to the location of your key pair file and enter the following command:
 ```chmod 400 cbw-2024-ami.pem``` (note: if you gave your key file name a different name, you'll need to modify it in the command)
 11. Now you can choose your security group ([see below instructions on how to create one](#Creating-a-security-group)). If you just choose to create one and leave the options as default, this will allow access from anywhere. As you still need the key file to login, I don't think this is too concerning, but you can create a security group if you are worried/have more sensitive data/would like to. 
-12. Now go to Configure storage. You will need to add enough storage here that you can store the CourseData here. For BMB, you should be fine with the default 40GB. As this storage costs money, I recommend first launching an image for BMB with lower storage, and then launching a different one with more storage for AMB. Keep gp3 for both of these. 
+12. Now go to Configure storage. You will need to add enough storage here that you can store the CourseData here. For BMB, you should be fine with the default 100GB. As this storage costs money, I recommend first launching an image for BMB with lower storage, and then launching a different one with more storage for AMB. Keep gp3 for both of these. 
 13. Now click "Launch instance". 
 14. Choose View all instances to check the status of your instance. It may take a few minutes for the instance to launch. Please get in touch if you are unsure.
 15. When the instance has launched, the status will change from "Pending" or to "Running" and the Status check has changed to "2/2 checks passed". This may take a few minutes and you may need to refresh the page. Now you can log in to the instance (see below).
