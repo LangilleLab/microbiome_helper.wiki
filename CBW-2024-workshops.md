@@ -62,7 +62,7 @@ Once you have set up an AWS account and launched the instance, you can work thro
 ## [Advanced Microbiome Analysis](https://bioinformaticsdotca.github.io/AMB_2024)
 
 ### Module 1: Introduction to MGS and Read-Based Profiling
-*Morgan Langille & Ben Fished*
+*Morgan Langille & Ben Fisher*
 
 - [Module 1 Lecture Recording](https://youtu.be/G9bwmZ0IPAE?si=NS1w-YjW96Kmm0-6)
 - [Module 1 Lecture Slides](https://drive.google.com/file/d/1jdx8_ni10RQZepJNOmIVrSOvdx5DyseC/view?usp=sharing)
