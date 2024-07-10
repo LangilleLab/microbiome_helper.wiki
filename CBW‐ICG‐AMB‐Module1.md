@@ -57,7 +57,7 @@ Throughout this module, there are some questions aimed to help your understandin
 Copy the files to your working directory.
 
 ```
-cp -r ~/CourseData/MIC_data/AMB_data/raw_data/ .
+cp -r ~/CourseData/AMB_data/raw_data/ .
 ```
 
 
@@ -128,7 +128,9 @@ First, make your desired output directory (if it doesn't already exist). Then, r
 ```
 fastqc -t 4 raw_data/*fastq.gz -o fastqc_out
 ```
-Go to `http://##.uhn-hpc.ca/` (substituting ## for your student number) and navigate to your FastQC output directory. Click on the **.html** files to view the results for each sample. Let's look at the Per base sequence quality tab. This shows a boxplot representing the quality of the base call for each position of the read. In general, due to the inherent degradation of quality with increased sequence length, the quality scores will trend downward as the read gets longer. However, you may notice that for our samples this is not the case! This is because for the purpose of this tutorial, your raw data has already been trimmed.
+Copy across the ```fastqc_out``` folder to your computer.
+
+Click on the **.html** files to view the results for each sample. Let's look at the Per base sequence quality tab. This shows a boxplot representing the quality of the base call for each position of the read. In general, due to the inherent degradation of quality with increased sequence length, the quality scores will trend downward as the read gets longer. However, you may notice that for our samples this is not the case! This is because for the purpose of this tutorial, your raw data has already been trimmed.
 
 More often, per base sequence quality will look like the following. The FastQC documentation provides examples of "[good](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/good_sequence_short_fastqc.html#M1)" and "[bad](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/bad_sequence_fastqc.html)" data. These examples are also shown below:
 
@@ -163,23 +165,37 @@ Kneaddata outputs many files for each sample we provide it. These include:
 conda activate taxonomic
 ```
 
+Before we can run KneadData, we need to download and unzip the human genome index files for Bowtie2:
+```
+wget https://genome-idx.s3.amazonaws.com/bt/GRCh38_noalt_as.zip
+unzip GRCh38_noalt_as.zip
+```
+Note that we are just downloading them from [this website](https://benlangmead.github.io/aws-indexes/bowtie), where you can see that there are also other options. If you are not using sequencing data from humans then you would want to use a different reference database here - note that you can also make your own databases with any genomes that you like, there are just also some pre-built ones available for use. 
+
 Then, run KneadData, using parallel, with the following command:
 
 ```
-parallel -j 1 --eta --link 'kneaddata -i1 {1} -i2 {2} -o kneaddata_out -db ~/CourseData/MIC_data/tools/GRCh38_PhiX --bypass-trim --remove-intermediate-output' ::: raw_data/*R1_subsampled.fastq.gz ::: raw_data/*R2_subsampled.fastq.gz
+parallel -j 1 --eta --link 'kneaddata -i1 {1} -i2 {2} -o kneaddata_out -db GRCh38_noalt_as/GRCh38_noalt_as --bypass-trim --remove-intermediate-output' ::: raw_data/*R1_subsampled.fastq.gz ::: raw_data/*R2_subsampled.fastq.gz
 ```
 
 While `kneaddata` is running, consider the following:
-The GRCh38_PhiX database is made up of the human genome. 
 
 **Question 3:** Of the four output files specified above, which should we choose for analyzing the microbiome?
 
 You can check out all of the files that `kneaddata` has produced by listing the contents of the output directory (there is a lot!). Take note of how the files are differentiated from one another, and try to identify some of the files we are interested in. Once `kneaddata` is complete, we want to stitch our reads together into a single file. This is accomplished with a Perl script from our very own [Microbiome Helper](https://github.com/LangilleLab/microbiome_helper/blob/master/concat_paired_end.pl). For your convenience, it is already on your student instance.
 
+We'll move the other output files that we're not interested into a new folder:
+```
+mkdir kneaddata_out/contam_seq
+mkdir kneaddata_out/unmatched_seq
+mv kneaddata_out/*_contam*.fastq kneaddata_out/contam_seq
+mv kneaddata_out/*_unmatched*.fastq kneaddata_out/unmatched_seq
+```
+
 with the Perl script, concatenate the reads into a single file:
 
 ```
-perl ~/CourseData/MIC_data/AMB_data/scripts/concat_paired_end.pl -p 4 --no_R_match -o cat_reads kneaddata_out/*_paired_contam*.fastq
+perl ~/CourseData/AMB_data/scripts/concat_paired_end.pl -p 4 --no_R_match -o cat_reads kneaddata_out/*_paired_*.fastq
 ```
 The script finds paired reads that match a given _regex_ and outputs the combined files.
 * We first specify that our program is to be run with Perl, and then provide the path to the program.
@@ -209,20 +225,6 @@ First, we should see how many reads are in our concatenated samples. Since `.fas
 wc -l cat_reads/*
 ```
 
-Woah! There's almost nothing left in most of these files! One even has zero reads! From this, we can infer that KneadData found the majority of our reads aligned to the human genome, leaving us with very few sequences to look for microbial reads. This is not entirely uncommon, however the fact that our input reads are actually subsets of _much_ larger samples exacerbated this effect.
-
-For the purpose of this tutorial, we will instead continue with the **raw data** instead of our filtered data. **We are only doing this to demonstrate the tools for the purposes of this tutorial. This is NOT standard practice. In practice, you SHOULD NOT use unfiltered metagenomic data for taxonomic annotation.**
-
-To continue, we will concatenate the raw data, then unzip it (the `;` lets you enter multiple command lines that will execute in series when you press enter).
-```
-perl ~/CourseData/MIC_data/AMB_data/scripts/concat_paired_end.pl -p 4 -o cat_reads_full raw_data/*.fastq.gz;
-gunzip cat_reads_full/*.gz
-```
-
-Now let's check how many reads we are dealing with:
-```
-wc -l cat_reads_full/*
-```
 **Question 4:** How many reads are in each sample?
 
 
@@ -232,14 +234,22 @@ Now that we have our reads of interest, we want to understand _what_ these reads
 
 Our lab has also investigated which parameters impact tool performance in [this Microbial Genomics paper](https://pubmed.ncbi.nlm.nih.gov/36867161/). One of the most important factors is the contents of the database, which should include as many taxa as possible to avoid the reads being assigned an incorrect taxonomic label. Generally, the bigger and more inclusive database, the better. However, due to the constraints of our cloud instance, we will be using a "Standard 8GB" index [provided by the Kraken2 developers](https://benlangmead.github.io/aws-indexes/k2). For your convenience, the database is already available on your instance.
 
-First, you must create the appropriate output directories, or Kraken2 will not write any files. Using `parallel`, we will then run Kraken2 for our concatenated reads as shown below:
+First of all, we want to download the Kraken database:
+```
+wget https://genome-idx.s3.amazonaws.com/kraken/k2_standard_08gb_20240605.tar.gz
+mkdir k2_standard_08gb
+tar -xvf k2_standard_08gb_20240605.tar.gz -C k2_standard_08gb
+rm k2_standard_08gb_20240605.tar.gz
+```
+
+**First, you must create the appropriate output directories, or Kraken2 will not write any files.** Use the ```mkdir``` command to make the directories to match what we're using below. Using `parallel`, we will then run Kraken2 for our concatenated reads:
 
 ```
-parallel -j 1 --eta 'kraken2 --db ~/CourseData/MIC_data/tools/k2_standard_08gb --output kraken2_outraw/{/.}.kraken --report kraken2_kreport/{/.}.kreport --confidence 0 {}' ::: cat_reads_full/*.fastq
+parallel -j 2 --eta 'kraken2 --db k2_standard_08gb --output kraken2_outraw/{/.}.kraken --report kraken2_kreport/{/.}.kreport --confidence 0 {} --threads 4' ::: cat_reads/*.fastq
 ```
 This process can take some time. While this runs, let's learn about what our command is doing!
 * We first specify our options for parallel, where:
-  * the `-j 1` option specifies that we want to run two jobs concurrently;
+  * the `-j 2` option specifies that we want to run two jobs concurrently;
   * the `--eta` option will count down the jobs are they are completed;
   * after the program contained in quotation marks, we specify our input files with `:::`, and use a regex to match all of the concatenated, unzipped `.fastq` files.
 * We then describe how we want `kraken` to run:
@@ -253,10 +263,10 @@ This process can take some time. While this runs, let's learn about what our com
 
 With Kraken2, we have annotated the reads in our sample with taxonomy information. If we want to use this to investigate diversity metrics, we need to find the abundances of taxa in our samples. This is done with Kraken2's companion tool, Bracken (Bayesian Reestimation of Abundance with KrakEN). 
 
-Let's run Bracken on our Kraken2 outputs! First, make an output directory, then run the following:
+Let's run Bracken on our Kraken2 outputs! **First, make an output directory**, then run the following:
 
 ```
-parallel -j 2 --eta 'bracken -d ~/CourseData/MIC_data/tools/k2_standard_08gb -i {} -o bracken_out/{/.}.species.bracken -r 100 -l S -t 1' ::: kraken2_kreport/*.kreport
+parallel -j 2 --eta 'bracken -d k2_standard_08gb -i {} -o bracken_out/{/.}.species.bracken -r 100 -l S -t 1' ::: kraken2_kreport/*.kreport
 ```
 Some notes about this command:
 * `-d` specifies the database we want to use. It should be the same database we used when we ran Kraken2;
@@ -268,17 +278,38 @@ Some notes about this command:
 
 ## Annotation with MetaPhlAn
 
-Another tool that is commonly used for taxonomic annotation of metagenomic sequences is MetaPhlAn. This tool is different from Kraken2 in that it uses a database of marker genes, instead of a collection of genomes. We will use MetaPhlAn 3 for this tutorial, but a newer version (4) utilizing a larger database is available. First, let's make an output folder. Then, we can run the following:
+Another tool that is commonly used for taxonomic annotation of metagenomic sequences is MetaPhlAn. This tool is different from Kraken2 in that it uses a database of marker genes, instead of a collection of genomes. We will use MetaPhlAn 3 for this tutorial, but a newer version (4) utilizing a larger database is available. 
+
+Usually, we would build this ourself so that we make sure to have the most recent version. This can take quite a while, so you can choose between downloading it from our server (option 1) and installing it yourself (option 2).
+
+
+**Option 1**:
+```
+wget  http://kronos.pharmacology.dal.ca/public_files/tutorial_data/CHOCOPhlAn_201901.tar.gz
+tar -xvf CHOCOPhlAn_201901.tar.gz
+```
+
+**Note that if you get an error when trying to run the wget command, you may need to deactivate and then reactivate the environment**:
+```
+conda deactivate
+conda activate anvio-7
+```
+
+**Option 2**:
+```
+#metaphlan --install --bowtie2db CHOCOPhlAn_201901
+```
+
+Now, let's make an output folder. Then, we can run the following:
 
 ```
-parallel -j 2 --eta 'metaphlan --input_type fastq --bowtie2db ~/CourseData/MIC_data/tools/CHOCOPhlAn_201901 --no_map -o metaphlan_out/{/.}.mpa {}' ::: cat_reads/*.fastq
+parallel -j 2 --eta 'metaphlan --input_type fastq --bowtie2db CHOCOPhlAn_201901 --no_map -o metaphlan_out/{/.}.mpa {} --nproc 4' ::: cat_reads/*.fastq
 ```
-
 
 Similar to Kraken2, MetaPhlAn will output individual files for each sample. We can use a utility script from MetaPhlAn to merge our outputs into one table.
 
 ```
-python ~/CourseData/MIC_data/AMB_data/scripts/merge_metaphlan_tables.py metaphlan_out/*.mpa > metaphlan_out/mpa_merged_table.txt
+python ~/CourseData/AMB_data/scripts/merge_metaphlan_tables.py metaphlan_out/*.mpa > metaphlan_out/mpa_merged_table.txt
 ```
 
 If we view this new combined table, we will see three key things: 
@@ -296,7 +327,7 @@ To transform our data, we will use **kraken-biom**, a tool which takes the `.kre
 First, we will have to copy the metadata file to our working directory:
 
 ```
-cp ~/CourseData/MIC_data/AMB_data/amb_module1/mgs_metadata.tsv .
+cp ~/CourseData/AMB_data/amb_module1/mgs_metadata.tsv .
 ```
 
 Let's have a look at this file, try reading it with `cat`
@@ -321,14 +352,12 @@ Using the menus, click `File > New File > R Notebook`, which will open an Untitl
 
 The default R Notebook contains a header and some information you may find helpful. Try running the chunk containing `plot(cars)` to see what happens!
 
-You do not need to preserve most of the information in the new, untitled document. Select all of its contents by click+dragging your cursor or entering the **`ctrl+a`** shortcut, and press **`backspace`** or **`delete`** to clear the document.
+You do not need to preserve most of the information in the new, untitled document. Select all of its contents by click+dragging your cursor or entering the **`ctrl+a`** (Windows) / **`cmd+a`** (Mac) shortcut, and press **`backspace`** or **`delete`** to clear the document.
 
 The **chunks** are distinguished by the grey shading. Everything between the first ` ```{r} ` and subsequent` ``` ` belongs to the chunk. Anything written in the white space surrounding the chunk is meant to be annotation. _Although you can run lines of code outside of the chunks, the chunks are useful for running multiple lines in series with one click._
 
 #### Adding new chunks
-To add a new chunk into your R notebook, either:
-1. Navigate to `Code > Insert Chunk` from the toolbar, or,
-2. Use the shortcut **`ctrl+alt+I`**
+To add a new chunk into your R notebook by navigating to `Code > Insert Chunk` from the toolbar.
 
 
 # Setup, Importing and Formatting Data
@@ -343,7 +372,7 @@ library(ggplot2)
 library(taxonomizr)
 
 #setwd("~/workspace/")
-data<-import_biom("~/CourseData/MIC_data/AMB_data/amb_module1/mgs.biom", header = TRUE)
+data<-import_biom("~/CourseData/AMB_data/amb_module1/mgs.biom", header = TRUE)
 
 ```
 We can see what the phyloseq object looks like by using:
@@ -687,10 +716,10 @@ If we inspect our matrix with `View()`, we will see that the row names are not a
 
 A quick note, the `tax_glom()` function works somewhat counterintuitively with the taxIDs. If several species get collapsed into one genera, the taxID of the first species in that genera gets assigned. So, the taxIDs we have do not correspond to a genus node in NCBI, but one of the original species. This is ok though, because we can still get the genus name from this taxID using the taxonomizr package from NCBI. 
 
-The first time you use this package, you will build and store a SQL database that the functions will rely on. In our case, however, the database is already stored on your virtual instance, so this command will just tell R where to look for it.
+The first time you use this package, you will build and store a SQL database that the functions will rely on. 
 
 ```
-prepareDatabase(sqlFile = 'accessionTaxa.sql', tmpDir = "~/CourseData/MIC_data/tools/", getAccessions = FALSE)
+prepareDatabase(sqlFile = 'accessionTaxa.sql', tmpDir = "~/CourseData/tools/", getAccessions = FALSE)
 ```
 
 Now, using the `taxa_names()` function we can get the 20 top taxIDs from our `hm` object. This provides a character vector to the `getTaxonomy()` function, which will return the genus name for each taxID, and store them in a new matrix `genera` like so:
@@ -724,12 +753,14 @@ We are nearly ready to build the heatmap, however we should prepare some additio
 The annotation will be a bar that sits on top of the heatmap, and indicates which `diagnosis` group the sample belongs to. This should make it apparent if these samples are clustering together in our plot! To do this, we will use the `HeatmapAnnotation()` function. The first parameter we provide is what our categorical variable is and where to find it. You may notice that we are going back to the `sam_data` table of `rarefied`, because `rarefied` contains our sample metadata while the `hm` matrix does not. This works though, as we generated `hm` from `rarefied` above. The function will also assign random colours to indicate the groups, and will include a legend in our final heatmap because we specify the `show_legend` parameter.
 
 ```
+library(ComplexHeatmap)
 ha <- HeatmapAnnotation(Diagnosis = rarefied@sam_data$diagnosis, show_legend = TRUE)
 ```
 
 Another useful step in preparation of the heatmap is sorting the dendrogram that accompanies it. `Heatmap()` will do hierarchical clustering by default and sort the nodes of the resulting dendrogram. However, we can elect to use a different sorting algorithm, such as `dendsort()`. To do this, we have to generate our own hierarchical cluster of the data with `hclust()`, then apply `dendsort()` to the product and save it as an object.
 
 ```
+library(dendsort)
 col_dend = dendsort(hclust(dist(t(hm))))
 ```
 
@@ -767,7 +798,7 @@ _See [this documentation](https://www.bioinformatics.babraham.ac.uk/projects/fas
 _We should use the _`*paired_contam*.fastq` _output files. This is because they contain the reads that 1) do not align to the human genome; and 2) are not singletons. If the reads do not align to the human reference, there is a chance they are microbial in origin, and we can use them for the next step._
 
 **Question 4:** How many reads are in each sample?
-_Using the _`wc` _program, we can see that there are 20000 reads in each of the concatenated .fastq files. Since we know that .fastq files have one read for every four lines, we divide 20000 by 4 to get 5000 reads.
+_Using the _`wc` _program, we can see that there are ~200,000 reads in each of the concatenated .fastq files. Since we know that .fastq files have one read for every four lines, we divide 200,000 by 4 to get 50,000 reads.
 
 **Question 5:** What do each of these objects within `data` represent?
 `otu_table()` _contains the counts for each taxa in our sample._
