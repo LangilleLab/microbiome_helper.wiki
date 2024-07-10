@@ -78,7 +78,7 @@ Once you have set up an AWS account and launched the instance, you can work thro
 - [Module 2 Lecture Slides](https://drive.google.com/file/d/1YpNeCh1L7w0-Kcdh6O1K9O6wA8_B3-Vv/view?usp=sharing)
 - [Module 2 Lab](https://bioinformaticsdotca.github.io/AMB_2024_module2)
 - [Module 2 Lab Markdown](https://drive.google.com/file/d/1O57dU0zM5w5iTOrhcMF5XZtjNC-M9UKQ/view?usp=sharing)
-- [Module 2 Lab ICG workshop]()
+- [Module 2 Lab ICG workshop](https://github.com/LangilleLab/microbiome_helper/wiki/CBW%E2%80%90ICG%E2%80%90AMB%E2%80%90Module2)
 
 ### Module 3: Metagenomic Functional Annotation
 
