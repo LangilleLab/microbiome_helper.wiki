@@ -34,16 +34,16 @@ Throughout this module, there are some questions aimed to help your understandin
 
 First of all, we need to create the directory that we'll be working from and change into it:
 ```
+cd ~/workspace
 mkdir amb_module2
 cd amb_module2
 ```
 
 Then we'll create a symlink to the data that we're going to be using, and copy in the sample names and metadata:
 ```
-ln -s ~/CourseData/MIC_data/AMB_data/mapped_matched_fastq/ .
-ln -s ~/CourseData/MIC_data/AMB_data/raw_data/ .
-cp ~/CourseData/MIC_data/AMB_data/sample_ids.txt .
-cp ~/CourseData/MIC_data/AMB_data/mgs_metadata.txt .
+ln -s ~/CourseData/AMB_data/mapped_matched_fastq/ .
+ln -s ~/CourseData/AMB_data/raw_data/ .
+cp ~/CourseData/AMB_data/amb_module1/mgs_metadata.tsv .
 ```
 
 Finally, we'll activate the conda environment that we're going to be using:
@@ -89,6 +89,10 @@ Now, we can run MEGAHIT inside this tmux session, but we will need to activate t
 ```
 conda activate anvio-7
 ```
+Next, we'll extract the files inside the ```mapped_matched_fastq``` folder:
+```
+tar -xvf mapped_matched_fastq/mapped_matched_fastq.tar.gz
+```
 
 Run MEGAHIT:
 ```
@@ -97,7 +101,7 @@ R2=$( ls mapped_matched_fastq/*_R2.fastq | tr '\n' ',' | sed 's/,$//' )
 megahit -1 $R1 \
          -2 $R2 \
          --min-contig-len 1000 \
-         --num-cpu-threads 4 \
+         --num-cpu-threads 8 \
          --presets meta-large \
          --memory 0.8 \
          -o anvio/megahit_out \
@@ -116,7 +120,12 @@ The arguments here are:
 MEGAHIT can take quite a long time to run, so it's up to you if you want to wait for it to run - if not, press ```ctrl```+```c``` to stop the run and you can copy across the output that we already ran:
 ```
 mkdir anvio/megahit_out
-cp ~/CourseData/MIC_data/AMB_data/final.contigs.fa anvio/megahit_out/
+wget http://kronos.pharmacology.dal.ca/public_files/tutorial_data/final.contigs.fa -O anvio/megahit_out/final.contigs.fa
+```
+**Note that if you get an error when trying to run the wget command, you may need to deactivate and then reactivate the environment**:
+```
+conda deactivate
+conda activate anvio-7
 ```
 
 If you ran it yourself, a step that we'll often do is removing the intermediate contigs to save space:
@@ -161,7 +170,7 @@ Throughout the next steps, we're going to be adding information to this contigs 
 The first thing that we're going to add to the contigs database is information on the genes within the contigs:
 ```
 anvi-run-hmms -c anvio/anvio_databases/CONTIGS.db \
-                              --num-threads 4
+                              --num-threads 8
 ```
 Because the only arguments we've given this are the contigs database (```-c```) and the number of threads to use (```--num-threads```), it will run the default Hidden Markov Models (HMMs) within Anvi'o. You can read more about HMMs in [this paper](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2766791/) if you're interested, but in short, they are "statistical models that can be describe the evolution of observable events that depend on internal factors, which are not directly observable". HMMs are often used in computational biology for predicting the function of a gene or protein; we can build HMMs using multiple sequence alignments of genes or proteins known to carry out the same function, and then we can run these HMMs against our protein (amino acid) or gene (DNA) sequences to find other proteins/genes that are likely to carry out this function. You can read about the default HMMs in Anvi'o [here](https://anvio.org/help/7/artifacts/hmm-source/), but they include Bacteria_71 (71 single-copy core genes for the bacterial domain), Archaea_76 (76 single-copy core genes for the archaeal domain), and Protista_83 (83 single-copy core genes for the protists, within the eukaryotic domain).
 
@@ -185,7 +194,12 @@ bowtie2-build anvio/megahit_out/final.contigs.fixed.fa anvio/megahit_out/final.c
 ```
 You can see that here we just have two positional arguments - the file name for the fasta file that we want to use, and the prefix to use for the Bowtie2 index If you look at the files in ```anvio/megahit_out/``` now, you should see six files with this prefix and the file extension ```.bt2```. These files are what Bowtie2 will use in the next steps for mapping the samples to the contigs index. 
 
-For the next step, we've already made a file that contains the names of all of the samples that we'll be using (```sample_ids.txt```) - we can use this to loop through each of the samples using a for loop, performing the same actions on the files for each sample:
+Now we're going to make a file containing all of the sample ID's that we're using:
+```
+printf 'CSM79HR8\nHSM7J4QT\nMSM79HA3\nPSM7J18I\nHSM6XRQY\nHSMA33KE\nMSMB4LXW\nCSM7KOMH\nHSMA33J3\nMSM9VZHR' > sample_ids.txt
+```
+
+Now we can use this to loop through each of the samples using a for loop, performing the same actions on the files for each sample:
 ```
 mkdir anvio/bam_files
 
@@ -193,7 +207,7 @@ for SAMPLE in `awk '{print $1}' sample_ids.txt`
 do
 
     # 1. do the bowtie mapping to get the SAM file:
-    bowtie2 --threads 4 \
+    bowtie2 --threads 8 \
             -x anvio/megahit_out/final.contigs.fixed \
             -1 "raw_data/"$SAMPLE"_R1_subsampled.fastq.gz" \
             -2 "raw_data/"$SAMPLE"_R2_subsampled.fastq.gz" \
@@ -232,7 +246,7 @@ do
 
     anvi-profile -c anvio/anvio_databases/CONTIGS.db \
                  -i anvio/bam_files/$SAMPLE.bam \
-                 --num-threads 4 \
+                 --num-threads 8 \
                  -o anvio/anvio_databases/profiles/$SAMPLE
 done
 ```
@@ -281,7 +295,7 @@ anvi-cluster-contigs -c anvio/anvio_databases/CONTIGS.db \
                          -C "merged_concoct_2500" \
                          --driver CONCOCT \
                          --length-threshold 2500 \
-                         --num-threads 4 \
+                         --num-threads 8 \
                          --just-do-it
 ```
 Here you can see that we're giving a few options:
@@ -351,7 +365,7 @@ Now the instructions are different depending on whether we're on Mac/Linux or Wi
 
 Open a second Terminal window or tab and run:
 ```
-ssh -L 8081:localhost:8081 -i BMB.pem ubuntu@##.uhn-hpc.ca
+ssh -L 8081:localhost:8081 -i cbw-2024-ami.pem ubuntu@ec2-#-##-###-###.compute-1.amazonaws.com
 ```
 Where ## is your number. It should just look like you logged into the server in a new window.
 Now go to http://localhost:8081/ in your browser. This should have an Anvi'o page loaded up.
@@ -362,7 +376,7 @@ Open a new Putty window.
 
 Click on "Session" and under "Saved Sessions", click on the "Amazon node" and then click "Load".
 
-Now go to "Connection" > "SSH" > "Tunnels". In "Source port" type in ```8081```. In "Destination" type in ```90.uhn-hpc.ca:8081```.
+Now go to "Connection" > "SSH" > "Tunnels". In "Source port" type in ```8081```. In "Destination" type in ```ec2-#-##-###-###.compute-1.amazonaws.com:8081```.
 
 Click "Add" and then click "Open". You should see a new Putty window open. Now go to http://localhost:8081/ in your browser. This should have an Anvi'o page loaded up.
 
@@ -445,14 +459,24 @@ First, we'll activate the conda environment:
 conda activate checkm
 ```
 
+Now we'll download the CheckM databases:
+```
+mkdir CheckM_databases
+cd CheckM_databases
+wget https://data.ace.uq.edu.au/public/CheckM_databases/checkm_data_2015_01_16.tar.gz
+tar -xvf checkm_data_2015_01_16.tar.gz
+rm checkm_data_2015_01_16.tar.gz
+cd ..
+```
+
 And then we'll tell CheckM where to find the data that it needs to run:
 ```
-export CHECKM_DATA_PATH=/home/ubuntu/CourseData/MIC_data/tools/CheckM_databases
+export CHECKM_DATA_PATH=/home/ubuntu/workspace/amb_module2/CheckM_databases
 ```
 
 Now we'll start the ```lineage_wf``` of CheckM. This will take a little while to run, so you could do it in a ```tmux``` session if you like:
 ```
-checkm lineage_wf --reduced_tree -t 4 -x fa MAG_fasta MAGs-CHECKM-lineage -f MAGs-CHECKM.txt --tab_table
+checkm lineage_wf --reduced_tree -t 8 -x fa MAG_fasta MAGs-CHECKM-lineage -f MAGs-CHECKM.txt --tab_table
 ```
 In this command, we're telling CheckM to run it's ```lineage_wf``` on all of the ```.fa``` files within the ```MAG_fasta``` folder. It will do this using 4 threads (```-t 4```) and will write the output to the ```MAGs-CHECKM-lineage``` folder. Internally, CheckM will: (1) insert each of the MAGs into a reference genome tree; (2) use the tool Prodigal to identify genes within each of the fasta bins, and identifies the lineage-specific marker genes for each of the genomes; (3) analyze whether the lineage-specific marker genes are found in each of the genomes; and (4) summarize the quality of each genome bin/MAG.
 
@@ -486,7 +510,7 @@ Often when we run tools like this, we'll need to download and setup the database
 First, activate the conda environment and make the directory for the database:
 ```
 conda activate rgi
-cd ..
+cd ~/workspace
 mkdir card_data
 cd card_data
 ```
@@ -548,7 +572,7 @@ cd card_data
 
 And then we'll run CARD RGI using parallel:
 ```
-parallel -j 1 'rgi main -i {} -o ~/workspace/amb_module2/card_out/{/.} -t contig -a DIAMOND -n 4 --include_loose --local --clean' ::: ~/workspace/amb_module2/MAG_fasta/*
+parallel -j 1 'rgi main -i {} -o ~/workspace/amb_module2/card_out/{/.} -t contig -a DIAMOND -n 8 --include_loose --local --clean' ::: ~/workspace/amb_module2/MAG_fasta/*
 ```
 Hopefully by now you can work out what most of these parts must be, and you can see a description of them for yourself by typing ```rgi main --help```, but there are some that might not be so obvious:
 - ```-t``` - whether the data input is contigs or proteins
