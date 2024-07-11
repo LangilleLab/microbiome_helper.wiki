@@ -43,7 +43,6 @@ Then we'll create a symlink to the data that we're going to be using, and copy i
 ```
 ln -s ~/CourseData/AMB_data/mapped_matched_fastq/ .
 ln -s ~/CourseData/AMB_data/raw_data/ .
-cp ~/CourseData/AMB_data/amb_module1/mgs_metadata.tsv .
 ```
 
 Finally, we'll activate the conda environment that we're going to be using:
