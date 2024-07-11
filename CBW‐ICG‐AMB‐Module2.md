@@ -121,7 +121,7 @@ MEGAHIT can take quite a long time to run, so it's up to you if you want to wait
 mkdir anvio/megahit_out
 wget http://kronos.pharmacology.dal.ca/public_files/tutorial_data/final.contigs.fa -O anvio/megahit_out/final.contigs.fa
 ```
-**Note that if you get an error when trying to run the wget command, you may need to deactivate and then reactivate the environment**:
+**Note that if you get an error when trying to run the wget command, you may need to deactivate the environment, run the ```wget``` command, and then reactivate the environment**:
 ```
 conda deactivate
 conda activate anvio-7
