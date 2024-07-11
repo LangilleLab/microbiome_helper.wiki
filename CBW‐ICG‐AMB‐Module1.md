@@ -289,7 +289,7 @@ wget  http://kronos.pharmacology.dal.ca/public_files/tutorial_data/CHOCOPhlAn_20
 tar -xvf CHOCOPhlAn_201901.tar.gz
 ```
 
-**Note that if you get an error when trying to run the wget command, you may need to deactivate and then reactivate the environment**:
+**Note that if you get an error when trying to run the wget command, you may need to deactivate the environment, run the ```wget``` command, and then reactivate the environment**:
 ```
 conda deactivate
 conda activate anvio-7
@@ -297,7 +297,7 @@ conda activate anvio-7
 
 **Option 2**:
 ```
-#metaphlan --install --bowtie2db CHOCOPhlAn_201901
+metaphlan --install --bowtie2db CHOCOPhlAn_201901
 ```
 
 Now, let's make an output folder. Then, we can run the following:
