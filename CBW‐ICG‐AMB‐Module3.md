@@ -28,7 +28,7 @@ Throughout this module, there are some questions aimed to help your understandin
 
 ### MMSeqs
 
-[MMseqs2](https://github.com/soedinglab/MMseqs2) (**M**any-against-**M**any **seq**uence **s**earching) is a software suite to search and cluster huge protein and nucleotide sequence sets. We'll be using MMseqs to assign functions to our samples on a read-by-read basis by mapping them to the UniRef90 protein database, which allows us to link the function with the taxonomy that we've obtained from Kraken2 (although MMseqs can also be used for taxonomy assignment). MMseqs2 works by taking sequenced reads, translating them into protein and then mapping them against this protein database (in this case, [UniRef90](https://www.uniprot.org/help/uniref), a large protein database clustered at 90% identity).
+[MMseqs2](https://github.com/soedinglab/MMseqs2) (**M**any-against-**M**any **seq**uence **s**earching) is a software suite to search and cluster huge protein and nucleotide sequence sets. We'll be using MMseqs to assign functions to our samples on a read-by-read basis by mapping them to the UniRef90 protein database, which allows us to link the function with the taxonomy that we've obtained from Kraken2 (although MMseqs can also be used for taxonomy assignment). MMseqs2 works by taking sequenced reads, translating them into protein and then mapping them against this protein database (in this case, [UniRef90](https://www.uniprot.org/help/uniref), a large protein database clustered at 90% identity). 
 
 ### HUMAnN
 
@@ -39,21 +39,26 @@ Throughout this module, there are some questions aimed to help your understandin
 As we've done previously, we'll start by activating the conda environment and creating a directory to use:
 ```
 conda activate functional
-cd workspace
+cd ~/workspace
 mkdir amb_module3
 cd amb_module3
 ```
 
 Then, we'll create symlinks to some of the files that we'll be using:
 ```
-ln -s ~/CourseData/MIC_data/AMB_data/raw_data/ .
-ln -s ~/CourseData/MIC_data/AMB_data/amb_module1/cat_reads/ .
-ln -s ~/CourseData/MIC_data/AMB_data/scripts/ .
-ln -s ~/CourseData/MIC_data/AMB_data/MMSeqs2_db/ .
-ln -s ~/CourseData/MIC_data/AMB_data/mgs_metadata.txt .
+ln -s ~/CourseData/AMB_data/raw_data/ .
+ln -s ~/workspace/amb_module1/cat_reads/ .
+ln -s ~/CourseData/AMB_data/scripts/ .
+ln -s ~/CourseData/AMB_data/MMSeqs2_db/ .
+ln -s ~/CourseData/AMB_data/amb_module1/mgs_metadata.tsv .
 ```
 
-You will notice that we'll be using the reads that we concatenated in the first module (but copied across from CourseData just incase anything went wrong!) as well as the metadata and the MMSeqs database information. 
+And we'll unzip the MMSeqs database that we're using:
+```
+tar -xvf MMSeqs2_db/MMSeqs2_db.tar.gz #12:54
+```
+
+You will notice that we'll be using the reads that we concatenated in the first module as well as the metadata and the MMSeqs database information.
 
 ## 3.2 Run MMseqs
 
@@ -66,13 +71,13 @@ mkdir mmseqs_U90_out
 
 Now, we'll use ```parallel``` to create databases for all of our sample files:
 ```
-parallel -j 4 --progress 'mmseqs createdb {} mmseqs_U90_out/mmseqs-{/.}-queryDB' ::: cat_reads/*
+parallel -j 8 --progress 'mmseqs createdb {} mmseqs_U90_out/mmseqs-{/.}-queryDB' ::: cat_reads/*
 ```
 This command creates an MMseqs database from the the input fastq file. The creation of this database is necessary for MMseqs as it vastly increases the speed at which translated DNA sequences can be mapped against a protein database.
 
 Next, we'll actually run the searches with MMseqs:
 ```
-parallel -j 1 --progress 'mmseqs search mmseqs_U90_out/mmseqs-{/.}-queryDB MMSeqs2_db/mmseqsUniref90DB mmseqs_U90_out/mmseqs-{/.}-resultDB tmp --db-load-mode 3 --threads 2 --max-seqs 25 -s 1 -a -e 1e-5' ::: cat_reads/*
+parallel -j 2 --progress 'mmseqs search mmseqs_U90_out/mmseqs-{/.}-queryDB MMSeqs2_db/mmseqsUniref90DB mmseqs_U90_out/mmseqs-{/.}-resultDB tmp --db-load-mode 3 --threads 4 --max-seqs 25 -s 1 -a -e 1e-5' ::: cat_reads/*
 ```
 This command is the real meat of the job file and runs the freshly created sample database against the provided UniRef90 protien database. There are a number of parameters in this command:
 - ```--db-load-mode 3``` - This parameter tells MMseqs how to deal with loading the database into memory. For more information you can check out this page. However, setting this parameter to 3 helps when running MMseqs on a cluster environment.
@@ -83,7 +88,7 @@ This command is the real meat of the job file and runs the freshly created sampl
 - ```-e 1e-5``` - This indicates that we only want to keep matches that are below an E-value of 1e-5 (E-values are a measure of how well two sequences match one another, and the closer they are to zero, the better the match is).
 - ```> /dev/null 2>&1``` - We could add this part to the end of the command if we wanted to run the command without having too much text printed to our screen.
 
-**Got an error message??**
+**Got an error message?? Or it's taking a really long time?**
 
 We actually unfortunately don't have enough memory on these servers to run this command. If you haven't yet got an error message, you can stop this command with ```ctrl```+```c```.
 
@@ -472,18 +477,9 @@ If you're struggling with getting this to run, you can download the html output 
 
 Now we can run HUMAnN. Note that you should still run step 3.1 to set up the directories and copy across the data that we'll be using.
 
-Hopefully you got to the part of Module 1 where MetaPhlAn was run.
+For this, we'll be using the output from MetaPhlAn that we generated yesterday.
 
-If you didn't:
-```
-conda activate taxonomic
-mkdir ~/workspace/amb_module1/metaphlan_out
-mkdir ~/workspace/amb_module3/humann_out
-cd ~/workspace/amb_module3
-parallel -j 2 'metaphlan --input_type fastq {} --bowtie2db ~/CourseData/MIC_data/tools/CHOCOPhlAn_201901/ > ~/workspace/amb_module1/metaphlan_out/{/.}.mpa' ::: cat_reads/*.fastq
-```
-
-If you did, first change directory and make the HUMAnN output folder:
+First, change directory and make the HUMAnN output folder:
 ```
 cd ~/workspace/amb_module3
 mkdir humann_out
