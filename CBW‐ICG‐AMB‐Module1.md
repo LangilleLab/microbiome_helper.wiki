@@ -292,7 +292,7 @@ tar -xvf CHOCOPhlAn_201901.tar.gz
 **Note that if you get an error when trying to run the wget command, you may need to deactivate the environment, run the ```wget``` command, and then reactivate the environment**:
 ```
 conda deactivate
-conda activate anvio-7
+conda activate taxonomic
 ```
 
 **Option 2**:
