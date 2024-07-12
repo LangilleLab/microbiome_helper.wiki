@@ -55,7 +55,7 @@ ln -s ~/CourseData/AMB_data/amb_module1/mgs_metadata.tsv .
 
 And we'll unzip the MMSeqs database that we're using:
 ```
-tar -xvf MMSeqs2_db/MMSeqs2_db.tar.gz #12:54
+tar -xvf MMSeqs2_db/MMSeqs2_db.tar.gz
 ```
 
 You will notice that we'll be using the reads that we concatenated in the first module as well as the metadata and the MMSeqs database information.
@@ -100,7 +100,8 @@ Note that you may get an error saying that there's no such file or directory. Th
 
 Copy over the output that we *would* have got from this command if we could run it:
 ```
-cp ~/CourseData/MIC_data/AMB_data/mmseqs_U90_out/*resultDB* mmseqs_U90_out/
+wget http://kronos.pharmacology.dal.ca/public_files/tutorial_data/mmseqs_U90_out.tar.gz
+tar -xvf mmseqs_U90_out.tar.gz
 ```
 
 And now run the final command that allows us to convert the resulting file from the MMseqs2 format into one that is more usable:
@@ -154,6 +155,11 @@ python3 scripts/pick_uniref_top_hit.py --unirefm8Dir mmseqs_m8_files --output_pa
 
 Now that we have the best protein sequence that matches best with each of the sequences in our samples we can begin creating our final data table containing the stratified abundance of each function in our samples. Because we (in the Langille lab) are continually updating some of these scripts, and the ones that we are using are ones that we have only recently developed, there are a few different steps that we'll take to get the files in the format that we want them to be in. Often as we develop things in bioinformatics, we'll try out a lot of different things, and as the protocols that we use things mature we can consolidate them into a single script. We have just about reached that point here, but we haven't consolidated things yet so we'll run these few steps.
 
+We're going to match these to the full kraken databases, so we'll create a link to this output:
+```
+ln -s ~/CourseData/AMB_data/kraken2_outraw_RefSeqCompleteV205/ .
+```
+
 ### Create a file that maps from our Kraken output to the MMseqs output
 
 While we don't have that many files and could just make a file by hand, it's good practice to make these files with scripts for when we're working on our own data and may have hundreds of samples!
@@ -181,11 +187,11 @@ print(samples)
 
 Now we'll set up a few variables so that we don't need to keep typing them out:
 ```
-kraken_path = '~/CourseData/MIC_data/AMB_data/kraken2_outraw_RefSeqCompleteV205/'
+kraken_path = 'kraken2_outraw_RefSeqCompleteV205/'
 kraken_suffix = '_0.1_RefSeqCompleteV205.kraken.txt'
 mmseqs_path = 'mmseqs_U90_out_tophit/mmseqs-'
 mmseqs_suffix = '-s1.m8-parsed.txt'
-mmseqs_m8_path = 'mmseqs_m8_files-'
+mmseqs_m8_path = 'mmseqs_m8_files/mmseqs-'
 mmseqs_m8_suffix = '-s1.m8'
 ```
 
@@ -214,13 +220,15 @@ ln -s MMSeqs2_db/*.pbz2 .
 python3 scripts/parse_TaxonomyFunction.py --multisample multi-sample-outfiles-w-m8.txt --outputf Workshop_strat_matrix_RPKM.txt --stratified Y --map2EC Y
 ```
 
+If you get an error about not having a module (package) called numpy, what do you think you should do? Note that conda can be useful for installing packages, so googling "conda numpy install" might help! You can use the same command for installing pandas.
+
 The first link command will grab all the databases that contain information about the length of each gene in our UniRef protein database. This will be important to normalize the abundance of each functional classification.
 
 The second command will generate a final stratified data matrix that shows the abundance of each EC number stratified by the different taxonomic classifications within the sample. This script also normalizes the abundances of each of these ECS into reads per kilobase per million (RPKM). This abundance metric is the number of reads that mapped to that EC number per million reads mapped within the sample, divided by the gene length of that EC. It's important that the abundances are normalized by gene length or there would be an unfair bias toward longer genes due to the higher chance of them being sequenced. We can also run the same command as above without the ```--stratified Y``` option to generate functional profiles that are not broken down by the contributing taxa.
 
-This might take a while, or it might say "killed". Either way, we can copy the output if we need to, and take a look at it:
+This might take a while, it might say "killed", or it might just give you an error (although it runs elsewhere). Either way, we can copy the output if we need to, and take a look at it:
 ```
-ln -s ~/CourseData/MIC_data/AMB_data/Workshop_strat_matrix_RPKM.txt .
+wget http://kronos.pharmacology.dal.ca/public_files/tutorial_data/Workshop_strat_matrix_RPKM.txt
 less Workshop_strat_matrix_RPKM.txt
 ```
 
@@ -253,10 +261,7 @@ add_descriptions.py -i Workshop_strat_matrix_RPKM_split.txt -o Workshop_strat_ma
 
 **Question 6**: Look at this new file. Any ideas how you might check that these descriptions are correct?
 
-Currently, this file just contains the taxon names, but we're going to need the full taxonomy information for all of these taxa. The database that we've used for classification of the reads with Kraken is from NCBI, so this is where we'll get the most up to date information on these taxa. We'll now be making a data dictionary - a mapping from the NCBI taxonomy ID's to the full taxonomy information. It can be useful to learn how to manipulate information like this from the NCBI database, but if you don't want to do this, you can just copy across this dictionary and skip ahead to the next part:
-```
-cp ~/CourseData/MIC_data/all_output/amb_module3/taxonomy.dict .
-```
+Currently, this file just contains the taxon names, but we're going to need the full taxonomy information for all of these taxa. The database that we've used for classification of the reads with Kraken is from NCBI, so this is where we'll get the most up to date information on these taxa. We'll now be making a data dictionary - a mapping from the NCBI taxonomy ID's to the full taxonomy information. 
 
 First, we'll make a new folder for the NCBI taxonomy information and change into it:
 ```
@@ -377,20 +382,26 @@ tax_levels = {'phylum':'p__', 'class':'c__', 'order':'o__', 'family':'f__', 'gen
 
 Now we'll go through each row of this file and replace the existing taxon field with the full taxonomy information:
 ```
+drop = []
 for row in file.index.values:
   tax = file.loc[row, 'taxon']
   taxid = tax.split('taxid ')[1].replace(')', '')
-  full_tax = full_taxonomy[taxid]
-  this_tax = []
-  for level in tax_levels:
-    if level in full_tax[2]:
-      index = full_tax[2].index(level)
-      name = full_tax[1][index]
-      this_tax.append(tax_levels[level]+name)
-    else:
-      this_tax.append(tax_levels[level]+'Unclassified')
-  this_tax = ';'.join(this_tax)
-  file.loc[row, 'taxon'] = this_tax
+  try:
+    full_tax = full_taxonomy[taxid]
+    this_tax = []
+    for level in tax_levels:
+      if level in full_tax[2]:
+        index = full_tax[2].index(level)
+        name = full_tax[1][index]
+        this_tax.append(tax_levels[level]+name)
+      else:
+        this_tax.append(tax_levels[level]+'Unclassified')
+    this_tax = ';'.join(this_tax)
+    file.loc[row, 'taxon'] = this_tax
+  except:
+    drop.append(row)
+
+file = file.drop(drop, axis=0)
 ```
 In this for loop, we are:
 - getting the name of the taxon from the dataframe (when we're accessing information from a dataframe like this, we always give the row name first and then the column name)
@@ -406,6 +417,8 @@ In this for loop, we are:
 - just add that this taxon is 'Unclassified' at this level (along with the prefix)
 - create a string from the this_tax list that is separated by semi-colons
 - rename the dataframe cell with the full taxonomy information
+
+Finally, after this we're dropping the few taxonomy ID's that we didn't find in our database. Unfortunately, this often happens because new versions of the NCBI database make small changes to the taxonomy and drop ID's.
 
 Now we can save this file:
 ```
@@ -485,12 +498,25 @@ cd ~/workspace/amb_module3
 mkdir humann_out
 ```
 
-Now activate the environment and run HUMAnN:
+Now we'll make the environment:
 ```
-conda activate biobakery3
-parallel -j 1 --eta --progress 'humann -i {} -o humann_out/ --threads 4 --taxonomic-profile ~/workspace/amb_module1/metaphlan_out/{/.}.mpa --protein-database ~/CourseData/MIC_data/tools/humann_databases/uniref' ::: cat_reads/*.fastq
+conda create --name biobakery3-new python=3.7
+conda activate biobakery3-new
+conda install humann -c biobakery
+conda install conda-forge::parallel
 ```
-**Note**: This might take quite a while to run so you may want to use ```tmux``` for this. Check back in the previous module if you've forgotten how to open this. Remember to activate the ```biobakery3``` environment if you do start a new tmux session!
+
+We'll download the databases:
+```
+humann_databases --download chocophlan full CHOCOPhlAn --update-config yes
+humann_databases --download utility_mapping full humann_databases/ --update-config yes
+humann_databases --download uniref uniref90_diamond humann_databases/ --update-config yes
+```
+
+```
+parallel -j 2 --eta --progress 'humann -i {} -o humann_out/ --threads 8' ::: cat_reads/*.fastq
+```
+**Note**: This might take quite a while to run so you may want to use ```tmux``` for this. Check back in the previous module if you've forgotten how to open this. Remember to activate the ```biobakery3-new``` environment if you do start a new tmux session!
 
 The options here are hopefully quite straightforward:
 - ```-i``` - the input files
@@ -499,10 +525,7 @@ The options here are hopefully quite straightforward:
 - ```--taxonomic-profile``` - the location of the MetaPhlAn taxonomic profiles. Note that this is optional - if we didn't include this option, MetaPhlAn would be run again (but it would run again using MetaPhlAn4, which apparently works better but requires more memory to run than we have here)
 - ```--protein-database``` - the location of the uniref database to use. This is also optional, but if we don't provide it and HUMAnN doesn't find it in the folder that it expects it to be, it will download this database again, which could take quite a long time to do. 
 
-This command could take a long time to run!! If you just want to copy across the output so that you can continue with the other steps, you can:
-```
-cp -r ~/CourseData/MIC_data/all_output/amb_module3/humann_out/ .
-```
+**Note that this might take a long time to run, so you can continue on to the section after question 9 while this runs if you like!**
 
 ## 3.7 Combine HUMANn output
 
@@ -639,9 +662,9 @@ amr_df = amr_df.groupby(by=amr_df.index, axis=0).sum()
 ```
 Note that we're taking the sum of the reads here, but in many cases there might be reasons to use the mean/median/etc.
 
-Usually we might want to normalise these counts by the number of reads in each sample. This isn't really so necessary when we started with the same number of reads in each sample (100,000 in each sample), but we can still do it anyway to convert to relative abundance (%):
+Usually we might want to normalise these counts by the number of reads in each sample. This isn't really so necessary when we started with the same number of reads in each sample (25,000 in each sample), but we can still do it anyway to convert to relative abundance (%):
 ```
-amr_df = amr_df.divide(100000).multiply(100)
+amr_df = amr_df.divide(25000).multiply(100)
 ```
 
 Now we'll just plot this as a heatmap:
