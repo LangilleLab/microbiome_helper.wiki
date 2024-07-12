@@ -58,6 +58,21 @@ And we'll unzip the MMSeqs database that we're using:
 tar -xvf MMSeqs2_db/MMSeqs2_db.tar.gz
 ```
 
+If this didn't work, you can download each of these files separately:
+```
+COGDBGeneLength.pbz2  mmseqsUniref90DB.dbtype    mmseqsUniref90DB_h.index  RefGeneDescription.pbz2  RsUpmap.pbz2
+COGECmapped.pbz2      mmseqsUniref90DB_h         mmseqsUniref90DB.index    RefGeneLength.pbz2       UnirefGeneLength.pbz2
+mmseqsUniref90DB      mmseqsUniref90DB_h.dbtype  mmseqsUniref90DB.lookup   RsECmapped.pbz2          UpECmapped.pbz2
+```
+
+They should all be downloaded into a folder called ```MMSeqs2_db```, so this would probably look something like this:
+```
+mkdir MMSeqs2_db
+cd MMSeqs2_db
+wget http://kronos.pharmacology.dal.ca/public_files/tutorial_data/COGDBGeneLength.pbz2 http://kronos.pharmacology.dal.ca/public_files/tutorial_data/COGECmapped.pbz2
+```
+And this should be repeated for each of the files above. You can then change back into the main directory ```~/workspace/amb_module3```.
+
 You will notice that we'll be using the reads that we concatenated in the first module as well as the metadata and the MMSeqs database information.
 
 ## 3.2 Run MMseqs
