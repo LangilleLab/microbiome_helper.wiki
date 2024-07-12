@@ -55,7 +55,7 @@ library(rfUtilities)
 library(dplyr)
 library(car)
 library(caret)
-library(Maaslin2, lib.loc="/home/ubuntu/CourseData/MIC_data/.conda/envs/r-env/lib/R/library")
+library(Maaslin2)
 library(ROCR)
 library(pdp)
 library(RColorBrewer)
@@ -69,7 +69,7 @@ Next, we should set our working directory to the `amb_module4` folder using `set
 As you may recall, alpha diversity evaluates the different types of taxa in a given sample and may consider parameters such as but not limited to  richness, evenness, or a combination of both. We will begin by importing our data. Instead of beginning from the `.biom` file as in Module 1, we have provided an RDS (R Data Serialization) file. Once this is imported, you will have a phyloseq object that has already been formatted and rarefied, so you can go straight to diversity.
 
 ```
-data<-readRDS("~/CourseData/MIC_data/AMB_data/amb_module4/bacteria.Rds")
+data<-readRDS("~/CourseData/AMB_data/amb_module4/bacteria.Rds")
 ```
 
 Now that the data is imported, you should see that it is a "Formal class phyloseq" object in the environment. Similar to before, we will visualize the alpha diversity plots to see whether it _looks_ like there are differences between our groups.
@@ -148,7 +148,7 @@ And again, we should visualize our data. We will use the same alpha diversity bo
 
 
 ```
-plot_richness(physeq = data, x="group", color = "gruop", measures = c("Observed", "Chao1", "Shannon")) + geom_boxplot() +theme(axis.text.x = element_text(angle = 45, vjust = 1, hjust=1))
+plot_richness(physeq = data, x="group", color = "group", measures = c("Observed", "Chao1", "Shannon")) + geom_boxplot() +theme(axis.text.x = element_text(angle = 45, vjust = 1, hjust=1))
 ```
 
 Once you have your plot, take a look at our data. Does it look like there are differences between the groups? To find out, we will again use the `estimate_richness()` function to create a dataframe for our statistical tests, then append the `group` factors to the result.
@@ -205,7 +205,7 @@ Recall that beta diversity measures differences in composition between samples.
 **IF YOU ARE STARTING FROM THIS POINT AND HAVE NOT DONE THE ALPHA DIVERSITY STEP,** you need import and append the data first. Otherwise, skip this step.
 
 ```
-data<-readRDS("~/CourseData/MIC_data/AMB_data/amb_module4/bacteria.Rds")
+data<-readRDS("~/CourseData/AMB_data/amb_module4/bacteria.Rds")
 group<-as.factor(c(3, 2, 2, 1, 3, 1, 3, 2, 1, 3))
 data@sam_data$group <- group
 ```
@@ -277,6 +277,7 @@ First, we will download our data containing covariates. The HMP metadata does no
 ```{r}
 download.file("https://pastebin.com/raw/v6z0WMCK",destfile = "~/workspace/amb_module4/covariates.csv")
 ```
+If you had an issue, make sure that all of the folders in the destination path are created!
 
 Now, the file is stored on our instance, but we still need to read it into R. We will also ensure that our factors are correctly read as so. Let's do that with the following:
 
@@ -344,6 +345,7 @@ pwc <- covariates %>%
     p.adjust.method = "BH"
     )
 ```
+If you get an error, follow the error message that it gives to fix it and then re-run the command.
 
 Now, let's view the `pwc` object that stores our results. You should see that the adjusted p value is now above our significance threshold of 0.05. This can be disappointing, but highlights the importance of these corrections in statistical analyses so we are not mislead by our tests.
 
@@ -369,7 +371,7 @@ Again, we should see that the adjusted p value shows no significance between cat
 You may remember using Maaslin2 for differential abundance in our previous modules. Another useful feature of Maaslin2 is its ability to calculate and visualize the contributions of individual taxa to our response variable. To being, import our `rf_data.tsv` file.
 
 ```
-data<-read.delim("~/CourseData/MIC_data/AMB_data/amb_module4/rf_data.tsv", header = TRUE, sep = "\t", row.names = 1)
+data<-read.delim("~/CourseData/AMB_data/amb_module4/rf_data.tsv", header = TRUE, sep = "\t", row.names = 1)
 ```
 
 This file contains metadata that we want to extract. So, we will create a metadata object that is a subset of the dataframe, then remove the metadata from our original data. We can accomplish this by specifying which columns to extract and subsequently remove.
@@ -391,7 +393,7 @@ fit_data = Maaslin2(input_data     = data,
                     reference      = c("diagnosis,nonIBD"))
 ```
 
-Maaslin2 will create several outputs. To view these, connect to your directory in the browser with `http://##.uhn-upc.ca`, and navigate to the output folder. You will be able to view the PDF files in your browser, and the TSV files will download to your machine when you click them. One of the output files is called `significant_results.tsv`. This contains the features that Maaslin identifies as being significant to accurately predicting our `dysbiosis_score`. Look for these features in the boxplots and scatterplots to see the magnitude of their contribution, and view the heatmap to see whether they contribute to high or low scores, as well as which diagnosis they may be positively or negatively assosciated with.
+Maaslin2 will create several outputs. You can download these to view them. You will be able to view the PDF files in your browser, and the TSV files will download to your machine when you click them. One of the output files is called `significant_results.tsv`. This contains the features that Maaslin identifies as being significant to accurately predicting our `dysbiosis_score`. Look for these features in the boxplots and scatterplots to see the magnitude of their contribution, and view the heatmap to see whether they contribute to high or low scores, as well as which diagnosis they may be positively or negatively assosciated with.
 
 
 # Random Forest Classification
@@ -401,7 +403,7 @@ We can construct a random forest model to attempt to classify our data into cate
 To begin, import our `rf_data.tsv` file:
 
 ```{r}
-data<-read.delim("~/CourseData/MIC_data/AMB_data/amb_module4/rf_data.tsv", header = TRUE, row.names = 1)
+data<-read.delim("~/CourseData/AMB_data/amb_module4/rf_data.tsv", header = TRUE, row.names = 1)
 ```
 
 If you view the `data` dataframe, you will see that we have three metadata columns. Since we are actually only interested in how the features, and not the metadata, may inform our `diagnosis` factor, we need to remove the other columns. One way to do this is by sub-setting the data frame and keeping only our columns of interest. The first value in the character vector in our `data[]` function corresponds to the index of the column we will keep.
@@ -503,22 +505,6 @@ tree <- rpart(high_dysbiosis ~., data = data, method = "class")
 rpart.plot(tree)
 ```
 
-Another common plot you will likely come across is the Reciever Operator Curve, or ROC plot. This plot shows the performance of the model at all classification thresholds by plotting true positives vs false positives. This is therefore an extension of the confusion matrices we generated before. For a model to operate well, you want the area under the curve (AUC) to be higher than 0.5, which represents out-of-bag error, or random chance.
-
-To do this, we will use functions from the caret and ROCR packages.
-
-```
-pred1<-predict(rf, type = "prob")
-pred1[,2]
-perf<-prediction(pred1[,2], test$high_dysbiosis)
-auc = performance(perf, "auc")
-pred2 = performance(perf, "tpr","fpr")
-plot(pred2,main="ROC Curve for Random Forest",col=2,lwd=2)
-```
-
-And with that, you can see that our model does in fact seem to perform better than random!
-
-
 # Random Forest Regression
 
 Another approach to random forest is using it to predict a continuous variable. This is achieved by regression instead of classification. We just completed a model for finding whether our samples would fit into one of two categories. Now, we want to actually predict the value of our response variable. This is a powerful application of random forests which will allow us to attempt to predict the `dysbiosis_score` from the feature abundances in our samples. Since much of this section is a repeat of the previous, less commentary will follow.
@@ -527,7 +513,7 @@ We want to use the following chunk to import and format our dataframe for our mo
 
 ```{r}
 #import the data for random forest 
-data <- read.delim("~/CourseData/MIC_data/AMB_data/amb_module4/rf_data.tsv", header=TRUE, row.names = 1)
+data <- read.delim("~/CourseData/AMB_data/amb_module4/rf_data.tsv", header=TRUE, row.names = 1)
 
 #data$dysbiosis_score<-round(data$dysbiosis_score, digits = 2)
 
