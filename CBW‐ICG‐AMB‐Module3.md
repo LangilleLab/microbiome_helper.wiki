@@ -464,7 +464,7 @@ quit()
 
 Now we're finally ready to run JarrVis to visualise our taxonomy-function information from MMseqs!
 
-1. First off, download both ```Workshop_stratified_for_jarrvis.txt``` and ```mgs_metadata.txt``` (you should be able to right-click them and click 'Save as') to your laptop. 
+1. First off, download ```Workshop_stratified_for_jarrvis.txt``` and get ```mgs_metadata.txt```: ```wget http://kronos.pharmacology.dal.ca/public_files/tutorial_data/mgs_metadata.txt```. Download both of these to your laptop. 
 2. Open up and modify the ```mgs_metadata.txt``` so that 'sample' says 'sample_id' (it's important that this matches exactly!)
 3. If you already have RStudio (desktop) installed, go ahead and open it up. If not, download and install it from [here](https://posit.co/download/rstudio-desktop/), and then open it up. 
 4. Open the console and type: ```install.packages('shiny')``` - it may ask you more questions, but you probably want to say yes/y to everything.
