@@ -514,7 +514,8 @@ humann_databases --download uniref uniref90_diamond humann_databases/ --update-c
 ```
 
 ```
-parallel -j 2 --eta --progress 'humann -i {} -o humann_out/ --threads 8' ::: cat_reads/*.fastq
+mkdir metaphlan_out
+parallel -j 2 --eta --progress 'humann -i {} -o humann_out/ --threads 8 --protein-database humann_databases/uniref --taxonomic-profile ~/workspace/amb_module1/metaphlan_out/{/.}.mpa' ::: cat_reads/*.fastq
 ```
 **Note**: This might take quite a while to run so you may want to use ```tmux``` for this. Check back in the previous module if you've forgotten how to open this. Remember to activate the ```biobakery3-new``` environment if you do start a new tmux session!
 
