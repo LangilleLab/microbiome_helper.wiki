@@ -69,7 +69,7 @@ They should all be downloaded into a folder called ```MMSeqs2_db```, so this wou
 ```
 mkdir MMSeqs2_db
 cd MMSeqs2_db
-wget http://kronos.pharmacology.dal.ca/public_files/tutorial_data/COGDBGeneLength.pbz2 http://kronos.pharmacology.dal.ca/public_files/tutorial_data/COGECmapped.pbz2
+wget http://kronos.pharmacology.dal.ca/public_files/tutorial_data/MMSeqs2_db/COGDBGeneLength.pbz2 http://kronos.pharmacology.dal.ca/public_files/tutorial_data/MMSeqs2_db/COGECmapped.pbz2
 ```
 And this should be repeated for each of the files above. You can then change back into the main directory ```~/workspace/amb_module3```.
 
