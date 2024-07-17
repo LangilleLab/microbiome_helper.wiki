@@ -84,6 +84,8 @@ You can produce a logfile summarizing the kneadData output with this command:
 kneaddata_read_count_table --input kneaddata_out --output kneaddata_read_counts.txt
 ```
 
+**If you are having issues with running Kneaddata and all of your reads are being output as unmatched despite the fastq headers in both files matching, you may want to try using an older version of Kneaddata. It seems that this issue has been [around for a while](https://forum.biobakery.org/t/all-paired-end-read-unmatched/2895/32), and that the simplest fix is to use an older version of Kneaddata. I have found that version 0.7.4 works as expected.**
+
 ### 2.2 Concatenate unstitched output (omit if data stitched above)
 
 If you did not stitch your paired-end reads together with PEAR, then you can concatenate the forward and reverse FASTQs together now. Note this is done after quality filtering so that both reads in a pair are either discarded or retained. It's important to only specify the "paired" FASTQs outputted by ```kneaddata``` in the below command.
