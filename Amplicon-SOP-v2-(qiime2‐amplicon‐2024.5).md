@@ -608,6 +608,13 @@ biom convert \
    --header-key taxonomy
 ```
 
+To export the tree of your ASVs:
+```
+qiime tools export \
+  --input-path asvs-tree.qza \
+  --output-path .
+```
+
 ## Other resources
 
 There are many other possible QIIME 2 analyses that we recommend you look into. You may also find these other resources useful:
