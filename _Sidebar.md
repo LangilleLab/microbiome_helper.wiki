@@ -10,6 +10,8 @@
 
 **[Amplicon SOP v2 (qiime2-2022.11)](https://github.com/LangilleLab/microbiome_helper/wiki/Amplicon-SOP-v2-(qiime2-2022.11))**
 
+**[Amplicon SOP v2 (qiime2-amplicon-2024.5)](https://github.com/LangilleLab/microbiome_helper/wiki/Amplicon-SOP-v2-(qiime2%E2%80%90amplicon%E2%80%902024.5))**
+
 **[PacBio Amplicon SOP v2 (qiime2-2022.2)](https://github.com/LangilleLab/microbiome_helper/wiki/PacBio-CCS-Amplicon-SOP-v2-(qiime2-2022.2))** 
 
 **[Metagenomics SOP v2](https://github.com/LangilleLab/microbiome_helper/wiki/Metagenomics-standard-operating-procedure-v2)**
