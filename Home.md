@@ -1,4 +1,4 @@
-Microbiome Helper is a repository that contains several resources to help researchers working with microbial sequencing data: 
+**Microbiome Helper** is a repository that contains several resources to help researchers working with microbial sequencing data: 
 * A series of scripts that help process and automate various microbiome and metagenomic bioinformatic tools. 
 * Workflows or standard operating procedures (SOPs) for analyzing 16S/18S rRNA and metagenomic data. 
 * Tutorials with test data, example output, and questions for different microbiome analyses.
