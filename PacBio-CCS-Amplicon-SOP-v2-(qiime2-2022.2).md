@@ -190,7 +190,7 @@ qiime feature-classifier classify-sklearn \
    --output-dir taxa
 ```
 
-As with all QZA files, you can export the output file to take a look at the classifications and confidence scores:
+As with all QZA files, you can export the output file to take a look at the classifications and confidence scores - this needs to be done in this case, as we use the exported taxonomy.tsv file later on when exporting all the final analysis files:
 
 ```
 qiime tools export \
