@@ -27,7 +27,8 @@
    * [Intro to Unix](Introduction-to-Unix)
    * [Intro to GNU Parallel](https://github.com/LangilleLab/microbiome_helper/wiki/Quick-Introduction-to-GNU-Parallel) 
    * [Download From SRA](https://github.com/LangilleLab/microbiome_helper/wiki/Download_From_SRA)
-   * [Random Forest Tutorial in R](https://github.com/LangilleLab/microbiome_helper/wiki/Random-Forest-Tutorial)  
+   * [Random Forest Tutorial in R](https://github.com/LangilleLab/microbiome_helper/wiki/Random-Forest-Tutorial)
+   * [BIOC4010 16S Tutorial](BIOC4010-16S-Tutorial)
    * [Other Tutorials](https://github.com/LangilleLab/microbiome_helper/wiki/other-tutorials)
 
 **[Microbiome for beginners](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-for-beginners)**
