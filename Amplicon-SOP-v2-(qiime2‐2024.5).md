@@ -1,4 +1,4 @@
-This standard operating procedure (SOP) is based on the [QIIME 2 tutorials][1] and is meant for users who want to quickly run their amplicon data through the Microbiome Helper virtual box image and for internal use. **There are more detailed descriptions and tutorials on the QIIME 2 website, which we recommend you check out!**
+This standard operating procedure (SOP) is based on the [QIIME 2 tutorials][1] and is meant for internal use and users that want to quickly run through their data using our procedure. **There are more detailed descriptions and tutorials on the QIIME 2 website, which we recommend you check out!** We also have tutorials associated with microbiome analysis workshops that we have run in the side bar on the right hand side of the page. 
 
 If you use this workflow make sure to keep track of the commands you use locally as this page will be updated over time (see "revisions" above for earlier versions).
 
