@@ -13,7 +13,7 @@
 * [Amplicon SOP v2 (qiime2-2020.8)](https://github.com/LangilleLab/microbiome_helper/wiki/Amplicon-SOP-v2-(qiime2-2020.8))
 * [Amplicon SOP v2 (qiime2-2022.11)](https://github.com/LangilleLab/microbiome_helper/wiki/Amplicon-SOP-v2-(qiime2-2022.11))
 
-
+* [Amplicon SOP v2 (virtual box workflow)](https://github.com/LangilleLab/microbiome_helper/wiki/Amplicon-SOP-v2-(qiime2-2018.6))
 
 ### Shotgun metagenomics sequencing data
 
