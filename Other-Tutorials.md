@@ -6,6 +6,14 @@ This is a list of additional tutorials along with past workshop material. Note t
 * [2017 Summer School Materials](https://github.com/LangilleLab/microbiome_helper/wiki/2017-Summer-School)
 * [Introductory Linux Quiz](https://github.com/mlangill/microbiome_helper/wiki/Introductory-Linux-Quiz)
 
+
+   * [2023 CBW-IMPACTT workshop tutorials](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-IMPACTT-workshop-tutorials-2023)
+   * [2023 ICG workshop tutorials](https://github.com/LangilleLab/microbiome_helper/wiki/ICG-workshop-2023)
+   * [2022 IMPACTT workshop tutorials](https://github.com/LangilleLab/microbiome_helper/wiki/IMPACTT-workshop-tutorials-2022)
+   * [2021 CBW PICRUSt2](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2021-PICRUSt2-Tutorial)
+   * [2021 CBW Metagenomics (CBW 2021)](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2021-Metagenomic-Taxonomic-and-Functional-Composition-Tutorial)
+   * [Metagenomics Tutorial (Humann2 based)](https://github.com/LangilleLab/microbiome_helper/wiki/Metagenomics-Tutorial-(Humann2))
+
 ### Old 16S tutorials
 * [QIIME1 16S Tutorial](https://github.com/LangilleLab/microbiome_helper/wiki/16S-tutorial-(chemerin))
 * [DADA2 16S Tutorial](https://github.com/LangilleLab/microbiome_helper/wiki/DADA2-16S-Chemerin-Tutorial)
