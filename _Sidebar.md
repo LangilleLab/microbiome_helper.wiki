@@ -14,8 +14,6 @@
 
 **[PacBio Amplicon SOP v2 (qiime2-2022.2)](https://github.com/LangilleLab/microbiome_helper/wiki/PacBio-CCS-Amplicon-SOP-v2-(qiime2-2022.2))** 
 
-**[Metagenomics SOP v2](https://github.com/LangilleLab/microbiome_helper/wiki/Metagenomics-standard-operating-procedure-v2)**
-
 **[Metagenomics SOP v3](https://github.com/LangilleLab/microbiome_helper/wiki/Metagenomics-Standard-Operating-Procedure-v3)**
 
 **[Wet-Lab SOPs on Protocols.io](https://www.protocols.io/workspaces/integrated-microbiome-resource-imr/publications)**
