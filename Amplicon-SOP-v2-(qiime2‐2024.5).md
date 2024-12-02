@@ -48,6 +48,10 @@ This workflow also assumes that the input is raw paired-end MiSeq data in demult
 
 Often you will need to re-name your files to match this syntax. However, QIIME 2 accepts many different formats so if your files are not already in this format (e.g. not demultiplexed) you would just need to use slightly different commands for importing your data.
 
+## Virtual Box
+
+We have previously made a Virtual Box for our QIIME2 amplicon SOP. This hasn't been updated for quite some time now (it uses QIIME2 2018.6) and we therefore recommend that you use the [QIIME2 virtual machine](https://docs.qiime2.org/2024.10/install/virtual/) if this is something that you want to use. You can still find details on using our QIIME2-2018.6 Virtual Box [here](https://github.com/LangilleLab/microbiome_helper/wiki/Amplicon-SOP-v2-(qiime2-2018.6)).
+
 ## 1. First steps
 
 ### 1.1 Format metadata file
