@@ -23,16 +23,9 @@
 **[Old SOPs](https://github.com/LangilleLab/microbiome_helper/wiki/Old-SOPs)**
 
 **Tutorials**
-   * [CBW 2024 Workshops](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2024-workshops)
-   * [CBW-IMPACTT-workshop-tutorials-2023](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-IMPACTT-workshop-tutorials-2023)
+   * [2024 CBW and ICG Workshops](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2024-workshops)
    * [Intro to Unix](Introduction-to-Unix)
-   * [ICG workshop tutorials 2023](https://github.com/LangilleLab/microbiome_helper/wiki/ICG-workshop-2023)
-   * [IMPACTT workshop tutorials 2022](https://github.com/LangilleLab/microbiome_helper/wiki/IMPACTT-workshop-tutorials-2022)
-   * [PICRUSt2 (CBW 2021)](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2021-PICRUSt2-Tutorial)
-   * [Metagenomics (CBW 2021)](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2021-Metagenomic-Taxonomic-and-Functional-Composition-Tutorial)
    * [Intro to GNU Parallel](https://github.com/LangilleLab/microbiome_helper/wiki/Quick-Introduction-to-GNU-Parallel) 
-   * [BIOC4010 16S Tutorial](BIOC4010-16S-Tutorial)
-   * [Metagenomics Tutorial (Humann2 based)](https://github.com/LangilleLab/microbiome_helper/wiki/Metagenomics-Tutorial-(Humann2))
    * [Download From SRA](https://github.com/LangilleLab/microbiome_helper/wiki/Download_From_SRA)
    * [Random Forest Tutorial in R](https://github.com/LangilleLab/microbiome_helper/wiki/Random-Forest-Tutorial)  
    * [Other Tutorials](https://github.com/LangilleLab/microbiome_helper/wiki/other-tutorials)
