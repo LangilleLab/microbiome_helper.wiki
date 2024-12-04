@@ -2,7 +2,7 @@
 * A series of scripts that help process and automate various microbiome and metagenomic bioinformatic tools. 
 * Workflows or standard operating procedures (SOPs) for analyzing 16S/18S rRNA and metagenomic data. 
 * Tutorials with test data, example output, and questions for different microbiome analyses.
-* A Virtual Box image that can be used to run our workflows and tutorials with little or no configuration.
+* A Virtual Box image that can be used to run our workflows and tutorials with little or no configuration (note that we have now moved this to [Old SOPs](https://github.com/LangilleLab/microbiome_helper/wiki/Old-SOPs) as they have not been updated for a while).
    
 You can use the sidebar menu to navigate the wiki.   
   
