@@ -18,10 +18,6 @@
 * `Trimmomatic`
 * Bowtie2 database for use with kneaddata (maybe just human?)
 
-## Installing software
-
-If you already have everything listed in the Requirements section, you can skip below to 1. First Steps.
-
 ## 1. First Steps
 
 ### 1.1 Join lanes together (only some Illumina)
