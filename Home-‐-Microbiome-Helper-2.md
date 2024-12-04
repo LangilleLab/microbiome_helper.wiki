@@ -9,6 +9,9 @@ In this, we plan to have:
 * PacBio
 * Functional prediction with PICRUSt2
 
+## Metagenomics initial pre-processing and QC
+* [Metagenomics Standard Operating Procedure Initial Steps](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Metagenomics-Standard-Operating-Procedure-Initial-Steps)
+
 ## Metagenomic taxonomic annotation
 * Annotation with Kraken2
 * Databases used
@@ -20,9 +23,9 @@ In this, we plan to have:
 * CARD RGI
 * Linking this with taxonomy
 * Obtaining annotations for gene of interest with HMM, including:
-      * Making HMMs of gene of interest
-      * Running HMMs with single copy genes
-      * Normalising output to gene lengths
+    * Making HMMs of gene of interest
+    * Running HMMs with single copy genes
+    * Normalising output to gene lengths
 
 ## MAGs
 * MAG assembly, binning, and curation
