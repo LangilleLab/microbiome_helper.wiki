@@ -1,5 +1,6 @@
 **Useful Links**
 * [Wiki home](https://github.com/LangilleLab/microbiome_helper/wiki/Home)
+* [Microbiome Helper 2](https://github.com/LangilleLab/microbiome_helper/wiki/Home-%E2%80%90-Microbiome-Helper-2)
 * [Requirements](https://github.com/LangilleLab/microbiome_helper/wiki/Requirements)
 * [Brief description of scripts](https://github.com/LangilleLab/microbiome_helper/wiki/Brief-description-of-scripts)
 * [Virtual Box image](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-Virtual-Box)
