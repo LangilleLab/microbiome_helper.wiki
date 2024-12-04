@@ -101,3 +101,10 @@ concat_paired_end.pl -p 4 --no_R_match -o cat_reads kneaddata_out/*_paired_*.fas
 ```
 
 You should check over the commands that are printed to screen to make sure the correct FASTQs are being concatenated together.
+
+## Next steps
+
+Now that you've carried out the initial steps, you can carry out taxonomic or functional annotation, or assemble MAGs:
+* Taxonomic annotation
+* Functional annotation
+* MAG assembly
