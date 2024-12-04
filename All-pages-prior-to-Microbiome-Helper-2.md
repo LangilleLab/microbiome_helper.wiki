@@ -106,7 +106,6 @@ To make it easy to see all previous versions of pages, we have listed them here:
 * [PacBio CCS Amplicon SOP v1 (qiime2)](https://github.com/LangilleLab/microbiome_helper/wiki/PacBio-CCS-Amplicon-SOP-v1-(qiime2)) - last updated Jul 27, 2022
 * [PacBio CCS Amplicon SOP v2 (qiime2 2022.2)](https://github.com/LangilleLab/microbiome_helper/wiki/PacBio-CCS-Amplicon-SOP-v2-(qiime2-2022.2)) - last updated Oct 21, 2024
 * [Past SOP databases](https://github.com/LangilleLab/microbiome_helper/wiki/Past-SOP-databases) - last updated Apr 3, 2020
-* [Phyloseq Tutorial for Metagenomics](https://github.com/LangilleLab/microbiome_helper/wiki/Phyloseq-Tutorial-for-Metagenomics) - last updated Jan 5, 2024
 * [PICRUSt tutorial](https://github.com/LangilleLab/microbiome_helper/wiki/PICRUSt-tutorial) - last updated Jun 20, 2017
 * [PICRUSt Tutorial Answers](https://github.com/LangilleLab/microbiome_helper/wiki/PICRUSt-Tutorial-Answers) - last updated Aug 5, 2016
 * [PICRUSt Tutorial with de novo Variants](https://github.com/LangilleLab/microbiome_helper/wiki/PICRUSt-Tutorial-with-de-novo-Variants) - last updated Sep 6, 2018
