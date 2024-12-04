@@ -4,6 +4,13 @@ We will update this page as we work on these different aspects.
 
 In this, we plan to have:
 
+## Introduction to Unix
+* Brief introduction to the command line
+
+## Using AWS instances
+* Introduction to Amazon instances and what they are
+* Setting up an AWS instance for your analysis
+
 ## Amplicon SOPs
 * Illumina
 * PacBio
