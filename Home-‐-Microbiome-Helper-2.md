@@ -1,0 +1,36 @@
+We have been continually been updating our SOPs and workflows, and as they are now substantially different than they were at the time of publication and release of Microbiome Helper (2017), we will be working on updating our scripts, SOPs, workflows and tutorials for a second release of Microbiome Helper (i.e., Microbiome Helper 2). 
+
+I will update this page as I work on these different aspects. 
+
+In this, we plan to have:
+
+## Amplicon SOPs
+* Illumina
+* PacBio
+* Functional prediction with PICRUSt2
+
+## Metagenomic taxonomic annotation
+* Annotation with Kraken2
+* Databases used
+* Checking coverage of obtained annotations
+* Getting a tree for reads
+
+## Metagenomic functional annotation
+* MMSeqs2
+* CARD RGI
+* Linking this with taxonomy
+* Obtaining annotations for gene of interest with HMM, including:
+      * Making HMMs of gene of interest
+      * Running HMMs with single copy genes
+      * Normalising output to gene lengths
+
+## MAGs
+* MAG assembly, binning, and curation
+
+## Analysis workflow
+* Importing either 16S or metagenomics data
+* Basic alpha/beta diversity
+* Differential abundance with ANCOM, ALDEx2 and MaAsLin2 (and others?)
+* Data visualization
+* Output R Notebook
+* Combining taxonomic/functional visualisations with JarrVis
