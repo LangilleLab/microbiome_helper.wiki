@@ -1,6 +1,6 @@
 We have been continually been updating our SOPs and workflows, and as they are now substantially different than they were at the time of publication and release of Microbiome Helper (2017), we will be working on updating our scripts, SOPs, workflows and tutorials for a second release of Microbiome Helper (i.e., Microbiome Helper 2). 
 
-I will update this page as I work on these different aspects. 
+We will update this page as we work on these different aspects. 
 
 In this, we plan to have:
 
