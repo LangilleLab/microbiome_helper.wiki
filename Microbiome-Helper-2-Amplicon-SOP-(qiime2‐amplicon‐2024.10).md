@@ -14,10 +14,8 @@ Note that this can be skipped if not using
 
 Here you should pick just one option!!
 
-## 2.1 Illumina import, trim primers and denoise
-
 <details>
-  <summary><b>Illumina processing steps</b></summary>
+  <summary><h2>2.1 Illumina import, trim primers and denoise</h2></summary>
 
   ## 2.1.1 Import FASTQs as QIIME 2 artifact
 
@@ -53,10 +51,10 @@ Here you should pick just one option!!
 
 </details>
 
-### 2.1 PacBio import and denoise
+##
 
 <details>
-  <summary><b>PacBio processing steps</b></summary>
+  <summary><h2>2.1 PacBio import and denoise</h2></summary>
 
   ## 2.1.1 Import FASTQs as QIIME 2 artifact
 
@@ -78,21 +76,35 @@ Here you should pick just one option!!
 
 </details>
 
+##
+
 ## 3. Assign taxonomy to ASVs
 
 ### 3.1 Build or acquire taxonomic classifier
 
-#### 16S Greengenes2 (recommended)
+<details>
+  <summary><h4>16S Greengenes2 (recommended)</h4></summary>
+</details>
 
-#### 16S/18S SILVA v138
+<details>
+  <summary><h4>16S/18S SILVA v138</h4></summary>
+</details>
 
-#### 16S HOMD
+<details>
+  <summary><h4>16S HOMD</h4></summary>
+</details>
 
-#### 16S GTDB
+<details>
+  <summary><h4>16S GTDB</h4></summary>
+</details>
 
-#### ITS2 
+<details>
+  <summary><h4>ITS2</h4></summary>
+</details>
 
-#### Building your own classifier
+<details>
+  <summary><h4>Building your own classifier</h4></summary>
+</details>
 
 ### 3.2 Run taxonomic classification
 
@@ -104,20 +116,32 @@ Here you should pick just one option!!
 
 ### 4.2 Filter out contaminant and unclassified ASVs
 
+<details>
+  <summary><h4>16S</h4></summary>
+</details>
+
+<details>
+  <summary><h4>Other</h4></summary>
+</details>
+
 ### 4.3 Exclude low-depth samples
 
 ### 4.4 Subset and summarize filtered table
 
 ## 5. Build tree
 
-### 5.1 Run SEPP (16S)
+<details>
+  <summary><h3>5.1 Insertion with SEPP into tree (16S)</h3></summary>
+</details>
 
-Greengenes2 tree? SILVA tree?
+<details>
+  <summary><h3>5.2 Building a tree</h3></summary>
 
-### ITS2 or others
+  #### Ghost tree for ITS2 or others?
 
-Is the best option still to build a de novo tree?
-If so, alignment probably wants to be using ssu-align, if possible - it should do a better job than mafft
+  #### Building a de novo tree - would ssu-align or similar do a better job than mafft?
+
+</details>
 
 ## 6. Exporting the final abundance, profile and sequence files
 
