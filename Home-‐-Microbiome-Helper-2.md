@@ -22,8 +22,7 @@ In this, we plan to have:
 * Metagenome PacBio
 
 ## Amplicon SOPs
-* [First steps](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Amplicon-SOP-first-steps-(qiime2%E2%80%90amplicon%E2%80%902024.10))
-* [Illumina](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Amplicon-SOP-Illumina-(qiime2%E2%80%90amplicon%E2%80%902024.10)) / [PacBio](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Amplicon-SOP-PacBio-(qiime2%E2%80%90amplicon%E2%80%902024.10))
+* [Amplicon SOP](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Amplicon-SOP-(qiime2%E2%80%90amplicon%E2%80%902024.10)) (Illumina and PacBio)
 * [Basic statistics and visualisation](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Amplicon-basic-statistics-and-visualisation-(qiime2%E2%80%90amplicon%E2%80%902024.10))
 * Functional prediction with PICRUSt2
 
