@@ -1,3 +1,7 @@
+**Authors:**<br>
+**Modifications by:** <br>
+**Based on initial versions by:** 
+
 **Note that this workflow is currently a work in progress. Please see the Metagenomics SOP v3 in the right hand side bar for our current version. If you want to use the below commands be sure to keep track of them locally.**
 
 ## Initial points
