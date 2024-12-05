@@ -12,7 +12,7 @@ In this, we plan to have:
 * Setting up an AWS instance for your analysis
 
 ## Amplicon SOPs
-* Illumina
+* [Illumina](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Amplicon-SOP-(qiime2%E2%80%90amplicon%E2%80%902024.10))
 * PacBio
 * Functional prediction with PICRUSt2
 
