@@ -89,19 +89,6 @@ If so, alignment probably wants to be using ssu-align, if possible - it should d
 
 ## 6. Exporting the final abundance, profile and sequence files
 
-## 7. Visualisation and basic statistics with QIIME2
-
-Note that we recommend using our other tutorial for this, but this will give a quick overview. 
-
-### 7.1 Generate rarefaction curves
-
-### 7.2 Generate stacked barchart of taxa relative abundances
-
-### 7.3 Calculating diversity metrics and generating ordination plots
-
-### 7.4 Identifying differentially abundant taxa with ANCOM
-
 ## Other resources
 
-Links to next tutorials
-
+Links to next tutorials including whole analysis workflow and basic visualisation and statistics in QIIME2
