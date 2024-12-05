@@ -16,8 +16,6 @@ Here you should pick just one option!!
 
 ## 2.1 Illumina import, trim primers and denoise
 
-Note to remember to add something at the end that copies objects as e.g. "denoised representative sequences" so that the rest of the pipeline can be the same for both. 
-
 <details>
   <summary><b>Illumina processing steps</b></summary>
 
