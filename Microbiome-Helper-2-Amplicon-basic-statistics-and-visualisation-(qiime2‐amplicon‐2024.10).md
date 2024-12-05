@@ -1,3 +1,7 @@
+**Authors:**<br>
+**Modifications by:** <br>
+**Based on initial versions by:** 
+
 ## Introduction
 
 ## Requirements
