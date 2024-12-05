@@ -22,6 +22,7 @@ In this, we plan to have:
 * Metagenome PacBio
 
 ## Amplicon SOPs
+* First steps
 * [Illumina](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Amplicon-SOP-(qiime2%E2%80%90amplicon%E2%80%902024.10))
 * PacBio
 * [Basic statistics and visualisation](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Amplicon-basic-statistics-and-visualisation-(qiime2%E2%80%90amplicon%E2%80%902024.10))
