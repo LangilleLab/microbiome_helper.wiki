@@ -27,8 +27,10 @@ In this, we plan to have:
 * [Metagenomics Standard Operating Procedure Initial Steps](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Metagenomics-Standard-Operating-Procedure-Initial-Steps)
 
 ## Metagenomic taxonomic annotation
-* Annotation with Kraken2
-* Databases used
+* Annotation of short reads with Kraken2 and Bracken
+* Annotation of long reads with Kraken2 (or other?)
+* Annotation with MetaPhlAn (short or long reads)
+* Making Kraken2 and Bracken databases
 * Checking coverage of obtained annotations
 * Getting a tree for reads
 
@@ -36,18 +38,40 @@ In this, we plan to have:
 * MMSeqs2
 * CARD RGI
 * Linking this with taxonomy
+* HUMAnN
 * Obtaining annotations for gene of interest with HMM, including:
     * Making HMMs of gene of interest
     * Running HMMs with single copy genes
     * Normalising output to gene lengths
 
 ## MAGs
-* MAG assembly, binning, and curation
+* MAG assembly, binning, and curation with Anvi'o
 
 ## Analysis workflow
-* Importing either 16S or metagenomics data
-* Basic alpha/beta diversity
-* Differential abundance with ANCOM, ALDEx2 and MaAsLin2 (and others?)
-* Data visualization
+* Importing data:
+    * 16S
+    * Metagenomics taxonomic data
+    * Functional data (predictions or metagenomic annotations)
+    * Stratified data
+* Overview of samples:
+    * Basic stacked bar plots
+    * Heatmaps
+    * Phylogenetic trees
+    * Including fundamentals of adding plots together? (e.g. ordering by taxa so that a heatmap will appear in the same order as the tree and can be linked?)
+* Alpha/beta diversity:
+    * Alpha diversity metrics and visualisation
+    * Beta diversity metrics and visualisation - ordination vs others e.g. heatmap or dendrogram
+    * Look at taxonomic contributions to function
+* Differential abundance:
+    * ANCOM
+    * ALDEx
+    * MaAsLin
+    * Corncob
+    * radEmu
+* Longitudinal analysis
 * Output R Notebook
 * Combining taxonomic/functional visualisations with JarrVis
+
+## Other useful things
+* Downloading reads from SRA
+* Uploading reads to SRA (or ENA)
