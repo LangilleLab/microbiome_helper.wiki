@@ -2,37 +2,27 @@
 
 ## Requirements
 
-## 1. Trim primers
+## 1. First steps
 
-### 1.1 Trim primers with cutadapt
+### 1.1 Activate QIIME2 environment
 
-#### 16S V4/V5 universal
+### 1.2 Import FASTQs as QIIME 2 artifact
 
-#### 16S V6/V8 bacteria-specific
-
-#### 16S V6/V8 archaea-specific
-
-#### 18S V4
-
-#### ITS2
-
-#### Other
-
-### 1.2 Summarize trimmed FASTQs
+### 1.3 Summarize raw FASTQs
 
 ## 2. Denoising the reads into amplicon sequence variants
 
-### Deblur (recommended)
+### 2.1 Running DADA2 (recommended)
 
-#### Join paired-end reads
+#### 16S bacteria-specific
 
-#### Filter out low-quality reads
+#### 16S archaea-specific
 
-#### Running deblur
+#### 18S
 
-#### Summarizing deblur output
+#### ITS
 
-### 2.1 DADA2 (alternative)
+### 2.2 Summarizing DADA2 output
 
 ## 3. Assign taxonomy to ASVs
 
