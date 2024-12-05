@@ -1,3 +1,7 @@
+Authors: 
+Modifications by: NA
+Initial versions by: Gavin Douglas ([Amplicon SOP v2 (qiime2 2018.6)](https://github.com/LangilleLab/microbiome_helper/wiki/Amplicon-SOP-v2-(qiime2-2018.6)) and André Comeau ([PacBio CCS Amplicon SOP v1 (qiime2)](https://github.com/LangilleLab/microbiome_helper/wiki/PacBio-CCS-Amplicon-SOP-v1-(qiime2))))
+
 # 1. First steps
 
 ## 1.1 Activate QIIME2 environment
