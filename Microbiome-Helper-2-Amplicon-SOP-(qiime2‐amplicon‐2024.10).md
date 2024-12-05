@@ -6,17 +6,9 @@
 
 ### 1.1 Activate QIIME 2 conda environment
 
-### 1.2 Format metadata file
+### 1.2 Import FASTQs as QIIME 2 artifact
 
-Note that this can be skipped if not using
-
-### 1.3 Set number of cores
-
-### 1.4 Inspect read quality
-
-### 1.5 Import FASTQs as QIIME 2 artifact
-
-### 1.6 Trim primers with cutadapt
+### 1.3 Trim primers with cutadapt
 
 #### 16S V4/V5 universal
 
@@ -30,7 +22,7 @@ Note that this can be skipped if not using
 
 #### Other
 
-### 1.7 Summarize trimmed FASTQs
+### 1.4 Summarize trimmed FASTQs
 
 ## 2. Denoising the reads into amplicon sequence variants
 
