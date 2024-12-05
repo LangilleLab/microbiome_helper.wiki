@@ -4,6 +4,10 @@ We will update this page as we work on these different aspects.
 
 In this, we plan to have:
 
+## General notes on analysis
+* Things you need before starting
+* Computational resources required
+
 ## Introduction to Unix
 * Brief introduction to the command line
 
