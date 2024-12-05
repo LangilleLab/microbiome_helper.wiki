@@ -11,9 +11,16 @@ In this, we plan to have:
 * Introduction to Amazon instances and what they are
 * Setting up an AWS instance for your analysis
 
+## Tutorial data
+* 16S/amplicon Illumina
+* 16S/amplicon PacBio
+* Metagenome Illumina
+* Metagenome PacBio
+
 ## Amplicon SOPs
 * [Illumina](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Amplicon-SOP-(qiime2%E2%80%90amplicon%E2%80%902024.10))
 * PacBio
+* [Basic statistics and visualisation](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Amplicon-basic-statistics-and-visualisation-(qiime2%E2%80%90amplicon%E2%80%902024.10))
 * Functional prediction with PICRUSt2
 
 ## Metagenomics initial pre-processing and QC
