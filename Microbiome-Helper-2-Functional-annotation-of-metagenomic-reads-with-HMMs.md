@@ -1,12 +1,32 @@
 **Authors:** Robyn Wright<br>
 **Modifications by:** NA <br>
 
+**Note: this page is still a work in progress**
+
 ## Introduction
+
+These are the steps that we have used for identifying hit sequences for a single gene of interest and normalising the abundance of that gene using the abundance of genes that are known to appear as single copies in most genomes (YchF [COG0012], PheS [COG0016], ArgS [COG0018], SerS [COG0172], CysS [COG0215], LeuS [COG0495], ValS [COG0525], TsaD [COG0533], Ffh [COG0541], and FtsY [COG0552]; as used by [Delmont *et al.* 2018](https://www.nature.com/articles/s41564-018-0176-9)). We have used this for *e.g.* identifying genes in reads that are likely involved in plastic degradation by searching for similarity to genes that have been experimentally verified to be capable of these functions. For most use cases, we recommend annotating all reads using the same functional database (see our other workflows for this [here](https://github.com/LangilleLab/microbiome_helper/wiki/Home-%E2%80%90-Microbiome-Helper-2)), but this may be useful for users that are interested in a particular gene and want to be very confident in the matches for that gene that are obtained.
 
 ## Requirements
 
+### Data needed
+
 * Fasta file containing multiple representatives of a gene of interest
+    * *If you do not already have your own list of representatives, you may wish to download them from somewhere like [UniProt](https://www.uniprot.org/)*
+    * We have an example file here (example to be added!!) that you can try
 * Reads or contigs that have already been quality controlled or genomes of interest
+
+### Programs needed
+
+Instructions for installing these packages will later be added to [this page](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Setting-up-environments-for-analysis).
+
+* [Biopython](https://biopython.org/wiki/Packages)
+* [Clustal Omega](http://www.clustal.org/omega/) (command line)
+* [HMMER](http://hmmer.org/)
+* [RAxML](https://cme.h-its.org/exelixis/web/software/raxml/)
+* [EPA-ng](https://github.com/pierrebarbera/epa-ng)
+* [GAPPA](https://github.com/lczech/gappa)
+* [Castor](https://www.rdocumentation.org/packages/castor/versions/1.8.2)
 
 ## 1. Creating the Hidden Markov Model with a gene of interest
 
