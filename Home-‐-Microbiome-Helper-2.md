@@ -7,7 +7,7 @@ In this, we plan to have:
 ## General notes on analysis
 * Things you need before starting
 * Computational resources required
-* Installation of all programs
+* [Setting up environments for analysis/installation of all programs](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Setting-up-environments-for-analysis)
 
 ## Introduction to Unix
 * Brief introduction to the command line
