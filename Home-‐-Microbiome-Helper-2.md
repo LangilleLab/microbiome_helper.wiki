@@ -7,6 +7,7 @@ In this, we plan to have:
 ## General notes on analysis
 * Things you need before starting
 * Computational resources required
+* Installation of all programs
 
 ## Introduction to Unix
 * Brief introduction to the command line
