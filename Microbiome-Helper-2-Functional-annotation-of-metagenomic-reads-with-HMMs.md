@@ -28,6 +28,10 @@ Instructions for installing these packages will later be added to [this page](ht
 * [GAPPA](https://github.com/lczech/gappa)
 * [Castor](https://www.rdocumentation.org/packages/castor/versions/1.8.2)
 
+### Scripts needed
+
+* filter_hits.py
+
 ## 1. Creating the Hidden Markov Model with a gene of interest
 
 ### 1.1 Make Multiple Sequence Alignments using Clustal Omega
