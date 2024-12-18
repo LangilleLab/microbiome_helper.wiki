@@ -38,6 +38,7 @@ Instructions for installing these packages will later be added to [this page](ht
 * get_hit_aligned_only.py
 * get_known_tips.py
 * distance_to_reference.R
+* check_alignment.py
 
 ## 1. Creating the Hidden Markov Model with a gene of interest
 
