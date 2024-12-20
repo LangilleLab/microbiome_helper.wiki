@@ -39,6 +39,8 @@ Instructions for installing these packages will later be added to [this page](ht
 * get_known_tips.py
 * distance_to_reference.R
 
+These can all be found in [microbiome_helper2/HMM_functional_annotation](https://github.com/LangilleLab/microbiome_helper/tree/master/microbiome_helper2/HMM_functional_annotation)
+
 ## 1. Creating the Hidden Markov Model with a gene of interest
 
 ### 1.1 Make Multiple Sequence Alignments using Clustal Omega
