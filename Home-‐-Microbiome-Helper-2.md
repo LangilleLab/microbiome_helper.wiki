@@ -43,7 +43,7 @@ In this, we plan to have:
 * CARD RGI
 * Linking this with taxonomy
 * HUMAnN
-* Obtaining annotations for gene of interest with HMM, including:
+* [Obtaining annotations for gene of interest with HMM](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Functional-annotation-of-metagenomic-reads-with-HMMs), including:
     * Making HMMs of gene of interest
     * Running HMMs with single copy genes
     * Normalising output to gene lengths
