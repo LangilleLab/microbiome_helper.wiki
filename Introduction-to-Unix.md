@@ -18,12 +18,13 @@ First you need to know how to get to the unix command line, which depends on the
 ### Logging into a server with ssh
 * Within your terminal window you will type 'ssh', followed by your 'username@servername' followed by the server name. So for example if your username was joe and the server was hank.is.cool.ca , you would type:
     
-    ````ssh joe@hank.is.cool.ca
+    ``ssh joe@hank.is.cool.ca``
 
 * Hit enter, and then you will likely be asked about authenticity of host and whether you want to continue connecting. Hit enter again. Then you will be prompted for your password. Type in your password carefully followed by enter. Note that when typing your password the cursor will  not move (it looks like nothing is happening), but be assured whatever your type is being entered.
 
 * If successful, you will have a new prompt and you will from now on be working on the remote server. If this is your first time logging in with a temporary password, you can change that by entering the command "passwd" followed by enter. 
- 
+
+    ``passwd``
 
 # Tutorials
 Ok, once you know how to get to the unix command line you will need to learn the basic commands. 
