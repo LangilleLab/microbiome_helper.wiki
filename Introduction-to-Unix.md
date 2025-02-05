@@ -29,7 +29,8 @@ First you need to know how to get to the unix command line, which depends on the
 # Tutorials
 Ok, once you know how to get to the unix command line you will need to learn the basic commands. 
 
-There are several tutorials out there (Google is your friend), but we recommend this one: http://korflab.ucdavis.edu/bootcamp.html
+There are several tutorials out there (Google is your friend). For example you could start with this one: 
+https://github.com/KorfLab/unix_and_perl/blob/main/bootcamp.md
 
 
 
