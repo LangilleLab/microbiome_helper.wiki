@@ -190,14 +190,12 @@ This approach requires that a classifier be trained in advance on a reference da
 
 Remember to use the full-length versions of the taxonomic reference files when identifying ASVs. The full-length 16S/18S classifiers can be downloaded from the [QIIME 2 website][8]. You will see that this page contains both SILVA and GreenGenes data - it is up to you which one of these that you use. If you use the SILVA ones, you will need to build the taxonomic classifier first, but the GreenGenes one can be downloaded from their FTP site (we also have both available in our [downloads][9]). 
 
+You can train classifiers for the ITS, 18S or other regions by following [these instructions][27]. We also previously provided some custom classifiers to go with the [QIIME2 2022.2 distribution][28]. 
+
 Whichever you use, you can set it as the classifier like this:
 ```
 CLASSIFIER="silva-138-99-nb-classifier.qza"
 ```
-
-Custom classifiers for the ITS region that we have generated from the UNITE database are available as well ([see downloads][9] and [commands used to create these files](https://github.com/LangilleLab/microbiome_helper/wiki/Creating-QIIME-2-Taxonomic-Classifiers)):
-* Full ITS - fungi only (```classifier_sh_refs_qiime_ver9_99_s_27.10.2022_ITS.qza```)
-* Full ITS - all eukaryotes (```classifier_sh_refs_qiime_ver9_99_s_all_27.10.2022_ITS.qza```)
 
 ### 3.2 Run taxonomic classification
 
@@ -578,3 +576,5 @@ There are many other possible QIIME 2 analyses that we recommend you look into. 
 [24]: https://docs.qiime2.org/2024.10/tutorials/filtering/
 [25]: https://docs.qiime2.org/2024.10/tutorials/importing/#fastq-manifest-formats
 [26]: https://unite.ut.ee/
+[27]: https://github.com/LangilleLab/microbiome_helper/wiki/Creating-QIIME-2-Taxonomic-Classifiers
+[28]: https://github.com/LangilleLab/microbiome_helper/wiki/PacBio-CCS-Amplicon-SOP-v2-(qiime2-2022.2)
