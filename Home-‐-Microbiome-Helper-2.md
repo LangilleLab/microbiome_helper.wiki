@@ -11,6 +11,9 @@ In this, we plan to have:
 
 ## Introduction to Unix
 * Brief introduction to the command line
+* Other useful things like:
+    * tmux
+    * scp or other method for downloading from server
 
 ## Using AWS instances
 * Introduction to Amazon instances and what they are
