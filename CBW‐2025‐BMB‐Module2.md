@@ -11,6 +11,7 @@ This tutorial is part of the 2025 CBW [Beginner Microbiome Analysis](https://bio
     2.  [16S Denoising reads into amplicon sequence variants](#2-16S-denoising-the-reads-into-amplicon-sequence-variants)
     3.  [16S Assign taxonomy to ASVs](#3-16S-assign-taxonomy-to-asvs)
     4.  [16S Filtering resultant table](#4-16S-filtering-resultant-table)
+    5.  [16S Answers](#16S-Answers)
 
 ## Introduction
 
@@ -57,7 +58,7 @@ conda activate qiime2-amplicon-backup
 
 Throughout this module, there are some questions aimed to help your understanding of some of the key concepts. You'll find the answers at the bottom of this page, but no one will be marking them.
 
-## 1. First steps
+## 1. 16S First steps
 
 ### 1.1. Inspect raw data
 
@@ -124,7 +125,7 @@ Remember that you can see and download these files on the webpage: http://##.uhn
 
 **Question 3: What would happen if you ran this exact command on V4/V5-amplified sequences?**
 
-## 2. Denoising the reads into amplicon sequence variants
+## 2. 16S Denoising the reads into amplicon sequence variants
 
 Different denoising tools require different levels of preprocessing before the actual denoising happens. For example, DADA2 performs read joining and quality filtering as part of the denoising step itself, and can be run directly after trimming the primers. Due to speed considerations, we'll be using Deblur instead, which requires that these steps be carried out separately. Guidelines for running DADA2 can be found [here](https://github.com/LangilleLab/microbiome_helper/wiki/QIIME2-DADA2-Quick-Reference).
 
@@ -197,7 +198,7 @@ qiime feature-table summarize \
 
 **Question 7: Which sample has the least reads?**
 
-## 3. Assign taxonomy to ASVs
+## 3. 16S Assign taxonomy to ASVs
 
 ```
 You can assign taxonomy to your ASVs using a Naive-Bayes approach implemented in the [scikit learn](http://scikit-learn.org/stable/) Python library and the [SILVA](https://www.arb-silva.de/) or [UNITE](https://unite.ut.ee/) databases. This approach requires that a classifier be trained in advance on a reference database. We recommend users use a widely used classifier to help ensure there are no unexpected issues with the Naive-Bayes model. We previously maintained primer-specific classifiers, which theoretically can provide more accurate classifications, but we no longer do this due to concerns regarding issues with the trained models that are difficult to catch if only a couple people are running them. The full-length 16S/18S classifier can be downloaded from the [QIIME 2 website](https://docs.qiime2.org/2022.11/data-resources/) (silva-138-99-nb-classifier.qza for the latest classifier). Custom classifiers for the ITS region that we have generated from the UNITE database are available as well ([see downloads](http://kronos.pharmacology.dal.ca/public_files/MH/taxa_classifiers/qiime2-2020.8_classifiers) and [commands used to create these files](https://github.com/LangilleLab/microbiome_helper/wiki/Creating-QIIME-2-Taxonomic-Classifiers)):
@@ -259,7 +260,7 @@ You can then check the taxonomy that was assigned to them using your classifier 
 grep "02fda7604175053e87dc11e2598a89e0" taxa/taxonomy.tsv
 ```
 
-## 4. Filtering resultant table
+## 4. 16S Filtering resultant table
 
 Filtering the denoised table is an important step of microbiome data analysis. You can see more details on this process in the [QIIME 2 filtering tutorial](https://docs.qiime2.org/2022.11/tutorials/filtering/).
 
@@ -333,7 +334,7 @@ qiime feature-table summarize \
   --o-visualization deblur_output/deblur_table_final_summary.qzv
 ```
 
-## Answers
+## 16S Answers
 
 **Question 1: How many samples are there?**
 
