@@ -6,10 +6,11 @@ This tutorial is part of the 2025 CBW [Beginner Microbiome Analysis](https://bio
 
 ## Table of Contents
 
-1.  [First steps](#1-First-steps)
-2.  [Denoising reads into amplicon sequence variants](#2-denoising-the-reads-into-amplicon-sequence-variants)
-3.  [Assign taxonomy to ASVs](#3-assign-taxonomy-to-asvs)
-4.  [Filtering resultant table](#4-filtering-resultant-table)
+1.  [16S analysis](#16S)
+    1.  [16S First steps](#1-16S-First-steps)
+    2.  [16S Denoising reads into amplicon sequence variants](#2-16S-denoising-the-reads-into-amplicon-sequence-variants)
+    3.  [16S Assign taxonomy to ASVs](#3-16S-assign-taxonomy-to-asvs)
+    4.  [16S Filtering resultant table](#4-16S-filtering-resultant-table)
 
 ## Introduction
 
