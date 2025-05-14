@@ -4,15 +4,6 @@ This tutorial is part of the 2025 CBW [Beginner Microbiome Analysis](https://bio
 
 **Author**: Robyn Wright
 
-## Table of Contents
-
-1.  [16S analysis](#16S)
-    1.  [16S First steps](#1-16S-First-steps)
-    2.  [16S Denoising reads into amplicon sequence variants](#2-16S-denoising-the-reads-into-amplicon-sequence-variants)
-    3.  [16S Assign taxonomy to ASVs](#3-16S-assign-taxonomy-to-asvs)
-    4.  [16S Filtering resultant table](#4-16S-filtering-resultant-table)
-    5.  [16S Answers](#16S-Answers)
-
 ## Introduction
 
 Modules 2 and 3 provide a walkthrough of an end-to-end pipeline using the command line interface for the analysis of high-throughput marker gene data. Commonly used marker genes for microbiome analysis include the 16S ribosomal RNA (rRNA) for prokaryotes, 18S rRNA for eukaryotes, and the internal transcribed spacer (ITS) for fungi. 
@@ -32,6 +23,27 @@ And you can read more about the pregnancy study in this paper:
 You can jump to one of the below sections for the commands needed for processing each of these amplicons. We recommend choosing one of them - 16S is the most widely used and also allows you to easily generate a phylogenetic tree. 
 
 In Module 2 we will cover the basics of marker gene analysis from raw reads to filtered feature table. The pipeline described is embedded in the latest version of QIIME2 (Quantitative Insights into Microbial Ecology version 2025.4), which is a popular microbiome bioinformatics platform for microbial ecology built on user-made software packages called plugins that work on QIIME2 artifact or QZA files. Documentation for these plugins can be found in the [QIIME 2 user documentation](https://qiime2.org/), along with tutorials and other useful information. QIIME2 also provides interpretable visualizations that can be accessed by opening any generated QZV files within [QIIME2 View](https://view.qiime2.org/).
+
+## Table of Contents
+
+1.  [16S analysis](#16S)
+    1.  [16S First steps](#1-16S-First-steps)
+    2.  [16S Denoising reads into amplicon sequence variants](#2-16S-denoising-the-reads-into-amplicon-sequence-variants)
+    3.  [16S Assign taxonomy to ASVs](#3-16S-assign-taxonomy-to-asvs)
+    4.  [16S Filtering resultant table](#4-16S-filtering-resultant-table)
+    5.  [16S Answers](#16S-Answers)
+2. 18S analysis
+    1. 18S First steps
+    2. 18S Denoising reads into amplicon sequence variants
+    3. 18S Assign taxonomy to ASVs
+    4. 18S Filtering resultant table
+    5. 18S Answers
+3. ITS analysis
+    1. ITS First steps
+    2. ITS Denoising reads into amplicon sequence variants
+    3. ITS Assign taxonomy to ASVs
+    4. ITS Filtering resultant table
+    5. ITS Answers
 
 # 16S
 
