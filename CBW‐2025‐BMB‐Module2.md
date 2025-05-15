@@ -258,7 +258,7 @@ qiime tools export \
   --output-path taxa
 ```
 
-### *3.2 (Optional) Assess subset of taxonomic assignments with BLAST*
+### 3.2 Assess subset of taxonomic assignments with BLAST
 
 The performance of the taxonomic classification is difficult to assess without a gold-standard reference, but nonetheless one basic sanity check is to compare the taxonomic assignments with the top BLASTn hits for certain ASVs. First, generate a QZV file for the denoised representative sequences in QIIME 2 by running:
 
@@ -596,7 +596,7 @@ qiime tools export \
   --output-path taxa
 ```
 
-### *3.2 (Optional) Assess subset of taxonomic assignments with BLAST*
+### 3.2 Assess subset of taxonomic assignments with BLAST
 
 The performance of the taxonomic classification is difficult to assess without a gold-standard reference, but nonetheless one basic sanity check is to compare the taxonomic assignments with the top BLASTn hits for certain ASVs. First, generate a QZV file for the denoised representative sequences in QIIME 2 by running:
 
@@ -941,7 +941,7 @@ qiime tools export \
   --output-path taxa
 ```
 
-### *3.2 (Optional) Assess subset of taxonomic assignments with BLAST*
+### 3.2 Assess subset of taxonomic assignments with BLAST
 
 The performance of the taxonomic classification is difficult to assess without a gold-standard reference, but nonetheless one basic sanity check is to compare the taxonomic assignments with the top BLASTn hits for certain ASVs. First, generate a QZV file for the denoised representative sequences in QIIME 2 by running:
 
