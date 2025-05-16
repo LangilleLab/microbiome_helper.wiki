@@ -140,8 +140,8 @@ classification (e.g., Greengenes or SILVA). In our workflow, we use
 Greengenes database. Alternatively, custom reference files can be
 specified for placing other types of amplicons. However, for marker
 genes such as **18S and ITS**, the recommended approach is to construct
-a *de novo* phylogenetic tree, as outlined in section 7. [Considerations
-for 18S and ITS data](#7-Considerations-for-18S-and-ITS-data) and and
+a *de novo* phylogenetic tree, as outlined in section 9. [Considerations
+for 18S and ITS data](#9-considerations-for-18s-and-its-data) and and
 further detailed in the [Microbiome Helper
 repository](https://github.com/LangilleLab/microbiome_helper/wiki/Amplicon-SOP-v2-(qiime2-2022.11)).
 
