@@ -203,7 +203,7 @@ grep "Gallus gallus" assembly_summary_refseq.txt
 The first one has "reference genome" in the first column, so that's what we'll use. Copy the link that starts https://ftp.ncbi..... into a new browser window. You will see a bunch of different file types, so find the one that ends `_genomic.fna.gz`, right click, and click "Copy Link Address". Now use the `wget` command to download this to your instance. 
 
 Now we're going to do the same with PhiX. PhiX is added as a sequencing control and is often removed before we're given back our samples, but it's good to make sure.
-- Use `grep` to search for "PhiX174"
+- Use `grep` to search for "phiX174"
 - Go to the link that you find
 - Download the `_genomic.fna.gz` file using `wget`
 
