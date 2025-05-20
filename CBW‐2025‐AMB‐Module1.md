@@ -332,19 +332,6 @@ parallel -j 1 --eta 'metaphlan --bowtie2db CHOCOPhlAn_201901 --input_type fastq 
 
 This might take a while to run, so move on to the next step while this runs and then come back to this after. 
 
-You may see a warning come out, but as long as it ran, that doesn't matter!
-
-Similar to Kraken2, MetaPhlAn will output individual files for each sample. We can use a utility script from MetaPhlAn to merge our outputs into one table.
-
-```
-merge_metaphlan_tables.py metaphlan_out/*.mpa > metaphlan_merged_out.txt
-```
-
-If we view this new combined table, we will see three key things: 
-1. First, the output format is different to that of Kraken2, where the full taxonomic lineages are expanded line by line. 
-2. Second, MetaPhlAn only outputs relative abundances for each taxonomic node, whereas Kraken2 (before re-analysis with Bracken) will output absolute numbers of reads assigned to each taxonomic node.
-3. Third, the number of taxa that MetaPhlAn finds is _much_ smaller than Kraken2. This is partially due to us using a low confidence threshold with Kraken2, but this discrepancy between the two tools tends to hold true at higher confidence thresholds as well. [See our paper](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10132073/#:~:text=Classification%20of%20real%20metagenome%20datasets) for more info about how these tools perform compared to each other.
-
 # Working in RStudio
 
 Now we'll go to RStudio server: `http://##.uhn-hpc.ca:8080` (remember to replace ## with your own instance number). If you weren't in the beginner microbiome workshop, you may be prompted to enter your username and password. It will also take a little while to log in the first time, but will be quicker afterwards. 
@@ -359,7 +346,7 @@ You do not need to preserve most of the information in the new, untitled documen
 The **chunks** are distinguished by the grey shading. Everything between the first ` ```{r} ` and subsequent` ``` ` belongs to the chunk. Anything written in the white space surrounding the chunk is meant to be annotation. _Although you can run lines of code outside of the chunks, the chunks are useful for running multiple lines in series with one click._
 
 #### Adding new chunks
-To add a new chunk into your R notebook by navigating to `Code > Insert Chunk` from the toolbar.
+To add a new chunk into your R notebook by navigating to `Code > Insert Chunk` from the toolbar, or clicking on the little green C and selecting R.
 
 And then save the document - it doesn't really matter what you call it, but something like `amb_module1.rmd` would be sensible.
 
@@ -375,7 +362,11 @@ library(vegan)
 library(ggplot2)
 library(gridExtra)
 
-#setwd("~/workspace/amb_module1/")
+setwd("~/workspace/amb_module1/")
+```
+
+
+```
 
 bracken <- read.csv("merged_output.species.bracken", sep="\t")
 rownames(bracken) = bracken[,1]
@@ -413,6 +404,10 @@ taxa_names(TAX) <- rownames(bracken)
 physeq_bracken = phyloseq(BRACKEN, TAX, SAMPLE)
 physeq_bracken_genus = tax_glom(physeq_bracken)#, taxrank=rank_names(physeq_bracken)[2])
 taxa_names(physeq_bracken_genus) = data.frame(tax_table(physeq_bracken_genus))$ta1
+```
+
+```
+View(physeq_bracken_genus)
 ```
 
 ```
@@ -467,8 +462,24 @@ That was the plotting inside phyloseq, but sometimes we also want a dendrogram t
 ```
 heatmap(otu_table(relabun_bracken_genus_top))
 ```
+Note that this has just clustered our taxa together, and the tree that we see for the genera is not a phylogenetic tree!
 
 # Now lets do the same with metaphlan
+
+MetaPhlAn 3 should have finished running by now! So go back to your terminal window.
+
+You may see a warning come out, but as long as it ran, that doesn't matter!
+
+Similar to Kraken2, MetaPhlAn will output individual files for each sample. We can use a utility script from MetaPhlAn to merge our outputs into one table.
+
+```
+merge_metaphlan_tables.py metaphlan_out/*.mpa > metaphlan_merged_out.txt
+```
+
+If we view this new combined table, we will see three key things: 
+1. First, the output format is different to that of Kraken2, where the full taxonomic lineages are expanded line by line. 
+2. Second, MetaPhlAn only outputs relative abundances for each taxonomic node, whereas Kraken2 (before re-analysis with Bracken) will output absolute numbers of reads assigned to each taxonomic node.
+3. Third, the number of taxa that MetaPhlAn finds is _much_ smaller than Kraken2. This is partially due to us using a low confidence threshold with Kraken2, but this discrepancy between the two tools tends to hold true at higher confidence thresholds as well. [See our paper](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10132073/#:~:text=Classification%20of%20real%20metagenome%20datasets) for more info about how these tools perform compared to each other.
 
 ```
 metaphlan <- read.csv("metaphlan_merged_out.txt", sep="\t", skip=1)
@@ -552,7 +563,9 @@ plot2 <- plot_ordination(physeq_combined, ordination, color = "group", shape = "
   geom_point(size=10, alpha=0.1) + geom_point(size=5) + stat_ellipse(type = "t", linetype = 2) + theme(text = element_text(size = 20)) +  ggtitle("Beta Diversity", subtitle = "Bray-Curtis dissimilarity")
 grid.arrange(plot1, plot2, ncol=2)
 ```
+Does this look weird? Click the little button on the right between the code and the plot to "Show in new window". Anything surprising here? What do you notice about the two plots? 
 
+Let's filter the bracken output to not quite as many low abundance taxa. 
 ```
 relabun_bracken_genus_top<-prune_taxa(names(sort(taxa_sums(relabun_bracken_genus),decreasing=TRUE)[1:100]), relabun_bracken_genus)
 physeq_combined = merge_phyloseq(relabun_bracken_genus_top, physeq_metaphlan_genus)
@@ -567,6 +580,7 @@ plot_ordination(physeq_combined, ordination, color = "group", shape = "classifie
 ```
 plot_bar(physeq_combined, fill="ta1") + facet_wrap(c(~"group", "classifier"), scales="free_x", nrow=1) + theme(legend.text=element_text(size=5), legend.key.size = unit(0.3, "cm")) + guides(fill=guide_legend(ncol=1))
 ```
+Can you see all of the taxa? Try filtering to only the top 20, modifying the code that we used above. 
 
 ```
 heatmap(otu_table(physeq_combined))
@@ -575,31 +589,3 @@ heatmap(otu_table(physeq_combined))
 
 ## Answers
 
-**Question 1:** Which of the graphs does your data resemble more closely?
-_The FastQC plots for our samples should look more like the "good" Illumina data. The quality scores do not decrease rapidly like in the "bad" example._
-
-**Question 2:** What can we do if data fails the Per Base Sequence Quality module?
-_See [this documentation](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/Help/3%20Analysis%20Modules/2%20Per%20Base%20Sequence%20Quality.html#:~:text=Failure,is%20often%20employed.) from FastQC for an explanation. One possibility would be trimming the adapter sequence and the low quality part of the read._
-
-**Question 3:** Of the four output files specified above, which should we choose for analyzing the microbiome?
-_We should use the _`*paired_contam*.fastq` _output files. This is because they contain the reads that 1) do not align to the human genome; and 2) are not singletons. If the reads do not align to the human reference, there is a chance they are microbial in origin, and we can use them for the next step._
-
-**Question 4:** How many reads are in each sample?
-_Using the _`wc` _program, we can see that there are ~200,000 reads in each of the concatenated .fastq files. Since we know that .fastq files have one read for every four lines, we divide 200,000 by 4 to get 50,000 reads.
-
-**Question 5:** What do each of these objects within `data` represent?
-`otu_table()` _contains the counts for each taxa in our sample._
-`tax_table()` _contains the full taxonomy, as given by Kraken2, for each taxa sample._
-`otu_table()` _contains the metadata for our samples._
-
-**Question 6:** Why do we prune rare taxa before rarefying?
-_We prune the rare taxa first because rarefying randomly subsamples the data to our specified read depth. If these rare taxa are not removed beforehand, they may be included in the rarefied dataset. Why is this bad? Well, rarefying changes the absolute abundances of our samples. When we rarefy, we also round to an integer. So, if a rare taxa with 10 reads in the original sample is rarefied to 0.01 and gets rounded to 1, its abundance is inflated by 100x. We can prune to an arbitrary cutoff, or pick one that is 1/1000th of the mean read depth._
-
-**Question 7:** How can you use the `View()` command to see what metadata you can choose from?
-_Try _`View(rarefied@sam_data)` _to view the metadata table_
-
-**Question 8:** What happened to the data "below" the family level?
-_It gets collapsed, or "agglomerated", up to the family level, so if family A has genera B, C, and D, the sum of the B, C, and D abundances becomes the abundance of A. So it is not removed, instead it is combined. Interestingly, taxa that have _`NA` _at the family level (or above) are actually removed._
-
-**Question 9:** How do you have to change the `ifelse()` function to make this work?
-_Try_ `c <- ifelse(percentages@sam_data$high_dysbiosis=="FALSE", "red", "blue")`
