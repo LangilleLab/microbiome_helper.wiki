@@ -4,83 +4,97 @@ This tutorial is part of the 2025 CBW [Beginner Microbiome Analysis](https://bio
 
 **Author**: Robyn Wright
 
-## Table of Contents
-
-[Introduction](#introduction)\
-[4.1 Prepare data from the end of Module 2](#41-prepare-data-from-the-end-of-module-2)\
-[4.2 Start running PICRUSt2](#42-start-running-picrust2)\
-[4.3 Read filtered output into R/Phyloseq](#43-read-filtered-output-into-rphyloseq)\
-[4.4 Run MaAsLin2](#44-run-maaslin2)\
-[4.5 Run ANCOM2](#45-run-ancom2)\
-[4.6 Run ALDEx2](#46-run-aldex2)\
-[4.7 Combine and plot differential abundance results from MaAsLin2, ANCOM2 and ALDEx2 for Description_1](#47-combine-and-plot-differential-abundance-results-from-maaslin2-ancom2-and-aldex2-for-description_1)\
-[4.8 Combine and plot differential abundance results from MaAsLin2, ANCOM2 and ALDEx2 for Description_3](#48-combine-and-plot-differential-abundance-results-from-maaslin2-ancom2-and-aldex2-for-description_3)\
-[4.9 Read PICRUSt2 output into R/Phyloseq](#49-read-picrust2-output-into-rphyloseq)\
-[4.10 Look at PICRUSt2 alpha and beta diversity](#410-look-at-picrust2-alpha-and-beta-diversity)\
-[4.11 Run PICRUSt2 differential abundance](#411-run-picrust2-differential-abundance)\
-[4.12 Combine and plot PICRUSt2 differential abundance results from MaAsLin2, ANCOM2 and ALDEx2 for Description_1](#412-combine-and-plot-picrust2-differential-abundance-results-from-maaslin2-ancom2-and-aldex2-for-description_1)\
-[4.13 Combine and plot PICRUSt2 differential abundance results from MaAsLin2, ANCOM2 and ALDEx2 for Description_3](#413-combine-and-plot-picrust2-differential-abundance-results-from-maaslin2-ancom2-and-aldex2-for-description_3)\
-[Answers](#answers)
-
 ## Introduction
 
-In this module, we'll be taking a look at two of the major ways in which we use amplicon sequencing data to learn about microbial communities; (1) predicting the functional capabilities of these communities based on the taxa that are present, and (2) identifying taxa that are significantly differentially abundant between different sample groups. 
+In this module, we'll be taking a look at three of the major ways in which we use amplicon sequencing data to learn about microbial communities; (1) identifying taxa that are significantly differentially abundant between different sample groups, (2) predicting the functional capabilities of these communities based on the taxa that are present, and (3) constructing and visualising a co-occurrence network. 
 
-There is some general information on functional prediction with PICRUSt2 and differential abundance testing with MaAsLin2, ANCOM2 and ALDEx2 below, but during the tutorial, you'll start by preparing and filtering the data that was obtained from QIIME2 at the end of Module 2, then will start PICRUSt2 running. As this may take a long time to run, you can run differential abundance testing on the filtered Module 2 outputs and examine these results before going back to look at the PICRUSt2 results. 
+**There is likely more in this module than you can get through in the time provided, so we suggest that you choose which of these is of most interest to you, and start there.** You can always come back and do some of the others if you are finished in time. PICRUSt2 is really only appropriate for 16S data, so if you used one of the other datasets then you can either copy across the 16S output or do one of the other sections of this lab. Ask one of us for help if you need it! You can read some information on each of these sections below before deciding which to run. 
 
-Throughout this module, there are some questions aimed to help your understanding of some of the key concepts. You'll find the [answers](#answers) at the bottom of this page, but no one will be marking them. 
+Throughout this module, there are some questions aimed to help your understanding of some of the key concepts. As with the previous modules, you'll find the [answers](#answers) at the bottom of this page, but no one will be marking them. 
 
-### Functional prediction with PICRUSt2 
-
-PICRUSt2 is a tool that predicts the functional capacity of a microbial community based on the taxa that are present in amplicon sequencing data. The first iteration of [PICRUSt](https://www.nature.com/articles/nbt.2676) (**P**hylogenetic **I**nvestigation of **C**ommunities by **R**econstruction of **U**nobserved **St**ates) was developed by Morgan (and many other collaborators) during his postdoc, and this was expanded and improved upon to make [PICRUSt2](https://www.nature.com/articles/s41587-020-0548-6) by a previous PhD student in the lab, [Gavin Douglas](https://www.gavindouglas.ca/) (currently a postdoc at North Carolina State University). 
-
-There are several other tools that have also been developed for this purpose, *e.g.*, [Tax4Fun2](https://environmentalmicrobiome.biomedcentral.com/articles/10.1186/s40793-020-00358-7), [Piphillin](https://bmcgenomics.biomedcentral.com/articles/10.1186/s12864-019-6427-1) and [PanFP](https://bmcresnotes.biomedcentral.com/articles/10.1186/s13104-015-1462-8). I don't personally have experience including these, so we're going to be focussing on PICRUSt2, however, it's always important to understand the strengths and weaknesses of different bioinformatic tools before choosing which one to use for your own research. 
-
-You can see full information on PICRUSt2 [here](https://github.com/picrust/picrust2/wiki), but it includes several key steps:
-1. Alignment of ASVs to reference sequences using [HMMER](http://www.hmmer.org/)
-2. Determining the optimal placement of ASVs into the reference tree using [EPA-NG](https://academic.oup.com/sysbio/advance-article/doi/10.1093/sysbio/syy054/5079844) or and [GAPPA](https://academic.oup.com/bioinformatics/advance-article/doi/10.1093/bioinformatics/btaa070/5722201) to output a new tree incorporating the ASV placements (or [SEPP](https://www.worldscientific.com/doi/abs/10.1142/9789814366496_0024), to combine both of these tasks using less memory)
-3. Inferring gene family copy numbers of ASVs using [castor](https://academic.oup.com/bioinformatics/article/34/6/1053/4582279)
-4. Determining gene family copy numbers per sample
-5. Inferring pathway abundances using [MinPath](http://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1000465)
-
-These steps can be run separately, but are all wrapped together into a single command for what we'll be running today. 
-
-### Differential abundance testing with MaAsLin2, ANCOM2 and ALDEx2
+### Differential abundance testing with MaAsLin3 and ALDEx2
 
 Tens (if not more) of tools have been used for differential abundance testing of microbiome samples - identifying taxa that differ in abundance between sample groups (for example, treatment versus control) or with variables of interest (for example, correlations with pH or blood metabolite measurements). While these tools/methods have often been used interchangeably in the literature, there are large differences in the performance of different tools even on the same sample group. There have now been several large scale comparisons of different tools (*e.g.,* [Calgaro *et al.*](https://link.springer.com/article/10.1186/s13059-020-02104-1), [Thorsen *et al.*](https://link.springer.com/article/10.1186/s40168-016-0208-8)), and our lab also carried one out (published [here](https://www.nature.com/articles/s41467-022-28034-z)). While these studies have typically found that different methods lead to different biases in the results, as there is no one single *best* method for determining differentially abundant taxa, the best practice that we have for overcoming these issues currently is to use multiple differential abundance tests, report these clearly, and focus on the taxa that are identified by multiple tests. 
 
-For these purposes, we have chose to use three tools, [MaAsLin2](https://huttenhower.sph.harvard.edu/maaslin/), [ANCOM2](https://www.nature.com/articles/s41467-020-17041-7) and [ALDEx2](https://www.biorxiv.org/content/10.1101/2023.10.21.563431v1). In our comparison of different tools, we found that both ANCOM2 and ALDEx2 controlled the false discovery rate well, but this came at the cost of reduced sensitivity, while MaAsLin2 had much better sensitivity than either ANCOM2 or ALDEx2, but this came at the cost of reduced specificity. In some of the recent studies from our lab, we have then chosen to focus on only the taxa that are identified by >two of these tools (*e.g.,* [this paper](https://microbiomejournal.biomedcentral.com/articles/10.1186/s40168-023-01662-3) or [this paper](https://www.nature.com/articles/s41598-024-60409-8)). 
+For these purposes, we have chosen to use two tools today, MaAsLin3 ([preprint](https://pubmed.ncbi.nlm.nih.gov/39713460/)/[wiki](https://github.com/biobakery/biobakery/wiki/MaAsLin3)) and ALDEx2 ([paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC4030730/)/[vignette](https://rdrr.io/bioc/ALDEx2/f/vignettes/ALDEx2_vignette.Rmd)). In our comparison of different tools, we found that ALDEx2 was one of the tools that controlled the false discovery rate well, but this came at the cost of reduced sensitivity, while MaAsLin2 had much better sensitivity than ALDEx2, but this came at the cost of reduced specificity. It is worth noting, however, that MaAsLin3 is a new version and Jacob Nearing - a previous PhD student in the Langille lab who was one of the first authors on our DA tool comparison - was heavily involved in its development. In some of the recent studies from our lab, we have then chosen to focus on only the taxa that are identified by at least two of these tools (*e.g.,* [this paper](https://microbiomejournal.biomedcentral.com/articles/10.1186/s40168-023-01662-3) or [this paper](https://www.nature.com/articles/s41598-024-60409-8)). 
 
-In this tutorial, we'll be running each of these tools on the output from Module 2, and then we'll combine the results and look at the taxa that are identified. We'll then apply this to the PICRUSt2 output, too. 
+In this tutorial, we'll be running both of these tools on the output from Module 2, and then we'll combine the results and look at the taxa that are identified. We can then apply this to the PICRUSt2 output, too. 
 
-## 4.1 Prepare data from the end of Module 2
+### Functional prediction with PICRUSt2
 
-First, we need to change directory to our workspace, create a new directory for this module, and change into that directory:
+PICRUSt2 is a tool that predicts the functional capacity of a microbial community based on the taxa that are present in amplicon sequencing data. The first iteration of [PICRUSt](https://www.nature.com/articles/nbt.2676) (**P**hylogenetic **I**nvestigation of **C**ommunities by **R**econstruction of **U**nobserved **St**ates) was developed by Morgan (and many other collaborators) during his postdoc. This was expanded and improved upon to make [PICRUSt2](https://www.nature.com/articles/s41587-020-0548-6) by a previous PhD student in the lab, [Gavin Douglas](https://www.gavindouglas.ca/) (currently a postdoc at North Carolina State University), and Morgan and I (Robyn) have [recently updated the database used by PICRUSt2](https://academic.oup.com/bioinformatics/article/41/5/btaf269/8121151) to improve the functional predictions. 
+
+There are several other tools that have also been developed for this purpose, *e.g.*, [Tax4Fun2](https://environmentalmicrobiome.biomedcentral.com/articles/10.1186/s40793-020-00358-7), [Piphillin](https://bmcgenomics.biomedcentral.com/articles/10.1186/s12864-019-6427-1) and [PanFP](https://bmcresnotes.biomedcentral.com/articles/10.1186/s13104-015-1462-8). I don't personally have experience including these, so we're going to be focusing on PICRUSt2, however, it's always important to understand the strengths and weaknesses of different bioinformatic tools before choosing which one to use for your own research. 
+
+You can see full information on PICRUSt2 [here](https://github.com/picrust/picrust2/wiki), but it includes several key steps (the new database changes these slightly!):
+1. Placement of sequences into reference phylogenies for bacteria and archaea
+2. Hidden-state prediction to get 16S copy numbers and Nearest Sequenced Taxon Indices (NSTI) per genome
+3. Determine the best domain for each sequence (whether they fit best in the bacterial or archaeal reference phylogeny)
+4. Hidden-state prediction to get trait abundances (usually KOs or EC numbers) per predicted genome
+5. Combine bacterial and archaeal files from hidden-state prediction
+6. Predict metagenomes for each sample for each trait
+7. Infer MetaCyc pathway abundances and coverages (using EC numbers)
+
+These steps can be run separately, but are all wrapped together into a single command for what we'll be running today. 
+
+### Constructing and visualising a co-occurrence network using `XYZ`
+
+## Table of Contents
+
+[4.0 Prep for 4.1 and 4.2]()
+[4.1 Differential abundance testing with MaAsLin3 and ALDEx2]()
+[4.2 Functional prediction with PICRUSt2]()
+[4.3 Constructing and visualising a co-occurrence network]()
+
+[Answers](#answers)
+
+## 4.0 Prepare data from the end of Module 2
+
+First, we'll create a new directory for whichever dataset we want to use and we'll copy the output from the end of Module 2 into this. If you'd like to run PICRUSt2, we recommend using 16S data, even if this isn't what you had previously used.
+
+<details>
+  <summary><h3>16S:</h3></summary>
+
 ```
 cd ~/workspace
-mkdir bmb_module4
-cd bmb_module4/
-mkdir amplicon_analysis
-cd amplicon_analysis
+mkdir bmb_module4 bmb_module4/16S_analysis
+cd bmb_module4/16S_analysis
+ln -s ~/CourseData/MIC_data/bmb_module2/output/16S_analysis/deblur_output/ .
+ln -s ~/CourseData/MIC_data/bmb_module2/output/16S_analysis/taxa/ .
+ln -s ~/CourseData/MIC_data/bmb_module2/output/16S_analysis/Blueberry_16S_metadata.tsv .
 ```
 
-Note that you'll need to replace the word `amplicon` here with whichever amplicon you used or want to work with now. You can always come back to this step to repeat any of this module with the other amplicons.  
+</details>
 
+<details>
+  <summary><h3>18S:</h3></summary>
 
-Then, we'll create symlinks to the relevant outputs from Module 2, the denoised ASVs (deblur_output), the taxonomy classifications (taxa), and the metadata:
 ```
-ln -s ~/workspace/bmb_module2/amplicon_analysis/deblur_output/ .
-ln -s ~/workspace/bmb_module2/amplicon_analysis/taxa/ .
-ln -s ~/workspace/bmb_module2/amplicon_analysis/*metadata.tsv .
+cd ~/workspace
+mkdir bmb_module4 bmb_module4/18S_analysis
+cd bmb_module4/18S_analysis
+ln -s ~/CourseData/MIC_data/bmb_module2/output/18S_analysis/deblur_output/ .
+ln -s ~/CourseData/MIC_data/bmb_module2/output/18S_analysis/taxa/ .
+ln -s ~/CourseData/MIC_data/bmb_module2/output/18S_analysis/Plastisphere_18S_metadata.tsv .
 ```
 
-Note that you'll need to replace the word `amplicon` here with whichever amplicon you used or want to work with now. 
+</details>
 
-Remember, we can use the ```ls``` command to check that everything copied across OK.
+<details>
+  <summary><h3>ITS:</h3></summary>
 
-### Filter and export files
+```
+cd ~/workspace
+mkdir bmb_module4 bmb_module4/ITS_analysis
+cd bmb_module4/ITS_analysis
+ln -s ~/CourseData/MIC_data/bmb_module2/output/ITS_analysis/deblur_output/ .
+ln -s ~/CourseData/MIC_data/bmb_module2/output/ITS_analysis/taxa/ .
+ln -s ~/CourseData/MIC_data/bmb_module2/output/ITS_analysis/pregnancy_ITS_metadata.tsv .
+```
 
-As PICRUSt2 can take quite a long time to run, we want to do some filtering on the files so that we'll have fewer ASVs. Usually we might investigate several different cutoffs for the minimum number of times an ASV should occur to be included, or the minimum prevalence of ASVs, but for the purposes of this workshop, we'll just use 50 and 2.
+</details>
+
+As all of these different sections can take quite a long time to run, we want to do some filtering on the files so that we'll have fewer ASVs. Usually we might investigate several different cutoffs for the minimum number of times an ASV should occur to be included, or the minimum prevalence of ASVs, but for the purposes of this workshop, we'll just use 50 for the minimum frequency of an ASV and 2 for the minimum number of samples that it must occur in.
 
 First, we need to reactivate the QIIME2 environment:
 ```
@@ -124,67 +138,18 @@ qiime tools export \
 ```
 This will be exported as a .fasta file, which you can look at in the ```exports_filtered``` folder, if you like.
 
-Finally, we'll export the taxa classifications that we have, we'll slightly modify the resulting file, and then deactivate the conda environment:
+Finally, we'll deactivate the conda environment:
 ```
-qiime tools export \
-  --input-path taxa/classification.qza \
-  --output-path taxa
-  
-sed -i -e '1 s/Feature/#Feature/' -e '1 s/Taxon/taxonomy/' taxa/taxonomy.tsv
-  
 conda deactivate
 ```
 
-**Question 1**: How many ASVs are there in ```taxonomy.tsv```? Is this the same number that are in your feature table (```feature-table.txt```)? Why are they/aren't they the same?
-HINT: you could open these files up in Excel (or similar) and see how many rows there are, or you could use ```less``` with the ```wc -l``` like we did yesterday. Remember that both files have headers!
+Now you should choose which part of the workshop you want to do first!
 
-## 4.2 Start running PICRUSt2
+## 4.1 Differential abundance analysis using MaAsLin3 and ALDEx2
 
-PICRUSt2 can take quite a long time to run - for PICRUSt2, as well as other programs that may take a while, there are several tools that are pre-installed on most Linux systems that we can use to make sure that our program carries on running even if we get disconnected from the server. One of the most frequently used ones is called ```tmux```. To activate it, just type in ```tmux``` and press enter. It should take a second to start up, and then load up with a similar looking command prompt to previously, but with a coloured bar at the bottom of the screen.
+## 4.1.1 Read filtered output into R/Phyloseq
 
-To get out of this window again, press ```ctrl```+```b``` at the same time, and then d. You should see your original command prompt and something like
-```
-[detached (from session 0)]
-```
-
-We can actually use tmux to have multiple sessions, so to see a list of the active sessions, use:
-```
-tmux ls
-```
-
-We can rename the tmux session that we just created with this:
-```
-tmux rename-session -t 0 picrust
-```
-Note that we know it was session 0 because it said that we detached from session 0 when we exited it.
-
-If we want to re-enter this window, we use:
-```tmux attach-session -t picrust```
-
-Now, we can run PICRUSt2 inside this tmux session. First, we'll activate the conda environment:
-```
-conda activate picrust2-v2.6.2
-```
-
-Now, as we mentioned above, we'll just set PICRUSt2 to run for now, and we'll come back to see the output later:
-```
-picrust2_pipeline.py -s exports_filtered/dna-sequences.fasta -i exports_filtered/feature-table.biom -o picrust2_out_pipeline_filtered -p 4 -t sepp --in_traits EC --verbose
-```
-You can see that here the options we're setting are:
-- ```-s```: the fasta file of DNA sequences
-- ```-i```: the feature table in .biom format
-- ```-o```: the folder to save the PICRUSt2 output to
-- ```-p```: the number of threads to use
-- ```-t```: the method to use for placement of ASVs into the phylogenetic tree - note that the default is to use EPA-NG, but this takes much more memory, and as we are limited on these servers we are using SEPP
-- ```--verbose```: this tells PICRUSt2 to print out each of the steps that it's running so that we know what's going on. 
-
-You can move onto the next sections of this module while PICRUSt2 runs. 
-
-## 4.3 Read filtered output into R/Phyloseq
-
-While PICRUSt2 runs, we're going to run the differential abundance section of this workshop.
-
-Now, we'll go to RStudio on the server. Go to your browser and navigate to:
+First, we'll go to RStudio on the server. Go to your browser and navigate to:
 ```
 http://##.uhn-hpc.ca:8080/
 ```
@@ -202,7 +167,6 @@ First of all, we'll import the packages that we'll be using today:
 ```
 library(phyloseq)
 library(Maaslin3)
-#library(ANCOMBC)
 library(microbiome)
 library(ALDEx2)
 library(ggplot2)
@@ -213,13 +177,13 @@ library(stats)
 ```
 You'll notice that in each of these, we use the ```library()``` command, and inside the brackets we give the name of the package. We've already installed these packages for you, but in most cases these could be installed by *e.g.,* ```install.packages("tidyr")```. In some cases, they might be installed using another package, BiocManager, *e.g.,* ```BiocManager::install("ALDEx2")```. If you're unsure, you can always google how to install a package and you can usually find the code to copy and paste, *e.g.,* "r install aldex2". You could also try typing ```??aldex2``` into the console and see what comes up. It should give you some information about that package.
 
-### Setting variables
+#### Setting variables
 
 Next, we'll set the name of the folder where our results are saved:
 ```
 folder = '/home/ubuntu/workspace/bmb_module4/amplicon_analysis/'
 ```
-Note that again, you'll need to change the "amplicon" part of this to whichever amplicon you want to use!
+Note that again, you'll need to change the "amplicon" part of this to whichever amplicon you have chosen to use!
 
 Here, we have defined a variable called "folder" - we always need to be careful that we don't save over these variables by calling something else the same thing, but you can always check these in the "Environment" area in the top right where you should see that "folder" now exists. We could have called this anything, but it's always helpful to name our variables something that is simple and explains what they are, incase someone else is using our code. This is a string, as it is inside the punctuation marks ```' '``` or ```" "```, and this is used in programming to show that we are representing text rather than numbers. These variables can be really useful to avoid having to type in the same information multiple times, which always increases the chances that we'll make a mistake!
 
@@ -232,7 +196,7 @@ You should see how these are different by how they show in the "Environment" are
 
 Now that we've explained the basics, we can read in some of our data.
 
-### Read in the feature table
+#### Read in the feature table
 
 First, we'll read in the feature table. Note that we're calling it ```asv_table```:
 ```
@@ -246,7 +210,7 @@ Next, we've given the ```sep='\t'``` variable - this time, we're telling the ```
 
 **Question 2**: Type in ```asv_table``` or look at it in the "Environment" area in the top right. How many rows are there? Does this make sense to you?
 
-### Manipulate the feature table
+#### Manipulate the feature table
 
 We often find in programming that things are not quite in the format that is expected by the packages that we're using, so we'll make a few modifications to ```asv_table```:
 ```
@@ -262,7 +226,7 @@ If you used the 16S blueberry samples, you may notice that the `-` have been rep
 colnames(asv_table_num) = gsub("B.", "B-", colnames(asv_table_num))
 ```
 
-### Read in the taxonomy information
+#### Read in the taxonomy information
 
 Now, we'll be doing similar with our taxonomy information:
 ```
@@ -284,7 +248,7 @@ taxonomy_split <- taxonomy_split[,-c(1,9)] #remove the Feature.ID and Confidence
 rownames(taxonomy_split) <- taxonomy[,1] #and now give the taxonomy table the OTU IDs as row names
 ```
 
-### Read in the metadata
+#### Read in the metadata
 
 Now we'll read in the metadata. I won't go through each stage step-by-step as hopefully you're getting the idea by now, but I've still added comments to each of the rows:
 ```
@@ -294,7 +258,7 @@ rownames(samples) = metadata[,1] #add the sample names as row names
 colnames(samples) = c('treatment') #and add a column name that makes sense. If you have extra variables, you'll need to add them here
 ```
 
-### Combine these into a phyloseq object
+#### Combine these into a phyloseq object
 
 [Phyloseq](https://joey711.github.io/phyloseq/) is a really useful package that contains many useful functions for analysing microbiome data. While it can be a bit fiddly to get our data into the format that it is expecting (most good packages should give you examples of how data should be formatted to go into them, although it does take a lot of practice to get good at quickly working out how this is different from what you have!), once that it is in this format, the analyses are then very easy to perform. 
 
@@ -324,7 +288,7 @@ Take a look at each of these if you want to see what the differences were in eac
 
 **Question 3**: How does the number of genera compare with the number of ASVs?
 
-## 4.4 Run MaAsLin2
+### 4.1.2 Run MaAsLin3
 
 Now that we've prepared the phyloseq objects, it's time to run our first differential abundance test. Each of the differential abundance tools expects data to be normalised in a different way, and we're going to run MaAsLin2 with rarefied data.
 
@@ -372,7 +336,7 @@ pval_individual (7) qval_individual (8) pval_joint (9) qval_joint (10) error (11
 
 **Question 4**: How many taxa does MaAsLin3 say are significantly differentially abundant?
 
-## 4.5 Run ALDEx2
+### 4.1.3 Run ALDEx2
 
 Next, we'll run ALDEx2. Note that here the first step is to normalise the samples using a CLR normalisation, so you can see how all of the methods require similar steps - normalisation and then testing - but this is done in a slightly different way for each. We then use a Kruskal-Wallis test and a GLM ANOVA on the data, and we can do this test with multiple cores (```useMC=2```). You can see that we're again running this separately for each metadata variable, and then saving the outputs as .csv files:
 ```
@@ -393,7 +357,7 @@ Transformations/normalisations of microbiome data are often used to make the usu
 
 **Question 6**: How many taxa does ALDEx2 find to be significantly differentially abundant?
 
-## 4.6 Combine and plot differential abundance results from MaAsLin3 and ALDEx2
+### 4.1.4 Combine and plot differential abundance results from MaAsLin3 and ALDEx2
 
 In order to compare the results that we've got from the three differential abundance tools, we'll want to first import the results and do some manipulations on these tables. 
 
@@ -440,7 +404,7 @@ And now we'll convert the physeq_genus phyloseq object to relative abundance usi
 physeq_relabun  = transform_sample_counts(physeq_genus, function(x) (x / sum(x))*100 )
 ```
 
-### Plot DA single taxon
+#### Plot DA single taxon
 
 Next we can look at plotting the abundance of a single taxon. Have a look at the list of taxa (```overlap```). Replace the empty quotation marks below with one of these:
 ```
@@ -459,7 +423,7 @@ This ```boxplot_abundance``` function builds upon the R package ggplot2, and we 
 
 **Question 7**: Did it look like there are differences between the two treatments for the taxon that you plotted?
 
-### Plot DA all taxa
+#### Plot DA all taxa
 
 We can also make the same plots within a for loop:
 ```
@@ -469,7 +433,7 @@ for(i in 1:length(overlap)) {
 ```
 Now, if you press the forward and back buttons in the "Plots" pane, you can scroll through all of the taxa that we've identified as differentially abundant by one of the tests. You'll probably be able to see that a lot of these taxa are really only found in one of the treatments and not the other, so it's fairly clear why they're coming up as being significantly different. 
 
-#### For loops
+##### For loops
 
 For loops are an incredibly useful thing that we do in programming - to my knowledge, they exist in every programming language, and they allow us to repeat a section of code many times, with a different input each time. To explain what we are doing above, we can go through this step-by-step. If you already know about for loops, feel free to skip ahead to section 2.8. 
 
@@ -493,11 +457,57 @@ This is a really simple example, but you can see how in the loop above, we just 
 
 For loops can get incredibly complicated, can do lots of things, and can be nested inside other for loops, but we won't be doing anything more on them for now!
 
-#### Back to the results
+##### Back to the results
 
 **Question 8**: Are there any taxa that you're surprised to see are significantly differentially abundant? Why?
 
-## 4.7 Read PICRUSt2 output into R/Phyloseq
+## 4.1 Functional prediction with PICRUSt2
+
+### 4.1.1 Start running PICRUSt2
+
+PICRUSt2 can take quite a long time to run - for PICRUSt2, as well as other programs that may take a while, there are several tools that are pre-installed on most Linux systems that we can use to make sure that our program carries on running even if we get disconnected from the server. One of the most frequently used ones is called ```tmux```. To activate it, just type in ```tmux``` and press enter. It should take a second to start up, and then load up with a similar looking command prompt to previously, but with a coloured bar at the bottom of the screen.
+
+To get out of this window again, press ```ctrl```+```b``` at the same time, and then d. You should see your original command prompt and something like
+```
+[detached (from session 0)]
+```
+
+We can actually use tmux to have multiple sessions, so to see a list of the active sessions, use:
+```
+tmux ls
+```
+
+We can rename the tmux session that we just created with this:
+```
+tmux rename-session -t 0 picrust
+```
+Note that we know it was session 0 because it said that we detached from session 0 when we exited it.
+
+If we want to re-enter this window, we use:
+```tmux attach-session -t picrust```
+
+Now, we can run PICRUSt2 inside this tmux session. First, we'll activate the conda environment:
+```
+conda activate picrust2-v2.6.2
+```
+
+Now, as we mentioned above, we'll just set PICRUSt2 to run for now, and we'll come back to see the output later:
+```
+picrust2_pipeline.py -s exports_filtered/dna-sequences.fasta -i exports_filtered/feature-table.biom -o picrust2_out_pipeline_filtered -p 4 -t sepp --in_traits EC --verbose
+```
+You can see that here the options we're setting are:
+- ```-s```: the fasta file of DNA sequences
+- ```-i```: the feature table in .biom format
+- ```-o```: the folder to save the PICRUSt2 output to
+- ```-p```: the number of threads to use
+- ```-t```: the method to use for placement of ASVs into the phylogenetic tree - note that the default is to use EPA-NG, but this takes much more memory, and as we are limited on these servers we are using SEPP
+- ```--in_traits EC```: we don't need to add this option as the default is to run both EC and KO, but as this can take quite a long time and we don't have very much memory, we'll just run EC numbers as this is what we can get pathway predictions from
+- ```--verbose```: this tells PICRUSt2 to print out each of the steps that it's running so that we know what's going on. 
+
+You can move onto the next sections of this module while PICRUSt2 runs. 
+
+
+### 4.1.2 Read PICRUSt2 output into R/Phyloseq
 
 PICRUSt2 should have finished running while you were looking at the differential abundance results, so now we can have a look at those results. To check everything, go back to the Terminal/Putty window and re-attach to the tmux session that you were using:
 ```
@@ -571,7 +581,7 @@ physeq_pwy_int = phyloseq(PWY_int, SAMPLE) #make a new phyloseq object with this
 ```
 **Note**: These above commands assume that you called your pathway phyloseq object physeq_pwy and your pathway equivalent of asv_table_num pwy_table_num. You'll need to change this accordingly for whatever you called these. 
 
-## 4.8 Look at PICRUSt2 alpha and beta diversity
+### 4.1.3 Look at PICRUSt2 alpha and beta diversity
 
 Now we will just take a quick look at these to see how they compare with the analyses that we did in Module 3 based on the taxonomy data. 
 
@@ -591,7 +601,7 @@ You should notice that we've chosen to colour the samples by Description_1 and t
 **Question 9**: Can you see differences between the samples based on the metadata variables?\
 **Question 10**: What are these differences like compared with those seen in the taxonomy data? 
 
-## 4.9 Run PICRUSt2 differential abundance
+### 4.1.4 Run PICRUSt2 differential abundance
 
 Now we'll try running the differential abundance tests. 
 
@@ -616,35 +626,6 @@ results_all <- Maaslin2(feat_table, metadata, paste(folder, "MaAsLin2_out_taxa_D
 ```
 **Hint**: Make sure that you remember to change the names of the folders (*e.g.,* switch "taxa" for "pathway" to make sure that you don't write over the previous results!)
 
-Run ANCOM2:
-```
-ancom_out = ancombc(phyloseq=physeq_genus, formula="Description_1+Description_3", alpha=0.1)
-```
-
-Make the table of ANCOM results:
-```
-w = ancom_out$res$W
-q = ancom_out$res$q_val
-p = ancom_out$res$p_val
-rownames(w) = w[,1] #rename the rows in w
-w = w[,-c(1:2)] #remove columns 1-2 from w
-rownames(q) = q[,1] #rename the rows in q
-q = q[,-c(1:2)] #remove columns 1-2 from q
-rownames(p) = p[,1] #rename the rows in p
-p = p[,-c(1:2)] #remove columns 1-2 in p
-colnames(w) = c("Description_1 W", "Description_3 W") #change the colnames in w
-colnames(q) = c("Description_1 q", "Description_3 q") #change the colnames in q
-colnames(p) = c("Description_1 p", "Description_3 p") #change the colnames in p
-a_out = merge(w, q, by = 'row.names') #merge w and q based on their row names
-rownames(a_out) = rownames(w) #rename the rows
-a_out = a_out[,-1] #remove the duplicated column
-a_out = merge(a_out, p, by = 'row.names') #merge a_out (containing w and q) with p based on their row names
-rownames(a_out) = rownames(w) #rename the rows
-a_out = a_out[,-1] #remove the duplicated column
-write.csv(a_out, paste(folder, "ANCOM_taxa.csv", sep="")) #save the resulting table as a .csv file
-```
-**Hint**: It's not really necessary to change everything here, just make sure that you change the name of the final output file!
-
 Run ALDEx2:
 ```
 x <- aldex.clr(otu_table(physeq_genus), sample_data(physeq_genus)$Description_1, mc.samples = 128, verbose=F, denom="all")
@@ -657,7 +638,7 @@ write.csv(kw.test.d3, paste(folder, "ALDEx2_taxa_Description_3.csv", sep=""))
 ```
 **Hint**: Make sure again that you change the names of the output files and not just the input phyloseq objects!
 
-## 4.10 Combine and plot PICRUSt2 differential abundance results from MaAsLin2, ANCOM2 and ALDEx2 for Description_1
+### 4.1.5 Combine and plot PICRUSt2 differential abundance results from MaAsLin3 and ALDEx2
 
 Again, I'll give the code that was used above, but you'll need to modify it. Code that works can be found in the [answers](#answers).
 
@@ -711,7 +692,7 @@ for(i in 1:length(taxa)) {
 }
 ```
 
-# Answers
+# Answers - I haven't worked on these yet!!
 
 **Question 1**: How many ASVs are there in ```taxonomy.tsv```? Is this the same number that are in your feature table (```feature-table.txt```)? Why are they/aren't they the same?
 HINT: you could open these files up in Excel (or similar) and see how many rows there are, or you could use ```less``` with the ```wc -l``` like we did yesterday. Remember that both files have headers!
