@@ -41,10 +41,10 @@ These steps can be run separately, but are all wrapped together into a single co
 
 ## Table of Contents
 
-[4.0 Prep for 4.1 and 4.2]()
-[4.1 Differential abundance testing with MaAsLin3 and ALDEx2]()
-[4.2 Functional prediction with PICRUSt2]()
-[4.3 Constructing and visualising a co-occurrence network]()
+[4.0 Prepare data from the end of Module 2]()\
+[4.1 Differential abundance testing with MaAsLin3 and ALDEx2]()\
+[4.2 Functional prediction with PICRUSt2]()\
+[4.3 Constructing and visualising a co-occurrence network]()\
 
 [Answers](#answers)
 
@@ -59,8 +59,7 @@ First, we'll create a new directory for whichever dataset we want to use and we'
 cd ~/workspace
 mkdir bmb_module4 bmb_module4/16S_analysis
 cd bmb_module4/16S_analysis
-ln -s ~/CourseData/MIC_data/bmb_module2/output/16S_analysis/deblur_output/ .
-ln -s ~/CourseData/MIC_data/bmb_module2/output/16S_analysis/taxa/ .
+ln -s ~/CourseData/MIC_data/bmb_module3/output/16S_analysis/deblur_output_exported/ .
 ln -s ~/CourseData/MIC_data/bmb_module2/output/16S_analysis/Blueberry_16S_metadata.tsv .
 ```
 
@@ -73,8 +72,7 @@ ln -s ~/CourseData/MIC_data/bmb_module2/output/16S_analysis/Blueberry_16S_metada
 cd ~/workspace
 mkdir bmb_module4 bmb_module4/18S_analysis
 cd bmb_module4/18S_analysis
-ln -s ~/CourseData/MIC_data/bmb_module2/output/18S_analysis/deblur_output/ .
-ln -s ~/CourseData/MIC_data/bmb_module2/output/18S_analysis/taxa/ .
+ln -s ~/CourseData/MIC_data/bmb_module3/output/18S_analysis/deblur_output_exported/ .
 ln -s ~/CourseData/MIC_data/bmb_module2/output/18S_analysis/Plastisphere_18S_metadata.tsv .
 ```
 
@@ -87,65 +85,15 @@ ln -s ~/CourseData/MIC_data/bmb_module2/output/18S_analysis/Plastisphere_18S_met
 cd ~/workspace
 mkdir bmb_module4 bmb_module4/ITS_analysis
 cd bmb_module4/ITS_analysis
-ln -s ~/CourseData/MIC_data/bmb_module2/output/ITS_analysis/deblur_output/ .
-ln -s ~/CourseData/MIC_data/bmb_module2/output/ITS_analysis/taxa/ .
+ln -s ~/CourseData/MIC_data/bmb_module3/output/ITS_analysis/deblur_output_exported/ .
 ln -s ~/CourseData/MIC_data/bmb_module2/output/ITS_analysis/pregnancy_ITS_metadata.tsv .
 ```
 
 </details>
 
-As all of these different sections can take quite a long time to run, we want to do some filtering on the files so that we'll have fewer ASVs. Usually we might investigate several different cutoffs for the minimum number of times an ASV should occur to be included, or the minimum prevalence of ASVs, but for the purposes of this workshop, we'll just use 50 for the minimum frequency of an ASV and 2 for the minimum number of samples that it must occur in.
-
-First, we need to reactivate the QIIME2 environment:
-```
-conda activate qiime2-amplicon-2025.4
-```
-
-Then we'll filter the ASVs based on the parameters I mentioned above:
-```
-qiime feature-table filter-features \
-  --i-table deblur_output/deblur_table_final.qza \
-  --p-min-frequency 50 \
-  --p-min-samples 2 \
-  --o-filtered-table final_table_filtered.qza
-```
-
-Now we'll filter the sequences to only include those that are in our new filtered table (```final_table_filtered.qza```):
-```
-qiime feature-table filter-seqs \
-  --i-data deblur_output/representative_sequences.qza \
-  --i-table final_table_filtered.qza \
-  --o-filtered-data  representative_sequences_final_filtered.qza
-```
-
-Then we can export these files - first the feature table, which we'll export and then convert from .biom format to .txt format:
-```
-qiime tools export \
-  --input-path final_table_filtered.qza \
-  --output-path exports_filtered
-  
-biom convert \
-  -i exports_filtered/feature-table.biom \
-  -o exports_filtered/feature-table.txt \
-  --to-tsv 
-```
-
-Then we can export the sequences file:
-```
-qiime tools export \
-  --input-path representative_sequences_final_filtered.qza \
-  --output-path exports_filtered
-```
-This will be exported as a .fasta file, which you can look at in the ```exports_filtered``` folder, if you like.
-
-Finally, we'll deactivate the conda environment:
-```
-conda deactivate
-```
-
-Now you should choose which part of the workshop you want to do first!
-
 ## 4.1 Differential abundance analysis using MaAsLin3 and ALDEx2
+
+**You can use whichever amplicon you like for this! We've given instructions for 16S, but you can hopefully work out how to modify these commands for 18S or ITS :)**. 
 
 ## 4.1.1 Read filtered output into R/Phyloseq
 
@@ -166,7 +114,7 @@ You'll see initially that this has a bunch of things that have already been run.
 First of all, we'll import the packages that we'll be using today:
 ```
 library(phyloseq)
-library(Maaslin3)
+library(maaslin3)
 library(microbiome)
 library(ALDEx2)
 library(ggplot2)
@@ -181,9 +129,9 @@ You'll notice that in each of these, we use the ```library()``` command, and ins
 
 Next, we'll set the name of the folder where our results are saved:
 ```
-folder = '/home/ubuntu/workspace/bmb_module4/amplicon_analysis/'
+folder = '/home/ubuntu/workspace/bmb_module4/16S_analysis/'
 ```
-Note that again, you'll need to change the "amplicon" part of this to whichever amplicon you have chosen to use!
+Note that if you used 18S or ITS then you'll need to modify this!
 
 Here, we have defined a variable called "folder" - we always need to be careful that we don't save over these variables by calling something else the same thing, but you can always check these in the "Environment" area in the top right where you should see that "folder" now exists. We could have called this anything, but it's always helpful to name our variables something that is simple and explains what they are, incase someone else is using our code. This is a string, as it is inside the punctuation marks ```' '``` or ```" "```, and this is used in programming to show that we are representing text rather than numbers. These variables can be really useful to avoid having to type in the same information multiple times, which always increases the chances that we'll make a mistake!
 
@@ -214,7 +162,7 @@ Next, we've given the ```sep='\t'``` variable - this time, we're telling the ```
 
 We often find in programming that things are not quite in the format that is expected by the packages that we're using, so we'll make a few modifications to ```asv_table```:
 ```
-asv_table_num = data.matrix(asv_table[,2:11]) #convert the ASV table to a numeric matrix. Note that if you didn't use 16S, you might need to change this "11" to make sure that you don't cut off any samples. It should be the number of samples + 1
+asv_table_num = data.matrix(asv_table[,2:11]) #convert the ASV table to a numeric matrix. Note that if you didn't use 16S, you might need to change this "11" to make sure that you don't cut off any samples. It should be the number of samples + 1. Have a look at the asv_table object in the upper right corner!
 rownames(asv_table_num) = asv_table[,1] #give the matrix row names
 ```
 You can see here that I've added ```#``` after the code and have written what each line does. You can use ```#``` to make comments through your code documents, to explain what each line is doing. Here you should also notice that we didn't save over the previous ```asv_table```, but created a new one called ```asv_table_num```. Now, we've just told R that it should be expecting numberic data within this table, and then we gave it the same row names as our previous ```asv_table``` object. 
@@ -294,6 +242,7 @@ Now that we've prepared the phyloseq objects, it's time to run our first differe
 
 So to do that, we'll need to rarefy it:
 ```
+set.seed(345)
 physeq_rare = rarefy_even_depth(physeq_genus, sample.size = min(sample_sums(physeq_genus)), replace = TRUE, trimOTUs = TRUE, verbose = TRUE)
 ```
 Note that if you aren't using the 16S data, you might want to take a look at `min(sample_sums(physeq_genus))` before you run the rarefy command. Does that seem like a sensible number of sequences to rarefy to? Take a look at all of the sample sums using `sample_sums(physeq_genus)` to see what might be sensible. Setting this to be higher than some samples will remove any samples with below this number of reads. 
@@ -308,7 +257,7 @@ metadata = data.frame(sample_data(physeq_rare), stringsAsFactors = F)
 ```
 You'll notice that these will be formatted as tables again - we could have just read in some tables to be used with MaAsLin2, but it's useful to perform manipulations in Phyloseq first, and then to take these tables out again to ensure that all samples match up!
 
-Now we'll run MaAsLin3, first with our treatment variable:
+Now we'll run MaAsLin3:
 ```
 fit_out <- maaslin3(input_data = feat_table,
                     input_metadata = metadata,
@@ -329,7 +278,7 @@ If you have used another amplicon, you can run this step more than once with eac
 
 Take a look at ```?maaslin3``` to see what each of the inputs to this function are! Note that we'd usually set the max significance to 0.1, but for the sake of this workshop we're using a higher level. 
 
-MaAsLin2 will save the results into a folder, so you can take a look in these folders and look at the ```all_results.tsv``` as well as ```significant_results.tsv``` files. You'll see that ```significant_results.tsv``` is just a subsection of ```all_results.tsv``` - have a look at one of these files. 
+MaAsLin will save the results into a folder, so you can take a look in these folders and look at the ```all_results.tsv``` as well as ```significant_results.tsv``` files. You'll see that ```significant_results.tsv``` is just a subsection of ```all_results.tsv``` - have a look at one of these files. 
 
 In the columns you'll see some of the ones we're interested in are: (1) the genus ("feature"), (2) the metadata variable being tested ("metadata"), (3) for categorical features, the specific feature level for which the coefficient and significance of association is being reported ("value"), (4) the model effect size/coefficient value ("coef"), (5) the standard error from the model ("stderr"), (6) 
 pval_individual (7) qval_individual (8) pval_joint (9) qval_joint (10) error (11) model (12) N (13) N_not_zero
@@ -463,7 +412,68 @@ For loops can get incredibly complicated, can do lots of things, and can be nest
 
 ## 4.1 Functional prediction with PICRUSt2
 
-### 4.1.1 Start running PICRUSt2
+### 4.1.1 Filter input for PICRUSt2
+
+As PICRUSt2 can take quite a long time to run, we want to do some filtering on the files so that we'll have fewer ASVs. Usually we might investigate several different cutoffs for the minimum number of times an ASV should occur to be included, or the minimum prevalence of ASVs, but for the purposes of this workshop, we'll just use 50 for the minimum frequency of an ASV and 2 for the minimum number of samples that it must occur in.
+
+First, we'll copy over the output:
+```
+cd ~/workspace
+mkdir bmb_module4 bmb_module4/16S_analysis
+cd bmb_module4/16S_analysis
+ln -s ~/CourseData/MIC_data/bmb_module2/output/16S_analysis/deblur_output/ .
+ln -s ~/CourseData/MIC_data/bmb_module2/output/16S_analysis/taxa/ .
+ln -s ~/CourseData/MIC_data/bmb_module2/output/16S_analysis/Blueberry_16S_metadata.tsv .
+```
+
+First, we need to reactivate the QIIME2 environment:
+```
+conda activate qiime2-amplicon-2025.4
+```
+
+Then we'll filter the ASVs based on the parameters I mentioned above:
+```
+qiime feature-table filter-features \
+  --i-table deblur_output/deblur_table_final.qza \
+  --p-min-frequency 50 \
+  --p-min-samples 2 \
+  --o-filtered-table final_table_filtered.qza
+```
+
+Now we'll filter the sequences to only include those that are in our new filtered table (```final_table_filtered.qza```):
+```
+qiime feature-table filter-seqs \
+  --i-data deblur_output/representative_sequences.qza \
+  --i-table final_table_filtered.qza \
+  --o-filtered-data  representative_sequences_final_filtered.qza
+```
+
+Then we can export these files - first the feature table, which we'll export and then convert from .biom format to .txt format:
+```
+qiime tools export \
+  --input-path final_table_filtered.qza \
+  --output-path exports_filtered
+  
+biom convert \
+  -i exports_filtered/feature-table.biom \
+  -o exports_filtered/feature-table.txt \
+  --to-tsv 
+```
+
+Then we can export the sequences file:
+```
+qiime tools export \
+  --input-path representative_sequences_final_filtered.qza \
+  --output-path exports_filtered
+```
+This will be exported as a .fasta file, which you can look at in the ```exports_filtered``` folder, if you like.
+
+Finally, we'll deactivate the conda environment:
+```
+conda deactivate
+```
+
+### 4.1.2 Start running PICRUSt2
 
 PICRUSt2 can take quite a long time to run - for PICRUSt2, as well as other programs that may take a while, there are several tools that are pre-installed on most Linux systems that we can use to make sure that our program carries on running even if we get disconnected from the server. One of the most frequently used ones is called ```tmux```. To activate it, just type in ```tmux``` and press enter. It should take a second to start up, and then load up with a similar looking command prompt to previously, but with a coloured bar at the bottom of the screen.
 
