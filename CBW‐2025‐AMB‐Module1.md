@@ -322,7 +322,7 @@ ln -s ~/CourseData/MIC_data/ref_dbs/CHOCOPhlAn_201901 .
 
 And then activate the environment:
 ```
-conda activate taxonomic
+conda activate metaphlan3
 ```
 
 Now, let's make an output folder `metaphlan_out`. Then, we can run the following:
