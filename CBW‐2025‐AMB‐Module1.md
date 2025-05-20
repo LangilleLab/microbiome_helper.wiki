@@ -190,12 +190,6 @@ Kneaddata outputs many files for each sample we provide it. These include:
 * singletons that **do not** match our database;
 * and some others.
 
-**If you have not already**, we want to activate our `conda` environment where KneadData and our other tools for this tutorial are installed:
-
-```
-conda activate taxonomic
-```
-
 Before we can run KneadData, we need to make an index file for Bowtie2. There are some pre-made indexes on [this page](https://benlangmead.github.io/aws-indexes/bowtie), but we are going to make our own. 
 
 First, download the NCBI RefSeq assembly summary:
