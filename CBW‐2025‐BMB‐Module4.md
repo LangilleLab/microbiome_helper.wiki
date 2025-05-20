@@ -95,7 +95,7 @@ ln -s ~/CourseData/MIC_data/bmb_module2/output/ITS_analysis/pregnancy_ITS_metada
 
 **You can use whichever amplicon you like for this! We've given instructions for 16S, but you can hopefully work out how to modify these commands for 18S or ITS :)**. 
 
-## 4.1.1 Read filtered output into R/Phyloseq
+## 4.1.1 Read output into R/Phyloseq
 
 First, we'll go to RStudio on the server. Go to your browser and navigate to:
 ```
@@ -148,7 +148,7 @@ Now that we've explained the basics, we can read in some of our data.
 
 First, we'll read in the feature table. Note that we're calling it ```asv_table```:
 ```
-asv_table <- read.csv(paste(folder, "exports_filtered/feature-table.txt", sep=""), sep='\t', skip=1, header=T)
+asv_table <- read.csv(paste(folder, "deblur_output_exported/feature-table_w_tax.txt", sep=""), sep='\t', skip=1, header=T)
 ```
 Here we're combining a few different things. We're using the ```read.csv``` function - functions are modules of code that accomplish a specific task. We can write them ourselves, they are what is contained in the packages that we imported at the start, or there are several that are built in to R. If you want more information about what a function does as well as the input that it expects and the output that it gives, you can type in ```?read.csv```. 
 
@@ -174,27 +174,23 @@ If you used the 16S blueberry samples, you may notice that the `-` have been rep
 colnames(asv_table_num) = gsub("B.", "B-", colnames(asv_table_num))
 ```
 
-#### Read in the taxonomy information
+#### Get the taxonomy information
 
-Now, we'll be doing similar with our taxonomy information:
+You may have noticed that the last column in the initial `asv_table` was our taxonomy information. We'll get that first:
 ```
-taxonomy <- read.csv(paste(folder, "taxa/taxonomy.tsv", sep=""), sep='\t')
+taxonomy <- data.frame(asv_table[,"taxonomy"])
+rownames(taxonomy) <- asv_table[,1]
+colnames(taxonomy) = c("taxonomy")
 ```
 If you print this out by typing ```taxonomy``` or by clicking on this in the "Environment" area, you'll see that we currently only have a single column that contains all of the taxonomy information. 
 
 We want to split this so that we have columns for each of Domain, Phylum, Class, Order, Family, Genus and Species. Luckily, there is already a function that we can use for this:
 ```
-taxonomy_split <- separate(data = taxonomy, col = Taxon, into = c("Domain", "Phylum", "Class", "Order", "Family", "Genus", "Species"), sep = "\\; ") #separate the taxonomy table so each phylogenetic level is its own column. Note that if you are using 18S then you might need to separate this differently!
+taxonomy_split <- separate(data = taxonomy, col = taxonomy, into = c("Domain", "Phylum", "Class", "Order", "Family", "Genus", "Species"), sep = "\\; ") #separate the taxonomy table so each phylogenetic level is its own column. Note that if you are using 18S then you might need to separate this differently!
 ```
 You'll see that we tell the ```separate``` function that the data it should use is in the ```taxonomy``` table, the ```col``` (column) is called "taxonomy". The "into" named argument takes a list as input, which is defined in R with the ```c()```, and the ```taxonomy``` column should be split into a new column each time the ```;``` symbol is found. You'll see a warning after running this line, but it still ran so that's fine - it's just telling us that there weren't values for all of Domain/Phylum/Class/Order/Family/Genus/Species for every ASV, which makes sense as not all of them will have a species-level classification.
 
 Again, you can take a look at the results in the "Environment" area. 
-
-Now we'll do some final manipulations to get this into the right format:
-```
-taxonomy_split <- taxonomy_split[,-c(1,9)] #remove the Feature.ID and Confidence columns from the taxonomy table
-rownames(taxonomy_split) <- taxonomy[,1] #and now give the taxonomy table the OTU IDs as row names
-```
 
 #### Read in the metadata
 
@@ -314,7 +310,6 @@ For MaAsLin2, we'll read in the table and then we'll rename some of the taxa nam
 ```
 maaslin = read.csv(paste(folder, "maaslin3_treatment/significant_results.tsv", sep=""), sep="\t")
 maaslin$feature = gsub("\\g__Palsa.187", "g__Palsa-187", maaslin$feature) #replace anything matching g__Palsa.187 in the feature column with g__Palsa-187
-maaslin$feature = gsub("\\g__13.2.20CM.66.19", "g__13-2-20CM-66-19", maaslin$feature)
 maaslin$feature = gsub("\\.", ";", maaslin$feature) #replace any remaining . with ;
 ```
 
@@ -346,7 +341,7 @@ for (m in 1:length(maaslin$feature)) {
 }
 ```
 
-If we take a look at this, we should see that there are 16 taxa that were found by both tests. 
+If we take a look at this, we should see that there are 7 taxa that were found by both tests, although a few of them are unclassified at the genus level.
 
 And now we'll convert the physeq_genus phyloseq object to relative abundance using the ```transform_sample_counts``` function:
 ```
@@ -519,12 +514,6 @@ You can move onto the next sections of this module while PICRUSt2 runs.
 
 ### 4.1.2 Read PICRUSt2 output into R/Phyloseq
 
-PICRUSt2 should have finished running while you were looking at the differential abundance results, so now we can have a look at those results. To check everything, go back to the Terminal/Putty window and re-attach to the tmux session that you were using:
-```
-tmux attach-session -t picrust
-```
-You should hopefully see that it is completed. 
-
 There are a few files that we'll take a look at now, so to prepare for that, we'll just unzip them:
 ```
 gunzip picrust2_out_pipeline_filtered/*.gz
@@ -543,6 +532,8 @@ We're going to focus on the pathways file today, because it groups the other fun
 Note that if we were interested in seeing which ASVs contribute to the functions within each sample then we would include the ```--stratified``` option when running PICRUSt2, although this increases the time taken to run. We also often predict the KOs (KEGG orthologs), but we left these for now for the sake of time. 
 
 So now try to do the same for the PICRUSt2 results as you did for the taxa results above in RStudio. I've again copied that code below here to avoid you needing to scroll up and down, and the code needed is in the [answers](#answers) if you are struggling.
+
+If you didn't do 4.1, just go through the first couple of steps of importing packages and setting variables. 
 
 Read in the feature table:
 ```
