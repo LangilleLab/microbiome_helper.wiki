@@ -41,16 +41,19 @@ These steps can be run separately, but are all wrapped together into a single co
 
 ## Table of Contents
 
-[4.0 Prepare data from the end of Module 2]()\
 [4.1 Differential abundance testing with MaAsLin3 and ALDEx2]()\
 [4.2 Functional prediction with PICRUSt2]()\
 [4.3 Constructing and visualising a co-occurrence network]()\  
 
 [Answers](#answers)
 
-## 4.0 Prepare data from the end of Module 2
+## 4.1 Differential abundance analysis using MaAsLin3 and ALDEx2
 
-First, we'll create a new directory for whichever dataset we want to use and we'll copy the output from the end of Module 2 into this. If you'd like to run PICRUSt2, we recommend using 16S data, even if this isn't what you had previously used.
+**You can use whichever amplicon you like for this! We've given instructions for 16S, but you can hopefully work out how to modify these commands for 18S or ITS :)**. 
+
+### 4.1.1 Prepare data from the end of Module 2
+
+First, we'll create a new directory for whichever dataset we want to use and we'll copy the output from the end of Module 2 into this.
 
 <details>
   <summary><h3>16S:</h3></summary>
@@ -91,13 +94,9 @@ ln -s ~/CourseData/MIC_data/bmb_module2/output/ITS_analysis/pregnancy_ITS_metada
 
 </details>
 
-## 4.1 Differential abundance analysis using MaAsLin3 and ALDEx2
+## 4.1.2 Read output into R/Phyloseq
 
-**You can use whichever amplicon you like for this! We've given instructions for 16S, but you can hopefully work out how to modify these commands for 18S or ITS :)**. 
-
-## 4.1.1 Read output into R/Phyloseq
-
-First, we'll go to RStudio on the server. Go to your browser and navigate to:
+Next, we'll go to RStudio on the server. Go to your browser and navigate to:
 ```
 http://##.uhn-hpc.ca:8080/
 ```
@@ -233,9 +232,9 @@ Take a look at each of these if you want to see what the differences were in eac
 
 **Question 3**: How does the number of genera compare with the number of ASVs?
 
-### 4.1.2 Run MaAsLin3
+### 4.1.3 Run MaAsLin3
 
-Now that we've prepared the phyloseq objects, it's time to run our first differential abundance test. Each of the differential abundance tools expects data to be normalised in a different way, and we're going to run MaAsLin2 with rarefied data.
+Now that we've prepared the phyloseq objects, it's time to run our first differential abundance test. Each of the differential abundance tools expects data to be normalised in a different way (or some of them normalise for you), and we're going to run MaAsLin with rarefied data.
 
 So to do that, we'll need to rarefy it:
 ```
@@ -275,16 +274,16 @@ If you have used another amplicon, you can run this step more than once with eac
 
 Take a look at ```?maaslin3``` to see what each of the inputs to this function are! Note that we'd usually set the max significance to 0.1, but for the sake of this workshop we're using a higher level. 
 
-MaAsLin will save the results into a folder, so you can take a look in these folders and look at the ```all_results.tsv``` as well as ```significant_results.tsv``` files. You'll see that ```significant_results.tsv``` is just a subsection of ```all_results.tsv``` - have a look at one of these files. 
+MaAsLin will save the results into a folder, so you can take a look in these folders and look at the ```all_results.tsv``` as well as ```significant_results.tsv``` files. You'll see that ```significant_results.tsv``` is just a subsection of ```all_results.tsv``` - have a look at one of these files. It also makes some nice plots for you of the significant results - have a look through these and see if you can work out what they're showing you. 
 
-In the columns you'll see some of the ones we're interested in are: (1) the genus ("feature"), (2) the metadata variable being tested ("metadata"), (3) for categorical features, the specific feature level for which the coefficient and significance of association is being reported ("value"), (4) the model effect size/coefficient value ("coef"), (5) the standard error from the model ("stderr"), (6) 
+There are a lot of columns in the output; you'll see some of the ones we're interested in are: (1) the genus ("feature"), (2) the metadata variable being tested ("metadata"), (3) for categorical features, the specific feature level for which the coefficient and significance of association is being reported ("value"), (4) the model effect size/coefficient value ("coef"), (5) the standard error from the model ("stderr"), (6) 
 pval_individual (7) qval_individual (8) pval_joint (9) qval_joint (10) error (11) model (12) N (13) N_not_zero
 
 **Question 4**: How many taxa does MaAsLin3 say are significantly differentially abundant?
 
-### 4.1.3 Run ALDEx2
+### 4.1.4 Run ALDEx2
 
-Next, we'll run ALDEx2. Note that here the first step is to normalise the samples using a CLR normalisation, so you can see how all of the methods require similar steps - normalisation and then testing - but this is done in a slightly different way for each. We then use a Kruskal-Wallis test and a GLM ANOVA on the data, and we can do this test with multiple cores (```useMC=2```). You can see that we're again running this separately for each metadata variable, and then saving the outputs as .csv files:
+Next, we'll run ALDEx2. Note that here the first step is to normalise the samples using a CLR normalisation, so you can see how both of the methods require similar steps - normalisation and then testing - but this is done in a slightly different way for each. We then use a Kruskal-Wallis test and a GLM ANOVA on the data, and we can do this test with multiple cores (```useMC=2```). You can see that we're again running this separately for each metadata variable, and then saving the outputs as .csv files:
 ```
 x <- aldex.clr(otu_table(physeq_genus), sample_data(physeq_genus)$treatment, mc.samples = 128, verbose=F, denom="all")
 kw.test <- aldex.kw(x, useMC=2, verbose=FALSE)
@@ -303,7 +302,7 @@ Transformations/normalisations of microbiome data are often used to make the usu
 
 **Question 6**: How many taxa does ALDEx2 find to be significantly differentially abundant?
 
-### 4.1.4 Combine and plot differential abundance results from MaAsLin3 and ALDEx2
+### 4.1.5 Combine and plot differential abundance results from MaAsLin3 and ALDEx2
 
 In order to compare the results that we've got from the three differential abundance tools, we'll want to first import the results and do some manipulations on these tables. 
 
@@ -326,20 +325,13 @@ Now we'll do the same for ALDEx2 (although here we don't need to do the renaming
 aldex = read.csv(paste(folder, "ALDEx2_taxa.csv", sep=""))
 aldex = aldex[aldex$kw.eBH <= 0.2, ]
 ```
-You should see that there are actually a few taxa that ALDEx2 found to be significantly differentially abundant. 
+You should see that there are a few taxa that ALDEx2 found to be significantly differentially abundant. 
 
 I mentioned previously that often we will consider those taxa found by >=2 tests to be significantly differentially abundant as actually being differentially abundant. 
 
 To do that, we'll create a list of the taxa that are found to be significantly differentially abundant by both tests:
 ```
-overlap = c()
-for (m in 1:length(maaslin$feature)) {
-  for (a in 1:length(aldex$X)) {
-    if (maaslin$feature[m] == aldex$X[a]) {
-      overlap = c(overlap, maaslin$feature[m])
-    }
-  }
-}
+overlap = intersect(maaslin$feature, aldex$X)
 ```
 
 If we take a look at this, we should see that there are 7 taxa that were found by both tests, although a few of them are unclassified at the genus level.
@@ -387,7 +379,7 @@ It is easiest to explain by showing you, so try running this:
 print(overlap)
 print(length(overlap))
 ```
-You'll see that taxa is a list containing all of the taxa that we found to be significantly differentially abundant, and length(taxa) tells you how long it is, or how many taxa are in it.
+You'll see that overlap is a list containing all of the taxa that we found to be significantly differentially abundant, and `length(overlap)` tells you how long it is, or how many taxa are in it.
 
 Now try running this:
 ```
@@ -513,7 +505,7 @@ You can see that here the options we're setting are:
 You can move onto the next sections of this module while PICRUSt2 runs. 
 
 
-### 4.1.2 Read PICRUSt2 output into R/Phyloseq
+### 4.1.3 Read PICRUSt2 output into R/Phyloseq
 
 There are a few files that we'll take a look at now, so to prepare for that, we'll just unzip them:
 ```
@@ -534,41 +526,50 @@ Note that if we were interested in seeing which ASVs contribute to the functions
 
 So now try to do the same for the PICRUSt2 results as you did for the taxa results above in RStudio. I've again copied that code below here to avoid you needing to scroll up and down, and the code needed is in the [answers](#answers) if you are struggling.
 
-If you didn't do 4.1, just go through the first couple of steps of importing packages and setting variables. 
+If you didn't do 4.1, just go through the first step of importing packages. If you already did 4.1 and would like to challenge yourself, try just modifying the commands that we gave above for reading in the files and performing differential abundance testing with the PICRUSt2 pathways file!
 
-Read in the feature table:
+Read in the pathways file as a feature table:
 ```
-asv_table <- read.csv(paste(folder, "exports_filtered/feature-table.txt", sep=""), sep='\t', skip=1, header=T)
+folder = '/home/ubuntu/workspace/bmb_module4/16S_analysis/'
+pwy_table <- read.csv(paste(folder, "picrust2_out_pipeline_filtered/pathways_out/path_abun_unstrat.tsv", sep=""), sep='\t', skip=1, header=T)
 ```
 **Hint**: You'll need to unzip the ```picrust2_out_pipeline_filtered/pathways_out/path_abun_unstrat.tsv.gz``` file before you can start.
-**Hint**: You'll also need to change the file path ahead of the file name, and you won't want to skip the first line of the file anymore!
-You will probably also want to name this something 
+
+Take a look at pwy_table. Does that look right? Compare it with `path_abun_unstrat.tsv`. We just copied this code from when we were reading in our taxa file above. 
+
+**Question**: What do you think might be wrong with it? 
+
+OK, so modify this line of code to fix it and let's try that again:
+```
+pwy_table <- read.csv(paste(folder, "picrust2_out_pipeline_filtered/pathways_out/path_abun_unstrat.tsv", sep=""), sep='\t', skip=1, header=T)
+```
 
 Manipulate the feature table:
 ```
-asv_table_num = data.matrix(asv_table[,2:13]) #convert the ASV table to a numeric matrix
-rownames(asv_table_num) = asv_table[,1] #give the matrix row names
+pwy_table_num = data.matrix(pwy_table[,2:11]) #convert the ASV table to a numeric matrix
+rownames(pwy_table_num) = pwy_table[,1] #give the matrix row names
 ```
-**Hint**: Remember to change the table/object names everywhere that they occur!
+
+Change the sample names:
+```
+colnames(pwy_table_num) = gsub("B.", "B-", colnames(pwy_table_num))
+```
 
 We don't have taxonomy information this time, so that part isn't necessary, but next we'll want to read in the metadata. This will actually be exactly the same as before, but it won't hurt if you do it again.
 ```
-metadata <- read.csv(paste(folder, "Blueberry_metadata_reduced.tsv", sep=""), sep='\t')
-samples = metadata[,2:3] #get the metadata columns
-rownames(samples) = metadata[,1] #and add the sample names as row names
-samples = data.frame(samples, stringsAsFactors = FALSE) #convert this to a data frame
+metadata <- read.csv(paste(folder, "Blueberry_16S_metadata.tsv", sep=""), sep='\t')
+samples = data.frame(metadata[,2], stringsAsFactors = FALSE) #convert this to a data frame
+rownames(samples) = metadata[,1] #add the sample names as row names
+colnames(samples) = c('treatment') #and add a column name that makes sense
 ```
 
 Now combine everything into the phyloseq object:
 ```
-ASV = otu_table(asv_table_num, taxa_are_rows = TRUE) #convert asv_table_num to an otu_table
-TAX = tax_table(taxonomy_split) #convert taxonomy_split to a tax_table
-taxa_names(TAX) <- rownames(taxonomy_split) #add names to TAX/the tax_table
+PWY = otu_table(pwy_table_num, taxa_are_rows = TRUE) #convert asv_table_num to an otu_table
 SAMPLE = sample_data(samples) #convert samples to a sample_data
-physeq = phyloseq(ASV, TAX, SAMPLE) #combine these all to make a phyloseq object
-physeq #print this out to see what a phyloseq object looks like
+physeq_pwy = phyloseq(PWY, SAMPLE) #combine these all to make a phyloseq object
+physeq_pwy #print this out to see what a phyloseq object looks like
 ```
-**Hint**: Make sure that you remember to change the names of everything and that you won't need the taxonomy information!
 We also aren't collapsing this at the genus level because there is no taxonomy information/higher levels to collapse on.
 
 Now, we can convert the pathways to relative abundance, take the top 100 pathways for differential abundance testing, and convert the numbers into integers (whole numbers) for some of the alpha diversity calculations. 
@@ -581,7 +582,6 @@ mode(pwy_table_num) = "integer" #convert the table to integers (whole numbers)
 PWY_int = otu_table(pwy_table_num, taxa_are_rows = TRUE)
 physeq_pwy_int = phyloseq(PWY_int, SAMPLE) #make a new phyloseq object with this
 ```
-**Note**: These above commands assume that you called your pathway phyloseq object physeq_pwy and your pathway equivalent of asv_table_num pwy_table_num. You'll need to change this accordingly for whatever you called these. 
 
 ### 4.1.3 Look at PICRUSt2 alpha and beta diversity
 
@@ -589,7 +589,7 @@ Now we will just take a quick look at these to see how they compare with the ana
 
 First we will plot the Alpha diversity:
 ```{r}
-plot_richness(physeq_pwy_int, x="treatment", measures=c("Observed", "Chao1", "Simpson", "Shannon")) + geom_boxplot()
+plot_richness(physeq_pwy_int, x="treatment", measures=c("Observed", "Simpson", "Shannon")) + geom_boxplot()
 ```
 Luckily, phyloseq has some built-in functions for these that make it very easy. You can see more information about these functions with ```?plot_richness```.
 
@@ -598,7 +598,13 @@ Then have a look at the Beta diversity:
 ps.ord <- ordinate(physeq_pwy_relabun, "PCoA", "bray")
 plot_ordination(physeq_pwy_relabun, ps.ord, type="samples", color="treatment", shape="treatment") 
 ```
-You should notice that we've chosen to colour the samples by Description_1 and the shape is based on Description_3. 
+Are you getting an error here? With most errors that we get, a quick Google search will give us some clues on what might be going wrong. When I google the error message "No available covariate data to map on the points for this plot `type`", one of the first things that comes up is [this page](https://github.com/joey711/phyloseq/issues/541), and one of the users on there suggests that this is due to only having one column in our metadata table. Sometimes there are weird bugs in things and this seems to be one of those times! We'll just add a fake second metadata column to get around this.
+```
+sample_data(physeq_pwy_relabun)$second_column = 'fake_data'
+```
+Now try running the above `plot_ordination` function again. Hopefully you'll see that it works now! It's annoying when we have to find work-arounds like this, but it happens reasonably often. 
+
+You should notice that we've chosen to colour and shape the samples by treatment. If you had more than one sample variable here, you could choose colour for one and shape for the other.
 
 **Question 9**: Can you see differences between the samples based on the metadata variables?\
 **Question 10**: What are these differences like compared with those seen in the taxonomy data? 
@@ -607,92 +613,87 @@ You should notice that we've chosen to colour the samples by Description_1 and t
 
 Now we'll try running the differential abundance tests. 
 
-First, I'll help out with rarefying the pathway data:
+First, rarefy the pathway data:
 ```
+set.seed(345)
 physeq_rare_pwy = rarefy_even_depth(physeq_pwy, sample.size = min(sample_sums(physeq_pwy)), replace = TRUE, trimOTUs = TRUE, verbose = TRUE)
 physeq_rare_pwy_top_100 = prune_taxa(top_100_abun, physeq_rare_pwy)
 ```
 
-But then I've again, I've copied in the code that we used above but you should modify it to work with your pathway phyloseq objects. Code that works is in the [answers](#answers). 
-
 Get the feature tables and metadata:
 ```
-feat_table = data.frame(t(otu_table(physeq_rare)), check.rows=T, check.names=T, stringsAsFactors=T)
-metadata = data.frame(sample_data(physeq_rare), stringsAsFactors = F)
+feat_table = data.frame(t(otu_table(physeq_rare_pwy)), check.rows=T, check.names=T, stringsAsFactors=T)
+metadata = data.frame(sample_data(physeq_rare_pwy), stringsAsFactors = F)
 ```
 
-Now we'll run MaAsLin2, first with Description_1 and then with Description_3:
+Now we'll run MaAsLin3, first with our treatment grouping:
 ```
-results_all <- Maaslin2(feat_table, metadata, paste(folder, "MaAsLin2_out_taxa_Description_1", sep=""), transform = "AST", fixed_effects = c("Description_1"), reference=paste("Description_1", "Bulk", sep=','), standardize = FALSE, plot_heatmap = T, plot_scatter = T)
-results_all <- Maaslin2(feat_table, metadata, paste(folder, "MaAsLin2_out_taxa_Description_3", sep=""), transform = "AST", fixed_effects = c("Description_3"), reference=paste("Description_3", "Forest", sep=','), standardize = FALSE, plot_heatmap = T, plot_scatter = T)
+fit_out <- maaslin3(input_data = feat_table,
+                    input_metadata = metadata,
+                    output = paste(folder, 'maaslin3_pathway_treatment', sep=""),
+                    formula = '~ treatment',
+                    normalization = 'TSS',
+                    transform = 'LOG',
+                    augment = TRUE,
+                    standardize = TRUE,
+                    max_significance = 0.2,
+                    median_comparison_abundance = TRUE,
+                    median_comparison_prevalence = FALSE,
+                    max_pngs = 100,
+                    cores = 1,
+                    save_models = TRUE)
 ```
-**Hint**: Make sure that you remember to change the names of the folders (*e.g.,* switch "taxa" for "pathway" to make sure that you don't write over the previous results!)
 
 Run ALDEx2:
 ```
-x <- aldex.clr(otu_table(physeq_genus), sample_data(physeq_genus)$Description_1, mc.samples = 128, verbose=F, denom="all")
-kw.test.d1 <- aldex.kw(x, useMC=2, verbose=FALSE)
-write.csv(kw.test.d1, paste(folder, "ALDEx2_taxa_Description_1.csv", sep=""))
-
-x <- aldex.clr(otu_table(physeq_genus), sample_data(physeq_genus)$Description_3, mc.samples = 128, verbose=F, denom="all")
-kw.test.d3 <- aldex.kw(x, useMC=2, verbose=FALSE)
-write.csv(kw.test.d3, paste(folder, "ALDEx2_taxa_Description_3.csv", sep=""))
+x <- aldex.clr(otu_table(physeq_pwy_top_100), sample_data(physeq_pwy_top_100)$treatment, mc.samples = 128, verbose=F, denom="all")
+kw.test <- aldex.kw(x, useMC=2, verbose=FALSE)
+write.csv(kw.test, paste(folder, "ALDEx2_pathway.csv", sep=""))
 ```
-**Hint**: Make sure again that you change the names of the output files and not just the input phyloseq objects!
 
 ### 4.1.5 Combine and plot PICRUSt2 differential abundance results from MaAsLin3 and ALDEx2
 
-Again, I'll give the code that was used above, but you'll need to modify it. Code that works can be found in the [answers](#answers).
-
-Import the MaAsLin2 results:
+Import the MaAsLin results:
 ```
-maaslin = read.csv(paste(folder, "MaAsLin2_out_taxa_Description_1/significant_results.tsv", sep=""), sep="\t")
-maaslin$feature = gsub("\\g__Burkholderia.Caballeronia.Paraburkholderia", "g__Burkholderia-Caballeronia-Paraburkholderia", maaslin$feature) #replace anything matching g__Burkholderia.Caballeronia.Paraburkholderia in the feature column with g__Burkholderia-Caballeronia-Paraburkholderia
-maaslin$feature = gsub("\\RCP2.54", "RCP2-54", maaslin$feature) #replace anything matching RCP2.54 in the feature column with RCP2-54
-maaslin$feature = gsub("\\.", ";", maaslin$feature) #replace any remaining . with ;
-maaslin = maaslin[maaslin$qval <= 0.1, ]
+maaslin = read.csv(paste(folder, "maaslin3_pathway_treatment/significant_results.tsv", sep=""), sep="\t")
+maaslin$feature = gsub("\\.", "-", maaslin$feature) #replace any . in the pathway names with -
 ```
-**Hint**: It should just be within the ```read.csv``` function that you need to make changes! You probably won't need the changes to maaslin$feature that were being made previously, but you should check whethere there are any other changes that need to be made, and it won't hurt to have this left in there. 
+Again, we're just going to be looking at the abundance models, although MaAsLin3 does carry out differential abundance testing based on both prevalence and abundance.
+```
+maaslin = maaslin[maaslin$model == 'abundance', ]
+```
 
 Now we'll do the same for ALDEx2:
 ```
-aldex = read.csv(paste(folder, "ALDEx2_taxa_Description_1.csv", sep=""))
-aldex = aldex[aldex$kw.eBH <= 0.1, ]
+aldex = read.csv(paste(folder, "ALDEx2_pathway.csv", sep=""))
+aldex = aldex[aldex$kw.eBH <= 0.2, ]
 ```
-
-And then do the same again for ANCOM2:
+ALDEx2 doesn't find anything to be differentially abundant. This means that there isn't anything that we would consider to be significantly differentially abundant (DA) with 2 tests, but we can still plot out some of the pathways that were identified by MaAsLin3 as DA. 
 ```
-ancom = read.csv(paste(folder, "ANCOM_taxa.csv", sep=""))
-ancom = ancom[ancom$Description_1.q <= 0.1, ]
-```
-
-Now make the list of pathways, but call it something different (*e.g.,* pwys) so that it doesn't overwrite the existing list:
-```
-taxa = c(maaslin$feature, aldex$X, ancom$X)
-taxa = unique(taxa)
+pathways = maaslin$feature
 ```
 
 ### Plot DA single pathway
 
-Next we can look at plotting the abundance of a single pathways. Have a look at the list of pathways (```pwys```). Replace the empty quotation marks below with one of these:
+Next we can look at plotting the abundance of a single pathways. Have a look at the list of pathways (```pathways```). Replace the empty quotation marks below with one of these:
 ```
-single_taxon = ""
+single_pathway = ""
 ```
-**Note**: It's probably good to change this to something like "single_pwy", although it's not necessary for actually making this work - just so that this is clear for the future!
 
 Now make the boxplot:
 ```
-microbiome::boxplot_abundance(physeq_relabun, x='Description_1', y=single_taxon, line = NULL, violin = FALSE, na.rm = FALSE, show.points = TRUE) + ggtitle(str_replace(single_taxon, ';f__', '\nf__')) + ylab('Relative abundance (%)')
+microbiome::boxplot_abundance(physeq_pwy_relabun, x='treatment', y=single_pathway, line = NULL, violin = FALSE, na.rm = FALSE, show.points = TRUE) + ggtitle(single_pathway) + ylab('Relative abundance (%)')
 ```
 
 ### Plot DA all pathways
 
 Now make all of the boxplots:
 ```
-for(i in 1:length(taxa)) {
-  print(microbiome::boxplot_abundance(physeq_relabun, x='Description_1', y=taxa[i]) + ggtitle(str_replace(taxa[i], ';f__', '\nf__')) + ylab('Relative abundance (%)'))
+for(i in 1:length(pathways)) {
+  print(microbiome::boxplot_abundance(physeq_pwy_relabun, x='treatment', y=pathways[i]) + ggtitle(pathways[i]) + ylab('Relative abundance (%)'))
 }
 ```
+You'll see that these are all quite low abundance (<1% abundance), but they do all seem to have clear differences between the two treatments. 
 
 ### 4.3 Constructing and visualising a co-occurrence network
 
