@@ -18,6 +18,7 @@
 **[Old SOPs](https://github.com/LangilleLab/microbiome_helper/wiki/Old-SOPs)**
 
 **Tutorials**
+   * [2025 CBW Workshops](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2025-workshops)
    * [2024 CBW and ICG Workshops](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2024-workshops)
    * [Intro to Unix](Introduction-to-Unix)
    * [Intro to GNU Parallel](https://github.com/LangilleLab/microbiome_helper/wiki/Quick-Introduction-to-GNU-Parallel) 
