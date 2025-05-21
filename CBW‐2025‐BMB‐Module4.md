@@ -718,12 +718,12 @@ keep_taxa <- (prev_df >= min_prev) & (mean_abun >= min_abun)
 physeq_filtered <- prune_taxa(keep_taxa, physeq)
 
 # Run SpiecEasi on phyloseq object
-se.gl.16s <- spiec.easi(physeq_filtered, method='mb',
+se.mb.16s <- spiec.easi(physeq_filtered, method='mb',
                         lambda.min.ratio=1e-2, nlambda=20,
                         pulsar.params=list(rep.num=50, ncores=3)
                         )
-ig2.gl <- adj2igraph(getRefit(se.gl.amgut2))
-plot_network(ig2.gl, physeq_filtered, type='taxa', color="ta3")
+ig2.mb <- adj2igraph(getRefit(se.mb.16S))
+plot_network(ig2.mb, physeq_filtered, type='taxa', color="ta2")
 ```
 
 
