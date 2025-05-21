@@ -415,9 +415,12 @@ physeq_bracken_genus = tax_glom(physeq_bracken) #collapse at the genus level (th
 taxa_names(physeq_bracken_genus) = data.frame(tax_table(physeq_bracken_genus))$ta1 #add the genus names to this
 ```
 
+Have a look at it:
 ```
 View(physeq_bracken_genus)
 ```
+
+### Filtering and rarefying
 
 Now we can take a look at how many reads have been classified within our samples:
 ```
@@ -433,66 +436,92 @@ rarecurve(as.data.frame(t(otu_table(physeq_bracken_genus))), step=50,cex=0.5,lab
 ```
 **Question**: How do these look to you? If these were your samples, would you be happy with these?
 
+Let's also take a look at the number of reads assigned to each taxon within our samples:
+```
+length(taxa_sums(physeq_bracken_genus))
+print(c("Minimum reads:",min(taxa_sums(physeq_bracken_genus)), "Maximum reads:", max(taxa_sums(physeq_bracken_genus))))
+taxa_sums(physeq_bracken_genus)
+```
+You'll see that we have a minimum of 1 read assigned to a genus, and a maximum of >14M reads. Usually, we'll remove some of the very low abundance taxa in our samples. 
+```
+physeq_bracken_genus<-prune_taxa(taxa_sums(physeq_bracken_genus)>=10,physeq_bracken_genus)
+```
+If you take a look at this, you'll see that we've already gone from >1500 genera to only 490. But we can reduce this a little further:
+```
+physeq_bracken_genus<-prune_taxa(taxa_sums(physeq_bracken_genus)>=100,physeq_bracken_genus)
+```
+Now we only have 112 genera, and with a minimum of a sum of 100 reads (average 10 per sample), this seems fairly reasonable for filtering. 
+
+Let's take a look at the rarefaction curves again:
+```
+rarecurve(as.data.frame(t(otu_table(physeq_bracken_genus))), step=50,cex=0.5,label=TRUE, ylim = c(1,150))
+```
+**Question**: How do you feel about the samples now?
+
 Next we'll rarefy the samples prior to our diversity calculations - the number of classified reads varies a lot between our different samples!
 ```
 set.seed(711)
 rarefied_bracken_genus<-rarefy_even_depth(physeq_bracken_genus, rngseed = FALSE, sample.size = min(sample_sums(physeq_bracken_genus)), trimOTUs = TRUE)
+```
 
-#See that the samples are all the same size now.
+See that the samples are all the same size now:
+```
 sample_sums(rarefied_bracken_genus)
 ```
 
+**Note that we are only going to use this rarefied object for the alpha diversity analyses!**
 
-```
-taxa_sums(physeq_bracken_genus)
-```
+### Alpha and beta diversity analyses
 
-Roughly what proportion of the reads you have in the samples after KneadData have been classified? Is this surprising to you? 
-**Remember that you can look in the `kneaddata_read_counts.txt` file for this information!**
+We're not going to go into explaining all of these again as we did that in the beginner workshop, but we'll take a look at the samples with a few different methods.
 
-
-```
-physeq_bracken_genus<-prune_taxa(taxa_sums(physeq_bracken_genus)>=100,physeq_bracken_genus)
-physeq_bracken_genus
-#~1500 to 112 genera
-```
-
+First, we'll look at the alpha diversity:
 ```
 plot_richness(physeq = rarefied_bracken_genus, x="group", color = "group", measures = c("Observed", "Shannon", "Fisher", "Simpson")) + geom_boxplot() +theme(axis.text.x = element_text(angle = 45, vjust = 1, hjust=1))
 ```
+**Question**: What do you notice about the alpha diversity differences between the samples?
 
+Now we'll convert the non-rarefied phyloseq object to relative abundance:
 ```
 relabun_bracken_genus <- transform_sample_counts(physeq_bracken_genus, function(x) x*100 / sum(x))
+```
 
+And then we'll use this for a Bray-Curtis PCoA plot:
+```
 ordination<-ordinate(relabun_bracken_genus, "PCoA", "bray")
 plot_ordination(relabun_bracken_genus, ordination, color = "group") +
   geom_point(size=10, alpha=0.1) + geom_point(size=5) + stat_ellipse(type = "t", linetype = 2) + theme(text = element_text(size = 20)) +  ggtitle("Beta Diversity", subtitle = "Bray-Curtis dissimilarity")
 ```
+**Question**: do the samples group how you expected them to based on their alpha diversity?
 
+Next we'll make a bar plot. Plotting all 112 of the taxa on a barplot is a bit useless, so first we'll filter to include only the 20 most abundant genera:
 ```
 relabun_bracken_genus_top<-prune_taxa(names(sort(taxa_sums(relabun_bracken_genus),decreasing=TRUE)[1:20]), relabun_bracken_genus)
 
 plot_bar(relabun_bracken_genus_top, fill="ta1") + facet_wrap(c(~group), scales="free_x", nrow=1) + theme(legend.text=element_text(size=5), legend.key.size = unit(0.3, "cm")) + guides(fill=guide_legend(ncol=1))
 ```
+**Question**: What do you notice about the composition of these samples? What are the samples from the Non-Bacteroides group dominated by?
 
+Often heatmaps are a little easier to look at than a stacked barplot, and it's easier to see differences between samples:
 ```
 plot_heatmap(relabun_bracken_genus_top, method = "PCoA", distance = "bray", low = "white", high = "red", na.value = "grey", sample.label="group")
 ```
+This function is grouping our samples by their Bray-Curtis distance from one-another, although note that this may not look quite the same as it would in the PCoA plot because we're only looking at the 20 most abundant genera. 
 
 That was the plotting inside phyloseq, but sometimes we also want a dendrogram to show how our samples cluster together, so let's also try something else:
 ```
 heatmap(otu_table(relabun_bracken_genus_top))
 ```
 Note that this has just clustered our taxa together, and the tree that we see for the genera is not a phylogenetic tree!
+**Question**: What can you notice about our samples now? Particularly the taxonomic composition of the Non-Bacteroides samples?
 
-# Now lets do the same with metaphlan
+### Now lets do the same with the MetaPhlAn3 output
 
 MetaPhlAn 3 should have finished running by now! So go back to your terminal window.
 
 You may see a warning come out, but as long as it ran, that doesn't matter!
 
 Similar to Kraken2, MetaPhlAn will output individual files for each sample. We can use a utility script from MetaPhlAn to merge our outputs into one table.
-
 ```
 merge_metaphlan_tables.py metaphlan_out/*.mpa > metaphlan_merged_out.txt
 ```
@@ -502,6 +531,9 @@ If we view this new combined table, we will see three key things:
 2. Second, MetaPhlAn only outputs relative abundances for each taxonomic node, whereas Kraken2 (before re-analysis with Bracken) will output absolute numbers of reads assigned to each taxonomic node.
 3. Third, the number of taxa that MetaPhlAn finds is _much_ smaller than Kraken2. This is partially due to us using a low confidence threshold with Kraken2, but this discrepancy between the two tools tends to hold true at higher confidence thresholds as well. [See our paper](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10132073/#:~:text=Classification%20of%20real%20metagenome%20datasets) for more info about how these tools perform compared to each other.
 
+We're going to perform some similar steps on this MetaPhlAn output as we did on the Bracken output, but we'll be able to just keep the lines of the file that are at the genus level, rather than grouping by genus. I haven't explained things much here as you can see more explanation above, so see if you can work out what each of the lines of code is doing as you go.
+
+Read in the file and filter to only the relevant lines:
 ```
 metaphlan <- read.csv("metaphlan_merged_out.txt", sep="\t", skip=1)
 rownames(metaphlan) = metaphlan[,1]
@@ -523,16 +555,25 @@ metaphlan = metaphlan[keeping,]
 metaphlan = metaphlan[,c(-1,-2)]
 rownames(metaphlan) = genus
 colnames(metaphlan) = sapply(strsplit(colnames(metaphlan),"_"), `[`, 1)
+```
 
+Read in the metadata again:
+```
 metadata = read.csv("metagenome_metadata.txt", sep="\t")
 samples = data.frame(metadata[,2], stringsAsFactors = FALSE)
 rownames(samples) = metadata[,1]
 colnames(samples) = c('group')
 samples['classifier'] = 'metaphlan'
+```
 
+Make a taxonomy table:
+```
 tax_table = data.frame(genus=rownames(metaphlan))
 rownames(tax_table) = rownames(metaphlan)
+```
 
+Combine these into a phyloseq object:
+```
 METAPHLAN = otu_table(metaphlan, taxa_are_rows = TRUE) #convert asv_table_num to an otu_table
 SAMPLE = sample_data(samples)
 TAX = tax_table(tax_table)
@@ -540,41 +581,52 @@ taxa_names(TAX) <- rownames(metaphlan)
 physeq_metaphlan_genus = phyloseq(METAPHLAN, TAX, SAMPLE)
 ```
 
-Skip some of the first steps seeing as we've identified marker genes and not reads, and by default this is relative abundance and not a count.
+We're going to skip some of the first steps looking at read depths and the number of reads assigned to different species, as we've identified marker genes using MetaPhlAn3 and not reads, and this is relative abundance and not a count.
 
-Only two because otherwise we need counts. 
-
+There are only two alpha diversity metrics that we can look at without counts:
 ```
 plot_richness(physeq = physeq_metaphlan_genus, x="group", color = "group", measures = c("Shannon", "Simpson")) + geom_boxplot() +theme(axis.text.x = element_text(angle = 45, vjust = 1, hjust=1))
 ```
 
+Make a PCoA plot with Bray-Curtis distance:
 ```
 ordination<-ordinate(physeq_metaphlan_genus, "PCoA", "bray")
 plot_ordination(physeq_metaphlan_genus, ordination, color = "group") +
   geom_point(size=10, alpha=0.1) + geom_point(size=5) + stat_ellipse(type = "t", linetype = 2) + theme(text = element_text(size = 20)) +  ggtitle("Beta Diversity", subtitle = "Bray-Curtis dissimilarity")
 ```
+**Question**: Are these results for alpha and beta diversity as you expect them to be from the Kraken/Bracken results?
 
+We don't have very many taxa in our MetaPhlAn3 output, so we won't bother filtering this before plotting the stacked barplot:
 ```
 plot_bar(physeq_metaphlan_genus, fill="ta1") + facet_wrap(c(~group), scales="free_x", nrow=1) + theme(legend.text=element_text(size=5), legend.key.size = unit(0.3, "cm")) + guides(fill=guide_legend(ncol=1))
 ```
 
+Then make the first of the heatmaps again:
 ```
 plot_heatmap(physeq_metaphlan_genus, method = "PCoA", distance = "bray", low = "white", high = "red", na.value = "grey", sample.label="group")
 ```
+You'll probably notice a lot of grey spots here - that means that genus wasn't found in the sample at all. 
 
-That was the plotting inside phyloseq, but sometimes we also want a dendrogram to show how our samples cluster together, so let's also try something else:
+And the second one:
 ```
 heatmap(otu_table(physeq_metaphlan_genus))
 ```
 
-# Combine metaphlan and kraken
+### Combine Kraken and MetaPhlAn output
 
+First we'll rename both of the Bracken and MetaPhlAn phyloseq objects so that we don't have duplicated sample names in them:
 ```
 sample_names(relabun_bracken_genus) = paste(sample_names(relabun_bracken_genus), "_bracken", sep="")
 sample_names(physeq_metaphlan_genus) = paste(sample_names(physeq_metaphlan_genus), "_metaphlan", sep="")
+```
+Hopefully you can see how we're just pasting together each of the sample names with either "_bracken" or "_metaphlan"
+
+Now join the two phyloseq objects:
+```
 physeq_combined = merge_phyloseq(relabun_bracken_genus, physeq_metaphlan_genus)
 ```
 
+Make two PCoA plots, one with Jaccard distance (looking at presence/absence only) and then one with Bray-Curtis dissimilarity (that also accounts for the abundance of each genus:
 ```
 ordination<-ordinate(physeq_combined, "PCoA", "binary")
 plot1 <- plot_ordination(physeq_combined, ordination, color = "group", shape = "classifier") +
@@ -584,28 +636,35 @@ plot2 <- plot_ordination(physeq_combined, ordination, color = "group", shape = "
   geom_point(size=10, alpha=0.1) + geom_point(size=5) + stat_ellipse(type = "t", linetype = 2) + theme(text = element_text(size = 20)) +  ggtitle("Beta Diversity", subtitle = "Bray-Curtis dissimilarity")
 grid.arrange(plot1, plot2, ncol=2)
 ```
-Does this look weird? Click the little button on the right between the code and the plot to "Show in new window". Anything surprising here? What do you notice about the two plots? 
+Does this look weird? Click the little button on the right between the code and the plot to "Show in new window". 
 
-Let's filter the bracken output to not quite as many low abundance taxa. 
+**Question**: Anything surprising here? What do you notice about the two plots? 
+
+We had included all of the taxa previously, but Bracken has a lot more genera identified than MetaPhlAn. So we'll filter the Bracken output to be a little more similar: 
 ```
 relabun_bracken_genus_top<-prune_taxa(names(sort(taxa_sums(relabun_bracken_genus),decreasing=TRUE)[1:100]), relabun_bracken_genus)
 physeq_combined = merge_phyloseq(relabun_bracken_genus_top, physeq_metaphlan_genus)
 ```
 
+Now our PCoA plot looks a little nicer:
 ```
 ordination<-ordinate(physeq_combined, "PCoA", "bray")
 plot_ordination(physeq_combined, ordination, color = "group", shape = "classifier") +
   geom_point(size=10, alpha=0.1) + geom_point(size=5) + stat_ellipse(type = "t", linetype = 2) + theme(text = element_text(size = 20)) +  ggtitle("Beta Diversity", subtitle = "Bray-Curtis dissimilarity")
 ```
 
+Let's have a look at the taxa in the samples:
 ```
 plot_bar(physeq_combined, fill="ta1") + facet_wrap(c(~"group", "classifier"), scales="free_x", nrow=1) + theme(legend.text=element_text(size=5), legend.key.size = unit(0.3, "cm")) + guides(fill=guide_legend(ncol=1))
 ```
 Can you see all of the taxa? Try filtering to only the top 20, modifying the code that we used above. 
 
+And look at the heatmap:
 ```
 heatmap(otu_table(physeq_combined))
 ```
+
+**Question**: What differences do you notice between the two classifiers? Why might this be?
 
 
 ## Answers
