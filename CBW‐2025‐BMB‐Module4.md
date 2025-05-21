@@ -155,7 +155,7 @@ We're also using the ```paste``` function to add together the full file path of 
 
 Next, we've given the ```sep='\t'``` variable - this time, we're telling the ```read.csv``` function that the file that we're importing is tab-delimited, then we've told it to skip the first line of the file ```skip=1```, and that there is a header ```header=T``` (where T is the same as TRUE). We've skipped the first line because this just reads "# Constructed from biom file" and is not actually data.
 
-**Question 2**: Type in ```asv_table``` or look at it in the "Environment" area in the top right. How many rows are there? Does this make sense to you?
+**Question 1**: Type in ```asv_table``` or look at it in the "Environment" area in the top right. How many rows are there? Does this make sense to you?
 
 #### Manipulate the feature table
 
@@ -166,9 +166,11 @@ rownames(asv_table_num) = asv_table[,1] #give the matrix row names
 ```
 You can see here that I've added ```#``` after the code and have written what each line does. You can use ```#``` to make comments through your code documents, to explain what each line is doing. Here you should also notice that we didn't save over the previous ```asv_table```, but created a new one called ```asv_table_num```. Now, we've just told R that it should be expecting numberic data within this table, and then we gave it the same row names as our previous ```asv_table``` object. 
 
-Next, take a quick look at your sample names within asv_table_num. Are they the same as you remember - any different punctuation?
+Next, take a quick look at your sample names within asv_table_num.
 
-If you used the 16S blueberry samples, you may notice that the `-` have been replaced with `.`. This is kind of annoying, because it means that the sample names won't match the metadata table, so we'll change those now.
+**Question 2**: Are they the same as you remember - any different punctuation?
+
+This is kind of annoying because it means that the sample names won't match the metadata table, so we'll change those now.
 ```
 colnames(asv_table_num) = gsub("B.", "B-", colnames(asv_table_num))
 ```
@@ -299,7 +301,7 @@ shapiro.test(as.data.frame(otu_table(physeq_genus_clr))$"B-Rt96")
 ```
 Transformations/normalisations of microbiome data are often used to make the usually non-normal microbiome data normal, however, in this case, it is not normal (significant p-value so the null hypothesis that the data are normal can be rejected - they are not normal). This means that we should use the Kruskal-Wallis test results. 
 
-**Question 6**: How many taxa does ALDEx2 find to be significantly differentially abundant?
+**Question 5**: How many taxa does ALDEx2 find to be significantly differentially abundant?
 
 ### 4.1.5 Combine and plot differential abundance results from MaAsLin3 and ALDEx2
 
@@ -317,7 +319,7 @@ Maaslin3 compares both abundance and prevalence, but as it is the only one to do
 maaslin = maaslin[maaslin$model == 'abundance', ]
 ```
 
-Are there any taxa left? Is that what you expected?
+**Question 6**: Are there any taxa left? Is that what you expected?
 
 Now we'll do the same for ALDEx2 (although here we don't need to do the renaming):
 ```
@@ -501,19 +503,21 @@ You can see that here the options we're setting are:
 - ```--in_traits EC```: we don't need to add this option as the default is to run both EC and KO, but as this can take quite a long time and we don't have very much memory, we'll just run EC numbers as this is what we can get pathway predictions from
 - ```--verbose```: this tells PICRUSt2 to print out each of the steps that it's running so that we know what's going on. 
 
-You can move onto the next sections of this module while PICRUSt2 runs. 
+You might want to move on to something else while PICRUSt2 runs, as it's likely to take a little while (~20 mins). 
 
 
 ### 4.2.3 Read PICRUSt2 output into R/Phyloseq
+
+Once it's run, we can come back to the output. 
 
 There are a few files that we'll take a look at now, so to prepare for that, we'll just unzip them:
 ```
 gunzip picrust2_out_pipeline_filtered/*.gz
 ```
 
-There is a key file that we can take a look at to see how well PICRUSt2 is likely to work for our data, and that is the ```combined_marker_predicted_and_nsti.tsv``` file. Download this and open it with Excel (or similar). You'll see that it has five columns - the first contains the ASV name, the second the number of 16S rRNA gene copies that this ASV is predicted to have, the third the NSTI, the fourth contains the domain that this ASV matched best with (our 16S dataset used the bacteria-specific primers, so it shouldn't be surprising that we only have bacteria here!), and the fifth, the closest reference genome within the database used for predictions. The NSTI is the Nearest Sequenced Taxon Index and refers to the distance within the phylogenetic tree of that ASV to the closest relative that it has in the reference database. A value of 0 would indicate that the database that PICRUSt2 uses contains a genome with an identical sequence. By default, PICRUSt2 excludes all ASVs with a value of above 2, but the lower these NSTI values are, the better the predictions are likely to be. In our case, the median NSTI is 0.09. This is not 0, but it is at least a long way off 2. If you look in the EC_metagenome_out folder then you'll also see a ```weighted_nsti.tsv.gz``` - in this one, the NSTI has been calculated on a per-sample basis but it's been weighted by the abundance of the ASVs within each sample. 
+There is a key file that we can take a look at to see how well PICRUSt2 is likely to work for our data, and that is the ```combined_marker_predicted_and_nsti.tsv``` file. Download this and open it with Excel (or similar). You'll see that it has five columns - the first contains the ASV name, the second the number of 16S rRNA gene copies that this ASV is predicted to have, the third the NSTI, the fourth contains the domain that this ASV matched best with (our 16S dataset used the bacteria-specific primers, so it shouldn't be surprising that we only have bacteria here!), and the fifth, the closest reference genome within the database used for predictions. The NSTI is the Nearest Sequenced Taxon Index and refers to the distance within the phylogenetic tree of that ASV to the closest relative that it has in the reference database. A value of 0 would indicate that the database that PICRUSt2 uses contains a genome with an identical sequence. By default, PICRUSt2 excludes all ASVs with a value of above 2, but the lower these NSTI values are, the better the predictions are likely to be. In our case, the median NSTI is ~0.09. This is not 0, but it is at least a long way off 2. If you look in the EC_metagenome_out folder then you'll also see a ```weighted_nsti.tsv.gz``` - in this one, the NSTI has been calculated on a per-sample basis but it's been weighted by the abundance of the ASVs within each sample. You'll see that the weighted NSTI's are actually quite similar to our median, although they are typically slightly higher, indicating that the abundant ASVs within our dataset are less similar to the reference genomes. You can see in our [recent paper](https://academic.oup.com/bioinformatics/article/41/5/btaf269/8121151) that these values vary - these samples are actually a subset of the Blueberry ones shown, so it makes sense that we get a similar median NSTI value - with the NSTI of less well characterised environments (e.g. ocean samples) typically being higher than in better characterised environments (like HMP samples). 
 
-In this folder, you'll also see ```EC_predicted.tsv``` - this shows the number of copies of Enzyme Commission (EC) numbers predicted to be within each ASV. You'll also see ```out.tre``` which contains a tree of the reference as well as study 16S sequences. 
+In this folder, you'll also see ```EC_predicted.tsv``` - this shows the number of copies of Enzyme Commission (EC) numbers predicted to be within each ASV. You'll also see ```out.tre``` files which contains a tree of the reference as well as study 16S sequences. 
 
 The ```intermediate``` folder shows us some of the intermediate files that were produced/used, but we don't really need those for now.
 
@@ -536,7 +540,7 @@ pwy_table <- read.csv(paste(folder, "picrust2_out_pipeline_filtered/pathways_out
 
 Take a look at pwy_table. Does that look right? Compare it with `path_abun_unstrat.tsv`. We just copied this code from when we were reading in our taxa file above. 
 
-**Question**: What do you think might be wrong with it? 
+**Question 9**: What do you think might be wrong with it? 
 
 OK, so modify this line of code to fix it and let's try that again:
 ```
@@ -595,7 +599,7 @@ Luckily, phyloseq has some built-in functions for these that make it very easy. 
 Then have a look at the Beta diversity:
 ```{r}
 ps.ord <- ordinate(physeq_pwy_relabun, "PCoA", "bray")
-plot_ordination(physeq_pwy_relabun, ps.ord, type="samples", color="treatment", shape="treatment") 
+plot_ordination(physeq_pwy_relabun, ps.ord, type="samples", color="treatment", shape="treatment") + geom_point(size=10, alpha=0.1) + geom_point(size=5) + stat_ellipse(type = "t", linetype = 2) + theme(text = element_text(size = 20)) +  ggtitle("Bray-Curtis dissimilarity")
 ```
 Are you getting an error here? With most errors that we get, a quick Google search will give us some clues on what might be going wrong. When I google the error message "No available covariate data to map on the points for this plot `type`", one of the first things that comes up is [this page](https://github.com/joey711/phyloseq/issues/541), and one of the users on there suggests that this is due to only having one column in our metadata table. Sometimes there are weird bugs in things and this seems to be one of those times! We'll just add a fake second metadata column to get around this.
 ```
@@ -605,8 +609,8 @@ Now try running the above `plot_ordination` function again. Hopefully you'll see
 
 You should notice that we've chosen to colour and shape the samples by treatment. If you had more than one sample variable here, you could choose colour for one and shape for the other.
 
-**Question 9**: Can you see differences between the samples based on the metadata variables?\
-**Question 10**: What are these differences like compared with those seen in the taxonomy data? 
+**Question 10**: Can you see differences between the samples based on the metadata variables?\
+**Question 11**: What are these differences like compared with those seen in the taxonomy data? 
 
 ### 4.2.4 Run PICRUSt2 differential abundance
 
@@ -727,26 +731,29 @@ plot_network(ig2.mb, physeq_filtered, type='taxa', color="ta3")
 ```
 
 
-# Answers - I haven't worked on these yet!!
+# Answers 16S
 
 **Question 1**: How many ASVs are there in ```taxonomy.tsv```? Is this the same number that are in your feature table (```feature-table.txt```)? Why are they/aren't they the same?
 HINT: you could open these files up in Excel (or similar) and see how many rows there are, or you could use ```less``` with the ```wc -l``` like we did yesterday. Remember that both files have headers!
 ```taxonomy.tsv``` has 20,229 rows, so 20,228 ASVs. ```feature_table.txt``` has 391 rows but two header rows, so 389 ASVs. This is because we filtered the feature table but haven't filtered the taxonomy table yet. We actually don't need to filter the taxonomy table at this point because when we read it in to R, only the taxa that are included in the feature table will be read in.
 
-**Question 2**: Type in ```asv_table``` or look at it in the "Environment" area in the top right. How many rows are there? Does this make sense to you?
+**Question 1**: Type in ```asv_table``` or look at it in the "Environment" area in the top right. How many rows are there? Does this make sense to you?
 There should be the same number of rows as there were in the ```feature_table.txt```, but without the ```# Constructed from biom file``` line.
+
+**Question 2**: Are they the same as you remember - any different punctuation?
+You should notice that where there were hyphens (`-`) before, these have now been replaced with `.` - this is an annoying thing that R does when importing data. There are options to turn this behaviour off, but we'll just rename the columns for now.
 
 **Question 3**: How does the number of genera compare with the number of ASVs?
 There are a lot fewer genera than ASVs.
 
-**Question 4**: How many taxa does MaAsLin2 say are significantly differentially abundant?
-There are 19 taxa in the Description_1 ```significant_results.tsv``` and three in the Description_3 file.
+**Question 4**: How many taxa does MaAsLin3 say are significantly differentially abundant?
+These numbers might vary slightly depending on how you have rarefied your data and whether you have kept the random seed the same, but there are 16 rows in the `significant_results.tsv` file, eight of which are unique (they are each shown twice - once for the abundance DA model and once for the prevalence DA model).
 
-**Question 5**: How many taxa does ANCOM find are significantly differentially abundant?
-There are 9 taxa with q < 0.1 for Description_1 and 5 for Description_3.
+**Question 5**: How many taxa does ALDEx2 find to be significantly differentially abundant?
+Looking at the Kruskal-Wallis false discovery rate corrected p-value (```kw.eBH```), there are 26 taxa with p <= 0.2.
 
-**Question 6**: How many taxa does ALDEx2 find to be significantly differentially abundant?
-Looking at the Kruskal-Wallis false discovery rate corrected p-value (```kw.eBH```), there are no taxa with p < 0.1 for either Description_1 or Description_3.
+**Question 6**: Are there any taxa left? Is that what you expected?
+There are seven genera that are found to be DA by both MaAsLin3 and ALDEx2! This means that almost all of the genera identified by MaAsLin3 are also DA with ALDEx2, which is relatively surprising given the different models that they each use. 
 
 **Question 7**: Did it look like there are differences between the two treatments for the taxon that you plotted?
 Because you chose the taxon, I can't give the answer here!! Feel free to talk to one of us if you aren't sure on how to interpret these results. 
@@ -754,103 +761,10 @@ Because you chose the taxon, I can't give the answer here!! Feel free to talk to
 **Question 8**: Are there any taxa that you're surprised to see are significantly differentially abundant? Why?
 Again, chat to one of us if you aren't sure on how to interpret these results!
 
-## Answers 4.7 Read PICRUSt2 output into R/Phyloseq
+**Question 9**: What do you think might be wrong with it? 
+For the ASVs, we were needing to skip the first line of the file that didn't contain a useful header. Now we have the column names in our header line, so the `skip=1` part of this is making the second line of the file be read in as the header, and this contains pathway abundance information. We should remove the `skip=1` part before running this again. 
 
-Unzip the pathways file:
-```
-gunzip picrust2_out_pipeline_filtered/pathways_out/path_abun_unstrat.tsv.gz
-```
+**Question 10**: Can you see differences between the samples based on the metadata variables?
+Yes - Shannon and Simpson diversity seems to be slightly higher in Managed than Forest samples, although Observed richness is about the same in both. The samples don't group entirely separately on the PCoA plot, although there does seem to be some more variation among the Managed than the Forest samples. 
 
-Read in the pathways table to R:
-```
-folder = '/home/ubuntu/workspace/bmb_module4/16S_analysis/'
-
-pwy_table <- read.csv(paste(folder, "picrust2_out_pipeline_filtered/pathways_out/path_abun_unstrat.tsv", sep=""), sep='\t', header=T)
-pwy_table_num = data.matrix(pwy_table[,2:11]) #convert the ASV table to a numeric matrix
-rownames(pwy_table_num) = pwy_table[,1] #give the matrix row names
-```
-
-Change the sample names again:
-```
-colnames(pwy_table_num) = gsub("B.", "B-", colnames(pwy_table_num))
-```
-
-Read in the metadata to R:
-```
-metadata <- read.csv(paste(folder, "Blueberry_16S_metadata.tsv", sep=""), sep='\t')
-samples = data.frame(metadata[,2], stringsAsFactors = FALSE) #convert this to a data frame - again, if you didn't use the 16S data, you have some extra variables here that you will need to include, rather than only column 2, you may need another, too. 
-rownames(samples) = metadata[,1] #add the sample names as row names
-colnames(samples) = c('treatment') #and add a column name that makes sense. If you have extra variables, you'll need to add them here
-```
-
-Make the phyloseq object:
-```
-PWY = otu_table(pwy_table_num, taxa_are_rows = TRUE)
-SAMPLE = sample_data(samples)
-physeq_pwy = phyloseq(PWY, SAMPLE)
-```
-
-Convert the pathways to relative abundance, get the top 100, and convert the file to integers:
-```
-physeq_pwy_relabun = transform_sample_counts(physeq_pwy, function(x) (x / sum(x))*100 )
-top_100_abun <- names(sort(taxa_sums(physeq_pwy_relabun), TRUE)[1:100]) #get most abundant pathways
-physeq_pwy_top_100 = prune_taxa(top_100_abun, physeq_pwy) #now filter the table to have only the most abundant pathways
-otu_table(physeq_pwy_top_100) = round(otu_table(physeq_pwy_top_100)) #round the abundance table so that everything is whole numbers
-mode(pwy_table_num) = "integer" #convert the table to integers (whole numbers)
-PWY_int = otu_table(pwy_table_num, taxa_are_rows = TRUE)
-physeq_pwy_int = phyloseq(PWY_int, SAMPLE) #make a new phyloseq object with this
-```
-**Note**: This is also shown above, but I've put it all here again so that it's easier to follow.
-
-**Question 9**: Can you see differences between the samples based on the metadata variables?\
-**Question 10**: What are these differences like compared with those seen in the taxonomy data?\
-Alpha diversity seems to be higher in Rhizosphere than Bulk, and richness is higher in Managed than Forest. Beta diversity shows differences based on Description_1 (colour), and maybe a little on Description_3 (shape), but the differences appear to be more on Description_1. We haven’t done any stats tests here though! 
-
-## Answers 4.9 Run PICRUSt2 differential abundance
-
-Run MaAsLIn3:
-```
-feat_table = data.frame(t(otu_table(physeq_pwy_top_100)), check.rows=F, check.names=F, stringsAsFactors=F)
-metadata = data.frame(sample_data(physeq_pwy_top_100), stringsAsFactors = F)
-fit_out <- maaslin3(input_data = feat_table,
-                    input_metadata = metadata,
-                    output = paste(folder, 'maaslin3_picrust2_treatment', sep=""),
-                    formula = '~ treatment',
-                    normalization = 'TSS',
-                    transform = 'LOG',
-                    augment = TRUE,
-                    standardize = TRUE,
-                    max_significance = 0.2,
-                    median_comparison_abundance = TRUE,
-                    median_comparison_prevalence = FALSE,
-                    max_pngs = 100,
-                    cores = 1,
-                    save_models = TRUE)
-```
-
-Run ALDEx2:
-```
-x <- aldex.clr(otu_table(physeq_pwy_top_100), sample_data(physeq_pwy_top_100)$treatment, mc.samples = 128, verbose=F, denom="all")
-kw.test <- aldex.kw(x, useMC=2, verbose=FALSE)
-write.csv(kw.test, paste(folder, "ALDEx2_picrust2.csv", sep=""))
-```
-
-## Answers 4.10 Combine and plot PICRUSt2 differential abundance results from MaAsLin3 and ALDEx2
-
-Read in MaAsLin2 results:
-```
-maaslin = read.csv(paste(folder, "maaslin3_picrust2_treatment/significant_results.tsv", sep=""), sep="\t")
-```
-This is empty :(
-
-Read in ALDEx2 results:
-```
-aldex = read.csv(paste(folder, "ALDEx2_picrust2.csv", sep=""))
-aldex = aldex[aldex$kw.eBH <= 0.2, ]
-```
-This is also empty :(
-
-So none of these abundant pathways are significant. 
-
-If you'd like to, you can try repeating this with the EC tables. 
-
+**Question 11**: What are these differences like compared with those seen in the taxonomy data? 
