@@ -722,8 +722,8 @@ se.mb.16s <- spiec.easi(physeq_filtered, method='mb',
                         lambda.min.ratio=1e-2, nlambda=20,
                         pulsar.params=list(rep.num=50, ncores=3)
                         )
-ig2.mb <- adj2igraph(getRefit(se.mb.16S))
-plot_network(ig2.mb, physeq_filtered, type='taxa', color="ta2")
+ig2.mb <- adj2igraph(getRefit(se.mb.16s))
+plot_network(ig2.mb, physeq_filtered, type='taxa', color="ta3")
 ```
 
 
