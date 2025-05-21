@@ -41,10 +41,9 @@ These steps can be run separately, but are all wrapped together into a single co
 
 ## Table of Contents
 
-[4.1 Differential abundance testing with MaAsLin3 and ALDEx2]()\
-[4.2 Functional prediction with PICRUSt2]()\
-[4.3 Constructing and visualising a co-occurrence network]()\  
-
+[4.1 Differential abundance testing with MaAsLin3 and ALDEx2](#41-Differential-abundance-analysis-using-MaAsLin3-and-ALDEx2)\
+[4.2 Functional prediction with PICRUSt2](#42-Functional-prediction-with-PICRUSt2)\
+[4.3 Constructing and visualising a co-occurrence network](#43-Constructing-and-visualising-a-co-occurrence-network)\
 [Answers](#answers)
 
 ## 4.1 Differential abundance analysis using MaAsLin3 and ALDEx2
@@ -398,9 +397,9 @@ For loops can get incredibly complicated, can do lots of things, and can be nest
 
 **Question 8**: Are there any taxa that you're surprised to see are significantly differentially abundant? Why?
 
-## 4.1 Functional prediction with PICRUSt2
+## 4.2 Functional prediction with PICRUSt2
 
-### 4.1.1 Filter input for PICRUSt2
+### 4.2.1 Filter input for PICRUSt2
 
 As PICRUSt2 can take quite a long time to run, we want to do some filtering on the files so that we'll have fewer ASVs. Usually we might investigate several different cutoffs for the minimum number of times an ASV should occur to be included, or the minimum prevalence of ASVs, but for the purposes of this workshop, we'll just use 50 for the minimum frequency of an ASV and 2 for the minimum number of samples that it must occur in.
 
@@ -461,7 +460,7 @@ Finally, we'll deactivate the conda environment:
 conda deactivate
 ```
 
-### 4.1.2 Start running PICRUSt2
+### 4.2.2 Start running PICRUSt2
 
 PICRUSt2 can take quite a long time to run - for PICRUSt2, as well as other programs that may take a while, there are several tools that are pre-installed on most Linux systems that we can use to make sure that our program carries on running even if we get disconnected from the server. One of the most frequently used ones is called ```tmux```. To activate it, just type in ```tmux``` and press enter. It should take a second to start up, and then load up with a similar looking command prompt to previously, but with a coloured bar at the bottom of the screen.
 
@@ -505,7 +504,7 @@ You can see that here the options we're setting are:
 You can move onto the next sections of this module while PICRUSt2 runs. 
 
 
-### 4.1.3 Read PICRUSt2 output into R/Phyloseq
+### 4.2.3 Read PICRUSt2 output into R/Phyloseq
 
 There are a few files that we'll take a look at now, so to prepare for that, we'll just unzip them:
 ```
@@ -583,7 +582,7 @@ PWY_int = otu_table(pwy_table_num, taxa_are_rows = TRUE)
 physeq_pwy_int = phyloseq(PWY_int, SAMPLE) #make a new phyloseq object with this
 ```
 
-### 4.1.3 Look at PICRUSt2 alpha and beta diversity
+### 4.2.3 Look at PICRUSt2 alpha and beta diversity
 
 Now we will just take a quick look at these to see how they compare with the analyses that we did in Module 3 based on the taxonomy data. 
 
@@ -609,7 +608,7 @@ You should notice that we've chosen to colour and shape the samples by treatment
 **Question 9**: Can you see differences between the samples based on the metadata variables?\
 **Question 10**: What are these differences like compared with those seen in the taxonomy data? 
 
-### 4.1.4 Run PICRUSt2 differential abundance
+### 4.2.4 Run PICRUSt2 differential abundance
 
 Now we'll try running the differential abundance tests. 
 
@@ -651,7 +650,7 @@ kw.test <- aldex.kw(x, useMC=2, verbose=FALSE)
 write.csv(kw.test, paste(folder, "ALDEx2_pathway.csv", sep=""))
 ```
 
-### 4.1.5 Combine and plot PICRUSt2 differential abundance results from MaAsLin3 and ALDEx2
+### 4.2.5 Combine and plot PICRUSt2 differential abundance results from MaAsLin3 and ALDEx2
 
 Import the MaAsLin results:
 ```
