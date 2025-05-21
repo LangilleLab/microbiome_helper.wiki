@@ -696,7 +696,35 @@ for(i in 1:length(taxa)) {
 
 ### 4.3 Constructing and visualising a co-occurrence network
 
+text will go here :)
 
+Here are the commands:
+```
+# Define thresholds to subset the dataset
+min_prev <- 0.05   # Minimum prevalence ≥5%
+min_abun <- 0.001  # Minimum relative abundance ≥0.05%
+
+# Calculate prevalence (fraction of samples where ASV is non-zero)
+prev_df <- apply(otu_table(physeq), 1, function(x) sum(x > 0) / length(x))
+
+# Calculate relative abundance
+rel_abun <- transform_sample_counts(physeq, function(x) x / sum(x))
+mean_abun <- taxa_sums(rel_abun) / nsamples(physeq)
+
+# Logical filter
+keep_taxa <- (prev_df >= min_prev) & (mean_abun >= min_abun)
+
+# Subset phyloseq object
+physeq_filtered <- prune_taxa(keep_taxa, physeq)
+
+# Run SpiecEasi on phyloseq object
+se.gl.16s <- spiec.easi(physeq_filtered, method='glasso',
+                        lambda.min.ratio=1e-2, nlambda=20,
+                        pulsar.params=list(rep.num=50, ncores=3)
+                        )
+ig2.gl <- adj2igraph(getRefit(se.gl.amgut2))
+plot_network(ig2.gl, physeq_filtered, type='taxa', color="ta3")
+```
 
 
 # Answers - I haven't worked on these yet!!
