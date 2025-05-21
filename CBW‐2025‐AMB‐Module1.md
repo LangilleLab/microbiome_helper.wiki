@@ -6,57 +6,29 @@ Author: Robyn Wright
 
 ## Overview
 
-The goal of this tutorial is to familiarize students with processes by which we analyze metagenomic data. Shotgun Metagenomic Sequencing, sometimes called MGS or WGS, is capable of capturing any DNA extracted from a given sample (however, this does not necessarily mean it captures ALL of the DNA). With MGS reads, we must consider that there will be significant host contamination, so we must filter against host sequences in our pipeline. There are many tools that can work to produce similar results, and this is not a one-size-fits-all solution. This is instead a foray into popular tools and processes, and how to appropriately use them for our analyses.
+The goal of this tutorial is to familiarise students with processes by which we analyse metagenomic data. Shotgun Metagenomic Sequencing, sometimes called MGS or WGS, is capable of capturing any DNA extracted from a given sample (however, this does not necessarily mean it captures ALL of the DNA). With MGS reads, we must consider that there could be significant host contamination, so - depending on our sample type - we must filter against host sequences in our pipeline. There are many tools that can work to produce similar results, and this is not a one-size-fits-all solution. This is instead a foray into popular tools and processes, and how to appropriately use them for our analyses.
 
-Throughout this module, there are some questions aimed to help your understanding of some of the key concepts. You'll find the answers at the bottom of this page, but no one will be marking them.
+Throughout this module, there are some questions aimed to help your understanding of some of the key concepts. You'll find the answers at the bottom of this page, but no one will be marking them. *You may wish to keep them open in another tab*. 
 
+## Table of Contents
 
-## Part 1:
-[Working on the Command line](#working-on-the-command-line)
-* [A Crash Course in GNU Parallel](#a-crash-course-in-gnu-parallel)
-* [Quality Control](#quality-control)
+* [1. Initial setup and pre-processing of metagenomic reads](#1-initial-setup-and-pre-processing-of-metagenomic-reads)
+* [Working on the Command line](#working-on-the-command-line)
+  * [A Crash Course in GNU Parallel](#a-crash-course-in-gnu-parallel)
   * [Visualization with FastQC](#visualization-with-fastqc)
   * [Filtering with Kneaddata](#filtering-with-kneaddata)
 * [Generating Taxonomic Profiles](#generating-taxonomic-profiles)
-  * [Annotation with Kraken2/Bracken](#annotation-with-kraken2bracken)
-  * [Annotation with MetaPhlAn](#annotation-with-metaphlan)
-  * [Preparing our Files for Analysis](#preparing-our-files-for-analysis)
-## Part 2:
-[Working in RStudio](#working-in-rstudio)
-- [Module 1: Introduction to metagenomics and read‐based profiling](#module-1-introduction-to-metagenomics-and-readbased-profiling)
-  - [Part 1:](#part-1)
-  - [Part 2:](#part-2)
-- [Working on the Command Line](#working-on-the-command-line)
-- [A Crash Course in GNU Parallel](#a-crash-course-in-gnu-parallel)
-- [Quality Control](#quality-control)
-  - [Visualization with FastQC](#visualization-with-fastqc)
-  - [Filtering with KneadData](#filtering-with-kneaddata)
-- [Generating Taxonomic Profiles](#generating-taxonomic-profiles)
-  - [Annotation with Kraken2/Bracken](#annotation-with-kraken2bracken)
-  - [Annotation with MetaPhlAn](#annotation-with-metaphlan)
-  - [Preparing our files for Analysis](#preparing-our-files-for-analysis)
-- [Working in RStudio](#working-in-rstudio)
-- [Setup, Importing and Formatting Data](#setup-importing-and-formatting-data)
-- [Remove Rare Taxa and Rarefy](#remove-rare-taxa-and-rarefy)
-  - [Pruning](#pruning)
-  - [Rarefy](#rarefy)
-- [Alpha Diversity](#alpha-diversity)
-- [Beta Diversity](#beta-diversity)
-  - [Preparing the Data](#preparing-the-data)
-  - [Plot the Data](#plot-the-data)
-- [Visualization with Stacked Bar Charts](#visualization-with-stacked-bar-charts)
-  - [Formatting the Data](#formatting-the-data)
-  - [Selecting our Colours](#selecting-our-colours)
-  - [Creating the Plot](#creating-the-plot)
-- [Visualization with Heatmaps](#visualization-with-heatmaps)
-  - [Formatting the data](#formatting-the-data-1)
-  - [Annotate and Generate the Heatmap](#annotate-and-generate-the-heatmap)
+    * [Annotation with Kraken2/Bracken](#annotation-with-kraken2bracken)
+    * [Annotation with MetaPhlAn](#annotation-with-metaphlan)
+* **3. Visualisation of results in R**
 
-# Log into your instance
+## 1. Initial setup and pre-processing of metagenomic reads
+
+### Log into your instance
 
 If you weren't in the beginner microbiome analysis workshop and need a refresher, check the notes in [Beginner Module 1](https://github.com/LangilleLab/microbiome_helper/wiki/CBW%E2%80%902025%E2%80%90BMB%E2%80%90Module1#11-log-into-your-aws-instance).
 
-# Working on the Command Line
+### Working on the Command Line
 
 Make a new folder in your workspace to work from:
 ```
@@ -74,7 +46,7 @@ ln -s ~/CourseData/MIC_data/AMB_data/raw_data_subsampled_subset/ raw_data
 cp ~/CourseData/MIC_data/AMB_data/metagenome_metadata_subset.txt metagenome_metadata.txt
 ```
 
-## About the samples 
+### About the samples 
 
 ```
 
@@ -91,7 +63,7 @@ Need to fill this in!
 
 ```
 
-# A Crash Course in GNU Parallel
+### A Crash Course in GNU Parallel
 
 First, activate our conda environment for this tutorial:
 
@@ -99,8 +71,10 @@ First, activate our conda environment for this tutorial:
 conda activate amb_module1
 ```
 
-Sometimes in bioinformatics, the number of tasks you have to complete can get VERY large. Fortunately, there are several tools that can help us with this. One such tool is [GNU Parallel](https://www.gnu.org/software/parallel/parallel_tutorial.html). This tool can simplify the way in which we approach large tasks, and as the name suggests, it can iterate though many tasks in _parallel_, i.e. concurrently. We can use a simple command to demonstrate this.
+Sometimes in bioinformatics, the number of tasks you have to complete can get VERY large (e.g. when we have thousands of samples). Fortunately, there are several tools that can help us with this. One such tool is [GNU Parallel](https://www.gnu.org/software/parallel/parallel_tutorial.html). This tool can simplify the way in which we approach large tasks, and as the name suggests, it can iterate though many tasks in _parallel_, i.e. at the same time. If you aren't familiar with using `top` or `htop` to look at the number of processes that you have available to you, take a look at [this section of the beginner workshop](https://github.com/LangilleLab/microbiome_helper/wiki/CBW%E2%80%902025%E2%80%90BMB%E2%80%90Module1#113-htop---looking-at-the-number-of-processes-we-have-available-or-running).
 
+
+We can use a simple command to demonstrate how to use `parallel`:
 ```
 parallel 'echo {}' ::: a b c
 ```
@@ -141,11 +115,11 @@ Take a look inside ```test.txt``` with the ```less``` command if you like. Remem
 
 And with that, you're ready to use parallel for all of your bioinformatic needs! We will continue to use it throughout this tutorial and show some additional features along the way. There is also a cheat-sheet [here](https://www.gnu.org/software/parallel/parallel_cheat.pdf) for quick reference.
 
-# Quality Control
+## Quality Control
 
 Quality control is an important step in any pipeline. For this tutorial, we will use FastQC to inspect the quality of our samples.
 
-## Visualization with FastQC
+### Visualization with FastQC
 
 First, make your desired output directory ```fastqc_out```. Then, run FastQC as follows:
 
@@ -179,18 +153,29 @@ This specific module plots out the proportion of each base position in a file, a
 The other modules are explained in depth in the [FastQC Module Help Documentation](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/Help/3%20Analysis%20Modules/)
 
 
-## Filtering with KneadData
+### Filtering with KneadData
 
-KneadData is a tool which "wraps" several programs to create a pipeline that can be executed with one command. Remember that these reads have already been trimmed for you - this is in fact one of KneadData's functionalities. For this tutorial though, we will use KneadData to filter our reads for contaminant sequences against a human database.
+KneadData is a tool which "wraps" several programs to create a pipeline that can be executed with one command. For this tutorial though, we will use KneadData to filter our reads for contaminant sequences against a human database. KneadData will:
+* Run Trimmomatic to remove adapter sequences
+* Run Bowtie2 to remove reads mapping to the reference genome and the PhiX genome (commonly used as a sequencing control)
 
-Kneaddata outputs many files for each sample we provide it. These include:
-* paired sequences which match our database;
-* singletons which match our database;
-* paired sequences that **do not** match our database;
-* singletons that **do not** match our database;
-* and some others.
+We don't have paired-end data here, but if we did, it would also:
+* Check whether both pairs of a read exist
+* Check whether they both map to the reference genome
 
-Before we can run KneadData, we need to make an index file for Bowtie2. There are some pre-made indexes on [this page](https://benlangmead.github.io/aws-indexes/bowtie), but we are going to make our own. 
+Bowtie2 needs a reference genome/index file for its mapping step. There are some pre-made indexes on [this page](https://benlangmead.github.io/aws-indexes/bowtie). You can now choose to use the database that we have already made (quicker option) or you can see the steps involved in building this for yourself (slower option). 
+
+<details>
+  <summary><h4>Quicker option - use pre-made database</h4></summary>
+
+```
+ln -s ~/CourseData/MIC_data/amb_module1/bowtie2_db/ .
+```
+
+</details>
+
+<details>
+  <summary><h4>Slower option - build the database yourself</h4></summary>
 
 First, download the NCBI RefSeq assembly summary:
 ```
@@ -222,10 +207,11 @@ This will take about ten minutes to run. If this is taking too long, feel free t
 ```
 ln -s ~/CourseData/MIC_data/amb_module1/bowtie2_db/ .
 ```
+</details>
 
+#### Back to KneadData
 
-Then, run KneadData, using parallel, with the following command:
-
+Now we are ready to run KneadData using parallel:
 ```
 parallel -j 1 --eta 'kneaddata -un {1} -o kneaddata_out -db bowtie2_db/chicken_Gallusgallus_phiX174 --remove-intermediate-output -t 4' ::: raw_data/*
 ```
@@ -233,8 +219,6 @@ parallel -j 1 --eta 'kneaddata -un {1} -o kneaddata_out -db bowtie2_db/chicken_G
 You'll see that after the first sample has finished, you'll get an estimate of the amount of time remaining. 
 
 While `kneaddata` is running, consider the following:
-
-**Question 3:** Of the four output files specified above, which should we choose for analyzing the microbiome?
 
 Note that if we had paired reads to start with, we'd also have some files containing reads that were unmatched between the forward and reverse files. 
 
@@ -253,19 +237,22 @@ mkdir kneaddata_out/contam_seq
 mv kneaddata_out/*_contam*.fastq kneaddata_out/contam_seq
 ```
 
-# Generating Taxonomic Profiles
+## Generating Taxonomic Profiles
 
-## Annotation with Kraken2/Bracken
+### Annotation with Kraken2/Bracken
 
 Now that we have our reads of interest, we want to understand _what_ these reads are. To accomplish this, we use tools which **annotate** the reads based on different methods and databases. There are many tools which are capable of this, with varying degrees of speed and precision. For this tutorial, we will be using Kraken2 for fast exact k-mer matching against a database. 
 
-Our lab has also investigated which parameters impact tool performance in [this Microbial Genomics paper](https://pubmed.ncbi.nlm.nih.gov/36867161/). One of the most important factors is the contents of the database, which should include as many taxa as possible to avoid the reads being assigned an incorrect taxonomic label. Generally, the bigger and more inclusive database, the better. However, due to the constraints of our cloud instance, we will be using a "PlusPF 8GB" index [provided by the Kraken2 developers](https://benlangmead.github.io/aws-indexes/k2). For your convenience, the database is already available on your instance.
+We have also investigated which parameters impact tool performance in [this Microbial Genomics paper](https://pubmed.ncbi.nlm.nih.gov/36867161/). One of the most important factors is the contents of the database, which should include as many taxa as possible to avoid the reads being assigned an incorrect taxonomic label. Generally, the bigger and more inclusive database, the better. However, due to the constraints of our AWS cloud instances, we will be using a "PlusPF 8GB" index [provided by the Kraken2 developers](https://benlangmead.github.io/aws-indexes/k2).
 
-First of all, we want to download the Kraken database:
+First of all, we want to download and extract the Kraken database:
 ```
 wget https://genome-idx.s3.amazonaws.com/kraken/k2_pluspf_08gb_20250402.tar.gz
 mkdir k2_pluspf_08gb
 tar -xvf k2_pluspf_08gb_20250402.tar.gz -C k2_pluspf_08gb
+```
+Then we can clean-up by removing the original file:
+```
 rm k2_pluspf_08gb_20250402.tar.gz
 ```
 
@@ -293,7 +280,7 @@ As Kraken runs, you should see it printing out a summary of the number of reads 
 
 With Kraken2, we have annotated the reads in our sample with taxonomy information. If we want to use this to investigate diversity metrics, we need to find the abundances of taxa in our samples. This is done with Kraken2's companion tool, Bracken (Bayesian Reestimation of Abundance with KrakEN). 
 
-Let's run Bracken on our Kraken2 outputs! **First, make an output directory**, then run the following:
+Let's run Bracken on our Kraken2 outputs! **First, make the expected output directory**, then run the following:
 
 ```
 parallel -j 2 --eta 'bracken -d k2_pluspf_08gb -i {} -o bracken_out/{/.}.species.bracken -r 150 -l S -t 1' ::: kraken2_kreport/*.kreport
@@ -302,7 +289,7 @@ Some notes about this command:
 * `-d` specifies the database we want to use. It should be the same database we used when we ran Kraken2;
 * `-i` is our input file(s);
 * `-o` is where and what we want the output files to be;
-* `-r` is the read length to get all classifications for, the default is 100;
+* `-r` is the read length to get all classifications for, the default is 100 but our reads are 150bp;
 * `-l` is the taxonomic level at which we want to estimate abundances;
 * `-t` is the number of reads required prior to abundance estimation to perform re-estimation
 
@@ -311,9 +298,9 @@ Finally, let's merge our bracken outputs:
 combine_bracken_outputs.py --files bracken_out/*.species.bracken -o merged_output.species.bracken
 ```
 
-## Annotation with MetaPhlAn
+### Annotation with MetaPhlAn
 
-Another tool that is commonly used for taxonomic annotation of metagenomic sequences is MetaPhlAn. This tool is different from Kraken2 in that it uses a database of marker genes, instead of a collection of genomes. We will use MetaPhlAn 3 for this tutorial, but a newer version (4) utilizing a larger database is available.
+Another tool that is commonly used for taxonomic annotation of metagenomic sequences is MetaPhlAn. This tool is different from Kraken2 in that it uses a database of marker genes, instead of a collection of genomes, and it identifies only these marker genes within our reads, rather than trying to classify all reads. It then attempts to estimate the abundance of the taxa it identified within our whole samples, but it's important to remember that this is an **estimation**, and not the actual number of reads classified. We will use MetaPhlAn 3 for this tutorial due to the constraints of the AWS instances, but a newer version (MetaPhlAn4) utilizing a larger database is available.
 
 Usually, we would build this ourself so that we make sure to have the most recent version. This can take quite a while, so we will create a link to it:
 ```
@@ -332,7 +319,7 @@ parallel -j 1 --eta 'metaphlan --bowtie2db CHOCOPhlAn_201901 --input_type fastq 
 
 This might take a while to run, so move on to the next step while this runs and then come back to this after. 
 
-# Working in RStudio
+## Working in RStudio
 
 Now we'll go to RStudio server: `http://##.uhn-hpc.ca:8080` (remember to replace ## with your own instance number). If you weren't in the beginner microbiome workshop, you may be prompted to enter your username and password. It will also take a little while to log in the first time, but will be quicker afterwards. 
 
@@ -351,12 +338,11 @@ To add a new chunk into your R notebook by navigating to `Code > Insert Chunk` f
 And then save the document - it doesn't really matter what you call it, but something like `amb_module1.rmd` would be sensible.
 
 
-# Setup, Importing and Formatting Data
+### Setup, Importing and Formatting Data
 
-It would be best to create a new R markdown document for this section. You can then paste the following lines of code into the first chunk and clink "Run". If you are not using a markdown document, omit the first line.
+Now we'll start building our R markdown notebook. Paste the following into a chunk, and then click the little green "play" button on the top right of the chunk to run it. 
 
 ```
-knitr::opts_chunk$set(echo = TRUE)
 library(phyloseq)
 library(vegan)
 library(ggplot2)
@@ -364,76 +350,111 @@ library(gridExtra)
 
 setwd("~/workspace/amb_module1/")
 ```
+In this chunk, we've imported the libraries/packages that we're going to use (phyloseq, vegan, ggplot2 and gridExtra) and we've told R which directory it should be working from. 
 
+Now we're going to read in the Bracken output, and do some formatting of it:
+```
+bracken <- read.csv("merged_output.species.bracken", sep="\t") #read in the file as a dataframe
+rownames(bracken) = bracken[,1] #set the row names to those in the first column
+cols = c() #make an empty list/vector
+for (colname in colnames(bracken)) { #for each of the columns in bracken
+  if (grepl("bracken_num", colname, fixed = TRUE)) { #if "bracken_num" is in the column name
+    cols <- c(cols, colname) #add it to the columns list - we're going to use this to filter/subset the dataframe
+  }
+}
+bracken = bracken[,cols] #subset the dataframe to only the columns in the cols list (i.e. only those with bracken_num in the column name)
+colnames(bracken) = sapply(strsplit(colnames(bracken),"_"), `[`, 1) #rename the column names by splitting them on the first occurrence of an underscore, so this means we are left with only the sample name for each of them
+```
+If you're not familiar with R or Python, anything after the # can be used for making comments, as it won't be read by them. So you can see what I've written about each step. 
 
+It's good practice to take a look at what we're changing each time! In the "Environment" section of RStudio, you should be able to see all of these objects. Click on them to have a look. I won't always tell you to click on them, but it's a good idea to either click on them or print them out so that you can understand what is changing each time. There are some other ways to look at this too:
+```
+View(bracken)
+print(bracken)
+bracken
+```
+Some of these options are more or less appropriate depending on what you're doing, but regularly printing things out is the easiest way to troubleshoot a script that isn't working. If you were wanting to print something out within a loop, you'd need to use the `print()` function. 
+
+Now we're going to get the genus name of each of the species in our dataframe:
+```
+all_genus = c() #make an empty list/vector
+for (species in rownames(bracken)) { #for each of the rows (species) in the bracken dataframe
+  this_species = species
+  if (grepl("uncultured", this_species, fixed = TRUE)) { #if "uncultured" is in the name
+     this_species = gsub("uncultured ", "", this_species) #rename the species by removing the "uncultured" and replacing it with nothing (the empty quotation marks)
+  }
+  this_genus = strsplit(this_species, " ")[[1]][1] #get the first word of the species name (the genus name)
+  all_genus = c(all_genus, this_genus) #add this genus name to our list
+}
+tax_table = data.frame(genus=all_genus, species=rownames(bracken)) #make a new table with the genus and species names
+rownames(tax_table) = rownames(bracken) #and add the rownames to it
 ```
 
-bracken <- read.csv("merged_output.species.bracken", sep="\t")
-rownames(bracken) = bracken[,1]
-cols = c()
-for (colname in colnames(bracken)) {
-  if (grepl("bracken_num", colname, fixed = TRUE)) {
-    cols <- c(cols, colname)
-  }
-}
-bracken = bracken[,cols]
-colnames(bracken) = sapply(strsplit(colnames(bracken),"_"), `[`, 1)
+Next, we'll read in our metadata and reformat it:
+```
+metadata = read.csv("metagenome_metadata.txt", sep="\t") #read in the file as a dataframe
+samples = data.frame(metadata[,2], stringsAsFactors = FALSE) #get only the second column
+rownames(samples) = metadata[,1] #add the sample names
+colnames(samples) = c('group') #change the column name
+samples['classifier'] = 'kraken' #add a new column that shows us that these samples were classified by Kraken
+```
 
-metadata = read.csv("metagenome_metadata.txt", sep="\t")
-samples = data.frame(metadata[,2], stringsAsFactors = FALSE)
-rownames(samples) = metadata[,1]
-colnames(samples) = c('group')
-samples['classifier'] = 'kraken'
+And now we'll combine these objects to a phyloseq object:
+```
+BRACKEN = otu_table(bracken, taxa_are_rows = TRUE) #convert bracken to an otu_table
+SAMPLE = sample_data(samples) #convert the samples dataframe to a phyloseq sample_data format
+TAX = tax_table(tax_table) #convert the tax_table dataframe to a phyloseq tax_table format
+taxa_names(TAX) <- rownames(bracken) #get the taxa names from the bracken row names
+physeq_bracken = phyloseq(BRACKEN, TAX, SAMPLE) #make the phyloseq object
+```
+Print out `physeq_bracken` to see if it has all of the taxa and samples that you are expecting. 
 
-all_genus = c()
-for (species in rownames(bracken)) {
-  this_species = species
-  if (grepl("uncultured", this_species, fixed = TRUE)) {
-     this_species = gsub("uncultured ", "", this_species)
-  }
-  this_genus = strsplit(this_species, " ")[[1]][1]
-  all_genus = c(all_genus, this_genus)
-}
-tax_table = data.frame(genus=all_genus, species=rownames(bracken))
-rownames(tax_table) = rownames(bracken)
-
-BRACKEN = otu_table(bracken, taxa_are_rows = TRUE) #convert asv_table_num to an otu_table
-SAMPLE = sample_data(samples)
-TAX = tax_table(tax_table)
-taxa_names(TAX) <- rownames(bracken)
-physeq_bracken = phyloseq(BRACKEN, TAX, SAMPLE)
-physeq_bracken_genus = tax_glom(physeq_bracken)#, taxrank=rank_names(physeq_bracken)[2])
-taxa_names(physeq_bracken_genus) = data.frame(tax_table(physeq_bracken_genus))$ta1
+And collapse the table at the genus level:
+```
+physeq_bracken_genus = tax_glom(physeq_bracken) #collapse at the genus level (the default is the first level in the tax_table, which for us is the genus)
+taxa_names(physeq_bracken_genus) = data.frame(tax_table(physeq_bracken_genus))$ta1 #add the genus names to this
 ```
 
 ```
 View(physeq_bracken_genus)
 ```
 
+Now we can take a look at how many reads have been classified within our samples:
 ```
-taxa_sums(physeq_bracken_genus)
-```
-
-```
-physeq_bracken_genus<-prune_taxa(taxa_sums(physeq_bracken_genus)>=100,physeq_bracken_genus)
-physeq_bracken_genus
-#~1500 to 112 genera
-```
-
-```
-rarecurve(as.data.frame(t(otu_table(physeq_bracken_genus))), step=50,cex=0.5,label=TRUE, ylim = c(1,150))
-```
-
-```
+sample_sums(physeq_bracken_genus)
 print(c("Minimum sample size:",min(sample_sums(physeq_bracken_genus)), "Maximum sample size:", max(sample_sums(physeq_bracken_genus))))
 ```
+**Question**: Roughly what proportion of the reads you have in the samples after KneadData have been classified? Is this surprising to you? 
+**Remember that you can look in the `kneaddata_read_counts.txt` file to see how many reads the files all ended up with!**
 
+It's also always good to have a look at a rarefaction curve. This tells us about whether we've sequenced our samples sufficiently to capture all of the diversity within them:
+```
+rarecurve(as.data.frame(t(otu_table(physeq_bracken_genus))), step=50,cex=0.5,label=TRUE, ylim = c(1,800))
+```
+**Question**: How do these look to you? If these were your samples, would you be happy with these?
+
+Next we'll rarefy the samples prior to our diversity calculations - the number of classified reads varies a lot between our different samples!
 ```
 set.seed(711)
 rarefied_bracken_genus<-rarefy_even_depth(physeq_bracken_genus, rngseed = FALSE, sample.size = min(sample_sums(physeq_bracken_genus)), trimOTUs = TRUE)
 
 #See that the samples are all the same size now.
-rarecurve(as.data.frame(t(otu_table(rarefied_bracken_genus))), step=50,cex=0.5,label=TRUE, ylim = c(1,150))
+sample_sums(rarefied_bracken_genus)
+```
+
+
+```
+taxa_sums(physeq_bracken_genus)
+```
+
+Roughly what proportion of the reads you have in the samples after KneadData have been classified? Is this surprising to you? 
+**Remember that you can look in the `kneaddata_read_counts.txt` file for this information!**
+
+
+```
+physeq_bracken_genus<-prune_taxa(taxa_sums(physeq_bracken_genus)>=100,physeq_bracken_genus)
+physeq_bracken_genus
+#~1500 to 112 genera
 ```
 
 ```
