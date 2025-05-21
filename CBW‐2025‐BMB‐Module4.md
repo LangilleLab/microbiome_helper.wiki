@@ -44,7 +44,7 @@ These steps can be run separately, but are all wrapped together into a single co
 [4.0 Prepare data from the end of Module 2]()\
 [4.1 Differential abundance testing with MaAsLin3 and ALDEx2]()\
 [4.2 Functional prediction with PICRUSt2]()\
-[4.3 Constructing and visualising a co-occurrence network]()\
+[4.3 Constructing and visualising a co-occurrence network]()\  
 
 [Answers](#answers)
 
@@ -692,6 +692,11 @@ for(i in 1:length(taxa)) {
   print(microbiome::boxplot_abundance(physeq_relabun, x='Description_1', y=taxa[i]) + ggtitle(str_replace(taxa[i], ';f__', '\nf__')) + ylab('Relative abundance (%)'))
 }
 ```
+
+### 4.3 Constructing and visualising a co-occurrence network
+
+
+
 
 # Answers - I haven't worked on these yet!!
 
