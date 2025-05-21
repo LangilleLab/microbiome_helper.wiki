@@ -105,8 +105,6 @@ Enter "ubuntu" as your username and the password that have been given. It takes 
 
 Everything that you're entering in here should be entered into the "Console" part of the page. This is like the Terminal that we've been using on the Server, but it uses the R programming language. Most statistical analyses in bioinformatics will use either R or Python - many bioinformaticians have a preference for one or the other, but most use both. In my opinion, each has different strengths and weaknesses - R has many built in programs and functions, while Python is much more customisable but perhaps has a steeper learning curve. The syntax varies slightly for both (and both are different from the Terminal that we have been using, which is the bash programming language), but there are also many similarities. RStudio is an Integrated Developing Environment (IDE) for R and Python - it is an application that provides further functionality than the R programming language itself. 
 
-You'll see initially that this has a bunch of things that have already been run. These are saved from when I was setting up and installing things. Press the little broom icon in the top right of the console area to clean this up.
-
 ### Importing packages
 
 First of all, we'll import the packages that we'll be using today:
@@ -123,6 +121,8 @@ library(stats)
 library(SpiecEasi)
 ```
 You'll notice that in each of these, we use the ```library()``` command, and inside the brackets we give the name of the package. We've already installed these packages for you, but in most cases these could be installed by *e.g.,* ```install.packages("tidyr")```. In some cases, they might be installed using another package, BiocManager, *e.g.,* ```BiocManager::install("ALDEx2")```. If you're unsure, you can always google how to install a package and you can usually find the code to copy and paste, *e.g.,* "r install aldex2". You could also try typing ```??aldex2``` into the console and see what comes up. It should give you some information about that package.
+
+If you've used the 18S or the ITS datasets, I'm assuming that you'd like to challenge yourself a little more and I've made this code and explanation for 16S, but you'll need to figure out some of the changes to make for 18S/ITS. If you're struggling, you can find the full working code in the [Answers](#answers), but without any of the explanation that we have up here.
 
 #### Setting variables
 
@@ -349,7 +349,7 @@ Next we can look at plotting the abundance of a single taxon. Have a look at the
 single_taxon = ""
 ```
 
-And now we'll make a boxplot of it's abundance based on the categories in Description_1:
+And now we'll make a boxplot of it's abundance based on the categories in treatment:
 ```
 microbiome::boxplot_abundance(physeq_relabun, x='treatment', y=single_taxon, line = NULL, violin = FALSE, na.rm = FALSE, show.points = TRUE) + ggtitle(str_replace(single_taxon, ';f__', '\nf__')) + ylab('Relative abundance (%)')
 ```
@@ -731,11 +731,9 @@ plot_network(ig2.mb, physeq_filtered, type='taxa', color="ta3")
 ```
 
 
-# Answers 16S
+# Answers
 
-**Question 1**: How many ASVs are there in ```taxonomy.tsv```? Is this the same number that are in your feature table (```feature-table.txt```)? Why are they/aren't they the same?
-HINT: you could open these files up in Excel (or similar) and see how many rows there are, or you could use ```less``` with the ```wc -l``` like we did yesterday. Remember that both files have headers!
-```taxonomy.tsv``` has 20,229 rows, so 20,228 ASVs. ```feature_table.txt``` has 391 rows but two header rows, so 389 ASVs. This is because we filtered the feature table but haven't filtered the taxonomy table yet. We actually don't need to filter the taxonomy table at this point because when we read it in to R, only the taxa that are included in the feature table will be read in.
+## Answers 16S differential abundance and PICRUSt2
 
 **Question 1**: Type in ```asv_table``` or look at it in the "Environment" area in the top right. How many rows are there? Does this make sense to you?
 There should be the same number of rows as there were in the ```feature_table.txt```, but without the ```# Constructed from biom file``` line.
@@ -768,3 +766,384 @@ For the ASVs, we were needing to skip the first line of the file that didn't con
 Yes - Shannon and Simpson diversity seems to be slightly higher in Managed than Forest samples, although Observed richness is about the same in both. The samples don't group entirely separately on the PCoA plot, although there does seem to be some more variation among the Managed than the Forest samples. 
 
 **Question 11**: What are these differences like compared with those seen in the taxonomy data? 
+
+## Answers 18S differential abundance
+
+See below for the answers to questions!
+
+### Code needed
+
+Importing packages:
+```
+library(phyloseq)
+library(maaslin3)
+library(microbiome)
+library(ALDEx2)
+library(ggplot2)
+library(tidyr)
+library(stringr)
+library(vegan)
+library(stats)
+library(SpiecEasi)
+```
+
+Setting variables:
+```
+folder = '/home/ubuntu/workspace/bmb_module4/18S_analysis/'
+```
+Read in ASV table:
+```
+asv_table <- read.csv(paste(folder, "deblur_output_exported/feature-table_w_tax.txt", sep=""), sep='\t', skip=1, header=T)
+```
+
+Manipulate the feature table:
+```
+asv_table_num = data.matrix(asv_table[,2:13]) 
+rownames(asv_table_num) = asv_table[,1] #give the matrix row names
+```
+
+Get the taxonomy information:
+```
+taxonomy <- data.frame(asv_table[,"taxonomy"])
+rownames(taxonomy) <- asv_table[,1]
+colnames(taxonomy) = c("taxonomy")
+```
+
+We want to split this so that we have columns for each of Domain, Supergroup, Division, Subdivision, Class, Order, Family, Genus and Species:
+```
+taxonomy_split <- separate(data = taxonomy, col = taxonomy, into = c("Domain", "Supergroup", "Division", "Subdivision", "Class", "Order", "Family", "Genus", "Species"), sep = "\\; ")
+```
+
+Read in the metadata:
+```
+metadata <- read.csv(paste(folder, "Plastisphere_18S_metadata.tsv", sep=""), sep='\t')
+samples = data.frame(metadata[,2:3], stringsAsFactors = FALSE)
+rownames(samples) = metadata[,1] #add the sample names as row names
+```
+
+Combine these into a phyloseq object:
+```
+ASV = otu_table(asv_table_num, taxa_are_rows = TRUE) #convert asv_table_num to an otu_table
+TAX = tax_table(taxonomy_split) #convert taxonomy_split to a tax_table
+taxa_names(TAX) <- rownames(taxonomy_split) #add names to TAX/the tax_table
+SAMPLE = sample_data(samples) #convert samples to a sample_data
+physeq = phyloseq(ASV, TAX, SAMPLE) #combine these all to make a phyloseq object
+physeq #print this out to see what a phyloseq object looks like
+```
+
+Collapse at the genus level, which is "ta8" for 18S:
+```
+physeq_genus = tax_glom(physeq, taxrank="ta8")
+```
+
+Add names:
+```
+all_tax = paste(tax_table(physeq_genus)[,4], tax_table(physeq_genus)[,5], tax_table(physeq_genus)[,6], tax_table(physeq_genus)[,7], tax_table(physeq_genus)[,8], sep=';')
+taxa_names(physeq_genus) = all_tax
+otu_table(physeq_genus)
+```
+
+Rarefy:
+```
+set.seed(345)
+sample_sums(physeq_genus)
+physeq_rare = rarefy_even_depth(physeq_genus, sample.size = 1000, replace = TRUE, trimOTUs = TRUE, verbose = TRUE)
+```
+Note that we've changed the minimum sample size here because we had some samples with *very* low numbers of reads. I've printed out those sums to see how many samples we'll lose. This isn't ideal, but we don't really want to go below 1000 sequences in our samples. You'll see that 4 samples get removed, almost all of which are cave samples. 
+
+If this were a "real" analysis, we might find this reduced sample size a bit problematic, but we'll just carry on for now. 
+
+Get the feature table and metadata that we're using:
+```
+feat_table = data.frame(t(otu_table(physeq_rare)), check.rows=T, check.names=T, stringsAsFactors=T)
+metadata = data.frame(sample_data(physeq_rare), stringsAsFactors = F)
+```
+
+Run MaAsLin3:
+```
+fit_out <- maaslin3(input_data = feat_table,
+                    input_metadata = metadata,
+                    output = paste(folder, 'maaslin3_treatment', sep=""),
+                    formula = '~ light + time',
+                    normalization = 'TSS',
+                    transform = 'LOG',
+                    augment = TRUE,
+                    standardize = TRUE,
+                    max_significance = 0.2,
+                    median_comparison_abundance = TRUE,
+                    median_comparison_prevalence = FALSE,
+                    max_pngs = 100,
+                    cores = 1,
+                    save_models = TRUE)
+```
+Probably unsurprisingly given the small numbers of samples in each group, none of these were significant :( 
+
+We can also see what happens if we run each of these separately:
+```
+fit_out <- maaslin3(input_data = feat_table,
+                    input_metadata = metadata,
+                    output = paste(folder, 'maaslin3_light', sep=""),
+                    formula = '~ light',
+                    normalization = 'TSS',
+                    transform = 'LOG',
+                    augment = TRUE,
+                    standardize = TRUE,
+                    max_significance = 0.2,
+                    median_comparison_abundance = TRUE,
+                    median_comparison_prevalence = FALSE,
+                    max_pngs = 100,
+                    cores = 1,
+                    save_models = TRUE)
+
+fit_out <- maaslin3(input_data = feat_table,
+                    input_metadata = metadata,
+                    output = paste(folder, 'maaslin3_time', sep=""),
+                    formula = '~ time',
+                    normalization = 'TSS',
+                    transform = 'LOG',
+                    augment = TRUE,
+                    standardize = TRUE,
+                    max_significance = 0.2,
+                    median_comparison_abundance = TRUE,
+                    median_comparison_prevalence = FALSE,
+                    max_pngs = 100,
+                    cores = 1,
+                    save_models = TRUE)
+```
+But none of these are significant either :(
+
+Run ALDEx2 separately for light and time:
+```
+x <- aldex.clr(otu_table(physeq_genus), sample_data(physeq_genus)$light, mc.samples = 128, verbose=F, denom="all")
+kw.test <- aldex.kw(x, useMC=2, verbose=FALSE)
+write.csv(kw.test, paste(folder, "ALDEx2_light.csv", sep=""))
+
+x <- aldex.clr(otu_table(physeq_genus), sample_data(physeq_genus)$time, mc.samples = 128, verbose=F, denom="all")
+kw.test <- aldex.kw(x, useMC=2, verbose=FALSE)
+write.csv(kw.test, paste(folder, "ALDEx2_time.csv", sep=""))
+```
+
+Get ALDEx2 results:
+```
+aldex_light = read.csv(paste(folder, "ALDEx2_light.csv", sep=""))
+aldex_light = aldex_light[aldex_light$kw.eBH <= 0.2, ]
+
+aldex_time = read.csv(paste(folder, "ALDEx2_time.csv", sep=""))
+aldex_time = aldex_time[aldex_time$kw.eBH <= 0.2, ]
+```
+
+None of these are significant either :(
+
+### 18S Answers to questions
+
+**Question 1**: Type in ```asv_table``` or look at it in the "Environment" area in the top right. How many rows are there? Does this make sense to you?
+There should be the same number of rows as there were in the ```feature_table.txt```, but without the ```# Constructed from biom file``` line.
+
+**Question 2**: Are they the same as you remember - any different punctuation?
+Yes! Unlike with the 16S data, there was no punctuation in our sample names to begin with so these have remained correct. 
+
+**Question 3**: How does the number of genera compare with the number of ASVs?
+There are a lot fewer genera than ASVs.
+
+**Question 4**: How many taxa does MaAsLin3 say are significantly differentially abundant?
+None :(
+
+**Question 5**: How many taxa does ALDEx2 find to be significantly differentially abundant?
+None :(
+
+**Question 6**: Are there any taxa left? Is that what you expected?
+There are none found with either MaAsLin3 or ALDEx2, and not with either (or both) metadata variables, so there is no overlap here. If you didn't run the 16S data already but want to see the plots, try running through the 16S data instead. 
+
+**Question 7**: Did it look like there are differences between the two treatments for the taxon that you plotted?
+Not applicable.
+
+**Question 8**: Are there any taxa that you're surprised to see are significantly differentially abundant? Why?
+Not applicable.
+
+## Answers ITS differential abundance
+
+### Code needed
+
+Importing packages:
+```
+library(phyloseq)
+library(maaslin3)
+library(microbiome)
+library(ALDEx2)
+library(ggplot2)
+library(tidyr)
+library(stringr)
+library(vegan)
+library(stats)
+library(SpiecEasi)
+```
+
+Setting variables:
+```
+folder = '/home/ubuntu/workspace/bmb_module4/ITS_analysis/'
+```
+Read in ASV table:
+```
+asv_table <- read.csv(paste(folder, "deblur_output_exported/feature-table_w_tax.txt", sep=""), sep='\t', skip=1, header=T)
+```
+
+Manipulate the feature table:
+```
+asv_table_num = data.matrix(asv_table[,2:21]) 
+rownames(asv_table_num) = asv_table[,1] #give the matrix row names
+```
+
+Get the taxonomy information:
+```
+taxonomy <- data.frame(asv_table[,"taxonomy"])
+rownames(taxonomy) <- asv_table[,1]
+colnames(taxonomy) = c("taxonomy")
+```
+
+We want to split this so that we have columns for each of Kingdom, Phylum, Class, Order, Family, Genus, Species and Subspecies:
+```
+taxonomy_split <- separate(data = taxonomy, col = taxonomy, into = c("Kingdom", "Phylum", "Class", "Order", "Family", "Genus", "Species", "Subspecies"), sep = "\\; ")
+```
+
+Read in the metadata:
+```
+metadata <- read.csv(paste(folder, "pregnancy_ITS_metadata.tsv", sep=""), sep='\t')
+samples = data.frame(metadata[,2:3], stringsAsFactors = FALSE)
+rownames(samples) = metadata[,1] #add the sample names as row names
+```
+
+Combine these into a phyloseq object:
+```
+ASV = otu_table(asv_table_num, taxa_are_rows = TRUE) #convert asv_table_num to an otu_table
+TAX = tax_table(taxonomy_split) #convert taxonomy_split to a tax_table
+taxa_names(TAX) <- rownames(taxonomy_split) #add names to TAX/the tax_table
+SAMPLE = sample_data(samples) #convert samples to a sample_data
+physeq = phyloseq(ASV, TAX, SAMPLE) #combine these all to make a phyloseq object
+physeq #print this out to see what a phyloseq object looks like
+```
+
+Collapse at the genus level, which is "ta6" for ITS:
+```
+physeq_genus = tax_glom(physeq, taxrank="ta6")
+```
+
+Add names:
+```
+all_tax = paste(tax_table(physeq_genus)[,2], tax_table(physeq_genus)[,3], tax_table(physeq_genus)[,4], tax_table(physeq_genus)[,5], tax_table(physeq_genus)[,6], sep=';')
+taxa_names(physeq_genus) = all_tax
+otu_table(physeq_genus)
+```
+
+Rarefy:
+```
+set.seed(345)
+sample_sums(physeq_genus)
+physeq_rare = rarefy_even_depth(physeq_genus, sample.size = 1000, replace = TRUE, trimOTUs = TRUE, verbose = TRUE)
+```
+Note that we've changed the minimum sample size here because we had one samples with a *very* low number of reads. I've printed out those sums to see how many samples we'll lose. This isn't ideal, but we don't really want to go below 1000 sequences in our samples. You'll see that 1 sample gets removed - if we wanted to be even more robust then we might set this to say 10,000 sequences, which would remove 3 samples. 
+
+Get the feature table and metadata that we're using:
+```
+feat_table = data.frame(t(otu_table(physeq_rare)), check.rows=T, check.names=T, stringsAsFactors=T)
+metadata = data.frame(sample_data(physeq_rare), stringsAsFactors = F)
+```
+
+Run MaAsLin3:
+```
+fit_out <- maaslin3(input_data = feat_table,
+                    input_metadata = metadata,
+                    output = paste(folder, 'maaslin3_treatment', sep=""),
+                    formula = '~ exact_age + category',
+                    normalization = 'TSS',
+                    transform = 'LOG',
+                    augment = TRUE,
+                    standardize = TRUE,
+                    max_significance = 0.2,
+                    median_comparison_abundance = TRUE,
+                    median_comparison_prevalence = FALSE,
+                    max_pngs = 100,
+                    cores = 1,
+                    save_models = TRUE)
+```
+None of these were significant :( 
+
+We can also see what happens if we run each of these separately:
+```
+fit_out <- maaslin3(input_data = feat_table,
+                    input_metadata = metadata,
+                    output = paste(folder, 'maaslin3_exact_age', sep=""),
+                    formula = '~ exact_age',
+                    normalization = 'TSS',
+                    transform = 'LOG',
+                    augment = TRUE,
+                    standardize = TRUE,
+                    max_significance = 0.2,
+                    median_comparison_abundance = TRUE,
+                    median_comparison_prevalence = FALSE,
+                    max_pngs = 100,
+                    cores = 1,
+                    save_models = TRUE)
+
+fit_out <- maaslin3(input_data = feat_table,
+                    input_metadata = metadata,
+                    output = paste(folder, 'maaslin3_category', sep=""),
+                    formula = '~ category',
+                    normalization = 'TSS',
+                    transform = 'LOG',
+                    augment = TRUE,
+                    standardize = TRUE,
+                    max_significance = 0.2,
+                    median_comparison_abundance = TRUE,
+                    median_comparison_prevalence = FALSE,
+                    max_pngs = 100,
+                    cores = 1,
+                    save_models = TRUE)
+```
+But none of these are significant either :(
+
+Run ALDEx2 separately for exact_age and category:
+```
+x <- aldex.clr(otu_table(physeq_genus), sample_data(physeq_genus)$exact_age, mc.samples = 128, verbose=F, denom="all")
+kw.test <- aldex.kw(x, useMC=2, verbose=FALSE)
+write.csv(kw.test, paste(folder, "ALDEx2_exact_age.csv", sep=""))
+
+x <- aldex.clr(otu_table(physeq_genus), sample_data(physeq_genus)$category, mc.samples = 128, verbose=F, denom="all")
+kw.test <- aldex.kw(x, useMC=2, verbose=FALSE)
+write.csv(kw.test, paste(folder, "ALDEx2_category.csv", sep=""))
+```
+
+Get ALDEx2 results:
+```
+aldex_exact_age = read.csv(paste(folder, "ALDEx2_exact_age.csv", sep=""))
+aldex_exact_age = aldex_exact_age[aldex_exact_age$kw.eBH <= 0.2, ]
+
+aldex_category = read.csv(paste(folder, "ALDEx2_category.csv", sep=""))
+aldex_category = aldex_category[aldex_category$kw.eBH <= 0.2, ]
+```
+None of these are significant either :(
+
+### ITS Answers to questions
+
+**Question 1**: Type in ```asv_table``` or look at it in the "Environment" area in the top right. How many rows are there? Does this make sense to you?
+There should be the same number of rows as there were in the ```feature_table.txt```, but without the ```# Constructed from biom file``` line.
+
+**Question 2**: Are they the same as you remember - any different punctuation?
+Yes! Unlike with the 16S data, there was no punctuation in our sample names to begin with so these have remained correct. 
+
+**Question 3**: How does the number of genera compare with the number of ASVs?
+There are a lot fewer genera than ASVs.
+
+**Question 4**: How many taxa does MaAsLin3 say are significantly differentially abundant?
+None :(
+
+**Question 5**: How many taxa does ALDEx2 find to be significantly differentially abundant?
+None :(
+
+**Question 6**: Are there any taxa left? Is that what you expected?
+There are none found with either MaAsLin3 or ALDEx2, and not with either (or both) metadata variables, so there is no overlap here. If you didn't run the 16S data already but want to see the plots, try running through the 16S data instead. 
+
+**Question 7**: Did it look like there are differences between the two treatments for the taxon that you plotted?
+Not applicable.
+
+**Question 8**: Are there any taxa that you're surprised to see are significantly differentially abundant? Why?
+Not applicable.
