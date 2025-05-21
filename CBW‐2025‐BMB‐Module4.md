@@ -718,7 +718,7 @@ keep_taxa <- (prev_df >= min_prev) & (mean_abun >= min_abun)
 physeq_filtered <- prune_taxa(keep_taxa, physeq)
 
 # Run SpiecEasi on phyloseq object
-se.gl.16s <- spiec.easi(physeq_filtered, method='glasso',
+se.gl.16s <- spiec.easi(physeq_filtered, method='mb',
                         lambda.min.ratio=1e-2, nlambda=20,
                         pulsar.params=list(rep.num=50, ncores=3)
                         )
