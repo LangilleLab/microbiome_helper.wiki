@@ -13,14 +13,20 @@ Throughout this module, there are some questions aimed to help your understandin
 ## Table of Contents
 
 * [1. Initial setup and pre-processing of metagenomic reads](#1-initial-setup-and-pre-processing-of-metagenomic-reads)
-* [Working on the Command line](#working-on-the-command-line)
+  * [Working on the Command line](#working-on-the-command-line)
   * [A Crash Course in GNU Parallel](#a-crash-course-in-gnu-parallel)
   * [Visualization with FastQC](#visualization-with-fastqc)
   * [Filtering with Kneaddata](#filtering-with-kneaddata)
-* [Generating Taxonomic Profiles](#generating-taxonomic-profiles)
-    * [Annotation with Kraken2/Bracken](#annotation-with-kraken2bracken)
-    * [Annotation with MetaPhlAn](#annotation-with-metaphlan)
-* **3. Visualisation of results in R**
+* [2. Generating Taxonomic Profiles](#2-generating-taxonomic-profiles)
+  * [Annotation with Kraken2/Bracken](#annotation-with-kraken2bracken)
+  * [Annotation with MetaPhlAn](#annotation-with-metaphlan)
+* [3. Visualisation of results in R](#3-visualisation-of-results-in-R)
+  * [Create the R Notebook](#create-the-R-notebook)
+  * [Setup, importing and formatting data](#Setup-Importing-and-Formatting-Data)
+  * [Filtering and rarefying](#Filtering-and-rarefying)
+  * [Alpha and beta diversity analyses](#Alpha-and-beta-diversity-analyses)
+  * [Repeating this with the MetaPhlAn 3 output](#Now-lets-do-the-same-with-the-MetaPhlAn3-output)
+  * [Combine Kraken and MetaPhlAn output](#Combine-Kraken-and-MetaPhlAn-output)
 
 ## 1. Initial setup and pre-processing of metagenomic reads
 
@@ -48,20 +54,11 @@ cp ~/CourseData/MIC_data/AMB_data/metagenome_metadata_subset.txt metagenome_meta
 
 ### About the samples 
 
-```
+These samples are from a study that investigated gut microbiome functional capacity of chicken ceca. You can read more in the original study here:
+- [Week-Old Chicks with High Bacteroides Abundance Have Increased Short-Chain Fatty Acids and Reduced Markers of Gut Inflammation](https://journals.asm.org/doi/full/10.1128/spectrum.03616-22)
 
-
-
-
-
-
-Need to fill this in!
-
-
-
-
-
-```
+Or in the additional analysis done by John's lab here:
+- [Metabolic modeling of microbial communities in the chicken ceca reveals a landscape of competition and co-operation](https://www.biorxiv.org/content/10.1101/2024.10.14.618310v1.full)
 
 ### A Crash Course in GNU Parallel
 
@@ -141,12 +138,7 @@ More often, per base sequence quality will look like the following. The FastQC d
 
 <img src="https://github.com/LangilleLab/microbiome_helper/assets/106988687/1ceec41e-f7ae-4763-889d-a24e95384d57" width="800">
 
-**Question 1:** Which of the graphs does your data resemble more closely?\
-**Question 2:** What can we do if data fails the Per Base Sequence Quality module?
-
-Now, you may have also noticed that most of the samples fail the "Per Base Sequence Content" module of FastQC. Let's look at our visualization:
-
-<img src="https://github.com/LangilleLab/microbiome_helper/assets/106988687/10887a71-fe6d-495a-9313-f4e11101d6ce" width="800">
+Now, you may have also noticed that most of the samples fail the "Per Base Sequence Content" module of FastQC. 
 
 This specific module plots out the proportion of each base position in a file, and raises a warning/error if there are large discrepancies in base proportions. In a given sequence, the lines for each base should run in parallel, indicating that the base calling represents proper nucleotide pairing. Additionally, the A and T lines may appear separate from the G and C lines, which is a consequence of the GC content of the sample. The relative amount of each base reflects the overall amount of the bases in the genome, and should not be imbalanced. When this is not the case, the sequence composition is **biased**. A common cause of this is the use of primers, which throws off our sequence content at the beginning of the read. Fortunately, although the module error stems from this bias, according to the [FastQC documentation for this module](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/Help/3%20Analysis%20Modules/4%20Per%20Base%20Sequence%20Content.html#:~:text=Whilst%20this%20is%20a%20true%20technical%20bias%2C%20it%20isn%27t%20something%20which%20can%20be%20corrected%20by%20trimming%20and%20in%20most%20cases%20doesn%27t%20seem%20to%20adversely%20affect%20the%20downstream%20analysis.) it will not largely impact our downstream analysis.
 
@@ -192,6 +184,8 @@ Now we're going to do the same with PhiX. PhiX is added as a sequencing control 
 - Go to the link that you find
 - Download the `_genomic.fna.gz` file using `wget`
 
+**Question 1**: This one isn't really a question, but you can see the code needed for these steps in the answers section if you need to!
+
 Now we'll combine these two files into one:
 ```
 cat GCF_016699485.2_bGalGal1.mat.broiler.GRCg7b_genomic.fna.gz GCF_000819615.1_ViralProj14015_genomic.fna.gz > chicken_Gallusgallus_phiX174.fna.gz
@@ -227,9 +221,9 @@ We'll also run the following to get counts of how many reads we had in each file
 kneaddata_read_count_table --input kneaddata_out --output kneaddata_read_counts.txt
 ```
 
-**Question 3:** Take a look at this file. Are there any surprises? Which of the output files in `kneaddata_out` will you use for analysis?
+**Question 2:** Take a look at this file. Are there any surprises? Which of the output files in `kneaddata_out` will you use for analysis?
 
-**Question 4:** How many reads are in each sample?
+**Question 3:** How many reads are in each sample before and after KneadData?
 
 We'll move the other output files that we're not interested into a new folder:
 ```
@@ -237,7 +231,7 @@ mkdir kneaddata_out/contam_seq
 mv kneaddata_out/*_contam*.fastq kneaddata_out/contam_seq
 ```
 
-## Generating Taxonomic Profiles
+## 2. Generating Taxonomic Profiles
 
 ### Annotation with Kraken2/Bracken
 
@@ -319,7 +313,7 @@ parallel -j 1 --eta 'metaphlan --bowtie2db CHOCOPhlAn_201901 --input_type fastq 
 
 This might take a while to run, so move on to the next step while this runs and then come back to this after. 
 
-## Working in RStudio
+## 3. Visualisation of results in R
 
 Now we'll go to RStudio server: `http://##.uhn-hpc.ca:8080` (remember to replace ## with your own instance number). If you weren't in the beginner microbiome workshop, you may be prompted to enter your username and password. It will also take a little while to log in the first time, but will be quicker afterwards. 
 
@@ -427,14 +421,14 @@ Now we can take a look at how many reads have been classified within our samples
 sample_sums(physeq_bracken_genus)
 print(c("Minimum sample size:",min(sample_sums(physeq_bracken_genus)), "Maximum sample size:", max(sample_sums(physeq_bracken_genus))))
 ```
-**Question**: Roughly what proportion of the reads you have in the samples after KneadData have been classified? Is this surprising to you? 
+**Question 4**: Roughly what proportion of the reads you have in the samples after KneadData have been classified? Is this surprising to you? 
 **Remember that you can look in the `kneaddata_read_counts.txt` file to see how many reads the files all ended up with!**
 
 It's also always good to have a look at a rarefaction curve. This tells us about whether we've sequenced our samples sufficiently to capture all of the diversity within them:
 ```
 rarecurve(as.data.frame(t(otu_table(physeq_bracken_genus))), step=50,cex=0.5,label=TRUE, ylim = c(1,800))
 ```
-**Question**: How do these look to you? If these were your samples, would you be happy with these?
+**Question 5**: How do these look to you? If these were your samples, would you be happy with these?
 
 Let's also take a look at the number of reads assigned to each taxon within our samples:
 ```
@@ -456,7 +450,7 @@ Let's take a look at the rarefaction curves again:
 ```
 rarecurve(as.data.frame(t(otu_table(physeq_bracken_genus))), step=50,cex=0.5,label=TRUE, ylim = c(1,150))
 ```
-**Question**: How do you feel about the samples now?
+**Question 6**: How do you feel about the samples now?
 
 Next we'll rarefy the samples prior to our diversity calculations - the number of classified reads varies a lot between our different samples!
 ```
@@ -479,7 +473,7 @@ First, we'll look at the alpha diversity:
 ```
 plot_richness(physeq = rarefied_bracken_genus, x="group", color = "group", measures = c("Observed", "Shannon", "Fisher", "Simpson")) + geom_boxplot() +theme(axis.text.x = element_text(angle = 45, vjust = 1, hjust=1))
 ```
-**Question**: What do you notice about the alpha diversity differences between the samples?
+**Question 7**: What do you notice about the alpha diversity differences between the samples?
 
 Now we'll convert the non-rarefied phyloseq object to relative abundance:
 ```
@@ -492,7 +486,7 @@ ordination<-ordinate(relabun_bracken_genus, "PCoA", "bray")
 plot_ordination(relabun_bracken_genus, ordination, color = "group") +
   geom_point(size=10, alpha=0.1) + geom_point(size=5) + stat_ellipse(type = "t", linetype = 2) + theme(text = element_text(size = 20)) +  ggtitle("Beta Diversity", subtitle = "Bray-Curtis dissimilarity")
 ```
-**Question**: do the samples group how you expected them to based on their alpha diversity?
+**Question 8**: do the samples group how you expected them to based on their alpha diversity?
 
 Next we'll make a bar plot. Plotting all 112 of the taxa on a barplot is a bit useless, so first we'll filter to include only the 20 most abundant genera:
 ```
@@ -500,7 +494,7 @@ relabun_bracken_genus_top<-prune_taxa(names(sort(taxa_sums(relabun_bracken_genus
 
 plot_bar(relabun_bracken_genus_top, fill="ta1") + facet_wrap(c(~group), scales="free_x", nrow=1) + theme(legend.text=element_text(size=5), legend.key.size = unit(0.3, "cm")) + guides(fill=guide_legend(ncol=1))
 ```
-**Question**: What do you notice about the composition of these samples? What are the samples from the Non-Bacteroides group dominated by?
+**Question 9**: What do you notice about the composition of these samples? What are the samples from the Non-Bacteroides group dominated by?
 
 Often heatmaps are a little easier to look at than a stacked barplot, and it's easier to see differences between samples:
 ```
@@ -513,7 +507,7 @@ That was the plotting inside phyloseq, but sometimes we also want a dendrogram t
 heatmap(otu_table(relabun_bracken_genus_top))
 ```
 Note that this has just clustered our taxa together, and the tree that we see for the genera is not a phylogenetic tree!
-**Question**: What can you notice about our samples now? Particularly the taxonomic composition of the Non-Bacteroides samples?
+**Question 10**: What can you notice about our samples now? Particularly the taxonomic composition of the Non-Bacteroides samples?
 
 ### Now lets do the same with the MetaPhlAn3 output
 
@@ -594,7 +588,7 @@ ordination<-ordinate(physeq_metaphlan_genus, "PCoA", "bray")
 plot_ordination(physeq_metaphlan_genus, ordination, color = "group") +
   geom_point(size=10, alpha=0.1) + geom_point(size=5) + stat_ellipse(type = "t", linetype = 2) + theme(text = element_text(size = 20)) +  ggtitle("Beta Diversity", subtitle = "Bray-Curtis dissimilarity")
 ```
-**Question**: Are these results for alpha and beta diversity as you expect them to be from the Kraken/Bracken results?
+**Question 11**: Are these results for alpha and beta diversity as you expect them to be from the Kraken/Bracken results?
 
 We don't have very many taxa in our MetaPhlAn3 output, so we won't bother filtering this before plotting the stacked barplot:
 ```
@@ -611,6 +605,7 @@ And the second one:
 ```
 heatmap(otu_table(physeq_metaphlan_genus))
 ```
+**Question 12**: What do you notice here compared with the Kraken/Bracken results?
 
 ### Combine Kraken and MetaPhlAn output
 
@@ -638,7 +633,7 @@ grid.arrange(plot1, plot2, ncol=2)
 ```
 Does this look weird? Click the little button on the right between the code and the plot to "Show in new window". 
 
-**Question**: Anything surprising here? What do you notice about the two plots? 
+**Question 13**: Anything surprising here? What do you notice about the two plots? 
 
 We had included all of the taxa previously, but Bracken has a lot more genera identified than MetaPhlAn. So we'll filter the Bracken output to be a little more similar: 
 ```
@@ -664,8 +659,53 @@ And look at the heatmap:
 heatmap(otu_table(physeq_combined))
 ```
 
-**Question**: What differences do you notice between the two classifiers? Why might this be?
+**Question 14**: What differences do you notice between the two classifiers?
 
 
 ## Answers
 
+**Question 1**: This one isn't really a question, but you can see the code needed for these steps in the answers section if you need to!
+```
+grep "phiX174" assembly_summary_refseq.txt 
+#go to https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/819/615/GCF_000819615.1_ViralProj14015/
+wget https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/819/615/GCF_000819615.1_ViralProj14015/GCF_000819615.1_ViralProj14015_genomic.fna.gz
+```
+
+**Question 2:** Take a look at this file. Are there any surprises? Which of the output files in `kneaddata_out` will you use for analysis?
+Nope! There are no samples where we seem to lost a really large number of reads at any step - we don't lose many reads that couldn't be trimmed (difference between `raw single` and `trimmed single`), and not too many of the reads are host-associated (difference between `trimmed single` and `decontaminated chicken_Gallusgallus_phiX174 single`). We'll use the `sample_kneaddata.fastq` files for analysis, and not the `sample_kneaddata_chicken_Gallusgallus_phiX174_bowtie2_contam.fastq` files. 
+
+**Question 3:** How many reads are in each sample?
+The original number of reads per sample ranges between 931,686 and 1,017,130 (average 964,187) and after KneadData ranges between 912,712 and 998,264 (average 950,470). 
+
+**Question 4**: Roughly what proportion of the reads you have in the samples after KneadData have been classified? Is this surprising to you? 
+We have between 52,405 (`min(sample_sums(physeq_bracken_genus))`) and 446,368 (`max(sample_sums(physeq_bracken_genus))`) - average 221,440 (`mean(sample_sums(physeq_bracken_genus))`). 221,440/950,470 = ~23% of reads classified. This does seem relatively low, although it's not uncommon for only a small proportion of the reads in samples not from humans (i.e. from less well-characterised environments) to be classified. In this case, it's likely mainly due to the really small database that we've used for taxonomic classification. We've used an 8GB database due to the constraints of these AWS instances, but we recommend using the largest database that you possibly can - the ones that we typically use in our lab are 800GB-1.1TB in size. 
+
+**Question 5**: How do these look to you? If these were your samples, would you be happy with these?
+These curves don't look great - they don't saturate at all.
+
+**Question 6**: How do you feel about the samples now?
+This is much better - and we can see that our sample rarefaction curves not being saturated is down to these very low abundance taxa. While some of them could be important, anything present at abundances this low could be due to false-positive noise, and we didn't do any filtering with Bracken. 
+
+**Question 7**: What do you notice about the alpha diversity differences between the samples?
+There are huge differences between our Bacteroides and Non-Bacteroides sample groups. The samples in the Bacteroides group have much lower diversity than the Non-Bacteroides samples. 
+
+**Question 8**: do the samples group how you expected them to based on their alpha diversity?
+Yes. All of the Bacteroides samples group away from the Non-Bacteroides samples, which isn't surprising based on how different their alpha diversity is. 
+
+**Question 9**: What do you notice about the composition of these samples? What are the samples from the Non-Bacteroides group dominated by?
+The Bacteroides samples have very low abundance of anything other than Bacteroides, while the Non-Bacteroides samples have many other genera also present. There isn't really any one genus that dominates the Non-Bacteroides samples, although a couple do seem to have high Escherichia. 
+
+**Question 10**: What can you notice about our samples now? Particularly the taxonomic composition of the Non-Bacteroides samples?
+There is very little of anything but Bacteroides in the Bacteroides samples. The Non-Bacteroides are not particularly similar to one-another, with a range of taxa present in mid-high abundances in each of them. 
+
+**Question 11**: Are these results for alpha and beta diversity as you expect them to be from the Kraken/Bracken results?
+Yes - the Bacteroides and Non-Bacteroides samples are still separating from one another and the alpha diversity is much lower in Bacteroides than Non-Bacteroides samples.
+
+**Question 12**: What do you notice here compared with the Kraken/Bracken results?
+These samples are very sparse! Lots of the taxa are only identified in one or a few samples. This is one of the draw-backs of the marker-gene approach used by MetaPhlAn - we can typically be very confident in the taxa that it identifies as present, but it is likely to miss lots of taxa, too (low recall, high precision). 
+
+**Question 13**: Anything surprising here? What do you notice about the two plots? 
+Jaccard distance only takes into account presence/absence of taxa, while Bray-Curtis also accounts for abundance. It's surprising how similar the two groups (Bacteroides/Non-Bacteroides) look with Bray-Curtis when they are so different with Jaccard, but this means that the most abundant taxa must be similar between the two different classification methods. 
+
+**Question 14**: What differences do you notice between the two classifiers?
+The Bacteroides samples look very similar between the two methods, but the Non-Bacteroides samples seem to be more different. Escherichia seems to dominate three MetaPhlAn samples but only two Kraken samples. There are lots of other differences too! See if you can come up with some explanations for these differences. 
