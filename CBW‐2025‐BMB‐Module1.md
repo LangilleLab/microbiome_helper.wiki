@@ -43,10 +43,10 @@ Next, you’ll need to change directory to where your key file is stored. Locate
 
 Then, go to your Terminal window (search for “Terminal” in Launchpad).
 
-You can just remove the CBW.pem from the end to get the file path. E.g., my full path name that I copied is `/Users/robynwright/Dropbox/Langille_Lab_postdoc/CBW_2024/student_test/CBW.pem`, so:
+You can just remove the CBW.pem from the end to get the file path. E.g., my full path name that I copied is `/Users/robynwright/Downloads/CBW.pem`, so:
 
 ```
-cd /Users/robynwright/Dropbox/Langille_Lab_postdoc/CBW_2024/student_test/
+cd /Users/robynwright/Downloads/
 ```
 
 Then run:
