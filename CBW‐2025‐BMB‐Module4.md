@@ -740,34 +740,6 @@ physeq_net <- prune_taxa(correct_taxa_names, physeq_filtered)
 plot_network(ig2.mb, physeq_net, type='taxa', color='ta3', label=NULL)
 ```
 
-Commands for spearman coef:
-```
-# Transform to relative abundance
-physeq_rel <- transform_sample_counts(physeq_filtered, function(x) x / sum(x))
-
-# Convert to data frame (taxa x samples)
-otu_rel <- as.data.frame(otu_table(physeq_rel))
-if (taxa_are_rows(physeq_rel)) {
-  otu_rel <- t(otu_rel)
-}
-
-# Compute Spearman correlation matrix
-cor_mat <- cor(otu_rel, method = "spearman")
-
-# Create adjacency matrix by thresholding (e.g., r > 0.6)
-adj_mat <- cor_mat
-adj_mat[abs(adj_mat) < 0.6] <- 0   # keep only strong correlations
-diag(adj_mat) <- 0                 # remove self-loops
-
-# Convert to igraph
-ig_spear <- graph_from_adjacency_matrix(adj_mat, mode = "undirected", weighted = TRUE, diag = FALSE)
-
-# Match node names to phyloseq taxa
-physeq_spear <- prune_taxa(V(ig_spear)$name, physeq_small)
-
-# Plot network with ta3 as color (no labels)
-plot_network(ig_spear, physeq_spear, type = "taxa", color = "ta3", label = NULL)
-```
 
 
 # Answers
