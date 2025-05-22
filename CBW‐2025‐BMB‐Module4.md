@@ -706,40 +706,163 @@ text will go here :)
 
 Here are the commands for spiec-easi:
 ```
-# Define thresholds to subset the dataset
-min_prev <- 0.05   # Minimum prevalence ≥5%
-min_abun <- 0.001  # Minimum relative abundance ≥0.1%
+# === Step 1: Indicator species analysis ===
+cat("Running indicator species analysis...\n")
 
-# Calculate prevalence (fraction of samples where ASV is non-zero)
+# Transpose OTU table to samples x taxa
+otu_mat <- as.data.frame(t(otu_table(physeq)))
+
+# Extract treatment vector
+group_vector <- sample_data(physeq)$treatment
+
+# Run multipatt
+set.seed(123)
+indval_res <- multipatt(otu_mat, group_vector, func = "IndVal.g", duleg = TRUE, control = how(nperm = 999))
+
+cat("Indicator species analysis complete.\n")
+print(summary(indval_res))
+
+# Extract significant ASVs
+sig_hits <- indval_res$sign
+sig_asvs <- rownames(sig_hits)[which(sig_hits$p.value <= 0.05)]
+
+# Assign indicator group based on specificity columns
+asv_indicator_group <- apply(sig_hits[sig_asvs, c("s.Forest", "s.Managed")], 1, function(x) {
+    if (x["s.Forest"] == 1 && x["s.Managed"] == 0) return("Forest")
+    if (x["s.Forest"] == 0 && x["s.Managed"] == 1) return("Managed")
+    return("Both")
+})
+
+# Named vector of ASV → group
+indicator_vector <- setNames(asv_indicator_group, sig_asvs)
+
+# === Step 2: Filter by prevalence and abundance ===
+cat("Filtering phyloseq object by prevalence and abundance...\n")
+
+min_prev <- 0.05
+min_abun <- 0.001
+
+# Prevalence
 prev_df <- apply(otu_table(physeq), 1, function(x) sum(x > 0) / length(x))
 
-# Calculate relative abundance
+# Relative abundance
 rel_abun <- transform_sample_counts(physeq, function(x) x / sum(x))
 mean_abun <- taxa_sums(rel_abun) / nsamples(physeq)
 
-# Logical filter
+# Logical filtering
 keep_taxa <- (prev_df >= min_prev) & (mean_abun >= min_abun)
 
-# Subset phyloseq object
+# Subset
 physeq_filtered <- prune_taxa(keep_taxa, physeq)
+cat("Remaining taxa after filtering:", ntaxa(physeq_filtered), "\n")
 
-# Run SpiecEasi on filtered phyloseq object
-se.mb.16s <- spiec.easi(physeq_filtered, method='mb',
-                        lambda.min.ratio=1e-2, nlambda=20,
-                        pulsar.params=list(rep.num=50, ncores=3))
+# === Step 3: Run SpiecEasi ===
+cat("Running SpiecEasi...\n")
 
-# Convert adjacency matrix to igraph
+se.mb.16s <- spiec.easi(physeq_filtered, method = 'mb',
+                        lambda.min.ratio = 1e-2, nlambda = 20,
+                        pulsar.params = list(rep.num = 50, ncores = 3))
+
+cat("SpiecEasi complete.\n")
+
+# === Step 4: Extract and rename graph ===
 ig2.mb <- adj2igraph(getRefit(se.mb.16s))
 
-# Fix: map numeric node names back to ASV IDs
+# Replace numeric node names with actual ASV IDs
 correct_taxa_names <- taxa_names(physeq_filtered)[as.integer(igraph::V(ig2.mb)$name)]
 igraph::V(ig2.mb)$name <- correct_taxa_names
 
-# Subset phyloseq object to just taxa in the network
+# Prune phyloseq object to match taxa in network
 physeq_net <- prune_taxa(correct_taxa_names, physeq_filtered)
 
-# Plot the network with no node labels
-plot_network(ig2.mb, physeq_net, type='taxa', color='ta3', label=NULL)
+# Add indicator status as a tax_table column (NA if not an indicator)
+indicator_status <- indicator_vector[taxa_names(physeq_net)]
+tax_table(physeq_net) <- cbind(tax_table(physeq_net), Indicator = indicator_status)
+
+# === Step 5: Plot ===
+cat("Plotting network...\n")
+
+# === Shared setup ===
+set.seed(42)
+layout_fr <- layout_with_fr(ig2.mb)
+
+# --- Indicator plot ---
+cat("Saving Indicator network...\n")
+pdf(paste(folder, "network_indicator.pdf", sep=""), width = 7, height = 6)
+
+indicator_vals <- tax_table(physeq_net)[igraph::V(ig2.mb)$name, "Indicator"]
+indicator_vals[is.na(indicator_vals)] <- "Not significant"
+indicator_factor <- factor(indicator_vals)
+colors_ind <- scales::hue_pal()(length(levels(indicator_factor)))
+node_colors_ind <- colors_ind[as.integer(indicator_factor)]
+
+par(mar = c(4, 4, 4, 8))
+par(xpd = TRUE)
+plot(ig2.mb,
+     layout = layout_fr,
+     vertex.label = NA,
+     vertex.color = node_colors_ind,
+     vertex.size = 5,
+     edge.color = "gray80",
+     main = "Indicator Status")
+legend("topright", inset = c(-0.35, 0), legend = levels(indicator_factor),
+       col = colors_ind, pch = 19, pt.cex = 1.5, bty = "n", title = "Indicator")
+
+dev.off()
+
+# --- ta3 plot ---
+cat("Saving ta3 network...\n")
+pdf(paste(folder, "network_ta3.pdf", sep=""), width = 9, height = 6)
+
+ta3_vals <- tax_table(physeq_net)[igraph::V(ig2.mb)$name, "ta3"]
+ta3_vals[is.na(ta3_vals)] <- "Unclassified"
+ta3_factor <- factor(ta3_vals)
+colors_ta3 <- scales::hue_pal()(length(levels(ta3_factor)))
+node_colors_ta3 <- colors_ta3[as.integer(ta3_factor)]
+
+par(mar = c(4, 4, 4, 8))
+par(xpd = TRUE)
+plot(ig2.mb,
+     layout = layout_fr,
+     vertex.label = NA,
+     vertex.color = node_colors_ta3,
+     vertex.size = 5,
+     edge.color = "gray80",
+     main = "ta3 Taxonomy Rank")
+legend("topright", inset = c(-0.18, 0), legend = levels(ta3_factor),
+       col = colors_ta3, pch = 19, pt.cex = 1.5, bty = "n", title = "ta3")
+
+dev.off()
+
+# --- Panel figure ---
+cat("Saving combined panel figure...\n")
+pdf(paste(folder, "network_panel.pdf", sep=""), width = 18, height = 6)
+par(mfrow = c(1, 2), mar = c(4, 4, 4, 8), xpd = TRUE)
+
+# Left panel: Indicator
+plot(ig2.mb,
+     layout = layout_fr,
+     vertex.label = NA,
+     vertex.color = node_colors_ind,
+     vertex.size = 5,
+     edge.color = "gray80",
+     main = "Indicator Status")
+legend("topright", inset = c(-0.05, 0), legend = levels(indicator_factor),
+       col = colors_ind, pch = 19, pt.cex = 1.2, bty = "n", title = "Indicator")
+
+# Right panel: ta3
+plot(ig2.mb,
+     layout = layout_fr,
+     vertex.label = NA,
+     vertex.color = node_colors_ta3,
+     vertex.size = 5,
+     edge.color = "gray80",
+     main = "ta3 Taxonomy Rank")
+legend("topright", inset = c(-0.18, 0), legend = levels(ta3_factor),
+       col = colors_ta3, pch = 19, pt.cex = 1.2, bty = "n", title = "ta3")
+
+dev.off()
+cat("All plots saved.\n")
 ```
 
 
