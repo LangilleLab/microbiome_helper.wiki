@@ -119,6 +119,8 @@ library(stringr)
 library(vegan)
 library(stats)
 library(SpiecEasi)
+library(indicspecies)
+library(igraph)
 ```
 You'll notice that in each of these, we use the ```library()``` command, and inside the brackets we give the name of the package. We've already installed these packages for you, but in most cases these could be installed by *e.g.,* ```install.packages("tidyr")```. In some cases, they might be installed using another package, BiocManager, *e.g.,* ```BiocManager::install("ALDEx2")```. If you're unsure, you can always google how to install a package and you can usually find the code to copy and paste, *e.g.,* "r install aldex2". You could also try typing ```??aldex2``` into the console and see what comes up. It should give you some information about that package.
 
