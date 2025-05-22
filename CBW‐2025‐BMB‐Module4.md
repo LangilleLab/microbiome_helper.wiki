@@ -702,11 +702,11 @@ You'll see that these are all quite low abundance (<1% abundance), but they do a
 
 text will go here :)
 
-Here are the commands:
+Here are the commands for spiec-easi:
 ```
 # Define thresholds to subset the dataset
 min_prev <- 0.05   # Minimum prevalence ≥5%
-min_abun <- 0.001  # Minimum relative abundance ≥0.05%
+min_abun <- 0.001  # Minimum relative abundance ≥0.1%
 
 # Calculate prevalence (fraction of samples where ASV is non-zero)
 prev_df <- apply(otu_table(physeq), 1, function(x) sum(x > 0) / length(x))
@@ -721,13 +721,52 @@ keep_taxa <- (prev_df >= min_prev) & (mean_abun >= min_abun)
 # Subset phyloseq object
 physeq_filtered <- prune_taxa(keep_taxa, physeq)
 
-# Run SpiecEasi on phyloseq object
+# Run SpiecEasi on filtered phyloseq object
 se.mb.16s <- spiec.easi(physeq_filtered, method='mb',
                         lambda.min.ratio=1e-2, nlambda=20,
-                        pulsar.params=list(rep.num=50, ncores=3)
-                        )
+                        pulsar.params=list(rep.num=50, ncores=3))
+
+# Convert adjacency matrix to igraph
 ig2.mb <- adj2igraph(getRefit(se.mb.16s))
-plot_network(ig2.mb, physeq_filtered, type='taxa', color="ta3")
+
+# Fix: map numeric node names back to ASV IDs
+correct_taxa_names <- taxa_names(physeq_filtered)[as.integer(igraph::V(ig2.mb)$name)]
+igraph::V(ig2.mb)$name <- correct_taxa_names
+
+# Subset phyloseq object to just taxa in the network
+physeq_net <- prune_taxa(correct_taxa_names, physeq_filtered)
+
+# Plot the network with no node labels
+plot_network(ig2.mb, physeq_net, type='taxa', color='ta3', label=NULL)
+```
+
+Commands for spearman coef:
+```
+# Transform to relative abundance
+physeq_rel <- transform_sample_counts(physeq_filtered, function(x) x / sum(x))
+
+# Convert to data frame (taxa x samples)
+otu_rel <- as.data.frame(otu_table(physeq_rel))
+if (taxa_are_rows(physeq_rel)) {
+  otu_rel <- t(otu_rel)
+}
+
+# Compute Spearman correlation matrix
+cor_mat <- cor(otu_rel, method = "spearman")
+
+# Create adjacency matrix by thresholding (e.g., r > 0.6)
+adj_mat <- cor_mat
+adj_mat[abs(adj_mat) < 0.6] <- 0   # keep only strong correlations
+diag(adj_mat) <- 0                 # remove self-loops
+
+# Convert to igraph
+ig_spear <- graph_from_adjacency_matrix(adj_mat, mode = "undirected", weighted = TRUE, diag = FALSE)
+
+# Match node names to phyloseq taxa
+physeq_spear <- prune_taxa(V(ig_spear)$name, physeq_small)
+
+# Plot network with ta3 as color (no labels)
+plot_network(ig_spear, physeq_spear, type = "taxa", color = "ta3", label = NULL)
 ```
 
 
