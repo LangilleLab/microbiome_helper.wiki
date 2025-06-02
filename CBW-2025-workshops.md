@@ -2,7 +2,7 @@ Between May 26-30 2025 we are running workshops with [Canadian Bioinformatics Wo
 
 All course materials CBW makes all course materials and lectures available online after the workshops finish:
 
-[Beginner Microbiome Analysis](https://bioinformaticsdotca.github.io/BMB_2025/)
+[Beginner Microbiome Analysis](https://bioinformaticsdotca.github.io/BMB_2025/)\
 [Advanced Microbiome Analysis](https://bioinformaticsdotca.github.io/AMB_2025/)
 
 These workshops will be similar to the [CBW 2024 workshops](https://github.com/LangilleLab/microbiome_helper/wiki/CBW-2024-workshops) that we ran. On that linked page, I provided some additional information and links to each of the module components to explain this for anyone that didn't attend the CBW workshop.
