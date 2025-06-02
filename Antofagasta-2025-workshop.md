@@ -1,4 +1,4 @@
-This page will provide an overview of the bioinformatics workshop taking place in Antofogasta, Chile, between June 17-20 and 23-25, 2025. 
+This page will provide an overview of the bioinformatics workshop taking place in Antofagasta, Chile, between June 17-20 and 23-25, 2025. 
 
 **Instructor:** Robyn Wright
 
