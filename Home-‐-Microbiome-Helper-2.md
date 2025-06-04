@@ -20,8 +20,8 @@ In this, we plan to have:
 * Setting up an AWS instance for your analysis
 
 ## Tutorial data
-* 16S/amplicon Illumina
-* 16S/amplicon PacBio
+* 16S Illumina
+* 16S PacBio
 * Metagenome Illumina
 * Metagenome PacBio
 
