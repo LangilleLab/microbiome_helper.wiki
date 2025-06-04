@@ -31,11 +31,9 @@ We are using samples from this study:
 
 This study contains samples that were simulated with long and short reads to represent different environments, and these can all be downloaded from [this page](https://cami-challenge.org/cami-ii/). 
 
-You can choose to use the full samples, or we have sub-sampled these so that they can be run in a shorter timeframe (for workshops, or for testing that methods work). The sub-sampled versions contain both a sub-sample of all reads for read-based taxonomic profiling, or a sub-sample with a few selected taxa for assembly-based analyses. 
+You can choose to use the full samples (and download them as we have done below), or we have sub-sampled these so that they can be run in a shorter timeframe (for workshops, or for testing that methods work). The sub-sampled versions contain both a sub-sample of all reads for read-based taxonomic profiling, or a sub-sample with a few selected taxa for assembly-based analyses. 
 
 - [View metagenome data](http://kronos.pharmacology.dal.ca/public_files/MH2/metagenome/)
-- Download Marine long reads (full)
-- Download Marine short reads (full)
 - Download Marine long reads (sub-sampled for read-based analyses)
 - Download Marine long reads (sub-sampled for assembly)
 - [Download Marine short reads (sub-sampled for read-based analyses)](http://kronos.pharmacology.dal.ca/public_files/MH2/metagenome/marine/short_read/subsampled_reads/reads.tar.gz)
