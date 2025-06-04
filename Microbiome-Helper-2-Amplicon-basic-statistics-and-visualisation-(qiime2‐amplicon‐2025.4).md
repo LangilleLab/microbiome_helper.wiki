@@ -50,7 +50,7 @@ qiime diversity alpha-group-significance \
   --o-visualization diversity/shannon_compare_groups.qzv
 ```
 
-*Hint: you will need to change this command for the other alpha diversity metrics. You can see the other metrics available by running `ls diversity/*_vector.qza`*.
+> You will need to change this command for the other alpha diversity metrics. You can see the other metrics available by running `ls diversity/*_vector.qza`.
 
 Note that you can also export (see below) this or any other diversity metric file (ending in *.qza*) and analyze them with a different program.
 
