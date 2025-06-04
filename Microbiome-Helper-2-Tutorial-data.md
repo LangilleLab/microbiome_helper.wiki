@@ -15,7 +15,7 @@ This study contains both full-length (PacBio) and V4-V5 region (Illumina) 16S rR
 
 If you just want to run through the tutorials, then you can download the data to your laptop/server like so.
 
-Illumina:
+**Illumina**:
 ```
 mkdir arctic_ocean_illumina/
 cd arctic_ocean_illumina/
@@ -27,6 +27,7 @@ tar -xvf raw_data.tar.gz
 rm raw_data.tar.gz
 ```
 
+**PacBio**:
 ```
 mkdir arctic_ocean_pacbio/
 cd arctic_ocean_pacbio/
