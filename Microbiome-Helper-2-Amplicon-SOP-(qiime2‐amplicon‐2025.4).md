@@ -477,7 +477,7 @@ We also have a few taxonomic classifiers available, some of these we have downlo
 
 <details>
   <summary><h4>Building your own classifier</h4></summary>
-We will add details here later!
+We will add details here later! For now, you can view a previous version of these commands [here](https://github.com/LangilleLab/microbiome_helper/wiki/Creating-QIIME-2-Taxonomic-Classifiers).
 </details>
 
 ### 3.2 Run taxonomic classification
