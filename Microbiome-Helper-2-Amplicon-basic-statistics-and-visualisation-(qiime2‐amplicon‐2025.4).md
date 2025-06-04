@@ -96,3 +96,7 @@ qiime composition ancom \
   --m-metadata-column METADATA_CATEGORY \
   --output-dir ancom_output
 ```
+
+## 5. Phylogenetic Robust Aitchison PCA
+
+New approaches to calculating beta diversity are still being invented. For example, Phylogenetic Robust Aitchison PCA (RPCA) aims to account for both the compositional and phyogenetic nature of microbiome data can be run using the `gemelli` toolbox. If you want to explore this option, you can find instructions for installing `gemelli` [here](https://github.com/biocore/gemelli?tab=readme-ov-file) (you can install it directly into your QIIME2 environment), and follow the tutorial for running it [here](https://github.com/biocore/gemelli/blob/master/ipynb/tutorials/Phylogenetic-RPCA-moving-pictures.ipynb). Installing and trying out new tools and methods is an important part of bioinformatics!
