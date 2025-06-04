@@ -1,6 +1,21 @@
 We have been continually been updating our SOPs and workflows, and as they are now substantially different than they were at the time of publication and release of Microbiome Helper (2017), we will be working on updating our scripts, SOPs, workflows and tutorials for a second release of Microbiome Helper (i.e., Microbiome Helper 2). 
 
+The idea is that there will be a lot of different workflows for analyses that we often carry out. These cover both marker gene (e.g. 16S, 18S, ITS as well as others) and metagenomic sequencing. Some parts of this are "core", but some parts will depend on what you want to get from your data and what your questions are. This is not a comprehensive list of all of the options that are out there!! These are some tools that we use the most, but there are many others out there - we encourage you to do your own research and decide which is the best for your purposes. 
+
+For example, for metagenome analyses, you may want to do:
+- Initial pre-processing and QC (core)
+- Taxonomic annotation with Kraken
+- Checking coverage of obtained annotations
+
+Or you may want to do:
+- Initial pre-processing and QC (core)
+- Annotation of reads with CARD RGI 
+- MAG assembly, binning, and curation with Anvi'o
+- Annotation of contigs with CARD RGI
+
 We will update this page as we work on these different aspects. 
+
+We also plan to make available both an "image" that has all current versions of programs pre-installed and is more-or-less ready to use, as well as instructions on setting up a computing environment for yourself. 
 
 In this, we plan to have:
 
@@ -26,32 +41,33 @@ In this, we plan to have:
 * Metagenome long-read
 
 ## Amplicon workflows
-* [Basic Amplicon workflow](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Amplicon-SOP-(qiime2%E2%80%90amplicon%E2%80%902025.4)) (Illumina and PacBio)
-* [Basic statistics and visualisation](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Amplicon-basic-statistics-and-visualisation-(qiime2%E2%80%90amplicon%E2%80%902025.4))
+* [Basic Amplicon workflow](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Amplicon-workflow) (Illumina and PacBio)
+* [Basic statistics and visualisation](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Amplicon-basic-statistics-and-visualisation)
 * [Functional prediction with PICRUSt2](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-PICRUSt2)
 
 ## Metagenomics initial pre-processing and QC
-* [Metagenomics Standard Operating Procedure Initial Steps](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Metagenomics-Standard-Operating-Procedure-Initial-Steps)
+* [Metagenomics initial Steps](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Metagenomics-initial-Steps)
 
 ## Metagenomic taxonomic annotation
-* Annotation of reads with Kraken2
-* Annotation with MetaPhlAn
-* Making Kraken2 and Bracken databases
-* Checking coverage of obtained annotations
-* Getting a tree for reads
+* [Annotation of reads with Kraken2 (and taxonomic profiling with Bracken)](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Annotation-of-reads-with-Kraken2-(and-taxonomic-profiling-with-Bracken))
+* [Taxonomic profiling with MetaPhlAn](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Annotation-with-MetaPhlAn)
+* [Taxonomic profiling with Sylph](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Taxonomic-profiling-with-Sylph)
+* [Making Kraken2 and Bracken databases](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Making-Kraken2-and-Bracken-databases)
+* [Checking coverage of obtained annotations](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Checking-coverage-of-obtained-annotations)
+* [Getting a tree for reads](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Getting-a-phylogenetic-taxonomic-tree-(metagenome))
 
 ## Metagenomic functional annotation
-* MMSeqs2
-* CARD RGI
-* Linking this with taxonomy
-* HUMAnN
+* [Annotation of reads with MMSeqs2](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Annotation-of-reads-with-MMSeqs2)
+* [Annotation of reads/contigs with CARD RGI](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Annotation-of-reads-contigs-with-CARD-RGI)
+* [Linking functions with taxonomy](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Linking-functions-with-taxonomy)
+* [Functional profiling with HUMAnN](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Functional-profiling-with-HUMAnN)
 * [Obtaining annotations for gene of interest with HMM](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Functional-annotation-of-metagenomic-reads-with-HMMs), including:
     * Making HMMs of gene of interest
     * Running HMMs with single copy genes
     * Normalising output to gene lengths
 
 ## MAGs
-* MAG assembly, binning, and curation with Anvi'o
+* [MAG assembly, binning, and curation with Anvi'o](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-MAG-assembly,-binning,-and-curation-with-Anvi'o)
 
 ## Analysis workflow
 * Importing data:
