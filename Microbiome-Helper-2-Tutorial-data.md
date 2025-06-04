@@ -36,7 +36,8 @@ You can choose to use the full samples, or we have sub-sampled these so that the
 - [View metagenome data](http://kronos.pharmacology.dal.ca/public_files/MH2/metagenome/)
 - Download Marine long reads (full)
 - Download Marine short reads (full)
-- Download Marine long reads (sub-sampled)
+- Download Marine long reads (sub-sampled for read-based analyses)
+- Download Marine long reads (sub-sampled for assembly)
 - [Download Marine short reads (sub-sampled for read-based analyses)](http://kronos.pharmacology.dal.ca/public_files/MH2/metagenome/marine/short_read/subsampled_reads/reads.tar.gz)
 - [Download Marine short reads (sub-sampled for assembly)](http://kronos.pharmacology.dal.ca/public_files/MH2/metagenome/marine/short_read/subsampled_reads/for_assembly.tar.gz)
 
