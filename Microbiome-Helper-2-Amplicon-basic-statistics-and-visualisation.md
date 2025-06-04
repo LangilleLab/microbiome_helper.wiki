@@ -2,6 +2,8 @@
 **Modifications by:** <br>
 **Based on initial versions by:** This part was initially based on the Amplicon SOP V2, but has been used in previous workshops designed by Diana Haider, Robert Beiko, Monica Alvaro Fuss, Juan Santana and Robyn Wright. 
 
+> Please note: We think that everything here should work, but we are still testing/developing this so use with caution :)
+
 ## Introduction
 
 Here we will explore examples of downstream analyses used to draw biological insights from these data. The workflow described is integrated into the latest release of QIIME 2 (Quantitative Insights into Microbial Ecology, version 2025.4). As introduced in Module 2, this widely used microbiome bioinformatics platform is built around user-developed software packages called plugins, which operate on QIIME 2 artifact files (with the .qza extension). 
