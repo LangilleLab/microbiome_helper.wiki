@@ -25,7 +25,8 @@ In this, we plan to have:
 * [Setting up environments for analysis/installation of all programs](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Setting-up-environments-for-analysis)
 
 ## Introduction to Unix
-* Brief introduction to the command line
+
+* [Brief introduction to the command line](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Brief-introduction-to-the-command-line)
 * Other useful things like:
     * tmux
     * scp or other method for downloading from server
