@@ -12,11 +12,11 @@ Many steps in this workflow are the same whether you have sequenced your samples
 
 There are some questions throughout that are designed to make you think about what the steps you are running are doing. The answers provided are for the Arctic Ocean [tutorial data](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Tutorial-data). 
 
-If you use this workflow make sure to keep track of the commands you use locally as this page will be updated over time (see "revisions" above for earlier versions).
+If you use this workflow make sure to keep track of the commands you use locally as this page will be updated over time (see "revisions" above for earlier versions). 
 
 ## QIIME 2 basics
 
-To standardize QIIME 2 analyses and to keep track of provenance (i.e. a list of what commands were previously run to produce a file) a special format is used for all QIIME 2 input and output files called an "artifact" (with the extension QZA).
+To standardize QIIME 2 analyses and to keep track of provenance (i.e. a list of what commands were previously run to produce a file) a special format is used for all QIIME 2 input and output files called an "artifact" (with the extension QZA). In many of these steps, we will also create QIIME 2 files that can be viewed on their [QIIME 2 View](https://view.qiime2.org/) webpage (with the extension QZV). 
 
 # 1. First steps
 
