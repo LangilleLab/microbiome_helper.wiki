@@ -19,11 +19,11 @@ In this, we plan to have:
 * Introduction to Amazon instances and what they are
 * Setting up an AWS instance for your analysis
 
-## Tutorial data
-* 16S Illumina
-* 16S PacBio
-* Metagenome Illumina
-* Metagenome PacBio
+## [Tutorial data](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Tutorial-data)
+* 16S short-read
+* 16S long-read
+* Metagenome short-read
+* Metagenome long-read
 
 ## Amplicon SOPs
 * [Amplicon SOP](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Amplicon-SOP-(qiime2%E2%80%90amplicon%E2%80%902024.10)) (Illumina and PacBio)
