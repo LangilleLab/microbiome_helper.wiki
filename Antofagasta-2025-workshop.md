@@ -71,11 +71,9 @@ June 17-20 and 23-25, 2025
 | Time | Activity |
 | --- | ---- |
 | 9:00-9:30 | Arrival |
-| 9:30-11:00 | Workshop |
 | 11:00-11:30 | Coffee break |
-| 11:30-13:00 | Workshop |
 | 13:00-14:30 | Lunch |
-| 14:30-17:00 | Workshop |
+| 17:00 | Finish for the day |
 
 Note that during the workshop sessions will be a mixture of the instructor walking the participants through the steps involved in microbiome analyses and the participants working through the workshop materials in a self-paced manner, with the instructor available to help them if/when they get stuck. 
 
