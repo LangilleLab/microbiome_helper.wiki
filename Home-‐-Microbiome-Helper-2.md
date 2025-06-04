@@ -34,9 +34,8 @@ In this, we plan to have:
 * [Metagenomics Standard Operating Procedure Initial Steps](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Metagenomics-Standard-Operating-Procedure-Initial-Steps)
 
 ## Metagenomic taxonomic annotation
-* Annotation of short reads with Kraken2 and Bracken
-* Annotation of long reads with Kraken2 (or other?)
-* Annotation with MetaPhlAn (short or long reads)
+* Annotation of reads with Kraken2
+* Annotation with MetaPhlAn
 * Making Kraken2 and Bracken databases
 * Checking coverage of obtained annotations
 * Getting a tree for reads
