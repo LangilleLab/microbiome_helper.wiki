@@ -59,26 +59,25 @@ June 17-20 and 23-25, 2025
 | Day | Date | Session |
 | --- | ---- | ------- |
 | Day 1 | Tuesday June 17th | Marker Gene Analysis Tutorial |
-| Day 2 | Wednesday June 18th | Marker Gene Analysis Case Study |
-| Day 3 | Thursday June 19th | Marker Gene Analysis on own data / Q&A |
+| Day 2 | Wednesday June 18th | Marker Gene Analysis Case Study / own data / Q&A |
+| Day 3 | Thursday June 19th | Marker Gene Analysis Case Study / own data / Q&A |
 | Day 4 | Friday June 20th | Shotgun Metagenome Analysis Tutorial |
-| Day 5 | Monday June 23rd | Shotgun Metagenome Analysis Case Study |
-| Day 6 | Tuesday June 24th, morning | Shotgun Metagenome Analysis Case Study continued |
-| Day 6 | Tuesday June 24th, afternoon | Shotgun Metagenome Analysis on own data / Q&A |
-| Day 7 | Wednesday June 25th | Shotgun Metagenome Analysis on own data / Q&A continued |
+| Day 5 | Monday June 23rd | Shotgun Metagenome Analysis Case Study / own data / Q&A |
+| Day 6 | Tuesday June 24th | Shotgun Metagenome Analysis Case Study / own data / Q&A |
+| Day 7 | Wednesday June 25th | Shotgun Metagenome Analysis Case Study / own data / Q&A |
 
 ### Daily schedule
 
 | Time | Activity |
 | --- | ---- |
 | 9:00-9:30 | Arrival |
-| 9:30-11:00 | Lecture / discussion / going through the steps from the previous day |
+| 9:30-11:00 | Workshop |
 | 11:00-11:30 | Coffee break |
-| 11:30-13:00 | Hands-on analysis |
+| 11:30-13:00 | Workshop |
 | 13:00-14:30 | Lunch |
-| 14:30-17:00 | Hands-on analysis |
+| 14:30-17:00 | Workshop |
 
-Note that during the hands-on analysis sessions, participants will be working through the workshop materials in a self-paced, with the instructor available to help them if/when they get stuck. 
+Note that during the workshop sessions will be a mixture of the instructor walking the participants through the steps involved in microbiome analyses and the participants working through the workshop materials in a self-paced manner, with the instructor available to help them if/when they get stuck. 
 
 ## Workshop pages
 
