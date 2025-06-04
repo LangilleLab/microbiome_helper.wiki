@@ -477,7 +477,9 @@ We also have a few taxonomic classifiers available, some of these we have downlo
 
 <details>
   <summary><h4>Building your own classifier</h4></summary>
+
 We will add details here later! For now, you can view a previous version of these commands [here](https://github.com/LangilleLab/microbiome_helper/wiki/Creating-QIIME-2-Taxonomic-Classifiers).
+
 </details>
 
 ### 3.2 Run taxonomic classification
@@ -617,20 +619,32 @@ qiime feature-table summarize \
 
 We are now typically using the Greengenes 2 reference with SEPP, but there are several that could be used.
 
-Greengenes 2 (2022.10):
+<details>
+  <summary>Greengenes 2 (2022.10)</summary>
+
 ```
 wget http://kronos.pharmacology.dal.ca/public_files/MH/taxa_classifiers/scikit-learn_v1.4.2_classifiers/greengenes_2022.10.backbone.sepp-reference.qza
 ```
 
-SILVA v128:
+</details>
+
+<details>
+  <summary>SILVA v128</summary>
+
 ```
 wget https://data.qiime2.org/classifiers/sepp-ref-dbs/sepp-refs-silva-128.qza
 ```
 
-Greengenes 13_8:
+</details>
+
+<details>
+  <summary>Greengenes 13_8</summary>
+
 ```
 https://data.qiime2.org/classifiers/sepp-ref-dbs/sepp-refs-gg-13-8.qza
 ```
+
+</details>
 
 
 For 16S data you can do this with q2-fragment-insertion using the below command:
