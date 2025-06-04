@@ -13,13 +13,29 @@ This study contains both full-length (PacBio) and V4-V5 region (Illumina) 16S rR
 - [Download PacBio data](http://kronos.pharmacology.dal.ca/public_files/MH2/marker_gene/pacbio/raw_data.tar.gz)
 - [Download PacBio metadata](http://kronos.pharmacology.dal.ca/public_files/MH2/marker_gene/pacbio/arctic_study_metadata_pacbio.txt)
 
-If you just want to run through the tutorials, then you can download the data to your laptop/server like so:
-```
-#Illumina
-wget http://kronos.pharmacology.dal.ca/public_files/MH2/marker_gene/illumina/raw_data.tar.gz
+If you just want to run through the tutorials, then you can download the data to your laptop/server like so.
 
-#PacBio
+Illumina:
+```
+mkdir arctic_ocean_illumina/
+cd arctic_ocean_illumina/
+
+wget http://kronos.pharmacology.dal.ca/public_files/MH2/marker_gene/illumina/raw_data.tar.gz
+wget http://kronos.pharmacology.dal.ca/public_files/MH2/marker_gene/illumina/arctic_study_metadata_illumina.txt
+
+tar -xvf raw_data.tar.gz
+rm raw_data.tar.gz
+```
+
+```
+mkdir arctic_ocean_pacbio/
+cd arctic_ocean_pacbio/
+
 wget http://kronos.pharmacology.dal.ca/public_files/MH2/marker_gene/pacbio/raw_data.tar.gz
+wget http://kronos.pharmacology.dal.ca/public_files/MH2/marker_gene/pacbio/arctic_study_metadata_pacbio.txt
+
+tar -xvf raw_data.tar.gz
+rm raw_data.tar.gz
 ```
 
 ### Downloading the samples
