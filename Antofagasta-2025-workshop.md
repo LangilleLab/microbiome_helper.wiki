@@ -75,7 +75,7 @@ June 17-20 and 23-25, 2025
 | 13:00-14:30 | Lunch |
 | 17:00 | Finish for the day |
 
-Note that during the workshop sessions will be a mixture of the instructor walking the participants through the steps involved in microbiome analyses and the participants working through the workshop materials in a self-paced manner, with the instructor available to help them if/when they get stuck. 
+Note that during the workshop sessions will be a mixture of the instructor walking the participants through the steps involved in microbiome analyses and the participants working through the workshop materials in a self-paced manner, with the instructor available to help them if/when they get stuck. We may switch parts of the workshop depending on the pace needed by the group, but do not intend to over-run any of the sessions. 
 
 ## Workshop pages
 
