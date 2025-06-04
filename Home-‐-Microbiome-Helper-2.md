@@ -28,7 +28,7 @@ In this, we plan to have:
 ## Amplicon workflows
 * [Basic Amplicon workflow](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Amplicon-SOP-(qiime2%E2%80%90amplicon%E2%80%902025.4)) (Illumina and PacBio)
 * [Basic statistics and visualisation](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Amplicon-basic-statistics-and-visualisation-(qiime2%E2%80%90amplicon%E2%80%902025.4))
-* Functional prediction with PICRUSt2
+* [Functional prediction with PICRUSt2](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-PICRUSt2)
 
 ## Metagenomics initial pre-processing and QC
 * [Metagenomics Standard Operating Procedure Initial Steps](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Metagenomics-Standard-Operating-Procedure-Initial-Steps)
