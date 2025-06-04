@@ -4,8 +4,9 @@
 * [Brief description of scripts](https://github.com/LangilleLab/microbiome_helper/wiki/Brief-description-of-scripts)
 * [Virtual Box image](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-Virtual-Box)
 
-**[Microbiome Helper 2](https://github.com/LangilleLab/microbiome_helper/wiki/Home-%E2%80%90-Microbiome-Helper-2)**
+**Microbiome Helper 2**
 
+  * [Overview]((https://github.com/LangilleLab/microbiome_helper/wiki/Home-%E2%80%90-Microbiome-Helper-2))
   * [Tutorial data](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Tutorial-data)
   * [Amplicon workflow (qiime2-amplicon-2025.4)](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Amplicon-SOP-(qiime2%E2%80%90amplicon%E2%80%902025.4))
 
