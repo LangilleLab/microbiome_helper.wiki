@@ -25,7 +25,7 @@ In this, we plan to have:
 * Metagenome short-read
 * Metagenome long-read
 
-## Amplicon SOPs
+## Amplicon workflows
 * [Basic Amplicon workflow](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Amplicon-SOP-(qiime2%E2%80%90amplicon%E2%80%902024.10)) (Illumina and PacBio)
 * [Basic statistics and visualisation](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Amplicon-basic-statistics-and-visualisation-(qiime2%E2%80%90amplicon%E2%80%902024.10))
 * Functional prediction with PICRUSt2
