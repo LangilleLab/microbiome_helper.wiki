@@ -43,7 +43,7 @@ In this, we plan to have:
   * Metagenome long-read
 
 ## Amplicon workflows
-* [Basic Amplicon workflow](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Amplicon-workflow) (Illumina and PacBio)
+* [Basic Marker gene workflow](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Marker-gene-workflow)
 * [Basic statistics and visualisation](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Amplicon-basic-statistics-and-visualisation)
 * [Functional prediction with PICRUSt2](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-PICRUSt2)
 
