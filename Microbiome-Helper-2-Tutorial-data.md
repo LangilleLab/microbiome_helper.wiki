@@ -53,21 +53,43 @@ This study contains samples that were simulated with long and short reads to rep
 You can choose to use the full samples (and download them as we have done below), or we have sub-sampled these so that they can be run in a shorter timeframe (for workshops, or for testing that methods work). The sub-sampled versions contain both a sub-sample of all reads for read-based taxonomic profiling, or a sub-sample with a few selected taxa for assembly-based analyses. 
 
 - [View metagenome data](http://kronos.pharmacology.dal.ca/public_files/MH2/metagenome/)
-- Download Marine long reads (sub-sampled for read-based analyses)
-- Download Marine long reads (sub-sampled for assembly)
+- [Download Marine long reads (sub-sampled for read-based analyses)](http://kronos.pharmacology.dal.ca/public_files/MH2/metagenome/marine/long_read/subsampled_reads/reads.tar.gz)
+- [Download Marine long reads (sub-sampled for assembly)](http://kronos.pharmacology.dal.ca/public_files/MH2/metagenome/marine/long_read/subsampled_reads/for_assembly.tar.gz)
 - [Download Marine short reads (sub-sampled for read-based analyses)](http://kronos.pharmacology.dal.ca/public_files/MH2/metagenome/marine/short_read/subsampled_reads/reads.tar.gz)
 - [Download Marine short reads (sub-sampled for assembly)](http://kronos.pharmacology.dal.ca/public_files/MH2/metagenome/marine/short_read/subsampled_reads/for_assembly.tar.gz)
 
-If you just want to run through the tutorials (with the sub-sampled reads), then you can download the data to your server like so:
+If you just want to run through the tutorials (with the sub-sampled reads), then you can download the data to your server like so.
+
+**Short reads for read-based analyses**:
 ```
-#Short reads for read-based analyses
+mkdir short_read
+cd short_read
 wget http://kronos.pharmacology.dal.ca/public_files/MH2/metagenome/marine/short_read/subsampled_reads/reads.tar.gz
+tar -xvf reads.tar.gz
+```
 
-#Short reads for assembly-based analyses
+**Short reads for assembly-based analyses**:
+```
+mkdir short_read
+cd short_read
 wget http://kronos.pharmacology.dal.ca/public_files/MH2/metagenome/marine/short_read/subsampled_reads/for_assembly.tar.gz
+tar -xvf for_assembly.tar.gz
+```
 
-#Long reads
-wget 
+**Long reads for read-based analyses**:
+```
+mkdir long_read
+cd long_read
+wget http://kronos.pharmacology.dal.ca/public_files/MH2/metagenome/marine/long_read/subsampled_reads/reads.tar.gz
+tar -xvf reads.tar.gz
+```
+
+**Long reads for assembly-based analyses**:
+```
+mkdir long_read
+cd long_read
+wget http://kronos.pharmacology.dal.ca/public_files/MH2/metagenome/marine/long_read/subsampled_reads/for_assembly.tar.gz
+tar -xvf for_assembly.tar.gz
 ```
 
 ### Downloading and prepping the samples
