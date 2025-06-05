@@ -1,3 +1,8 @@
+**Authors:** Robyn Wright<br>
+**Modifications by:** NA
+
+> **Please note: We think that everything here should work, but we are still testing/developing this so use with caution :)**
+
 This page contains links to the studies that we have taken the tutorial data from, links to download the data, and details on how we have made these files. Please note that this page is currently still a work-in-progress.
 
 ## Marker gene
