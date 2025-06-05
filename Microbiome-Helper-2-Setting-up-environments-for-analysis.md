@@ -39,28 +39,63 @@ Note that you might also need to set UCX_MEMTYPE_CACHE=n for CUDA awareness via 
 Please consult UCX's documentation for detail.   
 ```
 
+Install fastqc and multiqc in QIIME2 environment:
+```
+conda activate qiime2-amplicon-2025.4
+mamba install bioconda::fastqc
+mamba install bioconda::multiqc
+```
+
 Update R:
 ```
 sudo apt update
 sudo apt install r-base
 ```
 
-Remove previous QIIME2 and PICRUSt2:
+Remove previous QIIME2, PICRUSt2, Kneaddata, MetaPhlAn:
 ```
 conda env remove -n qiime2-amplicon-2024.2-backup
 conda env remove -n picrust2
+conda env remove -n biobakery3
 ```
 
-Install latest PICRUSt2:
+Install PICRUSt2 from conda:
 ```
-mkdir tools
-cd tools
-wget https://github.com/picrust/picrust2/archive/refs/tags/v2.6.2.tar.gz
-tar xvzf  v2.6.2.tar.gz
-cd picrust2-2.6.2/
-
-mamba env create -f picrust2-env.yaml
-mamba activate picrust2
-pip install --editable .
+conda create -n picrust2-v2.6.2
+mamba activate picrust2-v2.6.2
+mamba install bioconda::picrust2
 ```
 
+Install kneaddata:
+```
+mamba create -n kneaddata-v0.12.2
+mamba activate kneaddata-v0.12.2
+mamba install bioconda::kneaddata
+mamba install bowtie2 #unnecessary as already installed
+mamba install bioconda::trimmomatic
+mamba install bioconda::trf
+```
+
+Install Kraken2:
+```
+mamba create -n kraken2-v2.14
+mamba activate kraken2-v2.14
+mamba install bioconda::bracken
+mamba install bioconda::kraken2
+```
+
+It always says Kraken version 2.1.3, but it says this when installing:
+```
+Package    Version  Build             Channel        Size
+─────────────────────────────────────────────────────────────
+  Reinstall:
+─────────────────────────────────────────────────────────────
+
+  o kraken2     2.14  pl5321h077b44d_0  bioconda     Cached
+
+```
+
+Install MetaPhlAn:
+```
+
+```
