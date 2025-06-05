@@ -368,7 +368,7 @@ Run the [DADA2](https://benjjneb.github.io/dada2/tutorial.html) workflow to remo
 mkdir dada2_output
 
 qiime dada2 denoise-ccs \
-   --i-demultiplexed-seqs reads_qza/raw_reads.qza \
+   --i-demultiplexed-seqs reads_qza/reads.qza \
    --p-min-len 1200 --p-max-len 1800 \
    --p-front AGRGTTYGATYMTGGCTCAG --p-adapter RGYTACCTTGTTACGACTT \
    --p-n-threads $NCORES \
