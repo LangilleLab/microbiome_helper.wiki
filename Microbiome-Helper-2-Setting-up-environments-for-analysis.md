@@ -57,6 +57,7 @@ Remove previous QIIME2, PICRUSt2, Kneaddata, MetaPhlAn:
 conda env remove -n qiime2-amplicon-2024.2-backup
 conda env remove -n picrust2
 conda env remove -n biobakery3
+conda env remove -n anvio-7
 ```
 
 Install PICRUSt2 from conda:
@@ -98,4 +99,17 @@ Package    Version  Build             Channel        Size
 Install MetaPhlAn:
 ```
 
+```
+
+Install Anvi'o
+```
+conda create -y --name anvio-8 python=3.10
+conda activate anvio-8
+mamba install -y -c conda-forge -c bioconda python=3.10 \
+        sqlite=3.46 prodigal idba mcl muscle=3.8.1551 famsa hmmer diamond \
+        blast megahit spades bowtie2 bwa graphviz "samtools>=1.9" \
+        trimal iqtree trnascan-se fasttree vmatch r-base r-tidyverse \
+        r-optparse r-stringi r-magrittr bioconductor-qvalue meme ghostscript \
+        nodejs=20.12.2
+mamba install -y -c bioconda fastani
 ```
