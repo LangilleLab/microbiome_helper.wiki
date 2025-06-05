@@ -49,27 +49,70 @@ Stitch paired-end reads together with PEAR (summary of stitching results are wri
 run_pear.pl -p 4 -o stitched_reads cat_lanes/*
 ```
 
-**_If you don't stitch your reads together at this step you will need to unzip your FASTQ files before continuing with the below commands._**
+> If you don't stitch your reads together at this step you will need to unzip your FASTQ files before continuing with the below commands.
 
 ## 2. Read Quality-Control and Contaminant Screens
 
 ### 2.1 Running KneadData
 
 Use ```kneaddata``` to run pre-processing tools. First Trimmomatic is run to remove low quality sequences. Then Bowtie2 is run to screen out contaminant sequences. Below we are screening out reads that map to the human or PhiX genomes. Note KneadData is being run below on all unstitched FASTQ pairs with ```parallel```, you can see our quick tutorial on this tool [here](https://github.com/LangilleLab/microbiome_helper/wiki/Quick-Introduction-to-GNU-Parallel). For a detailed breakdown of the options in the below command see [this page](https://github.com/LangilleLab/microbiome_helper/wiki/Metagenomics-Sequencing-Pre-processing). The forward and reverse reads will be specified by "_1" and "_2" in the output files, ignore the "R1" in each filename. Note that the ```\``` characters at the end of each line are just to split the command over multiple lines to make it easier to read.
-    
+
+Depending on what you are sequencing, you will need to choose a different Bowtie2 database. This should contain the PhiX genome and, if you are looking at a host-associated microbiome, the host genome (or something close to it, if none is available). There are several available on the Bowtie2 website [here](https://benlangmead.github.io/aws-indexes/bowtie), or we have some optional instructions on constructing one here.
+
+<details>
+<summary><h5>Construct Bowtie2 database</h3></summary>
+
+This is an example for creating a database with the chicken *Gallus gallus* and PhiX genomes.
+
+First, download the NCBI RefSeq assembly summary:
+```
+wget ftp://ftp.ncbi.nlm.nih.gov/genomes/refseq/assembly_summary_refseq.txt
+```
+
+Have a look in this file. You'll see that it contains information on all of the genomes in NCBI RefSeq - we often need reference genomes for constructing various kinds of databases, so it's useful to get familiar with what is available on NCBI. You'll see that each assembly/accession has information on the NCBI taxonomy ID, whether it's a complete genome, whether it's a reference or representative genome, and a link to where we can find the associated files. Because the samples we are using are from chickens, we're going to look for the files that are associated with the chicken Gallus gallus:
+```
+grep "Gallus gallus" assembly_summary_refseq.txt
+```
+
+The first one has "reference genome" in the first column, so that's what we'll use. Copy the link that starts `https://ftp.ncbi/.....` into a new browser window. You will see a bunch of different file types, so find the one that ends `_genomic.fna.gz`, right click, and click "Copy Link Address". Now use the `wget` command to download this to your instance.
+
+Now we're going to do the same with PhiX. PhiX is added as a sequencing control and is often removed before we're given back our samples, but it's good to make sure.
+1. Use grep to search for "phiX174"
+2. Go to the link that you find
+3. Download the _genomic.fna.gz file using wget
+
+Now we'll combine these two files into one:
+```
+cat GCF_016699485.2_bGalGal1.mat.broiler.GRCg7b_genomic.fna.gz GCF_000819615.1_ViralProj14015_genomic.fna.gz > chicken_Gallusgallus_phiX174.fna.gz
+```
+
+And finally, we'll build our Bowtie2 database:
+```
+mkdir bowtie2_db
+bowtie2-build chicken_Gallusgallus_phiX174.fna.gz bowtie2_db/chicken_Gallusgallus_phiX174 --threads 1
+```
+
+This will take about ten minutes to run.
+
+</details>
+
+Run Bowtie2:
 ```
 parallel -j 1 --link 'kneaddata -i {1} -i {2} -o kneaddata_out/ \
-    -db /home/shared/bowtiedb/GRCh38_PhiX --trimmomatic /usr/local/prg/Trimmomatic-0.36/ \
+    -db BOWTIE2_DB --trimmomatic /usr/local/prg/Trimmomatic-0.36/ \
     -t 4 --trimmomatic-options "SLIDINGWINDOW:4:20 MINLEN:50" \
     --bowtie2-options "--very-sensitive --dovetail" --remove-intermediate-output' \
     ::: cat_lanes/*_R1.fastq ::: cat_lanes/*_R2.fastq
 ```
 
+> Make sure that you replace `BOWTIE2_DB` with the name of the database that you are using! This should have no file extension, so if my folder containing my database was named `bowtie2_databases` had the following files: ```GRCh38_PhiX.1.bt2  GRCh38_PhiX.2.bt2  GRCh38_PhiX.3.bt2  GRCh38_PhiX.4.bt2  GRCh38_PhiX.rev.1.bt2  GRCh38_PhiX.rev.2.bt2```
+Then you would replace `BOWTIE2_DB` with `bowtie2_databases/GRCh38_PhiX`
+
 **Optional:** If you stitched the F+R reads together above, then use the following version.
     
 ```
 parallel -j 1 --link 'kneaddata -i {} -o kneaddata_out/ \
-    -db /home/shared/bowtiedb/GRCh38_PhiX --trimmomatic /usr/local/prg/Trimmomatic-0.36/ \
+    -db BOWTIE2_DB --trimmomatic /usr/local/prg/Trimmomatic-0.36/ \
     -t 4 --trimmomatic-options "SLIDINGWINDOW:4:20 MINLEN:50" \
     --bowtie2-options "--very-sensitive --dovetail" --remove-intermediate-output' \
     ::: stitched_reads/*.assembled.fastq
@@ -90,7 +133,7 @@ You can produce a logfile summarizing the kneadData output with this command:
 kneaddata_read_count_table --input kneaddata_out --output kneaddata_read_counts.txt
 ```
 
-**If you are having issues with running Kneaddata and all of your reads are being output as unmatched despite the fastq headers in both files matching, you may want to try using an older version of Kneaddata. It seems that this issue has been [around for a while](https://forum.biobakery.org/t/all-paired-end-read-unmatched/2895/32), and that the simplest fix is to use an older version of Kneaddata. I have found that version 0.7.4 works as expected.**
+> If you are having issues with running Kneaddata and all of your reads are being output as unmatched despite the fastq headers in both files matching, you may want to try using an older version of Kneaddata. It seems that this issue has been [around for a while](https://forum.biobakery.org/t/all-paired-end-read-unmatched/2895/32), and that the simplest fix is to use an older version of Kneaddata. I have found that version 0.7.4 works as expected.
 
 ### 2.2 Concatenate unstitched output (omit if data stitched above)
 
