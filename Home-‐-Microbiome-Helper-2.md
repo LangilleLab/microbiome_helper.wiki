@@ -35,11 +35,12 @@ In this, we plan to have:
 * Introduction to Amazon instances and what they are
 * Setting up an AWS instance for your analysis
 
-## [Tutorial data](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Tutorial-data)
-* 16S short-read
-* 16S long-read
-* Metagenome short-read
-* Metagenome long-read
+## Tutorial data
+* [Download tutorial data](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Tutorial-data) including:
+  * 16S short-read
+  * 16S long-read
+  * Metagenome short-read
+  * Metagenome long-read
 
 ## Amplicon workflows
 * [Basic Amplicon workflow](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Amplicon-workflow) (Illumina and PacBio)
