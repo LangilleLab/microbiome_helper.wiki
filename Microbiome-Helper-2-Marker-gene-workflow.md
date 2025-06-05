@@ -497,6 +497,39 @@ We also have a few taxonomic classifiers available, some of these we have downlo
 
 We will add details here later! For now, you can view a previous version of these commands [here](https://github.com/LangilleLab/microbiome_helper/wiki/Creating-QIIME-2-Taxonomic-Classifiers).
 
+This is an example for making a HOMD classifier. 
+
+Make a folder to work from:
+```
+mkdir q2_classifier_homd
+cd q2_classifier_homd
+```
+
+Download the relevant files from the [HOMD FTP](https://www.homd.org//ftp/16S_rRNA_refseq/HOMD_16S_rRNA_RefSeq/V16.01/):
+```
+wget https://www.homd.org//ftp/16S_rRNA_refseq/HOMD_16S_rRNA_RefSeq/V16.01/HOMD_16S_rRNA_RefSeq_V16.01_full.fasta
+wget https://www.homd.org//ftp/16S_rRNA_refseq/HOMD_16S_rRNA_RefSeq/V16.01/HOMD_16S_rRNA_RefSeq_V16.01.qiime.taxonomy
+```
+
+Import them into QIIME2:
+```
+qiime tools import --type 'FeatureData[Sequence]' \
+    --input-path HOMD_16S_rRNA_RefSeq_V16.01_full.fasta \
+    --output-path HOMD_16S_rRNA_RefSeq_V16.01_seqs.qza
+    
+qiime tools import --type 'FeatureData[Taxonomy]' --input-format HeaderlessTSVTaxonomyFormat \
+    --input-path HOMD_16S_rRNA_RefSeq_V16.01.qiime.taxonomy \
+    --output-path HOMD_16S_rRNA_RefSeq_V16.01_tax.qza
+```
+
+Build the classifier:
+```
+qiime feature-classifier fit-classifier-naive-bayes \
+  --i-reference-reads HOMD_16S_rRNA_RefSeq_V16.01_seqs.qza \
+  --i-reference-taxonomy HOMD_16S_rRNA_RefSeq_V16.01_tax.qza \
+  --o-classifier HOMD_16S_rRNA_RefSeq_V16.01.qza
+```
+
 </details>
 
 ### 3.2 Run taxonomic classification
