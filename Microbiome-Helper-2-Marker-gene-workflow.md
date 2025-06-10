@@ -804,7 +804,7 @@ To export the tree of your ASVs:
 ```
 qiime tools export \
   --input-path asvs-tree.qza \
-  --output-path .
+  --output-path denoised_output_exported
 ```
 
 ## Other resources
