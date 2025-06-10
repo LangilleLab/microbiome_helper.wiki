@@ -139,6 +139,8 @@ mv kneaddata_out/*_contam*.fastq kneaddata_out/contam_seq
 mv kneaddata_out/*_unmatched*.fastq kneaddata_out/unmatched_seq
 ```
 
+> Note that you will not need to run the `unmatched_seq` commands if you only have unpaired reads.
+
 You can produce a logfile summarizing the kneadData output with this command:
 
 ```
