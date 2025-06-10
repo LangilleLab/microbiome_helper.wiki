@@ -75,6 +75,8 @@ mamba install bioconda::kneaddata
 mamba install bowtie2 #unnecessary as already installed
 mamba install bioconda::trimmomatic
 mamba install bioconda::trf
+mamba install bioconda::fastqc
+mamba install bioconda::multiqc
 ```
 
 Install Kraken2:
