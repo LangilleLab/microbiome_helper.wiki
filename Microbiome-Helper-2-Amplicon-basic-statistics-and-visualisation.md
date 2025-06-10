@@ -43,6 +43,13 @@ qiime diversity core-metrics-phylogenetic \
   --output-dir diversity
 ```
 
+> If you are using the tutorial data that we have provided then you will need to run the following commands to make a new metadata file that has the column names that QIIME2 is expecting, in the right place:
+```
+cut -f2- arctic_study_metadata_pacbio.txt > arctic_study_metadata.txt
+sed -i 's/sample_rename/sampleid/g' arctic_study_metadata.txt
+```
+> These commands are: (1) removing the first column, and (2) renaming the first column from `sample_rename` to `sampleid`.
+
 For alpha diversity visualizations, you will need to produce boxplots comparing the different categories in your metadata file. For example, to create boxplots comparing the Shannon alpha-diversity metric you can use this command:
 
 ```         
