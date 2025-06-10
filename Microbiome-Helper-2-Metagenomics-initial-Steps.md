@@ -23,7 +23,6 @@
 * `Trimmomatic`
 * `trf`
 * `parallel`
-* Bowtie2 database for use with kneaddata
 
 You can see how we set up a conda environment called `kneaddata-v0.12.2` for carrying out these steps [here](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Setting-up-environments-for-analysis).
 
