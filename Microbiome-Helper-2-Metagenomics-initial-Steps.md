@@ -41,6 +41,14 @@ mkdir fastqc_out
 fastqc -t 4 cat_lanes/* -o fastqc_out/
 ```
 
+And run ```multiqc``` on this output.
+
+```
+multiqc fastqc_out/ -o multiqc.html
+```
+
+Note that these steps do not filter out any low quality reads, they simply allow you to look at the quality of your samples. The aim of this step is to see whether anything has gone wrong with your samples; the subsequent ```kneaddata``` steps will allow you to remove low quality reads.
+
 ### 1.3 (Optional) Stitch F+R reads
 
 Stitch paired-end reads together with PEAR (summary of stitching results are written to "pear_summary_log.txt"). Note: it is important to check the % of reads assembled. It may be better to concatenate the forward and reverse reads together if the assembly % is too low (see step 2.2).
@@ -98,7 +106,7 @@ This will take about ten minutes to run.
 
 Run Bowtie2:
 ```
-parallel -j 1 --link 'kneaddata -i {1} -i {2} -o kneaddata_out/ \
+parallel -j 1 --link --eta 'kneaddata -i {1} -i {2} -o kneaddata_out/ \
     -db BOWTIE2_DB --trimmomatic /usr/local/prg/Trimmomatic-0.36/ \
     -t 4 --trimmomatic-options "SLIDINGWINDOW:4:20 MINLEN:50" \
     --bowtie2-options "--very-sensitive --dovetail" --remove-intermediate-output' \
@@ -108,10 +116,14 @@ parallel -j 1 --link 'kneaddata -i {1} -i {2} -o kneaddata_out/ \
 > Make sure that you replace `BOWTIE2_DB` with the name of the database that you are using! This should have no file extension, so if my folder containing my database was named `bowtie2_databases` had the following files: ```GRCh38_PhiX.1.bt2  GRCh38_PhiX.2.bt2  GRCh38_PhiX.3.bt2  GRCh38_PhiX.4.bt2  GRCh38_PhiX.rev.1.bt2  GRCh38_PhiX.rev.2.bt2```
 Then you would replace `BOWTIE2_DB` with `bowtie2_databases/GRCh38_PhiX`
 
+> If you have unpaired reads, as you would when using the tutorial data, you will need to use the `-un` flag instead of `-i`. 
+
+> If you have installed `trimmomatic` via conda/mamba then you won't need to use the `--trimmomatic` flag. 
+
 **Optional:** If you stitched the F+R reads together above, then use the following version.
     
 ```
-parallel -j 1 --link 'kneaddata -i {} -o kneaddata_out/ \
+parallel -j 1 --link 'kneaddata -un {} -o kneaddata_out/ \
     -db BOWTIE2_DB --trimmomatic /usr/local/prg/Trimmomatic-0.36/ \
     -t 4 --trimmomatic-options "SLIDINGWINDOW:4:20 MINLEN:50" \
     --bowtie2-options "--very-sensitive --dovetail" --remove-intermediate-output' \
