@@ -77,6 +77,7 @@ mamba install bioconda::trimmomatic
 mamba install bioconda::trf
 mamba install bioconda::fastqc
 mamba install bioconda::multiqc
+mamba install conda-forge::parallel
 ```
 
 Install Kraken2:
