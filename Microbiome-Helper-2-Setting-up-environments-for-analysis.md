@@ -126,3 +126,13 @@ mamba activate rgi-v6.0.4
 mamba install bioconda::rgi
 mamba install conda-forge::parallel
 ```
+
+RStudio server:
+```
+sudo apt update 
+sudo apt upgrade
+sudo apt-get install r-base
+sudo apt-get install gdebi-core
+wget https://download2.rstudio.org/server/jammy/amd64/rstudio-server-2025.05.1-513-amd64.deb
+sudo gdebi rstudio-server-2025.05.1-513-amd64.deb
+```
