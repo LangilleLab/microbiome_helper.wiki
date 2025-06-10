@@ -15,12 +15,17 @@
 
 * **This workflow starts with raw paired-end sequencing data in demultiplexed FASTQ format assumed to be located within a folder called `raw_data`.**
 * If you do not have your own data and would like to run this, you can use some of our tutorial data from [here]().
-* `concat_lanes.pl` script.
+* `concat_lanes.pl` script ([here](https://github.com/LangilleLab/microbiome_helper))
 * `fastqc`
 * `multiqc`
 * `kneaddata`
+* `bowtie2`
 * `Trimmomatic`
-* Bowtie2 database for use with kneaddata (maybe just human?)
+* `trf`
+* `parallel`
+* Bowtie2 database for use with kneaddata
+
+You can see how we set up a conda environment called `kneaddata-v0.12.2` for carrying out these steps [here](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Setting-up-environments-for-analysis).
 
 ## 1. First Steps
 
@@ -44,7 +49,7 @@ fastqc -t 4 cat_lanes/* -o fastqc_out/
 And run ```multiqc``` on this output.
 
 ```
-multiqc fastqc_out/ -o multiqc.html
+multiqc fastqc_out/ -o multiqc_report.html
 ```
 
 Note that these steps do not filter out any low quality reads, they simply allow you to look at the quality of your samples. The aim of this step is to see whether anything has gone wrong with your samples; the subsequent ```kneaddata``` steps will allow you to remove low quality reads.
