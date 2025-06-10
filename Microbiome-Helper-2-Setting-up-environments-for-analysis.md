@@ -58,6 +58,7 @@ conda env remove -n qiime2-amplicon-2024.2-backup
 conda env remove -n picrust2
 conda env remove -n biobakery3
 conda env remove -n anvio-7
+conda env remove -n rgi
 ```
 
 Install PICRUSt2 from conda:
@@ -116,4 +117,12 @@ mamba install -y -c conda-forge -c bioconda python=3.10 \
         r-optparse r-stringi r-magrittr bioconductor-qvalue meme ghostscript \
         nodejs=20.12.2
 mamba install -y -c bioconda fastani
+```
+
+Install RGI (for CARD):
+```
+mamba create -n rgi-v6.0.4
+mamba activate rgi-v6.0.4
+mamba install bioconda::rgi
+mamba install conda-forge::parallel
 ```
