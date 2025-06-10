@@ -6,31 +6,72 @@
 
 ### 1. Use Kraken2 to obtain "raw" taxonomy profiles
 
-Use Kraken2 with memory-/time-saving parameters to create the taxonomic profiles using the NCBI RefSeq Complete database for identification. Kraken2 assigns taxonomy to all reads (vs. marker-gene approaches such as MetaPhlAn) and so we use that information here and for later constructing the stratified functional output. Note that here we are using a very large (~1.2 TB) reference database that will be prohibitive for most users (since it requires >1.2 TB of RAM). This can be substituted for one of the smaller [pre-compiled Kraken2 databases](https://benlangmead.github.io/aws-indexes/k2), or one of the other databases that we have provided [on Dropbox here](https://www.dropbox.com/sh/lvlz2wpsssvsrad/AAC-BkJja8LvlDoNDB4qgnHNa?dl=0) or you can follow our instructions for creating your own custom database (link coming soon). You can read some further discussion on choosing the best database that you are able to given any computational restraints in our [preprint](https://www.biorxiv.org/content/10.1101/2022.04.27.489753v1).
+Use Kraken2 with memory-/time-saving parameters to create the taxonomic profiles using the NCBI RefSeq Complete database for identification. Kraken2 assigns taxonomy to all reads (vs. marker-gene approaches such as MetaPhlAn) and so we use that information here and for later constructing the stratified functional output. Note that here we are using a very large (~1.2 TB) reference database that will be prohibitive for most users (since it requires >1.2 TB of RAM). This can be substituted for one of the smaller [pre-compiled Kraken2 databases](https://benlangmead.github.io/aws-indexes/k2), or one of the other databases that we have provided [on Dropbox here](https://www.dropbox.com/sh/lvlz2wpsssvsrad/AAC-BkJja8LvlDoNDB4qgnHNa?dl=0) or you can follow our instructions for creating your own custom database (link coming soon). You can read some further discussion on choosing the best database that you are able to given any computational restraints in our [paper](https://www.microbiologyresearch.org/content/journal/mgen/10.1099/mgen.0.000949).
 
-First, copy the Kraken2 database to the mounted **ramdisk** in your **scratch** location (on SSD drive) to put the database directly into RAM, which speeds up processing enormously as the database normally has to be read for each sample:
+We have provided a few links for downloading full Kraken2 databases here.
 
+Our full 1.2TB Kraken2 Complete RefSeq V205 database used in the paper:
 ```
-cp -r /home/shared/RefSeqV214_5Oct2022_AllBacArcVir_CompEuk_KrakOther/ /scratch/ramdisk/
+aws s3 cp --recursive --no-sign-request s3://kraken2-ncbi-refseq-complete-v205/Kraken2_RefSeqCompleteV205 .
 ```
 
-Second, create the output directories:
+Langmead lab core nt database (238.2GB):
+```
+wget https://genome-idx.s3.amazonaws.com/kraken/k2_core_nt_20241228.tar.gz
+```
+
+Langmead lab RefSeq bacteria, archaea, viral, plasmic, human, UniVec Core, protozoa and fungi (93.2GB):
+```
+wget https://genome-idx.s3.amazonaws.com/kraken/k2_pluspf_20250402.tar.gz
+```
+
+Langmead lab RefSeq bacteria, archaea, viral, plasmic, human, UniVec Core, protozoa and fungi (reduced size; 14.9GB):
+```
+wget https://genome-idx.s3.amazonaws.com/kraken/k2_pluspf_16gb_20250402.tar.gz
+```
+
+We recommend copying the Kraken2 database into a ramdisk (a virtual storage space created from a computer's system memory (RAM), designed to function like a hard drive but with significantly faster access speeds); this means that it won't need to be loaded into RAM for each sample that you run, and it will be much quicker. For our 1.2TB database, it takes about an hour to copy the database into a ramdisk. 
+
+<details>
+<summary><h4>Creating a ramdisk</h4></summary>
+
+Make the ramdisk:
+```
+sudo mkdir /mnt/ramdisk
+```
+
+Set the size of the ramdisk:
+```
+sudo mount -t ramfs -o size=20g ramfs /mnt/ramdisk
+```
+Note that you will need to change this depending on the size of the database that you are using. You'll need at least this amount of RAM, though!
+
+Now copy the database into the ramdisk:
+```
+sudo cp -r k2_pluspf_16gb_20250402/ /mnt/ramdisk/
+```
+
+</details>
+
+Now, create the output directories:
 
 ```
 mkdir kraken2_outraw
 mkdir kraken2_kreport
 ```
 
-Then run Kraken2 with the ```--memory-mapping``` mode which looks for the database in memory instead of loading it from the disk. Note that, aside from the underlying database used, the most important parameter which determines the quality of your results is the **confidence threshold** and we are using a value of 0.5 - there are several considerations when choosing a confidence threshold to use, such as whether you are more concerned with ensuring that you don't miss any taxa (no false negatives) or that you don't identify taxa that weren't actually there (no false positives), and the best confidence threshold to use also depends on which database you are using. We provide guidance on choosing an appropriate threshold in our [preprint](https://www.biorxiv.org/content/10.1101/2022.04.27.489753v1). 
+Then run Kraken2 with the ```--memory-mapping``` mode which looks for the database in memory instead of loading it from the disk. Note that, aside from the underlying database used, the most important parameter which determines the quality of your results is the **confidence threshold** and we are using a value of 0.5 - there are several considerations when choosing a confidence threshold to use, such as whether you are more concerned with ensuring that you don't miss any taxa (no false negatives) or that you don't identify taxa that weren't actually there (no false positives), and the best confidence threshold to use also depends on which database you are using. We provide guidance on choosing an appropriate threshold in our [paper](https://www.microbiologyresearch.org/content/journal/mgen/10.1099/mgen.0.000949). If you are using environmental samples, the threshold of 0.5 will likely lead to very few of your reads being classified. 
 
 We recommend initially choosing a representative subset of your samples and running them with a few different confidence thresholds - this will allow you to see at what point the proportion of reads classified really starts to drop off, as well as whether there is a point at which you no longer see taxa that you know to be in your samples. The appropriate threshold to use will depend a lot on the environment that your samples are from and the database that you are using.
 
 ```
-parallel -j 1 'kraken2 --db /scratch/ramdisk/RefSeqV214_5Oct2022_AllBacArcVir_CompEuk_KrakOther/ \
+parallel -j 1 'kraken2 --db /mnt/ramdisk/k2_pluspf_16gb_20250402/ \
     --threads 4 --output kraken2_outraw/{/.}.kraken.txt --report kraken2_kreport/{/.}.kreport \
     --use-names --confidence 0.5 --memory-mapping {}' \
     ::: cat_reads/*.fastq
 ```
+
+> Note that if your reads were already joined before running kneaddata, you should replace `cat_reads` with `kneaddata_out`. You will also need to replace the database with whichever you are using.
 
 ### 2. Correct "raw" Kraken2 taxonomy output with Bracken
 
@@ -41,7 +82,7 @@ The raw numbers output by Kraken2 are always supposed to be corrected afterwards
 ```
 mkdir bracken_out
 
-parallel -j 4 'bracken -d /scratch/ramdisk/RefSeqV214_5Oct2022_AllBacArcVir_CompEuk_KrakOther/ \
+parallel -j 4 'bracken -d /mnt/ramdisk/k2_pluspf_16gb_20250402/ \
     -i {} -o bracken_out/{/.}.genus.bracken \
     -r 150 -l G -t 10' \
     ::: kraken2_kreport/*.kreport
@@ -50,7 +91,7 @@ parallel -j 4 'bracken -d /scratch/ramdisk/RefSeqV214_5Oct2022_AllBacArcVir_Comp
 ```
 rm kraken2_kreport/*_bracken.kreport
 
-parallel -j 4 'bracken -d /scratch/ramdisk/RefSeqV214_5Oct2022_AllBacArcVir_CompEuk_KrakOther/ \
+parallel -j 4 'bracken -d /mnt/ramdisk/k2_pluspf_16gb_20250402/ \
     -i {} -o bracken_out/{/.}.phylum.bracken \
     -r 150 -l P -t 10' \
     ::: kraken2_kreport/*.kreport
