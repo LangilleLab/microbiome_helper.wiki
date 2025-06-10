@@ -86,6 +86,7 @@ mamba create -n kraken2-v2.14
 mamba activate kraken2-v2.14
 mamba install bioconda::bracken
 mamba install bioconda::kraken2
+mamba install conda-forge::parallel
 ```
 
 It always says Kraken version 2.1.3, but it says this when installing:
