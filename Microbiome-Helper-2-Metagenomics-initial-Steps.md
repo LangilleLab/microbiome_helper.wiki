@@ -49,8 +49,10 @@ fastqc -t 4 cat_lanes/* -o fastqc_out/
 And run ```multiqc``` on this output.
 
 ```
-multiqc fastqc_out/ -o multiqc_report.html
+multiqc fastqc_out/ -o multiqc
 ```
+
+This allows you to look at the `fastqc` output for all files together, and will generate a html file in `multiqc/multiqc_report.html`.
 
 Note that these steps do not filter out any low quality reads, they simply allow you to look at the quality of your samples. The aim of this step is to see whether anything has gone wrong with your samples; the subsequent ```kneaddata``` steps will allow you to remove low quality reads.
 
