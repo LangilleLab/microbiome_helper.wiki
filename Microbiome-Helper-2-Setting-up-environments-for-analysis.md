@@ -120,7 +120,12 @@ mamba install bioconda::metabat2
 mamba install bioconda::maxbin2
 mamba install bioconda::das_tool
 mamba install bioconda::binsanity
-mamba install conda-forge::checkm2
+mamba install bioconda::gtdbtk
+```
+
+Install CheckM2:
+```
+mamba create -n checkm2 -c bioconda -c conda-forge checkm2
 ```
 
 Install RGI (for CARD):
