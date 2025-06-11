@@ -115,6 +115,12 @@ mamba install -y -c bioconda fastani
 curl -L https://github.com/merenlab/anvio/releases/download/v8/anvio-8.tar.gz \
         --output anvio-8.tar.gz
 pip install anvio-8.tar.gz
+mamba install bioconda::concoct
+mamba install bioconda::metabat2
+mamba install bioconda::maxbin2
+mamba install bioconda::das_tool
+mamba install bioconda::binsanity
+mamba install conda-forge::checkm2
 ```
 
 Install RGI (for CARD):
