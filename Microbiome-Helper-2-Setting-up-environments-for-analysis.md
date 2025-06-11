@@ -121,6 +121,7 @@ mamba install bioconda::maxbin2
 mamba install bioconda::das_tool
 mamba install bioconda::binsanity
 mamba install bioconda::gtdbtk
+mamba install usearch
 
 #note that at some point I needed to downgrade scikit-learn to v 1.1.0 when I got pickle errors
 #pip install scikit-learn==1.1.0
