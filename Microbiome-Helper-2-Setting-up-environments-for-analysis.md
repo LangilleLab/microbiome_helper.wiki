@@ -52,7 +52,7 @@ sudo apt update
 sudo apt install r-base
 ```
 
-Remove previous QIIME2, PICRUSt2, Kneaddata, MetaPhlAn:
+Remove previous QIIME2, PICRUSt2, Kneaddata, MetaPhlAn, Anvi'o, RGI:
 ```
 conda env remove -n qiime2-amplicon-2024.2-backup
 conda env remove -n picrust2
@@ -98,11 +98,6 @@ Package    Version  Build             Channel        Size
 ─────────────────────────────────────────────────────────────
 
   o kraken2     2.14  pl5321h077b44d_0  bioconda     Cached
-
-```
-
-Install MetaPhlAn:
-```
 
 ```
 
