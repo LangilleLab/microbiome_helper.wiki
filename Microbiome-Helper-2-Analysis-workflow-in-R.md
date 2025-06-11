@@ -340,6 +340,8 @@ write.csv(radEmu_fit$coef, "radEmu_taxa.csv")
 
 ## Output R Notebook
 
+The really nice thing about R notebooks is that you can save them as an HTML document so that anyone can see your figures as long as the code that you've used to generate them. When you'd like to do this, you can simply click on the dropdown menu next to the Preview button and click "Knit to HTML". This will be working for a little while because it needs to re-run all of the code, but it should pop up with an HTML document when it's done!
+
 ## Other things to be added at a later date
 
 * Metagenomics taxonomic data
