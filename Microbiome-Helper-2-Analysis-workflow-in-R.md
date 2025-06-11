@@ -271,17 +271,72 @@ dev.off()
 #you'll see a few blank labels here, so you can always change "ta7" to "ta6" so that you plot the genus name for each of the species, rather than the species name, to see what you have
 ```
 
-
-
 ## Differential abundance 
 
-### ANCOM
+```
+physeq_genus = tax_glom(physeq, taxrank="ta6")
+all_tax = paste(tax_table(physeq_genus)[,2], tax_table(physeq_genus)[,3], tax_table(physeq_genus)[,4], tax_table(physeq_genus)[,5], tax_table(physeq_genus)[,6], sep=';')
+taxa_names(physeq_genus) = all_tax
+otu_table(physeq_genus)
+sample_data(physeq_genus)$sample_sums <- sample_sums(physeq_genus)
+sample_data(physeq_genus)$depth_group <- c('below_100', 'below_100', 'below_100', 'below_100', 'below_100', 'below_100', 'below_100', 'above_100', 'below_100', 'below_100', 'below_100', 'below_100', 'above_100', 'above_100')
+sample_data(physeq_genus)$longitude_group <- c('above_10', 'below_10', 'above_10', 'above_10', 'above_10', 'above_10', 'above_10', 'above_10', 'below_10', 'below_10', 'below_10', 'below_10', 'below_10', 'above_10')
+```
+
+```
+set.seed(345)
+physeq_rare = rarefy_even_depth(physeq_genus, sample.size = min(sample_sums(physeq_genus)), replace = TRUE, trimOTUs = TRUE, verbose = TRUE)
+#note that we did already do this, but we did it at the ASV level!
+```
+
+```
+feat_table = data.frame(t(otu_table(physeq_rare)), check.rows=T, check.names=T, stringsAsFactors=T)
+metadata = data.frame(sample_data(physeq_rare), stringsAsFactors = F)
+```
 
 ### ALDEx
 
+```
+x <- aldex.clr(otu_table(physeq_genus), sample_data(physeq_genus)$longitude_group, mc.samples = 128, verbose=F, denom="all")
+kw.test <- aldex.kw(x, useMC=2, verbose=FALSE)
+write.csv(kw.test, "ALDEx2_taxa.csv")
+```
+
+```
+shapiro.test(as.data.frame(otu_table(physeq_genus))$"M19_1_full")
+physeq_genus_clr = microbiome::transform(physeq_genus, "clr")
+shapiro.test(as.data.frame(otu_table(physeq_genus_clr))$"M19_1_full")
+```
+
 ### MaAsLin
 
+```
+fit_out <- maaslin3(input_data = feat_table,
+                    input_metadata = metadata,
+                    output = 'maaslin3',
+                    formula = '~ Depth + longitude_group + depth_group + sample_sums',
+                    normalization = 'TSS',
+                    transform = 'LOG',
+                    augment = TRUE,
+                    standardize = TRUE,
+                    max_significance = 0.2,
+                    median_comparison_abundance = TRUE,
+                    median_comparison_prevalence = FALSE,
+                    max_pngs = 100,
+                    cores = 1,
+                    save_models = TRUE)
+```
+
 ### radEmu
+
+```
+physeq_genus_no_zero <- prune_taxa(taxa_sums(physeq_genus)>0,physeq_genus)
+
+radEmu_fit <- emuFit(formula = ~ longitude_group + depth_group, 
+                 Y = physeq_genus_no_zero, run_score_tests=FALSE) 
+
+write.csv(radEmu_fit$coef, "radEmu_taxa.csv")
+```
 
 ## Output R Notebook
 
@@ -294,3 +349,4 @@ dev.off()
 * Taxonomic contributions to function of interest
 * Longitudinal analysis
 * Combining taxonomic/functional visualisations with JarrVis
+* ANCOM?
