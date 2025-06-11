@@ -31,6 +31,7 @@ install.packages('vegan',
     repos = c('https://vegandevs.r-universe.dev','https://cloud.r-project.org'))
 install_github("statdivlab/radEmu")
 install.packages("randomcoloR")
+BiocManager::install("ANCOMBC")
 ```
 
 You could choose to run these things in the RStudio Console, but what I like to do is use an [RStudio notebook](https://rmarkdown.rstudio.com/lesson-10.html) - this allows me to keep track of all of the code that I have run, and produce an output at the end. If you'd like to use an RStudio notebook, then simply go to File > New File > R Notebook. Read through the brief instructions and try running it!
@@ -54,6 +55,7 @@ library(stringr)
 library(vegan)
 library(stats)
 library(radEmu)
+library(ANCOMBC)
 ```
 
 Set the directory that we'll be working from:
