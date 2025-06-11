@@ -388,52 +388,40 @@ ls MAG_fasta/
 ```
 Now that we have our refined MAGs, we can do anything that we like with them!
 
-## 8. Run CheckM
+## 8. Run CheckM2
 
-Next, we're going to run CheckM. CheckM can give us information on the quality of genomes as well as assigning taxonomy to them.
+Next, we're going to run CheckM. CheckM can give us information on the quality of genomes. The previous version also assigned taxonomy to them, but CheckM2 no longer does that. 
 
 First, we'll activate the conda environment:
 ```
-conda activate checkm
+conda activate checkm2
 ```
 
 Now we'll download the CheckM databases:
 ```
-mkdir CheckM_databases
-cd CheckM_databases
-wget https://data.ace.uq.edu.au/public/CheckM_databases/checkm_data_2015_01_16.tar.gz
-tar -xvf checkm_data_2015_01_16.tar.gz
-rm checkm_data_2015_01_16.tar.gz
-cd ..
+checkm2 database --download --path /home/ubuntu/checkm2_database
 ```
 
 And then we'll tell CheckM where to find the data that it needs to run:
 ```
-export CHECKM_DATA_PATH=/home/ubuntu/workspace/amb_module2/CheckM_databases
+export CHECKM2DB="/home/ubuntu/checkm2_database/CheckM2_database/uniref100.KO.1.dmnd"
 ```
 
-Now we'll start the ```lineage_wf``` of CheckM. This will take a little while to run, so you could do it in a ```tmux``` session if you like:
+Now we can run CheckM2:
 ```
-checkm lineage_wf --reduced_tree -t 8 -x fa MAG_fasta MAGs-CHECKM-lineage -f MAGs-CHECKM.txt --tab_table
-```
-In this command, we're telling CheckM to run it's ```lineage_wf``` on all of the ```.fa``` files within the ```MAG_fasta``` folder. It will do this using 4 threads (```-t 4```) and will write the output to the ```MAGs-CHECKM-lineage``` folder. Internally, CheckM will: (1) insert each of the MAGs into a reference genome tree; (2) use the tool Prodigal to identify genes within each of the fasta bins, and identifies the lineage-specific marker genes for each of the genomes; (3) analyze whether the lineage-specific marker genes are found in each of the genomes; and (4) summarize the quality of each genome bin/MAG.
-
-If you didn't start this in a ```tmux``` session, you may want to open a new tab and start with the next CARD RGI steps while this runs. 
-
-Once it's finished running, you can take a look at the output from it, ```MAGs-CHECKM.txt``` (either with ```less``` or in the file viewer). 
-
-You can see that CheckM tells us which set of markers it used for assessing genome quality, the number of genomes (reference genomes used to infer the lineage-specific marker set), markers (number of marker genes within the inferred lineage-specific marker set) and marker sets (number of co-located marker sets within the inferred lineage-specific marker set) that were used, 0-5+ shows the number of times each marker gene is identified, and then we have the completeness/contamination as determined from the presence/absence of marker genes and the expected collocalization of these genes, and the strain heterogeneity. 
-
-The estimated strain heterogeneity is determined from the number of multi-copy marker pairs which exceed a specified amino acid identity threshold (default = 90%). High strain heterogeneity suggests the majority of reported contamination is from one or more closely related organisms (i.e. potentially the same species), while low strain heterogeneity suggests the majority of contamination is from more phylogenetically diverse sources 
-
-Now you can run the next step:
-```
-checkm tree_qa MAGs-CHECKM-lineage -f MAGs-CHECKM-tax.txt --tab_table
+mkdir checkm2_out
+checkm2 predict --threads 12 --input MAG_fasta --output-directory checkm2_out -x fa
 ```
 
-And then take a look at ```MAGs-CHECKM-tax.txt``` (either with ```less``` or in the file viewer).
+Once it's finished running, you can take a look at the output from it, ```checkm2_out/quality_report.tsv```.
 
-This output is a little more straight-forward to understand, and you can see that it gives the taxonomy down to the genus level for each of our MAGs. 
+The things we are most interested in here are the Completeness and Contamination columns. CheckM uses a more thorough way of checking these than within Anvi'o, and you'll probably see that some MAGs will have changed a little. 
+
+## 9. Run GTDB-TK
+
+[GTDB-toolkit (GTDB-TK)](https://github.com/Ecogenomics/GTDBTk) can be used for assigning taxonomy to MAGs. GTDB-TK uses a large amount of reference data (~140GB), so you'll only be able to use it if you have that much storage space. Hopefully, if you've been running a metagenome analysis pipeline with your own data then you will have this, but if you've just been running the tutorial then you may not. 
+
+The rest of this section is coming soon!
 
 ## Other things that we frequently do with MAGs
 
@@ -450,9 +438,13 @@ I think that these papers are are nice uses of MAGs as well as some other things
 - [A genomic catalog of Earth’s microbiomes](https://doi.org/10.1038/s41587-020-0718-6)
 
 **Other tools**:
-- [GTDB-toolkit](https://github.com/Ecogenomics/GTDBTk) - this can be used for assigning taxonomy to MAGs and has a much larger reference database than CheckM, which is designed for generating quality metrics of MAGs
 - [Other Anvi'o workflows and tutorials](https://anvio.org/learn/)
 - [Programs available within Anvi'o](https://anvio.org/help/main/)
 - [BlastKOALA and GhostKOALA](https://www.kegg.jp/ghostkoala/)
 - [IslandViewer](https://www.pathogenomics.sfu.ca/islandviewer)
 - [METABOLIC](https://microbiomejournal.biomedcentral.com/articles/10.1186/s40168-021-01213-8)
+- [Bakta](https://github.com/oschwengers/bakta)
+
+**Other workflows**:
+- [Annotation of contigs with CARD RGI](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Annotation-of-reads-contigs-with-CARD-RGI)
+- [Obtaining annotations for a gene of interest with a HMM](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Functional-annotation-of-metagenomic-reads-with-HMMs)
