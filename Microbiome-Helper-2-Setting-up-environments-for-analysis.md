@@ -117,6 +117,9 @@ mamba install -y -c conda-forge -c bioconda python=3.10 \
         r-optparse r-stringi r-magrittr bioconductor-qvalue meme ghostscript \
         nodejs=20.12.2
 mamba install -y -c bioconda fastani
+curl -L https://github.com/merenlab/anvio/releases/download/v8/anvio-8.tar.gz \
+        --output anvio-8.tar.gz
+pip install anvio-8.tar.gz
 ```
 
 Install RGI (for CARD):
