@@ -26,6 +26,11 @@ First, we'll make a directory for the output to go into:
 mkdir anvio
 ```
 
+And we'll set the number of cores/threads to use for all steps:
+```
+NCORES=12
+```
+
 Now we'll run MEGAHIT on our samples. You may already know about a program called ```tmux```, but it's really useful for running programs that may take a while, or just keeping track of where you are. There are several tools that are pre-installed on most Linux systems that we can use to make sure that our program carries on running even if we get disconnected from the server. ```tmux``` is one of the most frequently used. To activate it, just type in ```tmux``` and press enter. It should take a second to start up, and then load up with a similar looking command prompt to previously, but with a coloured bar at the bottom of the screen.
 
 To get out of this window again, press ```ctrl```+```b``` at the same time, and then d. You should see your original command prompt and something like
@@ -49,7 +54,7 @@ If we want to re-enter this window, we use:
 
 Now, we can run MEGAHIT inside this tmux session, but we will need to activate the conda environment again inside here, e.g. (replace this with whatever your environment is!):
 ```
-conda activate anvio-7
+conda activate anvio-8
 ```
 
 Run MEGAHIT:
@@ -59,7 +64,7 @@ R2=$( ls mapped_matched_fastq/*_R2.fastq | tr '\n' ',' | sed 's/,$//' )
 megahit -1 $R1 \
          -2 $R2 \
          --min-contig-len 1000 \
-         --num-cpu-threads 1 \
+         --num-cpu-threads $NCORES \
          --presets meta-large \
          --memory 0.8 \
          -o anvio/megahit_out \
@@ -117,7 +122,7 @@ Throughout the next steps, we're going to be adding information to this contigs 
 The first thing that we're going to add to the contigs database is information on the genes within the contigs:
 ```
 anvi-run-hmms -c anvio/anvio_databases/CONTIGS.db \
-                              --num-threads 8
+                              --num-threads $NCORES
 ```
 Because the only arguments we've given this are the contigs database (```-c```) and the number of threads to use (```--num-threads```), it will run the default Hidden Markov Models (HMMs) within Anvi'o. You can read more about HMMs in [this paper](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2766791/) if you're interested, but in short, they are "statistical models that can be describe the evolution of observable events that depend on internal factors, which are not directly observable". HMMs are often used in computational biology for predicting the function of a gene or protein; we can build HMMs using multiple sequence alignments of genes or proteins known to carry out the same function, and then we can run these HMMs against our protein (amino acid) or gene (DNA) sequences to find other proteins/genes that are likely to carry out this function. You can read about the default HMMs in Anvi'o [here](https://anvio.org/help/7/artifacts/hmm-source/), but they include Bacteria_71 (71 single-copy core genes for the bacterial domain), Archaea_76 (76 single-copy core genes for the archaeal domain), and Protista_83 (83 single-copy core genes for the protists, within the eukaryotic domain).
 
@@ -152,7 +157,7 @@ for SAMPLE in `awk '{print $1}' sample_ids.txt`
 do
 
     # 1. do the bowtie mapping to get the SAM file:
-    bowtie2 --threads 8 \
+    bowtie2 --threads $NCORES \
             -x anvio/megahit_out/final.contigs.fixed \
             -1 "raw_data/"$SAMPLE"_R1_subsampled.fastq.gz" \
             -2 "raw_data/"$SAMPLE"_R2_subsampled.fastq.gz" \
@@ -191,7 +196,7 @@ do
 
     anvi-profile -c anvio/anvio_databases/CONTIGS.db \
                  -i anvio/bam_files/$SAMPLE.bam \
-                 --num-threads 8 \
+                 --num-threads $NCORES \
                  -o anvio/anvio_databases/profiles/$SAMPLE
 done
 ```
@@ -237,7 +242,7 @@ anvi-cluster-contigs -c anvio/anvio_databases/CONTIGS.db \
                          -C "merged_concoct_2500" \
                          --driver CONCOCT \
                          --length-threshold 2500 \
-                         --num-threads 8 \
+                         --num-threads $NCORES \
                          --just-do-it
 ```
 Here you can see that we're giving a few options:
@@ -410,7 +415,7 @@ export CHECKM2DB="/home/ubuntu/checkm2_database/CheckM2_database/uniref100.KO.1.
 Now we can run CheckM2:
 ```
 mkdir checkm2_out
-checkm2 predict --threads 12 --input MAG_fasta --output-directory checkm2_out -x fa
+checkm2 predict --threads $NCORES --input MAG_fasta --output-directory checkm2_out -x fa
 ```
 
 Once it's finished running, you can take a look at the output from it, ```checkm2_out/quality_report.tsv```.
