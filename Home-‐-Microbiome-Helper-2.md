@@ -72,6 +72,8 @@ In this, we plan to have:
 * [MAG assembly, binning, and curation with Anvi'o](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-MAG-assembly,-binning,-and-curation-with-Anvi'o)
 
 ## Analysis workflow
+
+[Full workflow](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Analysis-workflow-in-R):
 * Importing data:
     * 16S
     * Metagenomics taxonomic data
