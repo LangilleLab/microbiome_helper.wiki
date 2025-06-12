@@ -426,7 +426,25 @@ The things we are most interested in here are the Completeness and Contamination
 
 [GTDB-toolkit (GTDB-TK)](https://github.com/Ecogenomics/GTDBTk) can be used for assigning taxonomy to MAGs. GTDB-TK uses a large amount of reference data (~140GB), so you'll only be able to use it if you have that much storage space. Hopefully, if you've been running a metagenome analysis pipeline with your own data then you will have this, but if you've just been running the tutorial then you may not. 
 
-The rest of this section is coming soon!
+I've installed the GTDB-TK in my Anvi'o environment, so activate that again:
+```
+conda activate anvio-8
+```
+
+Get the data:
+```
+mkdir gtdbtk_database
+cd gtdbtk_database/
+wget https://data.ace.uq.edu.au/public/gtdb/data/releases/latest/auxillary_files/gtdbtk_package/full_package/gtdbtk_data.tar.gz
+tar xvzf gtdbtk_data.tar.gz
+rm gtdbtk_data.tar.gz
+GTDBTK_DATA_PATH="~/gtdbtk_database/release226"
+```
+
+Run GTDB-TK classify workflow:
+```
+gtdbtk classify_wf --genome_dir MAG_fasta/ --out_dir gtdbtk_out -x fa --skip_ani_screen
+```
 
 ## Other things that we frequently do with MAGs
 
