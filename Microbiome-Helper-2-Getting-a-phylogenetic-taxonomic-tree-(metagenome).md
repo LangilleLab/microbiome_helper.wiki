@@ -1,4 +1,4 @@
-**Authors:** Robyn Wright,<br>
+**Authors:** Robyn Wright<br>
 **Modifications by:** NA <br>
 
 > **Please note: We are still testing/developing this so use with caution :)**
@@ -13,7 +13,7 @@ One way around this is to use reference genomes (and phylogenetic trees) for the
 
 ## Prerequisites
 
-It is assumed that you have either already run our Kraken2/Bracken workflow or that you have either a list of: (1) NCBI taxonomy ID's, or (2) GTDB species/genomes.
+It is assumed that you have either already run our Kraken2/Bracken workflow and have a Bracken output file that contains NCBI taxonomy ID's. We may consider developing this script to be more flexible as to the input type in the future, if that is of interest. 
 
 ## 1. Get GTDB files
 
