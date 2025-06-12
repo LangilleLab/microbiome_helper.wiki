@@ -36,88 +36,33 @@ mamba activate get_tree
 
 ## 2. Filter taxa and save reduced trees
 
-Please note: this is currently a work in progress. This code works for producing a reduced tree, but we plan to turn it into a script that will take some other options :)
-
+First get the script:
 ```
-python
-import pandas as pd
-from ete3 import Tree
-
-df = pd.read_csv('bracken_out_merged/merged_output.species.bracken', index_col=0, header=0, sep='\t')
-arc = pd.read_csv('ar53_metadata_r226.tsv', index_col=0, header=0, sep='\t')
-bac = pd.read_csv('bac120_metadata_r226.tsv', index_col=0, header=0, sep='\t')
-arc_tree = Tree('ar53_r226.tree', format=1, quoted_node_names=True)
-bac_tree = Tree('bac120_r226.tree', format=1, quoted_node_names=True)
-
-df['taxonomy_id'] = df['taxonomy_id'].map(str)
-
-print(arc['gtdb_representative']) #f/t
-print(arc['gtdb_taxonomy'])
-print(arc['ncbi_species_taxid'])
-print(arc['ncbi_refseq_category'])
-print(arc['ncbi_assembly_level'])
-
-arc = arc[arc['gtdb_representative'] == 't']
-bac = bac[bac['gtdb_representative'] == 't']
-arc['ncbi_species_taxid'] = arc['ncbi_species_taxid'].map(str)
-bac['ncbi_species_taxid'] = bac['ncbi_species_taxid'].map(str)
-
-df['gtdb_accession'] = ''
-df['gtdb_taxonomy'] = ''
-df['gtdb_domain'] = ''
-
-bac_tree_genomes = []
-arc_tree_genomes = []
-
-for node in arc_tree.traverse("postorder"):
-    if 'GB_' in node.name or 'RS_' in node.name:
-        arc_tree_genomes.append(node.name)
-
-for node in bac_tree.traverse("postorder"):
-    if 'GB_' in node.name or 'RS_' in node.name:
-        bac_tree_genomes.append(node.name)
-
-arc = arc.loc[arc_tree_genomes, :]
-bac = bac.loc[bac_tree_genomes, :]
-
-arc = arc.drop_duplicates(subset='ncbi_species_taxid')
-arc = arc.reset_index().set_index('ncbi_species_taxid')
-
-bac = bac.drop_duplicates(subset='ncbi_species_taxid')
-bac = bac.reset_index().set_index('ncbi_species_taxid')
-
-keeping_bac = []
-keeping_arc = []
-
-for row in df.index.values:
-    tid = df.loc[row, 'taxonomy_id']
-    if tid in bac.index.values:
-        df.loc[row, 'gtdb_accession'] = bac.loc[tid, 'accession']
-        df.loc[row, 'gtdb_taxonomy'] = bac.loc[tid, 'gtdb_taxonomy']
-        df.loc[row, 'gtdb_domain'] = 'Bacteria'
-        keeping_bac.append(bac.loc[tid, 'accession'])
-    elif tid in arc.index.values:
-        df.loc[row, 'gtdb_accession'] = arc.loc[tid, 'accession']
-        df.loc[row, 'gtdb_taxonomy'] = arc.loc[tid, 'gtdb_taxonomy']
-        df.loc[row, 'gtdb_domain'] = 'Archaea'
-        keeping_arc.append(arc.loc[tid, 'accession'])
- 
-print('Bacteria in tree:', len(keeping_bac), ', Archaea in tree:', len(keeping_arc), ', Total in tree:', len(keeping_bac)+len(keeping_arc), ', Started with:', df.shape[0])
-
-original_df = df.copy(deep=True)
-reduced_df = df.copy(deep=True)
-reduced_df = reduced_df[reduced_df['gtdb_domain'] != '']
-
-keeping = [col for col in reduced_df.columns if 'bracken_frac' in col]
-fraction_remaining = pd.DataFrame(reduced_df.loc[:, keeping].sum(axis=0))
-fraction_remaining = fraction_remaining.rename(columns={0:'Proportion of reads represented in trees'})
-
-fraction_remaining.to_csv('Fraction_reads_remaining_in_GTDB_tree.tsv', sep='\t')
-df.to_csv('bracken_out_merged/merged_output_in_GTDB_trees.species.bracken', sep='\t')
-
-arc_tree.prune(keeping_arc)
-bac_tree.prune(keeping_bac)
-
-arc_tree.write(outfile='ar53_r226_bracken.tree', format=1)
-bac_tree.write(outfile='bac120_r226_bracken.tree', format=1)
+wget http://kronos.pharmacology.dal.ca/public_files/MH2/scripts/filter_gtdb_tree_on_bracken_output.py
 ```
+
+Now make an output folder for these files, and run the script:
+```
+mkdir gtdb_filtered
+python filter_gtdb_tree_on_bracken_output.py      --bracken bracken_out_merged/merged_output.species.bracken \
+                                                  --outprefix gtdb_filtered/CAMI_marine_GTDB_tree \
+                                                  --archaea ar53_metadata_r226.tsv \
+                                                  --bacteria bac120_metadata_r226.tsv \
+                                                  --arc_tree ar53_r226.tree \
+                                                  --bac_tree bac120_r226.tree
+```
+
+We're giving this script:
+* `--bracken`: the merged (species-level - this is important!) Bracken output file
+* `--outprefix`: the prefix to give out output files (this can optionally include a folder within it)
+* `--archaea`: the path to the GTDB archaea metadata file (that we downloaded and unzipped above)
+* `--bacteria`: the path to the GTDB bacteria metadata file (that we downloaded and unzipped above)
+* `--arc_tree`: the path to the GTDB archaea tree file (that we downloaded and unzipped above)
+* `--bac_tree`: the path to the GTDB bacteria tree file (that we downloaded and unzipped above)
+
+
+The output that you'll get from this will be four files:
+* `outprefix_ar53_r226_bracken.tree`: the GTDB archaeal tree file filtered to only include the taxa that match the NCBI taxonomy ID's in your Bracken output
+* `outprefix_bac120_r226_bracken.tree`: the GTDB bacterial tree file filtered to only include the taxa that match the NCBI taxonomy ID's in your Bracken output
+* `outprefix_bracken_merged_output.species.bracken`: the same file as you gave above with `--bracken`, but with three extra columns: `gtdb_accession`, `gtdb_taxonomy` and `gtdb_domain`. These tell you the GTDB genome accession (so you can match up with the names in the filtered tree files), the full GTDB taxonomy, and the domain that they match (so you know which tree file to use), respectively. 
+* `outprefix_fraction_reads_remaining_in_GTDB_tree.tsv`: a file that gives a summary of the proportion of your reads that are represented within these two trees
