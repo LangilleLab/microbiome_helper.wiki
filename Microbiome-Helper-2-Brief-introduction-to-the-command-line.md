@@ -31,14 +31,16 @@ These will all be directories/folders/files on the server. Think of these like y
 
 Next, type in ```pwd``` and press enter. The ```pwd``` command tells you which directory you're currently in, so this should look something like: ```/home/ubuntu```. 
 
-Now we're going to change directory. We can change to any directory that exists here. If you're on the CBW AWS instance, we'll want to change into ```workspace```. If you're on your own server, it might be that you need to change into your own folder, so modify this accordingly. Type in ```cd workspace``` and press enter (you will always need to press enter to run a command). If you type in ```pwd``` again, you should see that you've changed directory. If you type in ```ls```, you should see that the directory is empty if you're on the CBW AWS instance, or it might contain some files. We're going to create directories for each module that we do, so we'll make one called ```microbiome_helper```:\
+Now we're going to change directory. We can change to any directory that exists here. If you're on the CBW AWS instance, we'll want to change into ```workspace```: so type in `cd workspace` and press enter. If you're on your own server, it might be that you need to create and change into your own folder, like this: type in `mkdir robyn` and press enter, and then type in `cd robyn` and press enter. You will always need to press enter to run a command. If you type in ```pwd``` again, you should see that you've changed directory. If you type in ```ls```, you should see that the directory is empty if you're on the CBW AWS instance, or it might contain some files. We might want to create directories for each of the analyses that we do, so we'll make one called ```microbiome_helper```:\
 ```mkdir microbiome_helper```\
 Note that it doesn't really matter what we call this directory, but if you name it something different then you'll need to remember that when we run things later on so it's easier to keep it consistent.
 
 Now let's change to the directory we just made:\
 ```cd microbiome_helper```\
-If you use the ```ls``` command, you should see that it's empty. Now what happens if we want to go back to the ```workspace``` directory? We can use ```cd ..```, which will take us up one level. Try that and then use the ```ls``` command again. You should see the folder that you made. If you use ```cd``` on it's own, then it'll take you back to where you started. Try it and then use the ```pwd``` command. Now to get back to the directory we created for this module, use: ```cd ~/workspace/microbiome_helper```.
-Note that any time you log out from the server (or lose connection/time out and get logged out), you will need to change back to the directory that you're working from. Use the ```pwd``` command once more to check that you're in the right place (```/home/ubuntu/workspace/microbiome_helper```). 
+If you use the ```ls``` command, you should see that it's empty. Now what happens if we want to go back to the ```robyn``` directory? We can use ```cd ..```, which will take us up one level. Try that and then use the ```ls``` command again. You should see the folder that you made. If you use ```cd``` on it's own, then it'll take you back to where you started. Try it and then use the ```pwd``` command. Now to get back to the directory we created for this module, use: ```cd ~/robyn/microbiome_helper```.
+Note that any time you log out from the server (or lose connection/time out and get logged out), you will need to change back to the directory that you're working from. Use the ```pwd``` command once more to check that you're in the right place (```/home/ubuntu/robyn/microbiome_helper```). 
+
+> Remember that wherever it says `robyn` here, you should change this for your own name!!
 
 ## 3. Use wget to download files
 
