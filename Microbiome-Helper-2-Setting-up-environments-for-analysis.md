@@ -48,13 +48,16 @@ sudo apt update
 sudo apt install r-base
 ```
 
-Remove previous QIIME2, PICRUSt2, Kneaddata, MetaPhlAn, Anvi'o, RGI:
+Remove previous environments:
 ```
 conda env remove -n qiime2-amplicon-2024.2-backup
 conda env remove -n picrust2
 conda env remove -n biobakery3
 conda env remove -n anvio-7
 conda env remove -n rgi
+conda env remove -n checkm
+conda env remove -n functional
+conda env remove -n taxonomic
 ```
 
 Install PICRUSt2 from conda:
