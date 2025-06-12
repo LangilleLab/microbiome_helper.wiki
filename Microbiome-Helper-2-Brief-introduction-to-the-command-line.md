@@ -26,7 +26,7 @@ I would then be prompted for my password, which I would type in and then press `
 ## 2. Creating directories and moving around on the command line
 
 Now that we're logged in, we're going to get familiar with what's on the server. First of all, type ```ls``` and press enter. You should see all of your `directories` printed out. In our case, this would be:\
-```CourseData  R  anaconda3  bin  workspace```\
+```R  anaconda3  aws  scripts```\
 These will all be directories/folders/files on the server. Think of these like you would the directories on your own computer, e.g. "My Documents" and "Downloads". The ```ls``` command is just telling the server to list out the files/directories in the directory that we're currently in. If this is your first time logging into your own server, this might be empty. 
 
 Next, type in ```pwd``` and press enter. The ```pwd``` command tells you which directory you're currently in, so this should look something like: ```/home/ubuntu```. 
