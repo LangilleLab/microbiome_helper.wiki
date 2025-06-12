@@ -3,10 +3,6 @@ Modifications by: NA
 
 > **Note that this is still a work in progress! We don't guarantee that everything will work :)**
 
-## Functional annotation of metagenomic reads with HMMs
-
-Needs to have all programs used [here](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Functional-annotation-of-metagenomic-reads-with-HMMs).
-
 ## Setup of AWS MH2-2025 image
 
 Launched instance from previous CBW-ICG-2024 image.
@@ -148,4 +144,27 @@ sudo apt-get install r-base
 sudo apt-get install gdebi-core
 wget https://download2.rstudio.org/server/jammy/amd64/rstudio-server-2025.05.1-513-amd64.deb
 sudo gdebi rstudio-server-2025.05.1-513-amd64.deb
+```
+
+Programs for getting a tree of metagenomic reads:
+```
+conda create -n get_tree
+mamba activate get_tree
+mamba install conda-forge::ete3
+mamba install conda-forge::pandas
+```
+
+Programs for functional annotation of metagenomic reads with HMMs:
+```
+mamba create -n annotate_hmm
+mamba activate annotate_hmm
+mamba install anaconda::biopython
+mamba install bioconda::clustalo
+mamba install bioconda::hmmer
+mamba install bioconda::raxml
+mamba install bioconda::epa-ng
+mamba install bioconda::gappa
+mamba install conda-forge::r-castor
+mamba install conda-forge::ete3
+mamba install conda-forge::pandas
 ```
