@@ -148,7 +148,7 @@ sudo gdebi rstudio-server-2025.05.1-513-amd64.deb
 
 Programs for getting a tree of metagenomic reads:
 ```
-conda create -n get_tree
+mamba create -n get_tree python=3.9
 mamba activate get_tree
 mamba install conda-forge::ete3
 mamba install conda-forge::pandas
