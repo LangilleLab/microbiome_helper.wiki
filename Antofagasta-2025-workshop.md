@@ -103,5 +103,20 @@ Previous lectures for review:
 - [CBW 2024 module 3: Metagenomic Functional Annotation](https://youtu.be/Zun7Iv-ASCk?si=s0u5zkON1YKzZ40Q)
 - [CBW 2024 module 4: Advanced Microbiome Statistics](https://youtu.be/-QEMDJ8pkJg?si=ZFrYQ9bGUkqWELJo)
 
+### Labs
 
+1. [Command line fundamentals](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Brief-introduction-to-the-command-line)
+2. [Marker gene workflow with PacBio data in QIIME2](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Marker-gene-workflow)
+    (Optional) [Predicting functions from marker gene data](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-PICRUSt2)
+3. [Alpha/beta diversity and differential abundance using Phyloseq in R](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Analysis-workflow-in-R)
+4. Read-based metagenomic analyses:
+    1. [Run Kneaddata](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Metagenomics-initial-Steps)
+    2. [Taxonomic annotation of reads](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Annotation-of-reads-with-Kraken2-(and-taxonomic-profiling-with-Bracken))
+    3. [Getting a phylogenetic tree](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Getting-a-phylogenetic-taxonomic-tree-(metagenome))
+5. Assembly of MAGs in Anvi'o
+    1. [Run Kneaddata](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Metagenomics-initial-Steps)
+    2. [MAG assembly, binning and curation with Anvi'o](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-MAG-assembly,-binning,-and-curation-with-Anvi'o)
+6. Advanced plotting options:
+    1. [Apply what you learnt from the marker gene analyses to the metagenomic data](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Analysis-workflow-in-R)
+    2. Apply the advanced plotting and analysis to this metagenomic dataset
 
