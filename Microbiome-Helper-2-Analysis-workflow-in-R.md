@@ -193,11 +193,11 @@ Take another look at the rarefaction curve:
 rarecurve(as.data.frame(t(otu_table(physeq))), step=50,cex=0.5,label=TRUE)
 ```
 
-Now we're going to want to choose a number of reads where it looks like all samples have plateaued - note that any samples with fewer reads than this will be removed from further analyses. For me, this was around 3000.
+Now we're going to want to choose a number of reads where it looks like all samples have plateaued - note that any samples with fewer reads than this will be removed from further analyses. For me, this was around 1000.
 
-So first, we'll remove samples with below 3000 reads:
+So first, we'll remove samples with below 1000 reads:
 ```
-physeq <- prune_samples(sample_sums(physeq)>=3000, physeq)
+physeq <- prune_samples(sample_sums(physeq)>=1000, physeq)
 ```
 
 Take a look at the rarefaction curves again to double-check that you're OK with this:
@@ -417,7 +417,141 @@ Tens (if not more) of tools have been used for differential abundance testing of
 
 We'll be using the most recent versions of several different tools here: [ALDEx](https://pmc.ncbi.nlm.nih.gov/articles/PMC4030730/), [MaAsLin](https://pubmed.ncbi.nlm.nih.gov/39713460/) and [radEmu](https://arxiv.org/html/2402.05231v1). 
 
+If you are using the tutorial data, we're going to do the comparisons between Illumina and PacBio. So first we'll read in the other data and then look at a basic overview before continuing on with the others.
+
+<details>
+<summary><h3>Combine Illumina and PacBio</h3></summary>
+
+We used PacBio above, so we'll use Illumina here, but if you did the opposite then you'll need to switch some of these commands to reflect that. 
+
+Read in the ASV table:
+```
+asv_table_2 <- read.csv(paste(folder, "illumina/denoised_output_exported/feature-table_w_tax.txt", sep=""), sep='\t', skip=1, header=T)
+asv_table_num_2 = data.matrix(asv_table_2[,2:40]) #convert the ASV table to a numeric matrix. Note that if you didn't use the tutorial data, you might need to change this "40" to make sure that you don't cut off any samples. It should be the number of samples + 1. Have a look at the asv_table object in the upper right corner!
+rownames(asv_table_num_2) = asv_table_2[,1] #give the matrix row names
+ASV_2 = otu_table(asv_table_num_2, taxa_are_rows = TRUE) #convert asv_table_num to an otu_table
+```
+
+Get the taxonomy information:
+```
+taxonomy_2 <- data.frame(asv_table_2[,"taxonomy"])
+rownames(taxonomy_2) <- asv_table_2[,1]
+colnames(taxonomy_2) = c("taxonomy")
+taxonomy_split_2 <- separate(data = taxonomy_2, col = taxonomy, into = c("Domain", "Phylum", "Class", "Order", "Family", "Genus", "Species"), sep = "\\; ") #separate the taxonomy table so each phylogenetic level is its own column. Note that if you are using 18S then you might need to separate this differently!
+TAX_2 = tax_table(taxonomy_split_2) #convert taxonomy_split to a tax_table
+taxa_names(TAX_2) <- rownames(taxonomy_split_2) #add names to TAX/the tax_table
+```
+
+Get the metadata:
+```
+metadata_2 <- read.csv(paste(folder, "illumina/arctic_study_metadata.txt", sep=""), sep='\t')
+samples_2 = data.frame(metadata_2[,c(3,4,5,6,7)], stringsAsFactors = FALSE) #convert this to a data frame - again, if you didn't use the 16S data, you have some extra variables here that you will need to include, rather than only column 2, you may need another, too. 
+rownames(samples_2) = metadata_2[,1] #add the sample names as row names
+samples_2[, c(2,4,5)] <- sapply(samples_2[, c(2,4,5)], as.numeric) #convert numeric columns to numeric
+samples_2[, 'Sequencing'] = 'Illumina'
+SAMPLE_2 = sample_data(samples_2) #convert samples to a sample_data
+```
+
+Get the phylogenetic tree:
+```
+phy_tree_2 <- read_tree(paste(folder, "illumina/denoised_output_exported/tree.nwk", sep=""))
+```
+
+Combine this into a Phyloseq object:
+```
+physeq_2 = phyloseq(ASV_2, TAX_2, phy_tree_2, SAMPLE_2) #combine these all to make a phyloseq object
+physeq_2 #print this out to see what a phyloseq object looks like
+```
+
+Note that if you are looking at this for the first time, it would be good to run the same checks on this as you did above (looking at the rarefaction curves, looking at the number of taxa and how many reads there are assigned to each, etc.), but here I'll just filter the Phyloseq object.
+
+Prune taxa:
+```
+physeq_2 <- prune_taxa(taxa_sums(physeq_2)>=200,physeq_2)
+physeq_2
+```
+
+Prune samples:
+```
+physeq_2 <- prune_samples(sample_sums(physeq_2)>=2000, physeq_2)
+```
+
+And now rarefy:
+```
+set.seed(711)
+rarefied_physeq_2<-rarefy_even_depth(physeq_2, rngseed = FALSE, sample.size = min(sample_sums(physeq_2)), trimOTUs = TRUE)
+```
+
+Convert to relative abundance:
+```
+relabun_physeq_2 <- transform_sample_counts(physeq_2, function(x) x*100 / sum(x))
+```
+
+Now that we've got these normalised Phyloseq objects, you can perform the same analyses (alpha/beta diversity, bar plots, etc.) as we did above if you like. 
+
+#### Merge the Phyloseq objects
+
+Note that the trees don't combine so easily and we don't need them for the differential abundance analyses, so we're not adding them here:
+```
+physeq_pacbio = phyloseq(otu_table(physeq), sample_data(physeq), tax_table(physeq))
+physeq_illum = phyloseq(otu_table(physeq_2), sample_data(physeq_2), tax_table(physeq_2))
+
+merged_physeq = merge_phyloseq(physeq_illum, physeq_pacbio)
+```
+
+Rarefy together:
+```
+set.seed(711)
+rarefied_merged_physeq<-rarefy_even_depth(merged_physeq, rngseed = FALSE, sample.size = min(sample_sums(merged_physeq)), trimOTUs = TRUE)
+```
+
+Convert to relative abundance together:
+```
+relabun_merged_physeq <- transform_sample_counts(merged_physeq, function(x) x*100 / sum(x))
+```
+
+Note that these next parts are optional and are for exploring the data together, but are not required for differential abundance analyses.
+
+#### Alpha diversity
+
+```
+plot_richness(physeq = rarefied_merged_physeq, x = "Sequencing", color = "Sequencing", measures = c("Observed", "Shannon", "Fisher", "Simpson")) + geom_boxplot() + theme(axis.text.x = element_text(angle = 45, vjust = 1, hjust=1))
+```
+
+#### Beta diversity
+
+PERMANOVA test:
+```
+distance <- phyloseq::distance(relabun_merged_physeq, method="bray", weighted=F)
+ads = adonis2(distance ~ sample_data(relabun_merged_physeq)$Sequencing + sample_data(relabun_merged_physeq)$Depth + sample_data(relabun_merged_physeq)$geographic_location_.latitude. + sample_data(relabun_merged_physeq)$geographic_location_.longitude., by="margin", parallel=12)
+ads
+```
+
+Plot PCoA:
+```
+ordination<-ordinate(relabun_merged_physeq, "PCoA", "bray")
+plot_ordination(relabun_merged_physeq, ordination, color = "Sequencing") +
+  geom_point(size=10, alpha=0.1) + geom_point(size=5) + stat_ellipse(type = "t", linetype = 2) + theme(text = element_text(size = 20)) +  ggtitle("Beta Diversity", subtitle = "Bray-Curtis dissimilarity")
+```
+
+#### Heatmap
+
+Prune Phyloseq object:
+```
+ps.genus = tax_glom(relabun_merged_physeq, taxrank="ta6", NArm=FALSE)
+ps.genus_top<-prune_taxa(names(sort(taxa_sums(ps.genus),decreasing=TRUE)[1:50]), ps.genus)
+```
+
+Make heatmap:
+```
+plot_heatmap(ps.genus_top, method = "PCoA", distance = "bray", low = "white", high = "red", na.value = "grey", sample.label="Sequencing", taxa.label="ta6")
+```
+
+</details>
+
 ### Preprocessing
+
+> Note that if you merged the two Phyloseq objects then you may want to rename this to `physeq` to match the commands below, or you can change the commands. 
 
 First, we'll get a table at the genus level and add names to these that include all taxonomic ranks:
 ```
@@ -427,9 +561,13 @@ taxa_names(physeq_genus) = all_tax
 otu_table(physeq_genus)
 ```
 
-Then, I wanted to make some new sample groups here - I had a lot of different values within my categories, so I wanted to group these together, but this part is entirely optional:
+Add the sample sums to the metadata (for MaAsLin3):
 ```
 sample_data(physeq_genus)$sample_sums <- sample_sums(physeq_genus)
+```
+
+Then, I wanted to make some new sample groups here - I had a lot of different values within my categories, so I wanted to group these together, but this part is entirely optional:
+```
 sample_data(physeq_genus)$depth_group <- c('below_100', 'below_100', 'below_100', 'below_100', 'below_100', 'below_100', 'below_100', 'above_100', 'below_100', 'below_100', 'below_100', 'below_100', 'above_100', 'above_100')
 sample_data(physeq_genus)$longitude_group <- c('above_10', 'below_10', 'above_10', 'above_10', 'above_10', 'above_10', 'above_10', 'above_10', 'below_10', 'below_10', 'below_10', 'below_10', 'below_10', 'above_10')
 ```
@@ -454,7 +592,7 @@ Next, we'll run ALDEx2. Note that here the first step is to normalise the sample
 ```
 x <- aldex.clr(otu_table(physeq_genus), sample_data(physeq_genus)$longitude_group, mc.samples = 128, verbose=F, denom="all")
 kw.test <- aldex.kw(x, useMC=2, verbose=FALSE)
-write.csv(kw.test, "ALDEx2_taxa.csv")
+write.csv(kw.test, "ALDEx2.csv")
 ```
 We could repeat this with multiple variables if we wanted, but it can be a little difficult to integrate multiple variables into the same test with ALDEx2. 
 
@@ -490,7 +628,7 @@ fit_out <- maaslin3(input_data = feat_table,
                     save_models = TRUE)
 ```
 
-If you have used another dataset, you can run this step more than once with each of the variables! Or you can run both together by including them in the formula as `~ variable1 + variable2`.
+If you have used another dataset, you can run this step more than once with each of the variables! Or you can run both together by including them in the formula as `~ variable1 + variable2`. If you combined the Phyloseq objects then you may like to use `Sequencing` here!
 
 Take a look at `?maaslin3` to see what each of the inputs to this function are! 
 
@@ -507,11 +645,88 @@ physeq_genus_no_zero <- prune_taxa(taxa_sums(physeq_genus)>0,physeq_genus) #this
 radEmu_fit <- emuFit(formula = ~ longitude_group + depth_group, 
                  Y = physeq_genus_no_zero, run_score_tests=FALSE) 
 
-write.csv(radEmu_fit$coef, "radEmu_taxa.csv")
+write.csv(radEmu_fit$coef, "radEmu.csv")
 ```
 
-> Some description of this output is coming soon!
-We'll also add in some commands for adding together the output from the differential abundance tests and visualising the results. 
+If you are mainly interested in a single variable, then you can use, for example:
+```
+radEmu_fit <- emuFit(formula = ~ Sequencing, 
+                 Y = physeq_genus_no_zero, run_score_tests=TRUE) 
+```
+
+### Combine the results
+
+In order to compare the results that we've got from the three differential abundance tools, we'll want to first import the results and do some manipulations on these tables.
+
+MaAsLin3:
+```
+maaslin = read.csv(paste(folder, "maaslin3/significant_results.tsv", sep=""), sep="\t")
+maaslin = maaslin[maaslin$metadata == 'Sequencing', ] #we only want to look at Sequencing for now, as that is what we ran with the other tests
+maaslin = maaslin[maaslin$model == 'abundance', ] #Maaslin3 compares both abundance and prevalence, but as it is the only one to do prevalence, we will just look at abundance for now
+rownames(maaslin) = maaslin[,1]
+```
+
+Now we'll do the same for ALDEx2:
+```{r}
+aldex = read.csv(paste(folder, "ALDEx2.csv", sep=""))
+aldex = aldex[aldex$kw.eBH <= 0.1, ] #keep only taxa with Benjamini-Hochberg (BH)-adjusted p<=0.1 (the same as MaAsLin3 default)
+rownames(aldex) = aldex[,1]
+```
+
+And for radEmu:
+```{r}
+rademu = read.csv(paste(folder, "radEmu.csv", sep=""))
+rademu = rademu[rademu$pval <= 0.1, ] #keep only taxa with p<=0.1 (the same as MaAsLin3 default)
+rownames(rademu) = rademu[,3]
+```
+
+We often consider those taxa found by >=2 tests to be significantly differentially abundant as actually being differentially abundant. With this dataset, a lot of taxa are found to be differentially abundant, so I'm actually going to take only the taxa that are found by all three tests to narrow this down as much as possible. 
+
+Get the taxa found in all tables of significant results:
+```
+taxa = intersect(rownames(maaslin), rownames(aldex))
+taxa = intersect(taxa, rownames(rademu))
+```
+
+We still have a lot here! This isn't necessary, but we'll actually narrow this down even further and only look at those within the 20 most abundant genera.
+
+Get just the top 20:
+```
+merged_physeq_genus_relabun = transform_sample_counts(merged_physeq_genus, function(x) (x / sum(x))*100 )
+merged_physeq_genus_relabun_top20<-prune_taxa(names(sort(taxa_sums(merged_physeq_genus_relabun),decreasing=TRUE)[1:20]), merged_physeq_genus_relabun)
+```
+
+Get the DA taxa that are within the top 20:
+```
+taxa = intersect(taxa, rownames(otu_table(merged_physeq_genus_relabun_top20)))
+length(taxa)
+merged_physeq_genus_relabun_da<-prune_taxa(taxa, merged_physeq_genus_relabun_top20)
+```
+
+And rename them so that the names will display a little better (add line breaks):
+```
+new_names = c()
+for (i in 1:length(rownames(otu_table(merged_physeq_genus_relabun_da)))) {
+  new_name = str_replace(rownames(otu_table(merged_physeq_genus_relabun_da))[i], ';o__', '\no__')
+  new_names = c(new_names, str_replace(new_name, ';g__', '\ng__'))
+}
+taxa_names(merged_physeq_genus_relabun_da) = new_names
+```
+
+### Plot the results
+
+Finally, we'll plot them!
+```
+psmelt(merged_physeq_genus_relabun_da) %>%
+ggplot(data = ., aes(x = Sequencing, y = Abundance)) +
+geom_boxplot(outlier.shape = NA) +
+geom_jitter(aes(color = OTU), height = 0, width = .2) +
+labs(x = "", y = "Abundance\n") +
+facet_wrap(~ OTU, scales = "free") +
+theme(legend.position = "none")
+```
+
+> Note: you'll probably want to open this up in a bigger window so that you can see all of the taxa properly!
 
 ## Output R Notebook
 
