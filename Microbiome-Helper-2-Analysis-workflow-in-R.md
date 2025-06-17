@@ -172,6 +172,11 @@ rarecurve(as.data.frame(t(otu_table(physeq))), step=50,cex=0.5,label=TRUE)
 
 If you're not familiar with rarefaction curves, or species accumulation curves, then each line represents a single sample. You should see that the maximum x value is the number of reads in that sample, and the maximum y value is the number of ASVs. Each point along the curve represents the number of ASVs that are found if we randomly sub-sampled the sample to only have X number of reads. Ideally, these will all plateau, which would suggest that our sequencing depth is sufficient and we wouldn't expect to identify any more ASVs even if we'd sequenced more. 
 
+> Note that if you'd like to zoom in on a particular area of the graph then you can simply set x/y limits using e.g. `xlim=c(1,5000)`:
+```
+rarecurve(as.data.frame(t(otu_table(physeq))), step=50,cex=0.5,label=TRUE, xlim=c(1,5000))
+```
+
 Let's also take a look at the number of reads assigned to each taxon within our samples:
 ```
 length(taxa_sums(physeq))
