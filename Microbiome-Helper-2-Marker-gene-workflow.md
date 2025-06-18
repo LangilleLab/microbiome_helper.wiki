@@ -380,6 +380,22 @@ qiime dada2 denoise-ccs \
 
 Note we are using linked anchored adapters here to ensure only reads having the primers at the extremities are retained and a size-range of 1300-1800 nt to allow some indels (there should be relatively few in actuality), but prevent amplicon dimers (we've observed ~1% in PacBio CCS data) from passing through, since the size of the 16S amplicon here is ~1500 nt.
 
+> This will take quite a long time to run! If you're in a workshop and would just like the output, you can download it below.
+
+<details>
+<summary><h5>Get the output:</h5></summary>
+
+```
+mkdir dada2_output
+cd dada2_output
+wget http://kronos.pharmacology.dal.ca/public_files/MH2/MH2_AWS_out/arctic_ocean_pacbio/dada2_output/representative_sequences.qza
+wget http://kronos.pharmacology.dal.ca/public_files/MH2/MH2_AWS_out/arctic_ocean_pacbio/dada2_output/stats.qza
+wget http://kronos.pharmacology.dal.ca/public_files/MH2/MH2_AWS_out/arctic_ocean_pacbio/dada2_output/table.qza
+cd ..
+```
+
+</details>
+
 If using our full-length 16S Archaea-specific primers (currently in testing), use the following command:
 ```
 qiime dada2 denoise-ccs \
@@ -542,6 +558,20 @@ qiime feature-classifier classify-sklearn \
    --p-n-jobs $NCORES \
    --output-dir taxa
 ```
+
+> This will take quite a long time to run! If you're in a workshop and would just like the output, you can download it below.
+
+<details>
+<summary><h5>Get the output:</h5></summary>
+
+```
+mkdir taxa
+cd taxa
+wget http://kronos.pharmacology.dal.ca/public_files/MH2/MH2_AWS_out/arctic_ocean_pacbio/taxa/classification.qza
+cd ..
+```
+
+</details>
 
 As with all QZA files, you can export the output file to take a look at the classifications and confidence scores - this needs to be done in this case, as we use the exported taxonomy.tsv file later on when exporting all the final analysis files:
 ```
@@ -707,6 +737,18 @@ qiime fragment-insertion sepp \
    --p-threads $NCORES
 ```
 Where `reference_tree.qza` should be replaced with whichever tree you downloaded above.
+
+> This will take quite a long time to run! If you're in a workshop and would just like the output, you can download it below.
+
+<details>
+<summary><h5>Get the output:</h5></summary>
+
+```
+wget http://kronos.pharmacology.dal.ca/public_files/MH2/MH2_AWS_out/arctic_ocean_pacbio/asvs-tree.qza
+wget http://kronos.pharmacology.dal.ca/public_files/MH2/MH2_AWS_out/arctic_ocean_pacbio/insertion-placements.qza
+```
+
+</details>
 
 You can specify custom reference files to place other amplicons, but the easiest approach for 18S and ITS data is to instead create a de novo tree as outlined below.
 
