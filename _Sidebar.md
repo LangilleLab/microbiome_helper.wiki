@@ -11,6 +11,9 @@
   * [QIIME2 marker gene workflow](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Marker-gene-workflow)
   * [QIIME2 basic statistics and visualisation](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Amplicon-basic-statistics-and-visualisation)
   * [Statistical analysis workflow in R](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Analysis-workflow-in-R)
+  * [Metagenomics first steps](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Metagenomics-initial-Steps)
+  * [Taxonomic annotation with Kraken 2](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Annotation-of-reads-with-Kraken2-(and-taxonomic-profiling-with-Bracken))
+  * [Getting a tree for metagenomic reads](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Getting-a-phylogenetic-taxonomic-tree-(metagenome))
 
 **Main SOPs**
 
