@@ -446,6 +446,12 @@ Run GTDB-TK classify workflow:
 gtdbtk classify_wf --genome_dir MAG_fasta/ --out_dir gtdbtk_out -x fa --skip_ani_screen
 ```
 
+> If you get an error warning that `GTDBTK_DATA_PATH` is not found even though you set it, you might need to rerun like this:
+```
+conda env config vars set GTDBTK_DATA_PATH="~/gtdbtk_database/release226"
+```
+This will then tell you to deactivate and reactivate the environment that you're using. 
+
 ## Other things that we frequently do with MAGs
 
 Now that we have our MAGs, we could do something like annotating the AMR genes (we have another workflow for that), or a range of different things. 
