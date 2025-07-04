@@ -438,7 +438,7 @@ cd gtdbtk_database/
 wget https://data.ace.uq.edu.au/public/gtdb/data/releases/latest/auxillary_files/gtdbtk_package/full_package/gtdbtk_data.tar.gz
 tar xvzf gtdbtk_data.tar.gz
 rm gtdbtk_data.tar.gz
-conda env config vars set GTDBTK_DATA_PATH="~/gtdbtk_database/release226/"
+conda env config vars set GTDBTK_DATA_PATH="/path/to/folder/gtdbtk_database/release226/" #e.g. conda env config vars set GTDBTK_DATA_PATH="/home/robyn/tools/gtdbtk_database/release226/"
 #deactivate and reactivate your conda environment
 ```
 
