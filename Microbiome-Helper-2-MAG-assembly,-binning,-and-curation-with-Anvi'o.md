@@ -438,19 +438,14 @@ cd gtdbtk_database/
 wget https://data.ace.uq.edu.au/public/gtdb/data/releases/latest/auxillary_files/gtdbtk_package/full_package/gtdbtk_data.tar.gz
 tar xvzf gtdbtk_data.tar.gz
 rm gtdbtk_data.tar.gz
-GTDBTK_DATA_PATH="~/gtdbtk_database/release226"
+conda env config vars set GTDBTK_DATA_PATH="~/gtdbtk_database/release226/"
+#deactivate and reactivate your conda environment
 ```
 
 Run GTDB-TK classify workflow:
 ```
 gtdbtk classify_wf --genome_dir MAG_fasta/ --out_dir gtdbtk_out -x fa --skip_ani_screen
 ```
-
-> If you get an error warning that `GTDBTK_DATA_PATH` is not found even though you set it, you might need to rerun like this:
-```
-conda env config vars set GTDBTK_DATA_PATH="~/gtdbtk_database/release226"
-```
-This will then tell you to deactivate and reactivate the environment that you're using. 
 
 ## Other things that we frequently do with MAGs
 
