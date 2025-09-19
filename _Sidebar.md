@@ -16,17 +16,9 @@
   * [Getting a tree for metagenomic reads](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Getting-a-phylogenetic-taxonomic-tree-(metagenome))
   * [MAG assembly, binning, and curation with Anvi'o](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-MAG-assembly,-binning,-and-curation-with-Anvi'o)
 
-**Main SOPs**
-
-**[Amplicon SOP v2 (qiime2-amplicon-2024.5)](https://github.com/LangilleLab/microbiome_helper/wiki/Amplicon-SOP-v2-(qiime2%E2%80%902024.5))**
-
-**[PacBio Amplicon SOP v2 (qiime2-2022.2)](https://github.com/LangilleLab/microbiome_helper/wiki/PacBio-CCS-Amplicon-SOP-v2-(qiime2-2022.2))** 
-
-**[Metagenomics SOP v3](https://github.com/LangilleLab/microbiome_helper/wiki/Metagenomics-Standard-Operating-Procedure-v3)**
-
 **[Wet-Lab SOPs on Protocols.io](https://www.protocols.io/workspaces/integrated-microbiome-resource-imr/publications)**
 
-**[Old SOPs](https://github.com/LangilleLab/microbiome_helper/wiki/Old-SOPs)**
+**[Microbiome Helper 1/old SOPs](https://github.com/LangilleLab/microbiome_helper/wiki/Old-SOPs)**
 
 **Tutorials**
    * [2025 Antofagasta Workshop](https://github.com/LangilleLab/microbiome_helper/wiki/Antofagasta-2025-workshop)
