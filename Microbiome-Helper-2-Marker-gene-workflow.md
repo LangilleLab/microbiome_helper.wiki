@@ -721,7 +721,7 @@ wget https://data.qiime2.org/classifiers/sepp-ref-dbs/sepp-refs-silva-128.qza
   <summary>Greengenes 13_8</summary>
 
 ```
-https://data.qiime2.org/classifiers/sepp-ref-dbs/sepp-refs-gg-13-8.qza
+wget https://data.qiime2.org/classifiers/sepp-ref-dbs/sepp-refs-gg-13-8.qza
 ```
 
 </details>
