@@ -1,5 +1,5 @@
 **Authors:** Robyn Wright, Monica Alvaro Fuss, Nidhi Gohil<br>
-**Modifications by:** NA <br>
+**Modifications by:** André Comeau <br>
 **Based on initial versions by:** Gavin Douglas ([Amplicon SOP v2 (qiime2 2018.6)](https://github.com/LangilleLab/microbiome_helper/wiki/Amplicon-SOP-v2-(qiime2-2018.6)) and André Comeau ([PacBio CCS Amplicon SOP v1 (qiime2)](https://github.com/LangilleLab/microbiome_helper/wiki/PacBio-CCS-Amplicon-SOP-v1-(qiime2)))
 
 > **Please note: We think that everything here should work, but we are still testing/developing this so use with caution :)**
@@ -555,6 +555,7 @@ You can run the taxonomic classification with this command, which is one of the 
 qiime feature-classifier classify-sklearn \
    --i-reads denoised_output/representative_sequences.qza \
    --i-classifier path_to_the_classifier_you_have_chosen.qza \
+   --p-read-orientation same \
    --p-n-jobs $NCORES \
    --output-dir taxa
 ```
