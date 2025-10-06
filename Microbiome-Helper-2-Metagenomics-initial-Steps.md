@@ -110,7 +110,7 @@ This will take about ten minutes to run.
 
 </details>
 
-Run Bowtie2:
+Run kneaddata:
 ```
 parallel -j 1 --link --eta 'kneaddata -i {1} -i {2} -o kneaddata_out/ \
     -db BOWTIE2_DB --trimmomatic /usr/local/prg/Trimmomatic-0.36/ \
