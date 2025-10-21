@@ -45,6 +45,7 @@ Here we have some papers that we think give a great overview of microbiome resea
 - Benjamin J. Callahan, Paul J. McMurdie, Michael J. Rosen, et al. (2016) [DADA2: High-resolution sample inference from Illumina amplicon data](https://doi.org/10.1038/nmeth.3869)
 - Amnon Amir, Daniel McDonald, Jose A. Navas-Molina, et al. (2017) [Deblur Rapidly Resolves Single-Nucleotide Community Sequence Patterns](https://doi.org/10.1128/mSystems.00191-16)
 - Jacob T. Nearing, Gavin M. Douglas, André M. Comeau & Morgan G.I. Langille (2018) [Denoising the Denoisers: an independent evaluation of microbiome sequence error-correction approaches](https://peerj.com/articles/5364/)
+- [PICRUSt2-SC](https://github.com/picrust/picrust2): Robyn J. Wright & Morgan G.I. Langille (2025) [PICRUSt2-SC: an update to the reference database used for functional prediction within PICRUSt2](https://doi.org/10.1093/bioinformatics/btaf269)
 - [PICRUSt2](https://github.com/picrust/picrust2): Gavin M. Douglas, Vincent J. Maffei, Jesse R. Zaneveld, et al. (2020) [PICRUSt2 for prediction of metagenome functions](https://doi.org/10.1038/s41587-020-0548-6)
 - Morgan G.I. Langille, Jesse Zaneveld, J. Gregory Caporaso, et al. (2013) [Predictive functional profiling of microbial communities using 16S rRNA marker gene sequences](https://doi.org/10.1038/nbt.2676)
 
