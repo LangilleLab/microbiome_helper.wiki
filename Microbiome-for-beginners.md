@@ -35,6 +35,7 @@ Here we have some papers that we think give a great overview of microbiome resea
 - Gavin M. Douglas & Morgan G.I. Langille (2021) [A primer and discussion on DNA-based microbiome data and related bioinformatics analyses](https://peercommunityjournal.org/item/10.24072/pcjournal.2.pdf)
 - Rob Knight, Alison Vrbanac, Bryn C. Taylor, et al. (2018) [Best practices for analysing microbiomes](https://doi.org/10.1038/s41579-018-0029-9)
 - André M. Comeau, Gavin M. Douglas & Morgan G. I. Langille (2017) [Microbiome Helper: a Custom and Streamlined Workflow for Microbiome Research](https://doi.org/10.1128/mSystems.00127-16)
+- Gareth Trubl & Alexander J. Probst (2025) [Clarifying Terminology in Microbial Ecology: A Call for Precision in Scientific Communication](https://enviromicro-journals.onlinelibrary.wiley.com/doi/abs/10.1111/1462-2920.70177)
 
 ### Amplicon sequencing methods
 
