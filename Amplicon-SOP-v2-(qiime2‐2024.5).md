@@ -417,7 +417,7 @@ qiime feature-table summarize \
 ```
 qiime fragment-insertion sepp \
    --i-representative-sequences deblur_output/rep_seqs_final.qza \
-   --i-reference-database /home/shared/rRNA_db/16S/sepp-refs-gg-13-8.qza \
+   --i-reference-database /home/shared/taxa_classifiers/sepp_references/sepp-refs-gg-13-8.qza \
    --o-tree asvs-tree.qza \
    --o-placements insertion-placements.qza \
    --p-threads $NCORES
