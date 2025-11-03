@@ -356,7 +356,7 @@ cp deblur_output/*.qza denoised_output/
 ##
 
 <details>
-  <summary><h2>2.3 PacBio denoise</h2></summary>
+  <summary><h2>2.3 PacBio trim primers and denoise</h2></summary>
 
   ## 2.3.1 Denoise with DADA2 (recommended)
 
@@ -370,6 +370,7 @@ mkdir dada2_output
 qiime dada2 denoise-ccs \
    --i-demultiplexed-seqs reads_qza/reads.qza \
    --p-min-len 1200 --p-max-len 1800 \
+   --p-max-ee 18 \
    --p-front AGRGTTYGATYMTGGCTCAG --p-adapter RGYTACCTTGTTACGACTT \
    --p-n-threads $NCORES \
    --o-table dada2_output/table.qza \
@@ -401,6 +402,7 @@ If using our full-length 16S Archaea-specific primers (currently in testing), us
 qiime dada2 denoise-ccs \
    --i-demultiplexed-seqs reads_qza/raw_reads.qza \
    --p-min-len 1200 --p-max-len 1800 \
+   --p-max-ee 18 \
    --p-front TCCGGTTGATCCYGCCGG --p-adapter CRGTGWGTRCAAGGRGCA \
    --p-n-threads $NCORES \
    --o-table dada2_output/table.qza \
@@ -414,6 +416,7 @@ If using our full-length 18S primers, use the following command (note a much wid
 qiime dada2 denoise-ccs \
    --i-demultiplexed-seqs reads_qza/raw_reads.qza \
    --p-min-len 1000 --p-max-len 3000 \
+   --p-max-ee 30 \
    --p-front CTGGTTGATYCTGCCAGT --p-adapter TGATCCTTCTGCAGGTTCACCTAC \
    --p-n-threads $NCORES \
    --o-table dada2_output/table.qza \
@@ -427,6 +430,7 @@ If using our full-length fungal ITS primers, use the following command (again, s
 qiime dada2 denoise-ccs \
    --i-demultiplexed-seqs reads_qza/raw_reads.qza \
    --p-min-len 300 --p-max-len 900 \
+   --p-max-ee 9 \
    --p-front TAGAGGAAGTAAAAGTCGTAA --p-adapter TCCTCCGCTTWTTGWTWTGC \
    --p-n-threads $NCORES \
    --o-table dada2_output/table.qza \
