@@ -112,6 +112,8 @@ Note we are using linked anchored adapters here to ensure only reads having the 
 If using our full-length 16S Archaea-specific primers (currently in testing), use the following command:
 
 ```
+mkdir dada2_output
+
 qiime dada2 denoise-ccs \
    --i-demultiplexed-seqs reads_qza/raw_reads.qza \
    --p-min-len 1200 --p-max-len 1800 \
@@ -129,6 +131,8 @@ qiime dada2 denoise-ccs \
 If using our full-length 18S primers, use the following command (note a much wider size-range, around the ~1800 nt normal size, due to the fact some species of Eukaryotes have much larger indels in their rRNA than Bacteria do):
 
 ```
+mkdir dada2_output
+
 qiime dada2 denoise-ccs \
    --i-demultiplexed-seqs reads_qza/raw_reads.qza \
    --p-min-len 1000 --p-max-len 3000 \
@@ -146,6 +150,8 @@ qiime dada2 denoise-ccs \
 If using our full-length fungal ITS primers, use the following command (again, size-range is modified for the proper range to keep variation, but hopefully remove larger dimers; ~600 nt average size):
 
 ```
+mkdir dada2_output
+
 qiime dada2 denoise-ccs \
    --i-demultiplexed-seqs reads_qza/raw_reads.qza \
    --p-min-len 300 --p-max-len 900 \
