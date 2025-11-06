@@ -98,6 +98,8 @@ qiime dada2 denoise-ccs \
    --i-demultiplexed-seqs reads_qza/raw_reads.qza \
    --p-min-len 1200 --p-max-len 1800 \
    --p-max-ee 15 \
+   --p-pooling-method pseudo \
+   --p-n-reads-learn 100000 \
    --p-front AGRGTTYGATYMTGGCTCAG --p-adapter RGYTACCTTGTTACGACTT \
    --p-n-threads $NCORES \
    --o-table dada2_output/table.qza \
@@ -114,6 +116,8 @@ qiime dada2 denoise-ccs \
    --i-demultiplexed-seqs reads_qza/raw_reads.qza \
    --p-min-len 1200 --p-max-len 1800 \
    --p-max-ee 18 \
+   --p-pooling-method pseudo \
+   --p-n-reads-learn 100000 \
    --p-front TCCGGTTGATCCYGCCGG --p-adapter CRGTGWGTRCAAGGRGCA \
    --p-n-threads $NCORES \
    --o-table dada2_output/table.qza \
@@ -129,6 +133,8 @@ qiime dada2 denoise-ccs \
    --i-demultiplexed-seqs reads_qza/raw_reads.qza \
    --p-min-len 1000 --p-max-len 3000 \
    --p-max-ee 30 \
+   --p-pooling-method pseudo \
+   --p-n-reads-learn 100000 \
    --p-front CTGGTTGATYCTGCCAGT --p-adapter TGATCCTTCTGCAGGTTCACCTAC \
    --p-n-threads $NCORES \
    --o-table dada2_output/table.qza \
@@ -144,6 +150,8 @@ qiime dada2 denoise-ccs \
    --i-demultiplexed-seqs reads_qza/raw_reads.qza \
    --p-min-len 300 --p-max-len 900 \
    --p-max-ee 9 \
+   --p-pooling-method pseudo \
+   --p-n-reads-learn 100000 \
    --p-front TAGAGGAAGTAAAAGTCGTAA --p-adapter TCCTCCGCTTWTTGWTWTGC \
    --p-n-threads $NCORES \
    --o-table dada2_output/table.qza \
