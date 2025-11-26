@@ -81,7 +81,7 @@ The idea is that there will be a lot of different workflows for analyses that we
         > <b><i>Output:</b></i> tables showing the AMR genes identified within your samples
     - [Linking functions with taxonomy](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Linking-functions-with-taxonomy)
 * [Combined taxonomic and functional annotation with HUMAnN](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Functional-profiling-with-HUMAnN)
-    > Note that we do not recommend using the taxonomic annotations from this workflow outside of very well characterised environments such as the human gut, however, it is probably the most straight-forward of these analyses
+    > Note that we do not recommend using the taxonomic annotations from this workflow outside of very well characterised environments such as the human gut, however, it is probably the most straight-forward of these analyses\
     > <b><i>Input:</b></i> paired or single-end FASTQ or FASTA files for each sample\
     > <b><i>Output:</b></i> MetaPhlAn output (as above) along with functional annotation feature tables
 
