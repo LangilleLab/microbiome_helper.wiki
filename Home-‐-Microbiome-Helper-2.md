@@ -6,22 +6,12 @@ We have been continually been updating our SOPs and workflows, and as they are n
 
 The idea is that there will be a lot of different workflows for analyses that we often carry out. These cover both marker gene (e.g. 16S, 18S, ITS as well as others) and metagenomic sequencing. Some parts of this are "core", but some parts will depend on what you want to get from your data and what your questions are. This is not a comprehensive list of all of the options that are out there!! These are some tools that we use the most, but there are many others out there - we encourage you to do your own research and decide which is the best for your purposes. 
 
-For example, for metagenome analyses, you may want to do:
-- Initial pre-processing and QC (core)
-- Taxonomic annotation with Kraken
-- Checking coverage of obtained annotations
+<img alt="Amplicon flowchart" src="https://github.com/user-attachments/assets/491e22c7-e8ed-4f5e-98a2-9e041160de9b" />
 
-Or you may want to do:
-- Initial pre-processing and QC (core)
-- Annotation of reads with CARD RGI 
-- MAG assembly, binning, and curation with Anvi'o
-- Annotation of contigs with CARD RGI
+<img alt="Metagenome flowchart" src="https://github.com/user-attachments/assets/770417f8-1517-4ee4-b8f1-c6faac7c9546" />
 
-We will update this page as we work on these different aspects. 
 
-We also plan to make available both an "image" that has all current versions of programs pre-installed and is more-or-less ready to use, as well as instructions on setting up a computing environment for yourself. 
-
-In this, we plan to have:
+We also plan to make available both an "image" that has all current versions of programs pre-installed and is more-or-less ready to use, as well as instructions on setting up a computing environment for yourself. You can see some previous instructions that we've put together [here](https://github.com/LangilleLab/microbiome_helper/wiki/Setting-up-an-AWS-instance-with-the-CBW-AMI).
 
 ## General notes on analysis
 * Things you need before starting
