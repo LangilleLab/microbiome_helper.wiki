@@ -1,6 +1,6 @@
-**Authors:**
-**Modifications by:**
-**Based on initial versions by:**
+**Authors:** <br>
+**Modifications by:** <br>
+**Based on initial versions by:** <br>
 
 > This page is currently in development.
 
