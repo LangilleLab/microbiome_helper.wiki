@@ -120,7 +120,7 @@ The idea is that there will be a lot of different workflows for analyses that we
     * MaAsLin
     * Corncob
     * radEmu
-* Longitudinal analysis
+* [Longitudinal analysis](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Longitudinal-Analysis)
 * Output R Notebook
 * Combining taxonomic/functional visualisations with JarrVis
 
