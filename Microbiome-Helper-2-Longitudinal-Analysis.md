@@ -20,7 +20,7 @@
 ## Linear mixed models in R
 
 - Definition of linear mixed models.
-  - Definition of fixed and random effects. Covariates are generally included in the model as fixed effects.
+  - Definition of fixed and random effects. Covariates are generally included in the model as fixed effects. Participant IDs (or any other variable that groups observations into repeated measures) are included as random effects.
   - Flexible models. Allow for extensive customization of random effect structure. 
   - Robust against missing or otherwise uneven data.
 - `lme4` and `lmerTest` (for calculating p-values) packages in R. Other packages: `nlme`, `glmmTMB`, `mgcv`.
