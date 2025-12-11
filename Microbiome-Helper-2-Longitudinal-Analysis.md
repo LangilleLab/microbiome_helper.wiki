@@ -17,6 +17,12 @@
   - `first-distances`:
   - `volatility`, `plot-feature-volatility` and `feature-volatility`:
 
+## Existing microbiome tools with longitudinal analysis options
+
+- `MaAsLin2`
+- `ANCOM-BC2`
+- `coda4microbiome`: good for illustrating the difference between differential abundance analysis and feature prediction using machine learning methods.
+
 ## Linear mixed models in R
 
 - Definition of linear mixed models.
@@ -29,11 +35,5 @@
 - General workflow (for alpha diversity and differential abundance analysis):
   - Important data into R.
   - Transform data as necessary.
-  - Run models. 
+  - Run models (e.g. `diversity ~ day + covariates + (1 | participant_id)`). The effect of day on your variable of interest gives you your longitudinal results.
   - Visualize results.
-
-## Existing microbiome tools with longitudinal analysis options
-
-- `MaAsLin2`
-- `ANCOM-BC2`
-- `coda4microbiome`: good for illustrating the difference between differential abundance analysis and feature prediction using machine learning methods.
