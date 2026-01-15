@@ -117,7 +117,7 @@ mkdir dada2_output
 qiime dada2 denoise-ccs \
    --i-demultiplexed-seqs reads_qza/raw_reads.qza \
    --p-min-len 1200 --p-max-len 1800 \
-   --p-max-ee 18 \
+   --p-max-ee 15 \
    --p-pooling-method pseudo \
    --p-n-reads-learn 100000 \
    --p-front TCCGGTTGATCCYGCCGG --p-adapter CRGTGWGTRCAAGGRGCA \
