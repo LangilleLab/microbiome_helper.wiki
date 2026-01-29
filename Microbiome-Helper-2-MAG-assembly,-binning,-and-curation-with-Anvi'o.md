@@ -19,7 +19,7 @@ In this workflow, we will assemble genomes from metagenomic reads (Metagenome As
 
 The first step in the assembly of MAGs is the assembly of the shorter reads from sequencing into contigs. A contig is a contiguous sequence assembled from a set of sequence fragments, and there are different bioinformatic methods for assembling our reads into contigs. If you have used the tutorial files, then we have subsampled the files a little differently than we did for Kraken2 taxonomic annotation because we wanted to make sure that we would have enough reads for assembly. These are all still short reads of approximately 100 base pairs each. 
 
-We are using a tool called ```MEGAHIT``` for this assembly because it allows co-assembly of the reads from multiple samples. This means that rather than the assembly being performed separately for each sample, it is performed on all of the reads from all of the samples at the same time. In this workflow, we will co-assemble all of the samples together, but in your own analyses you should think about what makes the most sense. Are you expecting microbial taxa to overlap between different samples? Would it make sense to find similar genomes in multiple samples? If you answered "yes" to those questions, then it might be worth thinking about co-assembly. If not, then it is probably worth assembling each sample separately. You may also want to consider assembling the samples from different treatments separately.
+We are using a tool called ```MEGAHIT``` for this assembly because it allows co-assembly of the reads from multiple samples. This means that rather than the assembly being performed separately for each sample, it is performed on all of the reads from all of the samples at the same time. In this workflow, we will co-assemble all of the samples together, but in your own analyses you should think about what makes the most sense. Are you expecting microbial taxa to overlap between different samples? Would it make sense to find similar genomes in multiple samples? If you answered "yes" to those questions, then it might be worth thinking about co-assembly. If not, then it is probably worth assembling each sample separately. You may also want to consider assembling the samples from different treatments separately. If you would like to co-assemble reads from different treatments separately, see step 10 onwards below.
 
 First, we'll make a directory for the output to go into:
 ```
@@ -472,3 +472,181 @@ I think that these papers are are nice uses of MAGs as well as some other things
 **Other workflows**:
 - [Annotation of contigs with CARD RGI](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Annotation-of-reads-contigs-with-CARD-RGI)
 - [Obtaining annotations for a gene of interest with a HMM](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Functional-annotation-of-metagenomic-reads-with-HMMs)
+
+## 10. Separate co-assembly of reads from different treatments
+
+This uses very similar steps to those above, but we are often putting them in a loop so that we can run them multiple times for different treatments. For now, these steps are just going to be added here (and we're assuming that if you want to do this, you are advanced enough to understand what these steps are doing), and we will add some more information on these steps later. 
+
+Note that this is not currently complete!! We are adding to it as we go through this pipeline with a dataset. 
+
+Make directories:
+```
+mkdir anvio
+mkdir anvio/megahit_out
+conda activate anvio-8
+```
+
+Assemble reads from two different treatments separately:
+```
+python
+
+import os
+import pandas as pd
+
+md = pd.read_csv('metadata.txt', index_col=0, header=0, sep='\t')
+reads = os.listdir('kneaddata_out_matched')
+
+assembling = [[], []]
+for row in md.index.values:
+  loc = md.loc[row, 'Location']
+  if loc not in ['WWTP', 'Sea', 'SW', 'O2 WWTP']:
+    continue
+  if row+'_R1.fastq.gz' not in reads and row+'_R2.fastq.gz' not in reads:
+    continue
+  else:
+    if loc in ['WWTP', 'O2 WWTP']:
+      assembling[1].append([row, loc])
+    else:
+      assembling[0].append([row, loc])
+
+group_names = ['SW', 'WWTP']
+for g in range(len(assembling)):
+  group = group_names[g]
+  all_r1, all_r2 = '', ''
+  count = 0
+  for sample in assembling[g]:
+    #if count > 0: continue
+    r1, r2 = sample[0]+'_R1.fastq.gz', sample[0]+'_R2.fastq.gz'
+    if all_r1 == '': all_r1 += 'kneaddata_out_matched/'+r1
+    else: all_r1 += ',kneaddata_out_matched/'+r1
+    if all_r2 == '': all_r2 += 'kneaddata_out_matched/'+r2
+    else: all_r2 += ',kneaddata_out_matched/'+r2
+    count += 1
+  command = 'megahit -1 '+all_r1+' -2 '+all_r2+' --min-contig-len 1000 --num-cpu-threads 48 --presets meta-large --memory 0.6 -o anvio/megahit_out/'+group+' --verbose'
+  os.system(command)
+  
+with open('sets.txt', 'w') as f:
+  for group in group_names:
+    f.write(group+'\n')
+
+quit()
+```
+
+Remove intermediate contigs:
+```
+rm -r anvio/megahit_out/*/intermediate_contigs
+```
+
+Simplify deflines:
+```
+for SET in `cat sets.txt`
+do
+    anvi-script-reformat-fasta anvio/megahit_out/$SET/final.contigs.fa \
+                               --simplify-names \
+                               -o anvio/megahit_out/$SET/final.contigs.FIXED.fa \
+                               --prefix $SET
+    mv anvio/megahit_out/$SET/final.contigs.FIXED.fa anvio/megahit_out/$SET.contigs.FIXED.fa
+done
+```
+
+Import:
+```
+for SET in `cat sets.txt`
+do
+    anvi-gen-contigs-database -f anvio/megahit_out/$SET.contigs.FIXED.fa -o anvio/$SET-CONTIGS.db -T 32 --project-name $SET
+done
+```
+
+Identify SCGs:
+```{bash, eval=FALSE}
+for SET in `cat sets.txt`
+do
+    anvi-run-hmms -c anvio/$SET-CONTIGS.db --num-threads 32
+done
+```
+
+Get gene calls:
+```{bash, eval=FALSE}
+for SET in `cat sets.txt`
+do
+    anvi-get-sequences-for-gene-calls -c anvio/$SET-CONTIGS.db \
+                              -o anvio/$SET-gene_calls.fa
+done
+```
+
+Bulid Bowtie2 databases of contigs:
+```{bash, eval=FALSE}
+mkdir anvio/bowtie2
+for SET in `cat sets.txt`
+do
+    bowtie2-build megahit_out/$SET.contigs.FIXED.fa anvio/bowtie2/$SET.contigs.FIXED
+done
+```
+
+Make samples file:
+```{bash, eval=FALSE}
+awk 'NR > 1 {print $1}' metadata.txt > sample_ids.txt
+```
+
+Map reads onto contigs:
+```{bash, eval=FALSE}
+mkdir anvio/bam_files
+
+for SET in `cat sets.txt`; do
+  for SAMPLE in `cat sample_ids.txt`; do
+      
+      echo $SET $SAMPLE
+  
+      # 1. do the bowtie mapping to get the SAM file:
+      bowtie2 --threads 48 \
+              -x anvio/bowtie2/$SET.contigs.FIXED \
+              -1 "kneaddata_out_matched/"$SAMPLE"_R1.fastq.gz" \
+              -2 "kneaddata_out_matched/"$SAMPLE"_R2.fastq.gz" \
+              --no-unal \
+              -S anvio/bam_files/$SAMPLE-$SET.sam
+  
+      # 2. convert the resulting SAM file to a BAM file:
+      samtools view -F 4 -bS anvio/bam_files/$SAMPLE-$SET.sam > anvio/bam_files/$SAMPLE-$SET-RAW.bam
+      
+      # 3. sort and index the BAM file:
+      anvi-init-bam anvio/bam_files/$SAMPLE-$SET-RAW.bam -o anvio/bam_files/$SAMPLE-$SET.bam
+      
+      # 4. remove the intermediate BAM file that is no longer needed:
+      rm anvio/bam_files/$SAMPLE-$SET-RAW.bam
+  
+  done
+done
+```
+
+Add these to the Anvio profiles (note that this step will take several hours per sample and RAM usage can be high - ~750 GB in the case of these samples):
+```{bash, eval=FALSE}
+mkdir anvio/profiles
+
+for SET in `cat sets.txt`; do
+  for SAMPLE in `cat sample_ids.txt`; do
+
+    echo $SET $SAMPLE
+    
+    anvi-profile -c anvio/$SET-CONTIGS.db \
+                 -i anvio/bam_files/$SAMPLE-$SET.bam \
+                 --num-threads 24 \
+                 -o anvio/profiles/$SET-$SAMPLE
+                 
+  done
+done
+```
+
+Merge sample profiles:
+```{bash, eval=FALSE}
+mkdir anvio/merged_profiles
+for SET in `cat sets.txt`; do
+    
+    echo $SET
+    
+    anvi-merge -c anvio/$SET-CONTIGS.db \
+           -o anvio/merged_profiles/$SET \
+           anvio/profiles/$SET-*/PROFILE.db
+           
+done
+```
+
