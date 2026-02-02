@@ -168,6 +168,6 @@ You should check over the commands that are printed to screen to make sure the c
 ## Next steps
 
 Now that you've carried out the initial steps, you can carry out taxonomic or functional annotation, or assemble MAGs:
-* Taxonomic annotation
+* [Taxonomic annotation with Kraken 2](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Annotation-of-reads-with-Kraken2-(and-taxonomic-profiling-with-Bracken))
 * Functional annotation
-* MAG assembly
+* [MAG assembly](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-MAG-assembly,-binning,-and-curation-with-Anvi'o)
