@@ -155,12 +155,36 @@ kneaddata_read_count_table --input kneaddata_out --output kneaddata_read_counts.
 
 > If you are having issues with running Kneaddata and all of your reads are being output as unmatched despite the fastq headers in both files matching, you may want to try using an older version of Kneaddata. It seems that this issue has been [around for a while](https://forum.biobakery.org/t/all-paired-end-read-unmatched/2895/32), and that the simplest fix is to use an older version of Kneaddata. I have found that version 0.7.4 works as expected.
 
-### 2.2 Concatenate unstitched output (omit if data stitched above)
+### 2.2 (Optional) Rename kneaddata output files
+
+This is just some code that you can use if you would like to. In this example, I am replacing `_1.fastq` with `_R1.fastq`, `_2.fastq` with `_R2.fastq`, and `_L001_R1_001_` with `_` (note that if your file formats are different then you may want/need to modify this, or not use it at all!):
+```
+cd kneaddata_out
+
+for f in *.fastq; do
+    newf="${f//"_1.fastq"/"_R1.fastq"}"
+    mv $f $newf
+    done
+    
+for f in *.fastq; do
+    newf="${f//"_2.fastq"/"_R2.fastq"}"
+    mv $f $newf
+    done
+    
+for f in *.fastq; do
+    newf="${f//"_L001_R1_001_"/"_"}"
+    mv $f $newf
+    done
+
+cd ..
+```
+
+### 2.3 Concatenate unstitched output (omit if data stitched above)
 
 If you did not stitch your paired-end reads together with PEAR, then you can concatenate the forward and reverse FASTQs together now. Note this is done after quality filtering so that both reads in a pair are either discarded or retained. It's important to only specify the "paired" FASTQs outputted by ```kneaddata``` in the below command.
 
 ```
-concat_paired_end.pl -p 4 --no_R_match -o cat_reads kneaddata_out/*_paired_*.fastq 
+concat_paired_end.pl -p 4 -o cat_reads kneaddata_out/*_paired_*.fastq 
 ```
 
 You should check over the commands that are printed to screen to make sure the correct FASTQs are being concatenated together.
