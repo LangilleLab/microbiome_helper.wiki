@@ -171,3 +171,36 @@ mamba install conda-forge::r-castor
 mamba install conda-forge::ete3
 mamba install conda-forge::pandas
 ```
+
+# Setup on our Langille lab servers
+
+These commands may vary depending on your operating system, but I am providing details of what has worked for setup for us.
+
+These are installed using an install of conda/Anaconda that is accessible to everyone in `/opt/anaconda3/`, and all users are added to a group `anaconda`. 
+
+## QIIME2
+
+Note that I have found it necessary/helpful to first set: `conda config --set channel_priority flexible`
+
+```
+conda env create \
+  --name qiime2-amplicon-2026.1 \
+  --file https://raw.githubusercontent.com/qiime2/distributions/refs/heads/dev/2026.1/amplicon/released/qiime2-amplicon-ubuntu-latest-conda.yml
+```
+
+## MMSeqs2
+
+Install:
+```
+conda env create -n mmseqs2-18.8cc5c
+conda activate mmseqs2-18.8cc5c
+
+conda install bioconda::mmseqs2
+```
+
+Create UniRef90 database:
+```
+mkdir mmseqs2_db #note that you should first navigate to wherever you'd like to install this!
+mmseqs databases UniRef90 mmseqs2_db/UniRef90 /tmp
+
+```
