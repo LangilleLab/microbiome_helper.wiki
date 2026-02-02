@@ -2,7 +2,7 @@
 **Modifications by:** NA <br>
 **Based on initial versions by:** André Comeau, Dhwani Desai and Gina Filloramo ([Metagenomics Standard Operating Procedure v3](https://github.com/LangilleLab/microbiome_helper/wiki/Metagenomics-Standard-Operating-Procedure-v3))
 
-> **Please note: We are still testing/developing this so in the meantime, please use [section 4 from our previous SOP](https://github.com/LangilleLab/microbiome_helper/wiki/Metagenomics-Standard-Operating-Procedure-v3#4-determine-function-with-mmseqs2)**
+> **Please note: We are still testing/developing this. If you are concerned by this then please use [section 4 from our previous SOP](https://github.com/LangilleLab/microbiome_helper/wiki/Metagenomics-Standard-Operating-Procedure-v3#4-determine-function-with-mmseqs2)**
 
 We will first use the MMseqs2 program to map reads to the UniRef90 protein database (other options are/will eventually be the RefSeqComplete or COG). Note that you can see how we installed this and downloaded/constructed the UniRef90 database [here](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Setting-up-environments-for-analysis). The [MMSeqs2 user guide](https://mmseqs.com/latest/userguide.pdf) has details for UniRef90 as well as others like RefSeqComplete, COG, and GTDB. 
 
