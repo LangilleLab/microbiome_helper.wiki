@@ -178,6 +178,17 @@ These commands may vary depending on your operating system, but I am providing d
 
 These are installed using an install of conda/Anaconda that is accessible to everyone in `/opt/anaconda3/`, and all users are added to a group `anaconda`. 
 
+## Quality control programs (fastqc, multiqc, kneaddata)
+
+```
+conda create -n quality_control_feb2026
+conda activate quality_control_feb2026
+
+conda install bioconda::fastqc #version 0.12.1
+conda install bioconda::multiqc #version 1.33
+conda install bioconda::kneaddata #version 0.12.4
+```
+
 ## QIIME2
 
 Note that I have found it necessary/helpful to first set: `conda config --set channel_priority flexible`
