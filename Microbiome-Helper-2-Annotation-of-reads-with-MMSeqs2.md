@@ -8,6 +8,8 @@ We will first use the MMseqs2 program to map reads to the UniRef90 protein datab
 
 This is accomplished in multiple steps below where jobfiles are generated to run all samples together and top hits are selected to later combine taxa+function.
 
+The scripts that we use in this workflow can be found [here](https://github.com/LangilleLab/microbiome_helper/tree/master/microbiome_helper2/MMSeqs2_functional_annotation).
+
 ### 1. Generate jobfiles (executables) containing parameters to run MMseqs2
 
 Running this script generates a jobfile correspnding to each sample included in the input folder with certain parameters for running MMseqs2. It assumes the default processing pipeline above in that the forward and reverse reads were concatenated together. If you instead assembled your reads above, you need to change ```cat_reads/*.fastq``` to ```kneaddata_out/*.fastq```. Note that the below option of ```-p 4``` is setting the number of processors that will be used when running **each** job/sample, so be conscious of your total available resources and how many jobfiles you want to run at the same time (see discussion/options below).
