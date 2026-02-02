@@ -15,8 +15,8 @@ The scripts that we use in this workflow can be found [here](https://github.com/
 Running this script generates a jobfile correspnding to each sample included in the input folder with certain parameters for running MMseqs2. It assumes the default processing pipeline above in that the forward and reverse reads were concatenated together. If you instead assembled your reads above, you need to change ```cat_reads/*.fastq``` to ```kneaddata_out/*.fastq```. Note that the below option of ```-p 4``` is setting the number of processors that will be used when running **each** job/sample, so be conscious of your total available resources and how many jobfiles you want to run at the same time (see discussion/options below).
 
 ```
-/usr/bin/perl /home/dhwani/MyGit/MH2_test/run_TaxonomyFunctionSearchMegan.pl \
-    --mapmethod mmseqs --db /home/dhwani/databases/mmseqsUniref90DB -p 4 \
+/usr/bin/perl /home/shared/MH2/MMSeqs2_functional_annotation/run_TaxonomyFunctionSearchMegan.pl \
+    --mapmethod mmseqs --db /bigpool/shared/mmseqs2_db/UniRef90_Dhwani/mmseqsUniref90DB -p 4 \
     -o mmseqs_U90_out cat_reads/*.fastq
 ```
 
@@ -34,7 +34,7 @@ Here you have two options, depending on the amount of computing resources availa
 
 ```
 ls -1 *YEAR-MM-DD*jobfile.sh > jobfiles.list
-bash /home/dhwani/MyGit/MH2_test/run-mmseqs-jobfiles.sh
+bash /home/shared/MH2/MMSeqs2_functional_annotation/run-mmseqs-jobfiles.sh
 ```
 
 Using either option, I prefer to then clean up the root directory by moving the now used jobfiles to a separate folder:
@@ -57,7 +57,7 @@ One of the parameters that we set in the jobfiles above sets the max number of h
 
 ```
 mkdir mmseqs_U90_out_tophit
-python /home/dhwani/MyGit/MH2_test/pick_uniref_top_hit.py --unirefm8Dir mmseqs_m8_files/ --output_path mmseqs_U90_out_tophit
+python /home/shared/MH2/MMSeqs2_functional_annotation/pick_uniref_top_hit.py --unirefm8Dir mmseqs_m8_files/ --output_path mmseqs_U90_out_tophit
 ```
 
 ## 4. Create Final Normalized Taxa+Function Tables
@@ -83,22 +83,22 @@ With this above file as input, we can now generate all the different versions of
 
 To generate the unstratified RPKM table (ie: no taxonomy):
 ```
-python /home/dhwani/MyGit/MH2_test/parse_TaxonomyFunction.py --multisample multi-sample-outfiles-w-m8.txt --outputf PROJECT-unstrat-matrix-RPKM.txt --unstratified Y
+python /home/shared/MH2/MMSeqs2_functional_annotation/parse_TaxonomyFunction.py --multisample multi-sample-outfiles-w-m8.txt --outputf PROJECT-unstrat-matrix-RPKM.txt --unstratified Y
 ```
 
 To generate the fully stratified RPKM table (ie: functions with breakdown of each taxa within them):
 ```
-python /home/dhwani/MyGit/MH2_test/parse_TaxonomyFunction.py --multisample multi-sample-outfiles-w-m8.txt --outputf PROJECT-strat-matrix-RPKM.txt --stratified Y
+python /home/shared/MH2/MMSeqs2_functional_annotation/parse_TaxonomyFunction.py --multisample multi-sample-outfiles-w-m8.txt --outputf PROJECT-strat-matrix-RPKM.txt --stratified Y
 ```
 
 To generate the unstratified RPKM table with functions mapped to EC numbers:
 ```
-python /home/dhwani/MyGit/MH2_test/parse_TaxonomyFunction.py --multisample multi-sample-outfiles-w-m8.txt --outputf PROJECT-unstrat-matrix-RPKM-withEC.txt --unstratified Y --map2EC Y
+python /home/shared/MH2/MMSeqs2_functional_annotation/parse_TaxonomyFunction.py --multisample multi-sample-outfiles-w-m8.txt --outputf PROJECT-unstrat-matrix-RPKM-withEC.txt --unstratified Y --map2EC Y
 ```
 
 To generate the stratified RPKM table with functions mapped to EC numbers:
 ```
-python /home/dhwani/MyGit/MH2_test/parse_TaxonomyFunction.py --multisample multi-sample-outfiles-w-m8.txt --outputf PROJECT-strat-matrix-RPKM-withEC.txt --stratified Y --map2EC Y
+python /home/shared/MH2/MMSeqs2_functional_annotation/parse_TaxonomyFunction.py --multisample multi-sample-outfiles-w-m8.txt --outputf PROJECT-strat-matrix-RPKM-withEC.txt --stratified Y --map2EC Y
 ```
 
 ### 4.3 Append functional descriptions
@@ -196,13 +196,13 @@ paste sample_tags.txt kraken2_results.txt > input_for_taxonomy_abundance_script.
 ```
 Once this input file is ready run the add_6levelsTaxonomy_to_Kraken2Results.py python script (You would need the ete3 package installed):
 ```
-python /home/dhwani/MyGit/MH2_test/add_6levelsTaxonomy_to_Kraken2Results.py --taxafilelist input_for_taxonomy_abundance_script.txt --outfile PROJECT-kraken2_abundance_matrix-6level-tax.txt
+python /home/shared/MH2/MMSeqs2_functional_annotation/add_6levelsTaxonomy_to_Kraken2Results.py --taxafilelist input_for_taxonomy_abundance_script.txt --outfile PROJECT-kraken2_abundance_matrix-6level-tax.txt
 ```
 
 Finally, run the following script to convert the stratified RPKM output file generated in step 5.2 to the 4-column format required by the Visualizer app
 
 ```
-python /home/dhwani/MyGit/MH2_test/convert_stratifiedRpkm_to_SankeyFormat.py --StratFileName PROJECT-strat-matrix-RPKM.txt --taxaAbundFile PROJECT-kraken2_abundance_matrix-6level-tax.txt --outfile PROJECT-rpkm-stratified-SankeyFormat.txt
+python /home/shared/MH2/MMSeqs2_functional_annotation/convert_stratifiedRpkm_to_SankeyFormat.py --StratFileName PROJECT-strat-matrix-RPKM.txt --taxaAbundFile PROJECT-kraken2_abundance_matrix-6level-tax.txt --outfile PROJECT-rpkm-stratified-SankeyFormat.txt
 ```
 
 * Run the visualizer app from Github Gist
