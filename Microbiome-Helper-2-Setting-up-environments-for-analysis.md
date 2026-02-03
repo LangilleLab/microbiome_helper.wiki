@@ -215,3 +215,11 @@ mkdir mmseqs2_db #note that you should first navigate to wherever you'd like to 
 mmseqs databases UniRef90 mmseqs2_db/UniRef90 /tmp
 
 ```
+
+## Kraken 2
+
+```
+mamba create -n kraken2-v2.17.1
+mamba activate kraken2-v2.17.1
+conda install bioconda::bracken bioconda::kraken2 conda-forge::parallel
+```
