@@ -64,14 +64,21 @@ Then run Kraken2 with the ```--memory-mapping``` mode which looks for the databa
 
 We recommend initially choosing a representative subset of your samples and running them with a few different confidence thresholds - this will allow you to see at what point the proportion of reads classified really starts to drop off, as well as whether there is a point at which you no longer see taxa that you know to be in your samples. The appropriate threshold to use will depend a lot on the environment that your samples are from and the database that you are using.
 
+We are assuming here that you already have Kraken 2 installed somewhere. For us, this is in an environment as described [here](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Setting-up-environments-for-analysis#setup-on-our-langille-lab-servers). You'll want to activate the environment if this is the case:
+```
+conda activate kraken2-v2.17.1
+```
+
 ```
 parallel -j 1 'kraken2 --db /mnt/ramdisk/k2_pluspf_16gb_20250402/ \
-    --threads 4 --output kraken2_outraw/{/.}.kraken.txt --report kraken2_kreport/{/.}.kreport \
+    --threads 4 --output kraken2_outraw/{/.}.kraken --report kraken2_kreport/{/.}.kreport \
     --use-names --confidence 0.5 --memory-mapping {}' \
     ::: cat_reads/*.fastq
 ```
 
 > Note that if your reads were already joined before running kneaddata, you should replace `cat_reads` with `kneaddata_out`. You will also need to replace the database with whichever you are using.
+
+> Note also that we have recently developed a new tool for "verifying" the taxonomic annotations given by Kraken 2 by mapping the reads back to reference genomes for the taxa identified by Kraken: [GeCoCheck](https://github.com/R-Wright-1/GeCoCheck/wiki) (see the preprint [here](https://doi.org/10.21203/rs.3.rs-8224247/v1)). We are currently working on integrating this into our taxonomic annotation workflows, but the GitHub gives full directions on running it with Kraken2 output. 
 
 ### 2. Correct "raw" Kraken2 taxonomy output with Bracken
 
