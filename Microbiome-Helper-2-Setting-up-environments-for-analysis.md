@@ -187,6 +187,7 @@ conda activate quality_control_feb2026
 conda install bioconda::fastqc #version 0.12.1
 conda install bioconda::multiqc #version 1.33
 conda install bioconda::kneaddata #version 0.12.4
+conda install conda-forge::parallel #version 20260122
 ```
 
 ## QIIME2
@@ -211,6 +212,7 @@ conda install bioconda::mmseqs2
 
 Create UniRef90 database:
 ```
+#Done on 2nd Feb 2026
 mkdir mmseqs2_db #note that you should first navigate to wherever you'd like to install this!
 mmseqs databases UniRef90 mmseqs2_db/UniRef90 /tmp
 
@@ -221,5 +223,7 @@ mmseqs databases UniRef90 mmseqs2_db/UniRef90 /tmp
 ```
 mamba create -n kraken2-v2.17.1
 mamba activate kraken2-v2.17.1
-conda install bioconda::bracken bioconda::kraken2 conda-forge::parallel
+conda install bioconda::bracken #version
+conda install bioconda::kraken2 #version 2.17.1
+conda install conda-forge::parallel #version 20260122
 ```
