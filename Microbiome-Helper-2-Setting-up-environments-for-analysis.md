@@ -227,3 +227,16 @@ conda install bioconda::bracken #version
 conda install bioconda::kraken2 #version 2.17.1
 conda install conda-forge::parallel #version 20260122
 ```
+
+## GeCoCheck
+
+```
+cd /home/robyn/tools/genome_coverage_checker_all/v0.0.4
+wget https://github.com/R-Wright-1/genome_coverage_checker/archive/refs/tags/v0.0.4.tar.gz
+tar -xvf v0.0.4.tar.gz
+cd genome_coverage_checker-0.0.4
+
+conda env create --name GeCoCheck-v0.0.4 -f coveragechecker-env.yaml
+conda activate GeCoCheck-v0.0.4
+pip install --editable .
+```
