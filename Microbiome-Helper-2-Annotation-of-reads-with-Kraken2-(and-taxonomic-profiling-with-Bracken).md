@@ -70,15 +70,21 @@ conda activate kraken2-v2.17.1
 ```
 
 ```
-parallel -j 1 'kraken2 --db /mnt/ramdisk/k2_pluspf_16gb_20250402/ \
-    --threads 4 --output kraken2_outraw/{/.}.kraken --report kraken2_kreport/{/.}.kreport \
+parallel -j 1 'kraken2 --db /mnt/ramdisk/RefSeqV214_5Oct2022_AllBacArcVir_CompEuk_KrakOther/ \
+    --threads 4 --output kraken2_outraw/{/.}_0.5.kraken --report kraken2_kreport/{/.}_0.5.kreport \
     --use-names --confidence 0.5 --memory-mapping {}' \
     ::: cat_reads/*.fastq
 ```
 
 > Note that if your reads were already joined before running kneaddata, you should replace `cat_reads` with `kneaddata_out`. You will also need to replace the database with whichever you are using.
 
-> Note also that we have recently developed a new tool for "verifying" the taxonomic annotations given by Kraken 2 by mapping the reads back to reference genomes for the taxa identified by Kraken: [GeCoCheck](https://github.com/R-Wright-1/GeCoCheck/wiki) (see the preprint [here](https://doi.org/10.21203/rs.3.rs-8224247/v1)). We are currently working on integrating this into our taxonomic annotation workflows, but the GitHub gives full directions on running it with Kraken2 output. 
+If you also plan to run GeCoCheck (see below) then you may want to run this with a confidence threshold of 0 also:
+```
+parallel -j 1 'kraken2 --db /mnt/ramdisk/RefSeqV214_5Oct2022_AllBacArcVir_CompEuk_KrakOther/ \
+    --threads 4 --output kraken2_outraw/{/.}.kraken --report kraken2_kreport/{/.}.kreport \
+    --use-names --confidence 0 --memory-mapping {}' \
+    ::: cat_reads/*.fastq
+```
 
 ### 2. Correct "raw" Kraken2 taxonomy output with Bracken
 
@@ -118,3 +124,29 @@ combine_bracken_outputs.py --files bracken_out/*.phylum.bracken -o bracken_out_m
 Note that if you are using Python 3.x.x then you may get an error here of something like ```TypeError: 'dict_keys' object is not subscriptable```. If you do, then you can simply edit some of the lines in the ```combine_bracken_outputs.py``` as such:
 Line 113: ```sys.exit("Taxonomy IDs not matching for species %s: (%s\t%s)" % (name, taxid, sample_counts[name].keys()[0]))``` -> ```sys.exit("Taxonomy IDs not matching for species %s: (%s\t%s)" % (name, taxid, list(sample_counts[name].keys())[0]))```
 Line 133: ```taxid = sample_counts[name].keys()[0]``` -> ```taxid = list(sample_counts[name].keys())[0]```
+
+### 4. Optional verification of taxonomic annotations obtained with GeCoCheck
+
+We have recently developed a new tool for "verifying" the taxonomic annotations given by Kraken 2 by mapping the reads back to reference genomes for the taxa identified by Kraken: [GeCoCheck](https://github.com/R-Wright-1/GeCoCheck/wiki) (see the preprint [here](https://doi.org/10.21203/rs.3.rs-8224247/v1)). There are full directions for running and installing this on the GitHub page, but you can see how we're integrating it with our workflows here. 
+
+Activate the environment:
+```
+conda activate GeCoCheck-v0.0.4
+```
+
+Run GeCoCheck with a read limit of 10:
+```
+coverage_pipeline.py \
+            --processors 12 \
+            --sample_metadata metadata.csv \
+            --project_name NAME \
+            --fastq_dir cat_reads \
+            --kraken_kreport_dir kraken2_kreport \
+            --kraken_outraw_dir kraken2_outraw \
+            --output_dir GeCoCheck_out \
+            --genome_dir /bigpool/shared/GeCoCheck/genomes \
+            --bowtie2_db_dir /bigpool/shared/GeCoCheck/bowtie2_db \
+            --coverage_program Bowtie2 \
+            --read_lim 100 \
+            --skip_duplicate_check
+```
