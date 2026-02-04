@@ -34,8 +34,10 @@ Here you have two options, depending on the amount of computing resources availa
 
 ```
 ls -1 *YEAR-MM-DD*jobfile.sh > jobfiles.list
-bash /home/shared/MH2/MMSeqs2_functional_annotation/run-mmseqs-jobfiles.sh
+bash /home/shared/MH2/MMSeqs2_functional_annotation/run-mmseqs-jobfiles-mod.sh /bigpool/shared/mmseqs2_db/UniRef90_Dhwani/mmseqsUniref90DB
 ```
+
+> Note that if you are using a different database than this one, you should change that in this command. 
 
 Using either option, I prefer to then clean up the root directory by moving the now used jobfiles to a separate folder:
 
