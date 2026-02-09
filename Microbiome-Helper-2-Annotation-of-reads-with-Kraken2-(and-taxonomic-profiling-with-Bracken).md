@@ -134,7 +134,7 @@ Activate the environment:
 conda activate GeCoCheck-v0.0.4
 ```
 
-Run GeCoCheck with a read limit of 10:
+Run GeCoCheck with a read limit of 100:
 ```
 coverage_pipeline.py \
             --processors 12 \
@@ -149,4 +149,57 @@ coverage_pipeline.py \
             --coverage_program Bowtie2 \
             --read_lim 100 \
             --skip_duplicate_check
+```
+
+Filter GeCoCheck output:
+```
+filter_kraken_outraw.py \
+            --kraken_outraw_dir kraken2_outraw/ \
+            --gecocheck_out_dir GeCoCheck_out/ \
+            --kraken_kreport_dir kraken2_kreport/ \
+            --read_limit 10 \
+            --sample_metadata metadata_GeCoCheck.csv \
+            --project_name KeslerMGS_RunNS191 \
+            --unchecked classified \
+            --for_stratified_out
+
+mkdir GeCoCheck_out/kraken2_outraw_unverified
+mv GeCoCheck_out/kraken2_outraw_checked/*unverified.kraken GeCoCheck_out/kraken2_outraw_unverified/
+```
+
+Use Kraken tools scripts to re-make kreport files, re-run Bracken, and combine outputs again:
+```
+conda activate kraken2-v2.17.1
+
+python make_ktaxonomy.py --nodes /home/shared/RefSeqV214_5Oct2022_AllBacArcVir_CompEuk_KrakOther/taxonomy/nodes.dmp --names /home/shared/RefSeqV214_5Oct2022_AllBacArcVir_CompEuk_KrakOther/taxonomy/names.dmp --seqid2taxid /home/shared/RefSeqV214_5Oct2022_AllBacArcVir_CompEuk_KrakOther/seqid2taxid.map -o RefSeqV214_5Oct2022_AllBacArcVir_CompEuk_KrakOther_taxonomy.txt 
+
+mkdir GeCoCheck_out/kraken2_kreport_checked
+parallel -j 1 'python make_kreport.py -i {} -t RefSeqV214_5Oct2022_AllBacArcVir_CompEuk_KrakOther_taxonomy.txt -o GeCoCheck_out/kraken2_kreport_checked/{/.}.kreport' ::: GeCoCheck_out/kraken2_outraw_checked/*
+
+mkdir GeCoCheck_out/bracken_out_checked
+
+parallel -j 12 'bracken -d /home/shared/RefSeqV214_5Oct2022_AllBacArcVir_CompEuk_KrakOther/ \
+    -i {} -o GeCoCheck_out/bracken_out_checked/{/.}.genus.bracken \
+    -r 150 -l G -t 10' \
+    ::: GeCoCheck_out/kraken2_kreport_checked/*.kreport
+    
+rm GeCoCheck_out/kraken2_kreport_checked/*_bracken_genuses.kreport
+
+parallel -j 12 'bracken -d /home/shared/RefSeqV214_5Oct2022_AllBacArcVir_CompEuk_KrakOther/ \
+    -i {} -o GeCoCheck_out/bracken_out_checked/{/.}.phylum.bracken \
+    -r 150 -l P -t 10' \
+    ::: GeCoCheck_out/kraken2_kreport_checked/*.kreport
+    
+rm GeCoCheck_out/kraken2_kreport_checked/*_bracken_phylums.kreport
+
+parallel -j 12 'bracken -d /home/shared/RefSeqV214_5Oct2022_AllBacArcVir_CompEuk_KrakOther/ \
+    -i {} -o GeCoCheck_out/bracken_out_checked/{/.}.species.bracken \
+    -r 150 -l S -t 10' \
+    ::: GeCoCheck_out/kraken2_kreport_checked/*.kreport
+    
+rm GeCoCheck_out/kraken2_kreport_checked/*_bracken_species.kreport
+
+combine_bracken_outputs.py --files GeCoCheck_out/bracken_out_checked/*.genus.bracken -o bracken_out_merged/merged_output_GeCoCheck.genus.bracken
+combine_bracken_outputs.py --files GeCoCheck_out/bracken_out_checked/*.phylum.bracken -o bracken_out_merged/merged_output_GeCoCheck.phylum.bracken
+combine_bracken_outputs.py --files GeCoCheck_out/bracken_out_checked/*.species.bracken -o bracken_out_merged/merged_output_GeCoCheck.species.bracken
 ```
