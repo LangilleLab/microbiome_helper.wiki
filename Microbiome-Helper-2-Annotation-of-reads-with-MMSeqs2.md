@@ -79,6 +79,41 @@ Sample2  kraken2_outraw/Sample2.kraken.txt  kraken2  mmseqs_U90_out_tophit/mmseq
 
 Here, column1 is the SampleID, column2 is the path to the Kraken2 classification files, column3 is the type of taxonomic input run (```kraken2``` or ```MEGAN```), column4 is the path to the functional annotation file, column5 is the type of functional database used (```refseq```, ```uniref``` or ```COG```), and the last column is the raw output of the MMseqs2 mapping (m8 BLAST format file). Lets call this file ```multi-sample-outfiles-w-m8.txt```.
 
+<details>
+<summary><h4>Short script to do this with a metadata file</h4></summary>
+
+Open a Python console from the command line by typing in `python` and pressing enter. Then paste in the following code, ensuring that you change the folder names as necessary, and make sure that the file extensions for e.g. the raw kraken results match yours:
+```
+import pandas as pd
+
+md = pd.read_csv('metadata.csv', index_col=0, header=0)
+kreport_dir = 'kraken2_outraw/'
+mmseqs_dir = 'mmseqs_U90_out_tophit/'
+mmseqs_m8_dir = 'mmseqs_m8_files_U90/'
+
+new_file = []
+for sample in md.index.values:
+  this_sample = sample+'\t'
+  this_sample += kreport_dir+sample+'.kraken\t'
+  this_sample += 'kraken2\t'
+  this_sample += mmseqs_dir+'mmseqs-'+sample+'-s1.m8-parsed.txt\t'
+  this_sample += 'uniref\t'
+  this_sample += mmseqs_m8_dir+'mmseqs-'+sample+'-s1.m8\n'
+  new_file.append(this_sample)
+
+new_file[-1] = new_file[-1].replace('\n', '')
+
+with open('multi-sample-outfiles-w-m8-Feb2026.txt', 'w') as f:
+  for row in new_file:
+    quiet = f.write(row)
+```
+
+Note that this assumes that your metadata file has your sample names as the first column. Please check the resulting file before proceeding to ensure that the file names match what is in your folders.
+
+Type `quit()` and press enter to exit from the Python console. 
+
+</details>
+
 ### 4.2 Generate the final normalized tables (multiple options)
 
 With this above file as input, we can now generate all the different versions of the final normalized tables, depending on the level of detail required.
