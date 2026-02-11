@@ -16,7 +16,7 @@ Running this script generates a jobfile correspnding to each sample included in 
 
 ```
 /usr/bin/perl /home/shared/MH2/MMSeqs2_functional_annotation/run_TaxonomyFunctionSearchMegan.pl \
-    --mapmethod mmseqs --db /bigpool/shared/mmseqs2_db/UniRef90_Dhwani/mmseqsUniref90DB -p 4 \
+    --mapmethod mmseqs --db /bigpool/shared/mmseqs2_db/UniRef90_2026-01/UniRef90 -p 4 \
     -o mmseqs_U90_out cat_reads/*.fastq
 ```
 
@@ -34,7 +34,7 @@ Here you have two options, depending on the amount of computing resources availa
 
 ```
 ls -1 *YEAR-MM-DD*jobfile.sh > jobfiles.list
-bash /home/shared/MH2/MMSeqs2_functional_annotation/run-mmseqs-jobfiles-mod.sh /bigpool/shared/mmseqs2_db/UniRef90_Dhwani/mmseqsUniref90DB
+bash /home/shared/MH2/MMSeqs2_functional_annotation/run-mmseqs-jobfiles-mod.sh /bigpool/shared/mmseqs2_db/UniRef90_2026-01/UniRef90
 ```
 
 > Note that if you are using a different database than this one, you should change that in this command. 
@@ -118,6 +118,10 @@ Type `quit()` and press enter to exit from the Python console.
 
 With this above file as input, we can now generate all the different versions of the final normalized tables, depending on the level of detail required.
 
+There are a couple of options here: you can either generate only the files of interest to you using the `parse_TaxonomyFunction.py` script, which expects .pbz2 files containing information on gene lengths and mapping of UniRef90 ID's to EC numbers to be in your current directory, or you can use `parse_TaxonomyFunction_single.py`, which will generate all four output files that you see here (stratified/unstratified, with/without EC number mapping) and requires these .pbz2 files to be in the same directory as your MMSeqs2 database, and you will tell it where that is. You can see some details on making these files on our [page that describes setting up environments for analysis](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Setting-up-environments-for-analysis), where we have described downloading the UniRef90 MMSeqs2 database and making these files.
+
+#### Generate the files separately
+
 To generate the unstratified RPKM table (ie: no taxonomy):
 ```
 python /home/shared/MH2/MMSeqs2_functional_annotation/parse_TaxonomyFunction.py --multisample multi-sample-outfiles-w-m8.txt --outputf PROJECT-unstrat-matrix-RPKM.txt --unstratified Y
@@ -136,6 +140,14 @@ python /home/shared/MH2/MMSeqs2_functional_annotation/parse_TaxonomyFunction.py 
 To generate the stratified RPKM table with functions mapped to EC numbers:
 ```
 python /home/shared/MH2/MMSeqs2_functional_annotation/parse_TaxonomyFunction.py --multisample multi-sample-outfiles-w-m8.txt --outputf PROJECT-strat-matrix-RPKM-withEC.txt --stratified Y --map2EC Y
+```
+
+#### Generate the files all at once
+
+The main advantage here is that this is quicker than running the script four separate times, as above, as it only needs to get the information once and then just generate the output files separately. 
+
+```
+python parse_TaxonomyFunction_single.py --multisample multi-sample-outfiles-w-m8.txt --outputf PROJECT --database /bigpool/shared/mmseqs2_db/UniRef90_2026-01/
 ```
 
 ### 4.3 Append functional descriptions
