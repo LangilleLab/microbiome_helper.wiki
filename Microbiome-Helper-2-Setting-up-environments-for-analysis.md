@@ -218,6 +218,85 @@ mmseqs databases UniRef90 mmseqs2_db/UniRef90 /tmp
 
 ```
 
+<details>
+<summary><h4>Getting information on the gene lengths</h4></summary>
+
+In our functional annotation pipeline, we use information on gene lengths for normalisation, and also map UniRef90 ID's to EC numbers. To do this, we have generated several files that contain this information that are intended to be used with our scripts. Details of the steps required to make these are below, but note that some of these files are large and these did take a while to run. 
+
+Get the UniRef90 fasta file so we can get gene length information (this file is ~40GB):
+```
+wget https://ftp.uniprot.org/pub/databases/uniprot/uniref/uniref90/uniref90.fasta.gz
+```
+
+Get the file to take UniRef90 to EC mapping information from (and unzip it - note this file is ~500GB uncompressed):
+```
+wget https://ftp.uniprot.org/pub/databases/uniprot/current_release/knowledgebase/complete/uniprot_trembl.dat.gz
+gunzip uniprot_trembl.dat.gz 
+```
+This followed conversation from [here](https://forum.biobakery.org/t/humann3-mapping-between-uniref90-to-ec-enzymes/5987).
+
+Get the EC number descriptions:
+```
+wget https://ftp.expasy.org/databases/enzyme/enzyme.dat
+```
+
+Make dictionary of EC number to descriptions (Python code):
+```
+import os
+import pickle
+
+descriptions = {}
+for row in open('enzyme.dat', 'r'):
+  row = row.replace('\n', '').split('   ')
+  if row[0] == 'ID':
+    this_id = row[1]
+  if row[0] == 'DE':
+    descriptions[this_id] = row[1]
+  last_row = row
+
+with open('EC_descriptions.dict', 'wb') as f:
+    pickle.dump(descriptions, f)
+```
+
+Get gene lengths from fasta file - note that these are in amino acid format, so they are multiplied by 3 for our purposes of working with metagenomic data:
+```
+from Bio import SeqIO
+import pickle
+import bz2
+import gzip
+
+lengths = {}
+with gzip.open('uniref90.fasta.gz', 'rt') as f:
+  for record in SeqIO.parse(f, "fasta"):
+    lengths[record.name] = len(str(record.seq))*3
+
+with bz2.BZ2File('GeneLength.pbz2', 'wb') as f:
+  pickle.dump(lengths, f)
+```
+
+Get mapping from UniRef to EC:
+```
+import pickle
+import bz2
+import gzip
+
+mapping = {}
+count = 0
+for row in open('uniprot_trembl.dat', 'r'):
+  if count % 10000: print(count, len(mapping))
+  count += 1
+  this_row = row.replace('\n', '').split('   ')
+  if this_row[0] == 'ID':
+    this_id = this_row[1]
+  elif 'EC=' in row:
+    mapping[this_id] = row.split('EC=')[1].split(' ')[0].replace(';\n', '')
+
+with bz2.BZ2File('GeneLength.pbz2', 'wb') as f:
+  pickle.dump(lengths, f)
+```
+
+</details>
+
 ## Kraken 2
 
 ```
