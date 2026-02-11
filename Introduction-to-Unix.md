@@ -12,8 +12,9 @@ First you need to know how to get to the unix command line, which depends on the
 * There is a program already installed on your system called "Terminal". Simply go to the "Launchpad", search for terminal, and click on the the app.
 
 ### For Windows
-* You can install a unix emulator called https://gitforwindows.org/
-* The direct download installed for that program is here: https://github.com/git-for-windows/git/releases/download/v2.40.1.windows.1/Git-2.40.1-64-bit.exe
+* Recent versions supports ssh within the "Command Prompt" app. Click Start, type "cmd", and select the app.
+* Optional (not needed if connecting to remote server): If you want to have unix commands on your Windows machine you can install a unix emulator such as https://gitforwindows.org/
+
 
 ### Logging into a server with ssh
 * Within your terminal window you will type 'ssh', followed by your 'username@servername' followed by the server name. So for example if your username was joe and the server was hank.is.cool.ca , you would type:
