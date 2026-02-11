@@ -17,7 +17,7 @@ First you need to know how to get to the unix command line, which depends on the
 
 
 ### Logging into a server with ssh
-* Within your terminal window you will type 'ssh', followed by your 'username@servername' followed by the server name. So for example if your username was joe and the server was hank.is.cool.ca , you would type:
+* Within your terminal window you will type 'ssh', followed by your 'username@servername'. So for example if your username was joe and the server was hank.is.cool.ca , you would type:
     
     ``ssh joe@hank.is.cool.ca``
 
