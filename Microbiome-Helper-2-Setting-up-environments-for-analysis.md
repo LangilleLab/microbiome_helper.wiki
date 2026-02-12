@@ -214,7 +214,7 @@ Create UniRef90 database:
 ```
 #Done on 2nd Feb 2026
 mkdir mmseqs2_db #note that you should first navigate to wherever you'd like to install this!
-mmseqs databases UniRef90 mmseqs2_db/UniRef90 /tmp
+mmseqs databases UniRef90 mmseqs2_db/UniRef90_2026-01 /tmp
 
 ```
 
@@ -244,6 +244,7 @@ Make dictionary of EC number to descriptions (Python code):
 ```
 import os
 import pickle
+
 
 descriptions = {}
 for row in open('enzyme.dat', 'r'):
@@ -291,8 +292,41 @@ for row in open('uniprot_trembl.dat', 'r'):
   elif 'EC=' in row:
     mapping[this_id] = row.split('EC=')[1].split(' ')[0].replace(';\n', '')
 
-with bz2.BZ2File('GeneLength.pbz2', 'wb') as f:
-  pickle.dump(lengths, f)
+new_mapping = {}
+for up in mapping:
+  new_mapping['UniRef90_'+up.split('_')[0]] = mapping[up]
+
+with bz2.BZ2File('ECmapped_2026-01.pbz2', 'wb') as f:
+  pickle.dump(new_mapping, f, protocol=0)
+```
+
+Add the previous mapping and HUMANN mapping (v3.6 utility mapping file) to the mapping file that we just made:
+```
+import pickle
+import bz2
+import gzip
+
+humann = 'map_level4ec_uniref90.txt'
+
+humann_map = {}
+for row in open(humann, 'r'):
+  row = row.replace('\n', '').split('\t')
+  ec = row[0]
+  for a in range(len(row)):
+    if a == 0: continue
+    humann_map[row[a]] = ec
+    
+with bz2.BZ2File('ECmapped_2026-01.pbz2', 'rb') as f:
+  new_mapping = pickle.load(f)
+
+with bz2.BZ2File('/bigpool/shared/mmseqs2_db/UniRef90_Dhwani/ECmapped.pbz2', 'rb') as f:
+  old_mapping = pickle.load(f)
+
+#keeping priority for age of the databases - new_mapping that I made with 2026-01 download takes priority, then humann v3.6 mapping, then the old one that Dhwani put together
+combined_mapping = old_mapping | humann_map | new_mapping
+
+with bz2.BZ2File('ECmapped.pbz2', 'wb') as f:
+  pickle.dump(combined_mapping, f, protocol=0)
 ```
 
 </details>
