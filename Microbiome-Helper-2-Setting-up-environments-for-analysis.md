@@ -353,3 +353,15 @@ conda env create --name GeCoCheck-v0.0.4 -f coveragechecker-env.yaml
 conda activate GeCoCheck-v0.0.4
 pip install --editable .
 ```
+
+## PICRUSt2
+
+```
+wget https://github.com/picrust/picrust2/archive/refs/tags/v2.6.3.zip
+unzip v2.6.3.zip
+cd picrust2-2.6.3/
+
+conda env create -f picrust2-env.yaml
+conda activate picrust2
+pip install --editable .
+```
