@@ -361,7 +361,8 @@ wget https://github.com/picrust/picrust2/archive/refs/tags/v2.6.3.zip
 unzip v2.6.3.zip
 cd picrust2-2.6.3/
 
+#manually edited picrust2-env.yaml to change environment name from picrust2 to picrust2-v2.6.3
 conda env create -f picrust2-env.yaml
-conda activate picrust2
+conda activate picrust2-v2.6.3
 pip install --editable .
 ```
