@@ -21,8 +21,7 @@ The idea is that there will be a lot of different workflows for analyses that we
     - See [information on setting up an AWS instance for your analyses](https://github.com/LangilleLab/microbiome_helper/wiki/Setting-up-an-AWS-instance-with-the-CBW-AMI)
     - See the [instructions for setting up environments for analyses/installation of required programs](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Setting-up-environments-for-analysis)
 * A basic understanding of how to use the server/computer and run programs from the command line:
-    - [Brief introduction to the command line](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Brief-introduction-to-the-command-line)
-    - Command line/server basics like using ```tmux``` or ```screen```, and ```scp``` to copy between the server and local
+    - [Brief introduction to linux servers](https://github.com/LangilleLab/microbiome_helper/wiki/Getting-started-on-a-Linux-server) and command line/server basics like using ```tmux``` or ```screen```, and ```scp``` to copy between the server and local
 
 If you already have these things, feel free to proceed. If you have no idea what most of that meant, see our [beginner microbiome analysis](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-beginner-microbiome-analysis) page for more detailed information on all of these things. 
 
