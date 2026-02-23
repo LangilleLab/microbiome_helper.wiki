@@ -24,7 +24,7 @@ The idea is that there will be a lot of different workflows for analyses that we
     - [Brief introduction to the command line](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Brief-introduction-to-the-command-line)
     - Command line/server basics like using ```tmux``` or ```screen```, and ```scp``` to copy between the server and local
 
-If you already have these things, feel free to proceed. If you have no idea what most of that meant, see our [beginner microbiome analysis]() page for more detailed information on all of these things. 
+If you already have these things, feel free to proceed. If you have no idea what most of that meant, see our [beginner microbiome analysis](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-beginner-microbiome-analysis) page for more detailed information on all of these things. 
 
 **If you do not yet have your own data but would like to learn these methods:**
 * [Download tutorial data](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Tutorial-data) including:
