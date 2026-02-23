@@ -26,11 +26,7 @@ The idea is that there will be a lot of different workflows for analyses that we
 If you already have these things, feel free to proceed. If you have no idea what most of that meant, see our [beginner microbiome analysis](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-beginner-microbiome-analysis) page for more detailed information on all of these things. 
 
 **If you do not yet have your own data but would like to learn these methods:**
-* [Download tutorial data](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Tutorial-data) including:
-  * 16S short-read
-  * 16S long-read
-  * Metagenome short-read
-  * Metagenome long-read
+* [Download tutorial data](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Tutorial-data) including 16S short-read, 16S long-read, Metagenome short-read, Metagenome long-read
 
 ## Amplicon/marker gene workflow
 
@@ -60,18 +56,12 @@ If you already have these things, feel free to proceed. If you have no idea what
 ### Read-based workflows
 
 * Metagenomic taxonomic annotation:
-    - [Annotation of reads with Kraken2 (and taxonomic profiling with Bracken)](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Annotation-of-reads-with-Kraken2-(and-taxonomic-profiling-with-Bracken))
+    - [Annotation of reads with Kraken2, taxonomic profiling with Bracken, and checking coverage of annotations with GeCoCheck](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Annotation-of-reads-with-Kraken2-(and-taxonomic-profiling-with-Bracken))
         > <b><i>Input:</b></i> paired or single-end FASTQ or FASTA files for each sample\
         > <b><i>Output:</b></i> feature table where rows correspond to identified taxa and columns show numbers of reads in each sample, and intermediate files containing taxonomic annotations for each read
-    - [Checking coverage of Kraken-obtained annotations with GeCoCheck](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Checking-coverage-of-obtained-annotations)
-        > <b><i>Input:</b></i> Kraken-style taxonomic annotations for each read as well as kraken reports\
-        > <b><i>Output:</b></i> table containing genome coverage for all taxa identified by Kraken
     - [Taxonomic profiling with MetaPhlAn](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Annotation-with-MetaPhlAn)
         > <b><i>Input:</b></i> paired or single-end FASTQ or FASTA files for each sample\
         > <b><i>Output:</b></i> feature table where rows correspond to identified taxa and columns show numbers of reads in each sample
-    - [Taxonomic profiling with Sylph](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Taxonomic-profiling-with-Sylph)
-        > <b><i>Input:</b></i> ???\
-        > <b><i>Output:</b></i> ???
     - [Getting a phylogenetic tree for metagenome taxonomic annotations](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Getting-a-phylogenetic-taxonomic-tree-(metagenome))
         > <b><i>Input:</b></i> output from Bracken (species-level feature table)\
         > <b><i>Output:</b></i> phylogenetic trees for bacteria and archaea within your samples along with summary files showing which taxa from your samples are in the trees
@@ -82,7 +72,7 @@ If you already have these things, feel free to proceed. If you have no idea what
         > <b><i>Output:</b></i> tables showing the AMR genes identified within your samples
     - [Linking functions with taxonomy](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Linking-functions-with-taxonomy)
 * [Combined taxonomic and functional annotation with HUMAnN](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Functional-profiling-with-HUMAnN)
-    > Note that we do not recommend using the taxonomic annotations from this workflow outside of very well characterised environments such as the human gut, however, it is probably the most straight-forward of these analyses\
+    > Note that we do not recommend using the taxonomic annotations from this workflow outside of very well characterised environments such as the human gut, however, it is probably the most straight-forward of these options\
     > <b><i>Input:</b></i> paired or single-end FASTQ or FASTA files for each sample\
     > <b><i>Output:</b></i> MetaPhlAn output (as above) along with functional annotation feature tables
 
@@ -122,8 +112,12 @@ If you already have these things, feel free to proceed. If you have no idea what
     * Corncob
     * radEmu
 * [Longitudinal analysis](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Longitudinal-Analysis)
-* Output R Notebook
 * Combining taxonomic/functional visualisations with JarrVis
+
+## Other planned additions to this page
+
+* [Taxonomic profiling for metagenomic reads with Sylph](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Taxonomic-profiling-with-Sylph)
+* Taxonomic annotation of long reads
 
 ## Other useful things
 
