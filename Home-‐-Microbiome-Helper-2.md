@@ -11,18 +11,20 @@ The idea is that there will be a lot of different workflows for analyses that we
 <img alt="Metagenome flowchart" src="https://github.com/user-attachments/assets/770417f8-1517-4ee4-b8f1-c6faac7c9546" />
 
 
-> We also plan to make available both an "image" that has all current versions of programs pre-installed and is more-or-less ready to use, as well as instructions on setting up a computing environment for yourself. You can see some previous instructions that we've put together [here](https://github.com/LangilleLab/microbiome_helper/wiki/Setting-up-an-AWS-instance-with-the-CBW-AMI).
+> We also plan to make available both an "image" that has all current versions of programs pre-installed and is more-or-less ready to use, as well as instructions on setting up a computing environment for yourself.
 
 ## General notes on analysis
 
 **Things you need before starting:**
 * A computer/server to do your analyses:
-    - See an overview of the computational resources required for various analyses to help decide what you will need
-    - If you do not have a computer/server with the resources you need, you can use Amazon Web Services (AWS) instances. We will provide an overview of what these are as well as [instructions for setting up an AWS instance for your analyses that already has the required programs installed](https://github.com/LangilleLab/microbiome_helper/wiki/Setting-up-an-AWS-instance-with-the-CBW-AMI)
-    - If you already have a computer/server with the resources required, see the [instructions for setting up environments for analysis/installation of all programs](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Setting-up-environments-for-analysis)
+    - See an overview of the computational resources required
+    - See [information on setting up an AWS instance for your analyses](https://github.com/LangilleLab/microbiome_helper/wiki/Setting-up-an-AWS-instance-with-the-CBW-AMI)
+    - See the [instructions for setting up environments for analyses/installation of required programs](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Setting-up-environments-for-analysis)
 * A basic understanding of how to use the server/computer and run programs from the command line:
-    - Introduction to Unix: [Brief introduction to the command line](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Brief-introduction-to-the-command-line)
-    - Command line/server basics like using tmux or screen, and scp to copy between the server and local
+    - [Brief introduction to the command line](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Brief-introduction-to-the-command-line)
+    - Command line/server basics like using ```tmux``` or ```screen```, and ```scp``` to copy between the server and local
+
+If you already have these things, feel free to proceed. If you have no idea what most of that meant, see our [beginner microbiome analysis]() page for more detailed information on all of these things. 
 
 **If you do not yet have your own data but would like to learn these methods:**
 * [Download tutorial data](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Tutorial-data) including:
