@@ -70,6 +70,31 @@ If you are planning to do your own metagenomics analayses, I'd still recommend w
 4. [Optional: annotation of AMR genes using CARD RGI](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Annotation-of-reads-contigs-with-CARD-RGI)
 5. [MAG assembly, binning, and curation with Anvi'o](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-MAG-assembly,-binning,-and-curation-with-Anvi'o)
 
+## Bioinformatics best practices
+
+As with any analysis, it's really important to keep track of what you have done. I talk about this a little in the [intro to command line/getting started on a linux server](https://github.com/LangilleLab/microbiome_helper/wiki/Getting-started-on-a-Linux-server), but I think this is worth stating several times.
+
+We do not plan on these pages going anywhere and you can see the version history at the top of each wiki page, but it can be really difficult to know exactly which version of a protocol you followed or which version of a package you used when you're writing up your methods months after finishing an analysis. It can also be really useful when you're trying to modify commands that you've previously run to have saved them somewhere that you can edit them. If you try using something like Microsoft Word or TextEdit then you'll find that this can be really irritating - it auto-corrects things and capitalises words that you don't want to capitalise (coding and commands are usually case-sensitive), and even things like punctuation can change to a version that isn't what is expected by a program, for example, look at the two quotation marks here:\
+<img width="266" height="25" alt="Screenshot 2026-02-24 at 9 54 03 am" src="https://github.com/user-attachments/assets/1aee8fb3-f8d3-4e1c-8feb-ccd2a1a743a2" />\
+The one on the left is from me typing directly into the console using my keyboard, and the one on the right is copied in typed in Microsoft Word and then pasted into the console. These things would be minor if you were writing a text document, but you will get an error by trying to run a command that includes them. Error messages can take a long time to learn to decode efficiently, and spotting these errors takes practice, too! It will also do things like "correcting" -- to -. 
+
+I personally like to use RStudio and R notebooks for keeping track of the code that I run, and use them like I would a lab notebook. You can see some information on them [here](https://rmarkdown.rstudio.com/lesson-10.html), but essentially these allow you to have multiple "chunks" of code, which will specify which coding language they are written in (e.g., bash for Linux command line, R, or Python), and you can make notes around these. We will be providing some of these to go with some of the workflows on this repository. The really nice thing about R notebooks is that you can also "export" them to a HTML document at the end - this allows anyone to view them with the code that you have used to generate each part of the analysis, so they are great for ensuring that your analysis is reproducible.
+
+<details><summary><h4>These are some screenshots with examples:</h4></summary>
+
+<img width="1428" height="794" alt="Screenshot 2026-02-24 at 10 03 15 am" src="https://github.com/user-attachments/assets/7397094c-39d5-4efb-a925-fd1df12a20c6" />
+<img width="1437" height="792" alt="Screenshot 2026-02-24 at 10 03 33 am" src="https://github.com/user-attachments/assets/85f514a1-c8ca-4524-9642-85a7debe5655" />
+
+These two screenshots are both just sections of the same notebook, and you can see that I have multiple tabs open for different projects along the top of my screen. In the first screenshot, you can see that this is a bash code chunk and the `eval=FALSE` is telling R not to run this and therefore not to include the output from this in the final HTML document - this is really useful if you have parts of code that would take a long time to run, or you tried out but didn't include in your final analysis.
+
+In the second screenshot, these are R chunks. In the first one, I've "commented out" the code - I've added `#` before the code. You can always use the `#` in R/Python/bash to either add comments that won't be run, or parts of code that won't be run. The next part is being run and shows the packages being used for this analysis.
+
+<img width="1413" height="742" alt="Screenshot 2026-02-24 at 10 08 27 am" src="https://github.com/user-attachments/assets/a84fd21d-97d4-431f-9019-143441ae8ce7" />
+This final screenshot shows how the R notebook appears when converted to an HTML document at the end - you can see that the output of each line of code is shown alongside the code itself, and you can choose whether to hide or show this code by default. We'll be adding an introduction to R notebooks soon, so check for this in the sidebar! 
+
+</details>
+
+
 ## Other resources
 
 We started collecting together some resources as we came across them a couple of years ago, and you can find these [here](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-for-beginners). We have also taught many bioinformatics workshops, and several of these post the lectures to YouTube afterwards. 
