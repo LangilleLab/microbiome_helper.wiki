@@ -56,8 +56,6 @@ If you already have these things, feel free to proceed. If you have no idea what
     - [Annotation of reads with MMSeqs2](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Annotation-of-reads-with-MMSeqs2)
     - [Annotation of reads/contigs with CARD RGI](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Annotation-of-reads-contigs-with-CARD-RGI)
     - [Linking functions with taxonomy](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Linking-functions-with-taxonomy)
-* [Combined taxonomic and functional annotation with HUMAnN](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Functional-profiling-with-HUMAnN)
-    > Note that we do not recommend using the taxonomic annotations from this workflow outside of very well characterised environments such as the human gut, however, it is probably the most straight-forward of these options
 
 ### Assembly-based workflows
 
