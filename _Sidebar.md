@@ -1,12 +1,9 @@
 **Useful Links**
 * [Wiki home](https://github.com/LangilleLab/microbiome_helper/wiki/Home)
-* [Requirements](https://github.com/LangilleLab/microbiome_helper/wiki/Requirements)
-* [Brief description of scripts](https://github.com/LangilleLab/microbiome_helper/wiki/Brief-description-of-scripts)
-* [Virtual Box image](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-Virtual-Box)
 
 **Microbiome Helper 2**
 
-  * [1.1. Overview](https://github.com/LangilleLab/microbiome_helper/wiki/Home-%E2%80%90-Microbiome-Helper-2)
+  * [1.1. Overview - **start here!**](https://github.com/LangilleLab/microbiome_helper/wiki/Home-%E2%80%90-Microbiome-Helper-2)
   * [1.2. What you need to start a microbiome analysis](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-beginner-microbiome-analysis)
   * [1.3. Introduction to command line](https://github.com/LangilleLab/microbiome_helper/wiki/Getting-started-on-a-Linux-server)
   * [1.4. Download tutorial data](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Tutorial-data)
@@ -33,6 +30,9 @@
 **[Wet-Lab SOPs on Protocols.io](https://www.protocols.io/workspaces/integrated-microbiome-resource-imr/publications)**
 
 **[Microbiome Helper 1/old SOPs](https://github.com/LangilleLab/microbiome_helper/wiki/Old-SOPs)**
+* [Requirements](https://github.com/LangilleLab/microbiome_helper/wiki/Requirements)
+* [Brief description of scripts](https://github.com/LangilleLab/microbiome_helper/wiki/Brief-description-of-scripts)
+* [Virtual Box image](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-Virtual-Box)
 
 **Tutorials**
    * [2025 Antofagasta Workshop](https://github.com/LangilleLab/microbiome_helper/wiki/Antofagasta-2025-workshop)
