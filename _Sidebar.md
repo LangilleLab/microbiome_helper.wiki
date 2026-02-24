@@ -6,16 +6,29 @@
 
 **Microbiome Helper 2**
 
-  * [Overview](https://github.com/LangilleLab/microbiome_helper/wiki/Home-%E2%80%90-Microbiome-Helper-2)
-  * [Tutorial data](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Tutorial-data)
-  * [QIIME2 marker gene workflow](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Marker-gene-workflow)
-  * [QIIME2 basic statistics and visualisation](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Amplicon-basic-statistics-and-visualisation)
-  * [Statistical analysis workflow in R](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Analysis-workflow-in-R)
-  * [Metagenomics first steps](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Metagenomics-initial-Steps)
-  * [Taxonomic annotation with Kraken 2](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Annotation-of-reads-with-Kraken2-(and-taxonomic-profiling-with-Bracken))
-  * [Functional annotation with MMSeqs 2](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Annotation-of-reads-with-MMSeqs2)
-  * [Getting a tree for metagenomic reads](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Getting-a-phylogenetic-taxonomic-tree-(metagenome))
-  * [MAG assembly, binning, and curation with Anvi'o](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-MAG-assembly,-binning,-and-curation-with-Anvi'o)
+  * [1.1. Overview](https://github.com/LangilleLab/microbiome_helper/wiki/Home-%E2%80%90-Microbiome-Helper-2)
+  * [1.2. What you need to start a microbiome analysis](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-beginner-microbiome-analysis)
+  * [1.3. Introduction to command line](https://github.com/LangilleLab/microbiome_helper/wiki/Getting-started-on-a-Linux-server)
+  * [1.4. Download tutorial data](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Tutorial-data)
+
+**Microbiome Helper 2 - marker gene/amplicon**
+
+  * [2.1. QIIME2 marker gene workflow](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Marker-gene-workflow)
+  * [2.2. QIIME2 basic statistics and visualisation](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Amplicon-basic-statistics-and-visualisation)
+
+**Microbiome Helper 2 - metagenome**
+
+  * [3.1. Metagenomics first steps](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Metagenomics-initial-Steps)
+  * [3.2. Taxonomic annotation with Kraken 2](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Annotation-of-reads-with-Kraken2-(and-taxonomic-profiling-with-Bracken))
+  * [3.3. Functional annotation with MMSeqs 2 (and combining taxonomic and functional annotations)](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Annotation-of-reads-with-MMSeqs2)
+  * [3.4. Getting a tree for metagenomic taxonomic annotations](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Getting-a-phylogenetic-taxonomic-tree-(metagenome))
+  * [3.5. MAG assembly, binning, and curation with Anvi'o](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-MAG-assembly,-binning,-and-curation-with-Anvi'o)
+  * [3.6. AMR gene annotation with CARD RGI](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Annotation-of-reads-contigs-with-CARD-RGI)
+  * [3.7. Obtaining annotations for function/gene of interest with HMMs](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Functional-annotation-of-metagenomic-reads-with-HMMs)
+
+**Microbiome Helper 2 - downstream/statistical analysis**
+
+  * [4.1. Statistical analysis workflow in R](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Analysis-workflow-in-R)
 
 **[Wet-Lab SOPs on Protocols.io](https://www.protocols.io/workspaces/integrated-microbiome-resource-imr/publications)**
 
