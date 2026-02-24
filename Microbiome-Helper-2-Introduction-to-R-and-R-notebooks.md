@@ -36,5 +36,5 @@ Here you can see a new R notebook that includes three empty chunks:
 <img width="769" height="554" alt="Screenshot 2026-02-24 at 12 40 22 pm" src="https://github.com/user-attachments/assets/b124c07c-f5aa-4eb4-a498-9d8017cfa70f" />\
 I've also set up the document with the code_folding option hide, so that when we make the HTML document the code won't show, but you can still click on it to show it. 
 
-
+Hopefully this is enough to get you started with R notebooks here, but we'll aim to have more explanations and some R notebook templates that you can use for some of the analysis workflows that we have here. 
 
