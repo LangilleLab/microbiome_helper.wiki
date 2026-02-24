@@ -5,7 +5,26 @@
 
 ## Introduction
 
-In this workflow, we will assemble genomes from metagenomic reads (Metagenome Assembled Genomes/MAGs). There is not a one-size-fits-all pipeline for assembling MAGs. MAG assembly is incredibly computationally intensive, and the approach that we are taking here is therefore a "bare bones" approach designed to demonstrate the main steps involved and give you some familiarity with the methods used. At the end of this workflow we've provided a few other pipelines for MAG assembly that you may wish to look into if you are looking to assemble MAGs with your own metagenome data.
+In this workflow, we will assemble genomes from metagenomic reads (Metagenome Assembled Genomes/MAGs). There is not a one-size-fits-all pipeline for assembling MAGs and MAG assembly is incredibly computationally intensive. Furthermore, once you have assembled MAGs, there are many different things that can be done depending on what you are most interested in. Many of the tools that have been developed for use with individual genomes may be applied to MAGs, and lots of tools designed to annotate functions within reads could also be used on MAGs/contigs. This is a basic workflow that we have used, but there are many other things that you may also like to look into if you are looking to assemble MAGs with your own data.
+
+If you are using the tutorial data, please note that we have subsampled this to make these steps more feasible to run in a few hours to give a demonstration of the steps used. We initially have the commands used for co-assembly of all samples within a project together. This involves:
+1. Co-assembly of reads within all samples into a single set of contigs
+2. Import contigs into Anvi'o
+3. Identify Single Copy Genes with HMMs
+4. Map reads from samples onto contigs to generate abundance profiles
+5. Cluster contigs into bins
+6. Refine bins into MAGs
+7. Export final MAGs
+8. Run other tools like CheckM2 and GTDB-tk for quality metrics and taxonomic assignment, respectively
+
+Before co-assembling all samples together, it is useful to think about whether you expect there to be shared strains/genomes within your samples. If you have, for example, several incubations using the same source community, then it would make sense to co-assembly all samples together. However, if they are, for example, from field sites that are completely geographically separated, it might make sense to co-assemble within each field site. Further down the page, we have commands that we have used for co-assembly of several different groups of samples within a project (geographically distinct locations, as well as multiple samples taken from several human participants). In this case, the initial steps will look the same as above but will be repeated for each set of samples. At the end of this, we will have a set of redundant MAGs that we will then be combining into non-redundant MAGs:
+1. Get correlations between MAG abundances across samples
+2. Get genome lengths of MAGs
+3. Calculate Average Nucleotide Identity (ANI) between MAGs in similar taxonomic groups
+4. Get non-redundant set of MAGs based on >98% ANI
+5. Get representative genome for each set of redundant MAGs based on best substantive q values (completion - redundancy)
+6. Export final set of non-redundant MAGs (nrMAGs)
+
 
 ### Anvi'o
 
