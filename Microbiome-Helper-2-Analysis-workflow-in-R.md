@@ -8,7 +8,9 @@
 
 Here we are aiming to give some examples for a typical analysis workflow that we would carry out. Often, members of the Langille lab will use several different methods for analysing and plotting data, so this is not completely comprehensive, but should offer some examples of the types of analyses that can be performed and is hopefully a good starting point for many people. 
 
-The initial importing steps may differ depending on what kind of data you are looking at, but many of the analyses will be similar regardless. 
+The initial importing steps may differ depending on what kind of data you are looking at, but many of the analyses will be similar regardless.
+
+We've chosen to use R/RStudio for this as it's what we think there are the most available packages for, and these tend to work quite smoothly once you have your data imported. Below is a fairly full workflow, but we'll be adding pages to separate this out into its different components soon.
 
 ## Getting started in RStudio
 
