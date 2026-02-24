@@ -1,5 +1,5 @@
-**Authors:** Robyn Wright
-**Modifications by:** NA
+**Authors:** Robyn Wright\
+**Modifications by:** NA\
 **Based on initial versions by:** NA
 
 ## Introduction to R
