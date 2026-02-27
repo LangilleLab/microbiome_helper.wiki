@@ -387,9 +387,10 @@ anvi-rename-bins -c anvio/anvio_databases/CONTIGS.db \
                      --min-completion-for-MAG 50 \
                      --max-redundancy-for-MAG 10 \
                      --prefix HMP2 \
-                     --report-file renaming_bins.txt
+                     --report-file renaming_bins.txt \
+                     --exclude-bins
 ```
-You can see that here we're defining a new collection called "FINAL", and we're saying that to rename these bins as MAGs, they should be >50% completion and <10% redundancy. You can look at the file that's created with the renamed bins if you like, to check that this did what you expected: ```renaming_bins.txt```.
+You can see that here we're defining a new collection called "FINAL", and we're saying that to rename these bins as MAGs, they should be >50% completion and <10% redundancy (and that we want to exclude things that aren't called MAGs!). You can look at the file that's created with the renamed bins if you like, to check that this did what you expected: ```renaming_bins.txt```.
 
 Now we'll summarise this new collection that we've made:
 ```
