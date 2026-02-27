@@ -692,8 +692,40 @@ for SET in `cat sets.txt`; do
                          --num-threads 24 \
                          --just-do-it
 done
+
+for SET in `cat sets.txt`; do
+    
+    anvi-cluster-contigs -c anvio/$SET-CONTIGS.db \
+                         -p anvio/merged_profiles/$SET/PROFILE.db \
+                         --collection-name "merged_CONCOCT_2500" \
+                         --driver CONCOCT \
+                         --length-threshold 2500 \
+                         --num-threads 24 \
+                         --just-do-it
+done
+
+for SET in `cat sets.txt`; do
+    
+    anvi-cluster-contigs -c anvio/$SET-CONTIGS.db \
+                         -p anvio/merged_profiles/$SET/PROFILE.db \
+                         --collection-name "merged_BINSANITY_2500" \
+                         --driver BINSANITY \
+                         --num-threads 24 \
+                         --just-do-it
+done
+
+for SET in `cat sets.txt`; do
+    
+    anvi-cluster-contigs -c anvio/$SET-CONTIGS.db \
+                         -p anvio/merged_profiles/$SET/PROFILE.db \
+                         --collection-name "merged_DASTOOL_2500" \
+                         --driver DASTOOL \
+                         -S merged_METABAT2_2500, merged_MAXBIN2_2500, merged_CONCOCT_2500, merged_BINSANITY_2500
+                         --num-threads 24 \
+                         --just-do-it
+done
 ```
-> **Note:** I have found that with large contigs databases/profiles (profiles close to 200GB), I run out of temp directory space with some of these clustering commands. Lots of temp directory spaces don't have large amounts of storage space, so if you get errors that you've run out of space but don't think that should be the case, try setting your temp directory to a location where you know you have space, like so:\
+> **Note:** I have found that with large contigs databases/profiles (profiles close to 200GB), I run out of temp directory space with some of these clustering commands. Lots of temp directory spaces don't have large amounts of storage space, so if you get errors that you've run out of space but don't think that should be the case, try setting your temp directory to a location where you know you have space, like so:
 ```
 mkdir /bigpool/robyn/temp
 export TMPDIR=/bigpool/robyn/temp
