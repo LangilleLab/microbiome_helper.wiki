@@ -669,3 +669,32 @@ for SET in `cat sets.txt`; do
 done
 ```
 
+Cluster the contigs (we're using multiple clustering programs and then das tool to combine these):
+```{bash, eval=FALSE}
+for SET in `cat sets.txt`; do
+    
+    anvi-cluster-contigs -c anvio/$SET-CONTIGS.db \
+                         -p anvio/merged_profiles/$SET/PROFILE.db \
+                         --collection-name "merged_METABAT2_2500" \
+                         --driver METABAT2 \
+                         -m 2500 \
+                         --num-threads 24 \
+                         --just-do-it
+done
+
+for SET in `cat sets.txt`; do
+    
+    anvi-cluster-contigs -c anvio/$SET-CONTIGS.db \
+                         -p anvio/merged_profiles/$SET/PROFILE.db \
+                         --collection-name "merged_MAXBIN2_2500" \
+                         --driver MAXBIN2 \
+                         --min-contig-length 2500 \
+                         --num-threads 24 \
+                         --just-do-it
+done
+```
+> **Note:** I have found that with large contigs databases/profiles (profiles close to 200GB), I run out of temp directory space with some of these clustering commands. Lots of temp directory spaces don't have large amounts of storage space, so if you get errors that you've run out of space but don't think that should be the case, try setting your temp directory to a location where you know you have space, like so:\
+```
+mkdir /bigpool/robyn/temp
+export TMPDIR=/bigpool/robyn/temp
+```
