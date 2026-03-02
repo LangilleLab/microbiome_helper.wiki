@@ -33,7 +33,7 @@ You should run the rest of the workflow in a conda environment, which makes sure
 You can activate this conda environment with this command (you may need to swap in `source` for `conda` if you get an error):
   
 ```
-conda activate qiime2-amplicon-2025.4
+conda activate qiime2-amplicon-2026.1
 ```
 
 ## 1.2 Set number of cores
@@ -71,7 +71,7 @@ Remember that you can use the `scp` command to download these files to your loca
 
 ## 1.4 Format metadata table
 
-You can format the metadata file (which is in a compatible format to the QIIME 1 mapping files) in a spreadsheet and validate the format using a google spreadsheet plugin as described [on the QIIME 2 website](https://docs.qiime2.org/2022.11/tutorials/metadata/#metadata-formatting-requirements). The only required column is the sample id column, which should be first. All other columns should correspond to sample metadata. Below, we assume that your metadata filename has been assigned to a bash variable called "$METADATA".
+You can format the metadata file (which is in a compatible format to the QIIME 1 mapping files) in a spreadsheet and validate the format using a google spreadsheet plugin as described [on the QIIME 2 website](https://docs.qiime2.org/2022.11/tutorials/metadata/#metadata-formatting-requirements). The only required column is the sample id column, which should be first. All other columns should correspond to sample metadata. 
 
 This can be done like so (for example if your file is called metadata.txt and is found in the folder /home/user):
 ```
@@ -82,6 +82,8 @@ If you are working from the directories/folders that we have suggested, this wil
 ```
 METADATA="/home/user/arctic_ocean_illumina/arctic_study_metadata.txt"
 ```
+
+> **Note that we don't actually use this metadata file in the workflow shown on this page! It is used in the next step (QIIME2 statistics and visualisation) and it is always a good idea to have an idea of what your samples are so that you can interpret things about them more easily, but if you don't have one made at this point then that is not a deal-breaker!**
 
 # 2. Import, trim primers and denoise
 
@@ -124,7 +126,7 @@ wget http://kronos.pharmacology.dal.ca/public_files/MH2/scripts/make_manifest.py
 
 There are then two different ways to run this, you can either run it with just the folder that contains your reads and an output file name:
 ```
-python make_manifest.py -f raw_data/ -o Illumina_manifest.txt
+python make_manifest.py -f raw_data/ -o PacBio_manifest.txt
 ```
 It will automatically detect whether your data is single end or paired end based on the presence of `_r1'/`_R1`/`_1` within the file names.
 
@@ -161,7 +163,7 @@ qiime tools import \
 
 All of the FASTQs are now in the single artifact file reads_qza/reads.qza. This file format can be a little confusing at first, but it is actually just a zipped folder. You can manipulate and explore these files better with the qiime tools utilities (e.g. peek and view)
 
-  ## 2.2 Summarize raw FASTQs
+## 2.2 Summarize raw FASTQs
 
 It is often useful to check that the files have imported as we expected. QIIME 2 has some helpful QIIME 2 view files (see above) that we can use to check the number of samples that we've imported, as well as the number of reads that we have in them. 
 
@@ -179,6 +181,8 @@ Note that we gave the output file above the extension `.qzv` since this a specia
 
 <details>
   <summary><h2>2.3 Illumina trim primers and denoise</h2></summary>
+
+> **NOTE that we have not yet tested these Illumina steps in QIIME2-2026.1. I can't imagine them changing very much, but if you get any errors that you think are odd, this could be the reason :)**
 
   ## 2.3.1 Trim primers with cutadapt
 
@@ -378,6 +382,7 @@ qiime dada2 denoise-ccs \
    --o-table dada2_output/table.qza \
    --o-representative-sequences dada2_output/representative_sequences.qza \
    --o-denoising-stats dada2_output/stats.qza \
+   --o-base-transition-stats dada2_output/base_transition_stats.qza \
    --verbose
 ```
 
@@ -412,6 +417,7 @@ qiime dada2 denoise-ccs \
    --o-table dada2_output/table.qza \
    --o-representative-sequences dada2_output/representative_sequences.qza \
    --o-denoising-stats dada2_output/stats.qza \
+   --o-base-transition-stats dada2_output/base_transition_stats.qza \
    --verbose
 ```
 
@@ -428,6 +434,7 @@ qiime dada2 denoise-ccs \
    --o-table dada2_output/table.qza \
    --o-representative-sequences dada2_output/representative_sequences.qza \
    --o-denoising-stats dada2_output/stats.qza \
+   --o-base-transition-stats dada2_output/base_transition_stats.qza \
    --verbose
 ```
 
@@ -444,6 +451,7 @@ qiime dada2 denoise-ccs \
    --o-table dada2_output/table.qza \
    --o-representative-sequences dada2_output/representative_sequences.qza \
    --o-denoising-stats dada2_output/stats.qza \
+   --o-base-transition-stats dada2_output/base_transition_stats.qza \
    --verbose
 ```
 
