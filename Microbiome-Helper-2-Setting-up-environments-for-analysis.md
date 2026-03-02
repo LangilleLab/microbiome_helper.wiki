@@ -198,6 +198,9 @@ Note that I have found it necessary/helpful to first set: `conda config --set ch
 conda env create \
   --name qiime2-amplicon-2026.1 \
   --file https://raw.githubusercontent.com/qiime2/distributions/refs/heads/dev/2026.1/amplicon/released/qiime2-amplicon-ubuntu-latest-conda.yml
+
+conda install bioconda::fastqc #version 0.12.1
+conda install bioconda::multiqc #version 1.33
 ```
 
 ## MMSeqs2
