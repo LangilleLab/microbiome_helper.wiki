@@ -8,6 +8,7 @@
   * [1.3. Introduction to command line](https://github.com/LangilleLab/microbiome_helper/wiki/Getting-started-on-a-Linux-server)
   * [1.4. Introduction to R and R notebooks](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Introduction-to-R-and-R-notebooks)
   * [1.5. Download tutorial data](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Tutorial-data)
+  * [1.6. Setting up environments for analysis](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Setting-up-environments-for-analysis)
 
 **Microbiome Helper 2 - marker gene/amplicon**
 
