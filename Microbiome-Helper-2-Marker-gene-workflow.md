@@ -340,8 +340,10 @@ qiime deblur denoise-other \
 Once a denoising pipeline has been run you can summarize the output table with the below command, which will create a visualization artifact for you to view.
 ```
 qiime feature-table summarize \
-   --i-table deblur_output/table.qza \
-   --o-visualization deblur_output/deblur_table_summary.qzv
+    --i-table deblur_output/table.qza \
+    --o-feature-frequencies deblur_output/deblur_table_summary_feature_frequencies.qza \
+    --o-sample-frequencies deblur_output/deblur_table_summary_sample_frequencies.qza \
+    --o-summary deblur_output/deblur_table_summary.qzv
 ```
 
 We will use this visualization later to determine the the cut-offs for filtering the table below, but for now you should mainly take a look at the visualization to ensure that sufficient reads have been retained after running deblur. This denoising tool filters out reads that either do match to known noise or that do not match with low similarity to the expected amplicon region. If your samples have very low depth after running deblur (compared to the input read depth) this could be a red flag that either you ran the tool incorrectly, you have a lot of noise in your data, or that deblur is inappropriate for your dataset.
@@ -460,8 +462,10 @@ qiime dada2 denoise-ccs \
 Once a denoising pipeline has been run you can summarize the output table with the below command, which will create a visualization artifact for you to view.
 ```
 qiime feature-table summarize \
-   --i-table dada2_output/table.qza \
-   --o-visualization dada2_output/dada2_table_summary.qzv
+    --i-table dada2_output/table.qza \
+    --o-feature-frequencies dada2_output/dada2_table_summary_feature_frequencies.qza \
+    --o-sample-frequencies dada2_output/dada2_table_summary_sample_frequencies.qza \
+    --o-summary dada2_output/dada2_table_summary.qzv
 ```
 We will use this visualization later to determine the the cut-offs for filtering the table below, but for now you should mainly take a look at the visualization to ensure that sufficient reads have been retained after running DADA2. 
 
@@ -626,6 +630,7 @@ Filtering the denoised table is an important step of microbiome data analysis. Y
 Based on the summary visualization created in the denoising steps above you can choose a cut-off for how frequent a variant needs to be (and optionally how many samples need to have the variant) for it to be retained. One possible choice would be to remove all ASVs that have a frequency of less than 0.1% of the mean sample depth. This cut-off excludes ASVs that are likely due to MiSeq bleed-through between runs (reported by Illumina to be 0.1% of reads). Although advances in Illumina technology mean that this may no longer be the case (and this also may vary for PacBio), this is still what we tend to use. 
 
 To calculate this cut-off you would identify the mean sample depth in the visualization created above (`deblur_output/deblur_table_summary.qzv` or `dada2_output/dada2_table_summary.qzv`), multiply it by 0.001, and round to the nearest integer.
+> Note that there are several different names that you'll see used for sample depth! This refers to the number of reads/sequences in each sample, and in the QIIME2 visualisation, you are looking for the "Mean frequency" in the "Frequency per sample" section.
 
 Once you've determined how you would like to filter your table you can do so with this command (X is a placeholder for your choice):
 ```
@@ -651,7 +656,7 @@ qiime taxa filter-table \
 
 If you aren't trying to remove groups like this (if you have sequenced a different marker gene, for example), then you could just skip this step. Keep in mind that you may also need to modify the file names given to the following commands. 
 
-If you do want to exclude all the unclassifieds, then run the following instead (with the above caveat that the `--p-include` line might need to be adapted according to the tax database used):
+If you do want to exclude all the unclassifieds, then run the following instead (with the above caveat that the `--p-include` line might need to be adapted according to the tax database used - this just means that we only want to keep ASVs that have at least a phylum-level classification):
 ```
 qiime taxa filter-table \
    --i-table denoised_output/table_filt.qza \
@@ -668,8 +673,10 @@ Often certain samples will have quite low depth after these filtering steps, whi
 To perform this rarefaction curve analysis you would first need to summarize the filtered table we produced in the last step:
 ```
 qiime feature-table summarize \
-   --i-table denoised_output/table_filt_contam.qza \
-   --o-visualization denoised_output/table_filt_contam_summary.qzv
+    --i-table denoised_output/table_filt_contam.qza \
+    --o-feature-frequencies denoised_output/table_filt_contam_summary_feature_frequencies.qza \
+    --o-sample-frequencies denoised_output/table_filt_contam_summary_sample_frequencies.qza \
+    --o-summary denoised_output/table_filt_contam_summary.qzv
 ```
 
 From this table you need to determine the maximum depth across your samples. You can then generate the rarefaction curves with this command (where X is a placeholder for the max depth across samples).
@@ -681,6 +688,7 @@ qiime diversity alpha-rarefaction \
    --p-metrics 'observed_features' \
    --o-visualization rarefaction_curves_test.qzv
 ```
+> Note that if you just copy and paste the number from your maximum sample depth/frequency and get an error, it is likely because QIIME doesn't want there to be a comma. So instead of e.g. `57,848`, this should be `57848`.
 
 If the depth of your samples varies quite a lot, then you may find that the `--p-max-depth` is too large to easily see your samples with lower read depths. In this case, I would recommend choosing a lower number (e.g. 10000) and re-running this step with that number. 
 
@@ -872,4 +880,4 @@ qiime tools export \
 
 ## Other resources
 
-Links to next tutorials including whole analysis workflow and basic visualisation and statistics in QIIME2. These will be here soon!!
+The next steps in this analysis are to look at some basic statistics and visualisation in QIIME2. You can see that workflow [here](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Amplicon-basic-statistics-and-visualisation). We're also currently working on a more comprehensive analysis in R, and you can see that in the "Microbiome Helper 2 - downstream/statistical analysis" in the sidebar. 
