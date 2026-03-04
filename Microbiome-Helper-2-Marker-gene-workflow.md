@@ -83,6 +83,13 @@ If you are working from the directories/folders that we have suggested, this wil
 METADATA="/home/user/arctic_ocean_illumina/arctic_study_metadata.txt"
 ```
 
+> If you are using the tutorial data that we have provided then you will need to run the following commands to make a new metadata file that has the column names that QIIME2 is expecting, in the right place:
+```
+cut -f2- arctic_study_metadata_pacbio.txt > arctic_study_metadata.txt
+sed -i 's/sample_rename/sampleid/g' arctic_study_metadata.txt
+```
+These commands are: (1) removing the first column, and (2) renaming the first column from `sample_rename` to `sampleid`.
+
 > **Note that we don't actually use this metadata file in the workflow shown on this page! It is used in the next step (QIIME2 statistics and visualisation) and it is always a good idea to have an idea of what your samples are so that you can interpret things about them more easily, but if you don't have one made at this point then that is not a deal-breaker!**
 
 # 2. Import, trim primers and denoise
