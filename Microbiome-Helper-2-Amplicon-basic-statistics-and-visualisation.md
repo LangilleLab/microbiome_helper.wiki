@@ -16,6 +16,8 @@ Documentation for these pluginsâ€”including tutorials and additional resourcesâ€
 
 > It is assumed that you have already run through the [Microbiome Helper 2 Amplicon workflow](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Amplicon-SOP-(qiime2%E2%80%90amplicon%E2%80%902025.4)) and have all output files from that analysis. 
 
+You will also need a metadata file that we mention in that workflow but do not use there. It is described in that workflow. 
+
 ## 1. Generate rarefaction curves
 
 A key quality control step is to plot rarefaction curves for all of your samples to determine if you performed sufficient sequencing. The below command will generate these plots (make sure you have the correct maximum sequencing depth as per your filtered feature table).
@@ -38,24 +40,19 @@ qiime diversity core-metrics-phylogenetic \
   --i-table denoised_output/table_final.qza \
   --i-phylogeny asvs-tree.qza \
   --p-sampling-depth X  \
-  --m-metadata-file METADATA_FILE.txt \
-  --p-n-jobs-or-threads 4 \
+  --m-metadata-file $METADATA \
+  --p-n-jobs-or-threads $NCORES \
   --output-dir diversity
 ```
 
-> If you are using the tutorial data that we have provided then you will need to run the following commands to make a new metadata file that has the column names that QIIME2 is expecting, in the right place:
-```
-cut -f2- arctic_study_metadata_pacbio.txt > arctic_study_metadata.txt
-sed -i 's/sample_rename/sampleid/g' arctic_study_metadata.txt
-```
-> These commands are: (1) removing the first column, and (2) renaming the first column from `sample_rename` to `sampleid`.
+You can set the number of cores/threads to use in the same way as in the first part of this workflow [here](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Marker-gene-workflow).
 
 For alpha diversity visualizations, you will need to produce boxplots comparing the different categories in your metadata file. For example, to create boxplots comparing the Shannon alpha-diversity metric you can use this command:
 
 ```         
 qiime diversity alpha-group-significance \
   --i-alpha-diversity diversity/shannon_vector.qza \
-  --m-metadata-file METADATA_FILE.txt \
+  --m-metadata-file $METADATA \
   --o-visualization diversity/shannon_compare_groups.qzv
 ```
 
@@ -68,7 +65,7 @@ If you want to run a PERMANOVA test to calculate differences in beta diversity b
 ```         
 qiime diversity beta-group-significance \
   --i-distance-matrix diversity/bray_curtis_distance_matrix.qza \
-  --m-metadata-file METADATA_FILE.txt \
+  --m-metadata-file $METADATA \
   --m-metadata-column METADATA_CATEGORY \
   --o-visualization diversity/bray_curtis_compare_groups.qzv
 ```
@@ -81,7 +78,7 @@ Another useful output is the interactive stacked bar-charts of the taxonomic abu
 qiime taxa barplot \
   --i-table denoised_output/table_final.qza \
   --i-taxonomy taxa/classification.qza \
-  --m-metadata-file METADATA_FILE.txt \
+  --m-metadata-file $METADATA \
   --o-visualization taxa/taxa_barplot.qzv
 ```
 
@@ -101,7 +98,7 @@ Then ANCOM can be run with this command; note that CATEGORY is a placeholder for
 ```         
 qiime composition ancom \
   --i-table denoised_output/table_final_pseudocount.qza \
-  --m-metadata-file METADATA_FILE.txt \
+  --m-metadata-file $METADATA \
   --m-metadata-column METADATA_CATEGORY \
   --output-dir ancom_output
 ```
