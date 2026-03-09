@@ -250,12 +250,6 @@ qiime feature-classifier classify-sklearn \
    --output-dir taxa
 ```
 
-Note: We accidentally moved the necessary file in /home/shared. You can skip the running of this step by copying the file from another location using the following command:
-
-```
-cp -r ~/taxa ./
-```
-
 As with all QZA files, you can export the output file to take a look at the classifications and confidence scores:
 
 ```
