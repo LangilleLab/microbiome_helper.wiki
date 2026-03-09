@@ -245,7 +245,7 @@ You can run the taxonomic classification with this command, which is one of the 
 ```
 qiime feature-classifier classify-sklearn \
    --i-reads deblur_output/representative_sequences.qza \
-   --i-classifier /home/shared/taxa_classifiers/qiime2-2024.5_classifiers/silva-138-99-nb-classifier.qza \
+   --i-classifier /home/shared/taxa_classifiers/qiime2-amplicon-2024.5_classifiers/silva-138-99-nb-classifier.qza \
    --p-n-jobs $NCORES \
    --output-dir taxa
 ```
