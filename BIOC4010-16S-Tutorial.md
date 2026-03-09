@@ -21,7 +21,7 @@ For those in BIOC4010, the command to ssh will be provided in Brightspace.
 Activate your QIIME2 conda environment
 
 ```
-conda activate qiime2-2022.2
+conda activate qiime2-amplicon-2026.1
 ```
 
 *Note: If you get an error than you do not have QIIME2 installed properly, or are not logged into the correct server*
