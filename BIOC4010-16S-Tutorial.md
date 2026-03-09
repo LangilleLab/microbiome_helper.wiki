@@ -221,8 +221,10 @@ Once a denoising pipeline has been run you can summarize the output table with t
 
 ```
 qiime feature-table summarize \
-   --i-table deblur_output/table.qza \
-   --o-visualization deblur_output/deblur_table_summary.qzv
+    --i-table deblur_output/table.qza \
+    --o-feature-frequencies deblur_output/deblur_table_summary_feature_frequencies.qza \
+    --o-sample-frequencies deblur_output/deblur_table_summary_sample_frequencies.qza \
+    --o-summary deblur_output/deblur_table_summary.qzv
 ```
 
 ## 3. Assign taxonomy to ASVs
