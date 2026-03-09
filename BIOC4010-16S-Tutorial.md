@@ -74,7 +74,7 @@ Now lets list all of the FASTQ files:
 
     ls raw_data/*fastq.gz
 
-You can easily count the number of FASTQ files in the directory with this command:
+You can easily count the number of FASTQ files in the directory by "piping" the output into the wc -l command. Note the `|` is the character right above the return/enter key.  
 
     ls raw_data/*fastq.gz | wc -l
 
