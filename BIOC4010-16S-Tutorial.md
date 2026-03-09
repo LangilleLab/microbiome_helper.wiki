@@ -165,12 +165,13 @@ Choose the "Interactive Quality Plot" tab on the top left of the viewer.
 At this stage the main 2 pipelines you can use are based on either [deblur][5] or [DADA2][6]. Below we will describe the commands for running deblur. See [here][17] if you are interested in running DADA2. 
 
 ### 2.1 Join paired-end reads
-Currently deblur doesn't support unjoined paired-end reads. Forward and reverse reads can be joined with [VSEARCH][7] as shown below. 
+Forward and reverse reads can be joined with [VSEARCH][7] as shown below. 
 
 ```
-qiime vsearch join-pairs \
+qiime vsearch merge-pairs \
    --i-demultiplexed-seqs reads_qza/reads_trimmed.qza \
-   --o-joined-sequences reads_qza/reads_trimmed_joined.qza
+   --o-merged-sequences reads_qza/reads_trimmed_joined.qza \
+   --o-unmerged-sequences reads_qza/reads_trimmed_unjoined.qza
 ```
 
 ### 2.2 Filter out low-quality reads
