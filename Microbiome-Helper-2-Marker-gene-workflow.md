@@ -416,7 +416,7 @@ cd ..
 If using our full-length 16S Archaea-specific primers (currently in testing), use the following command:
 ```
 qiime dada2 denoise-ccs \
-   --i-demultiplexed-seqs reads_qza/raw_reads.qza \
+   --i-demultiplexed-seqs reads_qza/reads.qza \
    --p-min-len 1200 --p-max-len 1800 \
    --p-max-ee 18 \
    --p-pooling-method pseudo \
@@ -433,7 +433,7 @@ qiime dada2 denoise-ccs \
 If using our full-length 18S primers, use the following command (note a much wider size-range, around the ~1800 nt normal size, due to the fact some species of Eukaryotes have much larger indels in their rRNA than Bacteria do):
 ```
 qiime dada2 denoise-ccs \
-   --i-demultiplexed-seqs reads_qza/raw_reads.qza \
+   --i-demultiplexed-seqs reads_qza/reads.qza \
    --p-min-len 1000 --p-max-len 3000 \
    --p-max-ee 30 \
    --p-pooling-method pseudo \
@@ -450,7 +450,7 @@ qiime dada2 denoise-ccs \
 If using our full-length fungal ITS primers, use the following command (again, size-range is modified for the proper range to keep variation, but hopefully remove larger dimers; ~600 nt average size):
 ```
 qiime dada2 denoise-ccs \
-   --i-demultiplexed-seqs reads_qza/raw_reads.qza \
+   --i-demultiplexed-seqs reads_qza/reads.qza \
    --p-min-len 300 --p-max-len 900 \
    --p-max-ee 9 \
    --p-pooling-method pseudo \
