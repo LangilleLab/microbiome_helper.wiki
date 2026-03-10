@@ -281,8 +281,10 @@ Finally, you can make a new summary of the final filtered abundance table:
 
 ```
 qiime feature-table summarize \
-   --i-table deblur_output/deblur_table_final.qza \
-   --o-visualization deblur_output/deblur_table_final_summary.qzv
+    --i-table deblur_output/deblur_table_final.qza \
+    --o-feature-frequencies deblur_output/table_filt_final_summary_feature_frequencies.qza \
+    --o-sample-frequencies deblur_output/table_filt_final_summary_sample_frequencies.qza \
+    --o-summary deblur_output/deblur_table_final_summary.qzv
 ```
 
 ## 5. Build tree with [SEPP QIIME 2 plugin][8]
