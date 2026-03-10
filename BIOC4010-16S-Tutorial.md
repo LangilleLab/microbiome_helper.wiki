@@ -300,8 +300,6 @@ qiime fragment-insertion sepp \
    --p-threads $NCORES
 ```
 
-Note that if you do not already have this file locally you will need to download `sepp-refs-gg-13-8.qza` as specified in the [fragment-insertion instructions][29]. 
-
 If this step takes too long you can simply copy the files I already ran using the following command. **Note: You can cancel your previous command with "ctrl+c" (hold control button and type c).**
 
 ```
