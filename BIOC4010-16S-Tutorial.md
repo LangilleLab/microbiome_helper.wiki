@@ -336,9 +336,9 @@ qiime taxa barplot \
    --o-visualization taxa/taxa_barplot.qzv
 ```
 
-Use this file and the QIIME viewer to make a stacked bar chart. Set the Taxonomic Level at 6 (which is genus), and sort the samples by genotype. 
+Use this file and the QIIME viewer to make a stacked bar chart. Set the Taxonomic Level at 5 (which is the Family level), and sort the samples by genotype. 
 
-Q**8)** Download the stacked bar chart and legend and include it in your report.
+Q**8)** Download the stacked bar chart (SVG) and legend (SVG) and include it in your report.
 
 
 ## 8. Calculating diversity metrics and generating ordination plots
