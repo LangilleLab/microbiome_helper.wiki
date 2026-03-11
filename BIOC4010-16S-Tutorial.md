@@ -364,7 +364,7 @@ qiime diversity alpha-group-significance \
    --o-visualization diversity/shannon_compare_groups.qzv
 ```
 
-**Q9)** Is the Shannon diversity significantly different (e.g. p<0.05) between the genotype groups?
+**Q9)** Is the Shannon diversity statistically significantly different (e.g. p<0.05) between the genotype groups?
 
 Browse the file diversity/weighted_unifrac_emperor.qzv using QIIME Viewer. This will create a PCoA plot.
 Using the "Select a Colour Category" choose source. 
