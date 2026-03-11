@@ -24,7 +24,7 @@ First you need to know how to get to the unix command line, which depends on the
 * Hit enter, and then you will likely be asked about authenticity of host and whether you want to continue connecting. Hit enter again. Then you will be prompted for your password. Type in your password carefully followed by enter. Note that when typing your password the cursor will  not move (it looks like nothing is happening), but be assured whatever your type is being entered.
 
 
-# Tutorials
+# Tutorials (optional)
 Ok, once you know how to get to the unix command line you will need to learn the basic commands. 
 
 There are several tutorials out there (Google is your friend). For example you could start with this one: 
