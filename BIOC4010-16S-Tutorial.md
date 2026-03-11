@@ -4,7 +4,7 @@ This is a 16S tutorial based on the use of QIIME 2 and our Microbiome Helper 2 -
 
 * A computer with either "Terminal" (Mac) or "Command Prompt" (Windows). 
 * A server to connect to with QIIME installed (this will be provided to students of BIOC4010).
-* Before starting the lab, complete the [Introduction to Unix](Introduction-to-Unix)
+* Before starting the lab, test your ability to connect to the server by completing the [Introduction to Unix](Introduction-to-Unix)
 
 ### Background
 Amplicon sequencing is a common method of identifying which taxa are present in a sample based on amplified marker genes. This approach contrasts with shotgun metagenomics where all the DNA in a sample is sequenced. The most common marker gene used for prokaryotes is the 16S ribosomal RNA gene. It features regions that are conserved among these organisms, as well as variable regions that allow distinction among organisms. These characteristics make this gene useful for analyzing microbial communities at reduced cost compared to shotgun metagenomics approaches. Only a subset of variable regions are generally sequenced for amplicon studies and you will see them referred to using syntax like "V3-V4" (i.e. variable regions 3 to 4) in scientific papers. For this tutorial we will process V6-V8 amplified sequences.
