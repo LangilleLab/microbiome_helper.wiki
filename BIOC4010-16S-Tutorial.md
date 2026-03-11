@@ -193,7 +193,7 @@ qiime demux summarize \
    --o-visualization reads_qza/reads_trimmed_joined_filt_summary.qzv
 ```
 
-Download the `reads_trimmed_joined_filt_summary.qzv` file you just created (like you did above) and then upload to the QIIME Viewer to answer the following two questions.
+Download the `reads_trimmed_joined_filt_summary.qzv` file you just created (like you did above) and then upload to the QIIME Viewer to answer the following two questions. (Hint: Be sure to scroll down to see the number of reads in each sample.)
 
 **Q5)** What sample has the most remaining reads  after filtering and how many reads are in that sample?
 
