@@ -394,15 +394,6 @@ METADATA="/home/student/<yourname>_lab/16S_chemerin_tutorial/map.txt"
 NCORES=2
 ```
 
-## Other resources
-
-There are many other possible QIIME 2 analyses that we recommend you look into. You may also find these other resources useful:
-
-* [ALDEx2][25] for testing for differential relative abundances in R
-* [corncob][26] for testing for differential relative abundances in R
-* [Building Random Forest Models in R][24]
-* [PICRUSt2][23] for metagenome prediction based on amplicon sequences
-* [STAMP][13] for straight-forward visualization (see [workflow here][20])
 
 ## References
 
