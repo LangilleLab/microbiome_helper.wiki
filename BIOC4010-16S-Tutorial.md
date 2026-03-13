@@ -11,10 +11,14 @@ Amplicon sequencing is a common method of identifying which taxa are present in 
 
 This tutorial dataset was originally used in a project to determine whether knocking out the protein [chemerin](https://en.wikipedia.org/wiki/Chemerin) affects gut microbial composition. Originally 116 mouse samples acquired from two different facilities were used for this project (**only a subset of samples were used in this tutorial dataset, for simplicity**). Metadata associated with each sample is indicated in the mapping file (map.txt). In this mapping file the genotypes of interest can be seen: wildtype (WT), chemerin knockout (chemerin_KO) and chemerin receptor knockout (CMKLR1_KO). Also of importance are the two source facilities: "BZ" and "CJS". 
 
-## Getting set up
+## Connect to server
+
+You will connect to a server with QIIME already installed. For the course that server is called kronos.pharmacology.dal.ca. The command `ssh` will connect you to the server. Any commands after `ssh` will be completed on the server. If your internet connection drops or you need to close your terminal part way through the tutorial, you will need to reconnect to the server before continuing where you left off. See [Reconnecting](BIOC4010-16S-Tutorial#reconnecting) at the bottom of this page for the commands to run to reconnect. 
 
 Open your terminal window and ensure that you are on the machine that has QIIME2 installed (this may mean ssh'ing to a remote server).
 For those in BIOC4010, the command to ssh will be provided in Brightspace. 
+
+## Getting set up
 
 Activate your QIIME2 conda environment
 
