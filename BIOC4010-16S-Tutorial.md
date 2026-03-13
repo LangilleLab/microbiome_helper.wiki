@@ -15,7 +15,7 @@ This tutorial dataset was originally used in a project to determine whether knoc
 
 You will connect to a server with QIIME already installed. For the course that server is called kronos.pharmacology.dal.ca. The command `ssh` will connect you to the server. Any commands after `ssh` will be completed on the server. 
 
-**Important:**If your internet connection drops or you need to close your terminal part way through the tutorial, you will need to reconnect to the server before continuing where you left off. See [Reconnecting](BIOC4010-16S-Tutorial#reconnecting) at the bottom of this page for the commands to run to reconnect. 
+**Important:** If your internet connection drops or you need to close your terminal part way through the tutorial, you will need to reconnect to the server before continuing where you left off. See [Reconnecting](BIOC4010-16S-Tutorial#reconnecting) at the bottom of this page for the commands to run to reconnect. 
 
 Open your terminal window and ensure that you are on the machine that has QIIME2 installed (this may mean ssh'ing to a remote server).
 For those in BIOC4010, the command to ssh will be provided in Brightspace. 
