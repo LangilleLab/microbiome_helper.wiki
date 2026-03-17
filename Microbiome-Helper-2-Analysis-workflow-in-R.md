@@ -16,26 +16,34 @@ We've chosen to use R/RStudio for this as it's what we think there are the most 
 
 You can choose to run RStudio locally on your own computer, or on something like RStudio server. If you are using an AWS server then this is already installed, and it is already installed on many servers. 
 
+### AWS
+
 If you are using an AWS server then you will need to set a password: `sudo passwd ubuntu` - enter your new password when prompted.
 
 You can then go to `http://##.##.###.##:8080/` - you'll need to switch out the # for your public IPv4 address.
 
-We are using several different packages, which can be installed using the following commands:
-```
-BiocManager::install(version = "3.21")
-BiocManager::install("phyloseq")
-library("devtools")
-install_github("biobakery/maaslin3")
-BiocManager::install("microbiome")
-BiocManager::install("ALDEx2")
-install.packages("tidyverse")
-install.packages('vegan',
-    repos = c('https://vegandevs.r-universe.dev','https://cloud.r-project.org'))
-install_github("statdivlab/radEmu")
-install.packages("randomcoloR")
-```
+### Kronos/Langille lab server
 
-You could choose to run these things in the RStudio Console, but what I like to do is use an [RStudio notebook](https://rmarkdown.rstudio.com/lesson-10.html) - this allows me to keep track of all of the code that I have run, and produce an output at the end. If you'd like to use an RStudio notebook, then simply go to File > New File > R Notebook. Read through the brief instructions and try running it!
+If you are using the Langille lab Kronos server then you can log in to RStudio on there by opening up a new terminal window and typing in:
+```
+ssh -N -L 8787:localhost:8787 USER@kronos.pharmacology.dal.ca
+```
+Type in your password when prompted, but you won't see it log into Kronos and come up with the command prompt like normal. Next go to this url in your browser: [http://localhost:8787/](http://localhost:8787/)
+
+Type in the username and password that you have for kronos (i.e. your name and the same password that you just used to log in from the terminal. It might take a little while to load for the first time, but then you should see RStudio come up. 
+
+The first thing that you should do is run these two lines of code:
+```
+.libPaths(c("/usr/lib/R/site-library", .libPaths()))
+options(bitmapType='cairo')
+```
+This tells R the location of the packages that are already installed and how it is going to make plots.
+
+### Required packages
+
+At some point we will add a page that details how to install each of these packages, but for now, you can usually find this information by googling "install PACKAGE_NAME R". 
+
+You could choose to run these things in the RStudio Console, but what I like to do is use an [RStudio notebook](https://rmarkdown.rstudio.com/lesson-10.html) - this allows me to keep track of all of the code that I have run, and produce an output at the end. If you'd like to use an RStudio notebook, then simply go to File > New File > R Notebook. Read through the brief instructions and try running it! We have some more information on R notebooks [here](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Introduction-to-R-and-R-notebooks).
 
 After you've familiarised yourself a little, you can choose a new title at the top, and then delete the rest. I would then make a new "Chunk" for each of the code chunks that I have below (click on the green C and choose "R"). You can make notes outside of these chunks if you like.
 
@@ -50,14 +58,13 @@ After you've familiarised yourself a little, you can choose a new title at the t
 Load the packages:
 ```
 library(phyloseq)
-library(maaslin3)
+library(Maaslin2)
 library(ALDEx2)
 library(ggplot2)
 library(tidyr)
 library(stringr)
 library(vegan)
 library(stats)
-library(radEmu)
 library(randomcoloR)
 ```
 
@@ -85,13 +92,13 @@ Now that we've explained the basics, we can read in some of our data.
 
 First, we'll read in the feature table. Note that we're calling it `asv_table`:
 ```
-asv_table <- read.csv(paste(folder, "denoised_output_exported/feature-table_w_tax.txt", sep=""), sep='\t', skip=1, header=T)
+asv_table <- read.csv(paste(folder, "denoised_output_exported/feature-table_w_tax.txt", sep=""), sep='\t', skip=1, header=T, check.names = F)
 ```
 Here we're combining a few different things. We're using the `read.csv` function - functions are modules of code that accomplish a specific task. We can write them ourselves, they are what is contained in the packages that we imported at the start, or there are several that are built in to R. If you want more information about what a function does as well as the input that it expects and the output that it gives, you can type in `?read.csv`.
 
 We're also using the paste function to add together the full file path of the feature table. We're giving it the folder variable that we already defined, as well as the additional folder and file name (both as positional arguments), and finally the `sep=""` named argument - this tells the paste function that there should be no spaces or other punctuation between the two parts that are being pasted together. Try running just this part and see what the result is: `paste(folder, "exports_filtered/feature-table.txt", sep="")` - note that as we haven't given this a name, it is not saved as a variable.
 
-Next, we've given the `sep='\t'` variable - this time, we're telling the read.csv function that the file that we're importing is tab-delimited, then we've told it to skip the first line of the file `skip=1`, and that there is a header `header=T` (where `T` is the same as `TRUE`). We've skipped the first line because this just reads "# Constructed from biom file" and is not actually data.
+Next, we've given the `sep='\t'` variable - this time, we're telling the read.csv function that the file that we're importing is tab-delimited, then we've told it to skip the first line of the file `skip=1`, and that there is a header `header=T` (where `T` is the same as `TRUE`). We've skipped the first line because this just reads "# Constructed from biom file" and is not actually data. The `check_names=F` ensures that R won't do things like removing spaces and replacing them with `.` in your sample names. 
 
 Just take a look at `asv_table` using `View(asv_table)` before continuing so you can see what the data looks like.
 <details>
@@ -164,9 +171,10 @@ Again, you can take a look at the results (or any of the intermediates) by using
 Now we'll read in the metadata. I won't go through each stage step-by-step as hopefully you're getting the idea by now, but I've still added comments to each of the rows:
 ```
 metadata <- read.csv(paste(folder, "arctic_study_metadata.txt", sep=""), sep='\t')
-samples = data.frame(metadata[,c(3,4,5,6,7)], stringsAsFactors = FALSE) #convert this to a data frame - again, if you didn't use the 16S data, you have some extra variables here that you will need to include, rather than only column 2, you may need another, too. 
+samples = data.frame(metadata[,c(3,4,5,6,7)], stringsAsFactors = FALSE) #convert this to a data frame - again, if you didn't use the 16S data, you have some extra variables here that you will need to include, so you might just want to run the next line with the # removed
+#samples = data.frame(metadata, stringsAsFactors = FALSE)
 rownames(samples) = metadata[,1] #add the sample names as row names
-samples[, c(2,4,5)] <- sapply(samples[, c(2,4,5)], as.numeric) #convert numeric columns to numeric
+samples[, c(2,4,5)] <- sapply(samples[, c(2,4,5)], as.numeric) #convert numeric columns to numeric - make sure to change these to columns that are actually numeric for you!
 samples[, 'Sequencing'] = 'PacBio' #add a column to the metadata table that says which kind of sequencing we've used - only necessary if you're using the tutorial data!
 SAMPLE = sample_data(samples) #convert samples to a sample_data
 ```
@@ -204,6 +212,8 @@ physeq #print this out to see what a phyloseq object looks like
 
 
 Now, we have combined all of these different parts into one phyloseq object. You can also get each of the individual objects back after performing manipulations, e.g., `otu_table(physeq)`.
+
+This can be a bit fiddly getting everything into Phyloseq, but the nice thing is that once it is in, there are lots of things that we can run directly on our Phyloseq object and we at least know that all of our sample names, taxa names, etc match up with eachother!
 
 ## Look at rarefaction curves and remove low abundance taxa and samples
 
@@ -302,7 +312,7 @@ physeq <- prune_samples(sample_sums(physeq)>=1000, physeq)
 
 Take a look at the rarefaction curves again to double-check that you're OK with this:
 ```
-rarecurve(as.data.frame(t(otu_table(physeq))), step=50,cex=0.5,label=TRUE, xlim=c(0,5000)
+rarecurve(as.data.frame(t(otu_table(physeq))), step=50,cex=0.5,label=TRUE, xlim=c(0,5000))
 ```
 
 <details>
@@ -384,6 +394,11 @@ Note that if this is difficult to see your sample names, try clicking "Show in N
 </details>
 
 You'll see that I've coloured them by `Depth`, which is one of the categories in the metadata that I'm using. You should switch this to whatever is of interest to you. You could also add a second variable using the `shape = ""` option. 
+
+If you have a lot of samples, you might like to plot these as a boxplot instead:
+```
+plot_richness(physeq = rarefied_physeq, color = "Depth", x = "Depth", measures = c("Observed", "Shannon", "Fisher", "Simpson")) + theme(axis.text.x = element_text(angle = 45, vjust = 1, hjust=1)) + geom_boxplot()
+```
 
 Now we'll calculate the Bray-Curtis dissimilarity between our samples and perform a PERMANOVA (ADONIS2) test to see whether they're significantly different from one another based on any of our metadata categories:
 ```
