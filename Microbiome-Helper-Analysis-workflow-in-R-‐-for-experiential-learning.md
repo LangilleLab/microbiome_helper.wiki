@@ -100,7 +100,7 @@ Just take a look at `asv_table` using `View(asv_table)` before continuing so you
 <details>
 <summary><h5>Tutorial results</h5></summary>
 
-<img width="962" alt="Screenshot 2025-06-17 at 7 43 41 pm" src="https://github.com/user-attachments/assets/b17d8921-e2c4-43a2-8bc1-152970a3d561" />
+<img width="962" src="https://github.com/user-attachments/assets/b17d8921-e2c4-43a2-8bc1-152970a3d561" />
 
 Note that this is just a small part of the table - you should be able to scroll and see all of the samples.
 </details>
@@ -116,11 +116,11 @@ You can see here that I've added # after the code and have written what each lin
 <details>
 <summary><h5>Tutorial results</h5></summary>
 The top right hand corner should probably look something like this:<br>
-<img width="544" alt="Screenshot 2025-06-17 at 7 47 00 pm" src="https://github.com/user-attachments/assets/6fad4926-e576-4c5d-a86a-07a0f54cd3b8" />
+<img width="544" src="https://github.com/user-attachments/assets/6fad4926-e576-4c5d-a86a-07a0f54cd3b8" />
 
 And if you use `View(ASV)` to look at the `otu_table`, then you should have something like this:<br>
 
-<img width="833" alt="Screenshot 2025-06-17 at 7 47 53 pm" src="https://github.com/user-attachments/assets/368bb786-89eb-488f-a8e6-2e1ea7d43f8f" /><br>
+<img width="833" src="https://github.com/user-attachments/assets/368bb786-89eb-488f-a8e6-2e1ea7d43f8f" /><br>
 Again, we're just showing a small section of the table!
 
 </details>
@@ -139,7 +139,7 @@ If you print this out by typing `taxonomy` or by clicking on this in the "Enviro
 <details>
 <summary><h5>Tutorial results</h5></summary>
 
-<img width="1033" alt="Screenshot 2025-06-17 at 7 51 27 pm" src="https://github.com/user-attachments/assets/ed025557-cb8b-44bf-8299-a33d1402fe52" />
+<img width="1033" src="https://github.com/user-attachments/assets/ed025557-cb8b-44bf-8299-a33d1402fe52" />
 
 </details>
 
@@ -161,7 +161,7 @@ Again, you can take a look at the results (or any of the intermediates) by using
 <details>
 <summary><h5>Tutorial results</h5></summary>
 
-<img width="922" alt="Screenshot 2025-06-17 at 7 54 55 pm" src="https://github.com/user-attachments/assets/f4225f2c-ca9e-4287-8bed-b7a8a3c39e79" />
+<img width="922" src="https://github.com/user-attachments/assets/f4225f2c-ca9e-4287-8bed-b7a8a3c39e79" />
 
 </details>
 
@@ -179,7 +179,8 @@ SAMPLE = sample_data(samples) #convert samples to a sample_data
 <summary><h5>Tutorial results</h5></summary>
 
 `View(SAMPLE)`:<br>
-<img width="926" alt="Screenshot 2025-06-17 at 7 56 40 pm" src="https://github.com/user-attachments/assets/fd9003b1-2e3b-4ce0-bc22-2688d78d7da7" />
+<img width="926" src="https://github.com/user-attachments/assets/d0cf1c6b-13f0-4857-85fd-f2d5a94f348d" />
+
 
 </details>
 
@@ -187,7 +188,7 @@ SAMPLE = sample_data(samples) #convert samples to a sample_data
 
 Read it in as `phy_tree`:
 ```
-phy_tree <- read_tree(paste(folder, "denoised_output_exported/tree.nwk", sep=""))
+phy_tree <- read_tree(paste(folder, "tree.nwk", sep=""))
 ```
 
 #### Combine these into a phyloseq object
@@ -202,7 +203,7 @@ physeq #print this out to see what a phyloseq object looks like
 <details>
 <summary><h5>Tutorial results</h5></summary>
 
-<img width="869" alt="Screenshot 2025-06-17 at 7 58 47 pm" src="https://github.com/user-attachments/assets/c6a25801-ccba-4af2-86be-26f7acfa92f8" />
+<img width="869" src="https://github.com/user-attachments/assets/0a0e5c85-4c75-4c3e-8117-63f3e593d501" />
 
 </details>
 
@@ -222,8 +223,7 @@ print(c("Minimum sample size:",min(sample_sums(physeq)), "Maximum sample size:",
 <details>
 <summary><h5>Tutorial results</h5></summary>
 
-<img width="864" alt="Screenshot 2025-06-17 at 8 00 21 pm" src="https://github.com/user-attachments/assets/2465458e-fac9-4087-9ef1-dc7743e464bb" />
-
+<img width="864" src="https://github.com/user-attachments/assets/92e52510-1f8f-4d0d-b978-7f561ad6d754" />
 
 </details>
 
@@ -235,8 +235,7 @@ rarecurve(as.data.frame(t(otu_table(physeq))), step=50,cex=0.5,label=TRUE)
 <details>
 <summary><h5>Tutorial results</h5></summary>
 
-<img width="740" alt="Screenshot 2025-06-17 at 8 00 46 pm" src="https://github.com/user-attachments/assets/cad45f2e-5174-426c-833f-f9b5d522f620" />
-
+<img width="740" src="https://github.com/user-attachments/assets/b8e93f16-b318-4e2b-8b42-23618a3d7ec1" />
 
 </details>
 
@@ -250,8 +249,7 @@ rarecurve(as.data.frame(t(otu_table(physeq))), step=50,cex=0.5,label=TRUE, xlim=
 <details>
 <summary><h5>Tutorial results</h5></summary>
 
-<img width="748" alt="Screenshot 2025-06-17 at 8 01 04 pm" src="https://github.com/user-attachments/assets/3bba8119-6b46-45df-9bde-1866a2058f94" />
-
+<img width="748" src="https://github.com/user-attachments/assets/98f7783b-9a84-4f5c-bec9-923da0f3f972" />
 
 </details>
 
@@ -265,7 +263,7 @@ taxa_sums(physeq)
 <details>
 <summary><h5>Tutorial results</h5></summary>
 
-<img width="966" alt="Screenshot 2025-06-17 at 8 01 34 pm" src="https://github.com/user-attachments/assets/eeef023b-6f32-437d-b3f6-d2915d5b6b45" /><br>
+<img width="966" src="https://github.com/user-attachments/assets/bd1efafc-e8c9-461f-a197-dc6c976169d3" /><br>
 Note that this is only the first part of the print-out! You will be able to see the sums for all 817 of the ASVs.
 
 </details>
@@ -281,8 +279,7 @@ If you look at the `physeq` object again, you should see that the number of taxa
 <details>
 <summary><h5>Tutorial results</h5></summary>
 
-<img width="964" alt="Screenshot 2025-06-17 at 8 02 34 pm" src="https://github.com/user-attachments/assets/d1bde011-6386-4860-a3f4-e3fe96946ac5" />
-
+<img width="964" src="https://github.com/user-attachments/assets/a8032ddc-def6-4862-b5b3-2954c2258fc3" />
 
 </details>
 
@@ -294,7 +291,7 @@ rarecurve(as.data.frame(t(otu_table(physeq))), step=50,cex=0.5,label=TRUE)
 <details>
 <summary><h5>Tutorial results</h5></summary>
 
-<img width="731" alt="Screenshot 2025-06-17 at 8 03 16 pm" src="https://github.com/user-attachments/assets/d78b7103-5484-4995-9b10-ef711606dd1b" />
+<img width="731" src="https://github.com/user-attachments/assets/fb4124f0-819d-4938-8064-ded4ddf561dc" />
 
 
 </details>
@@ -306,6 +303,8 @@ So first, we'll remove samples with below 1000 reads:
 physeq <- prune_samples(sample_sums(physeq)>=1000, physeq)
 ```
 
+Note that we shouldn't have any samples with <1000 reads, so nothing should change here!
+
 Take a look at the rarefaction curves again to double-check that you're OK with this:
 ```
 rarecurve(as.data.frame(t(otu_table(physeq))), step=50,cex=0.5,label=TRUE, xlim=c(0,5000))
@@ -314,7 +313,7 @@ rarecurve(as.data.frame(t(otu_table(physeq))), step=50,cex=0.5,label=TRUE, xlim=
 <details>
 <summary><h5>Tutorial results</h5></summary>
 
-<img width="777" alt="Screenshot 2025-06-17 at 8 04 47 pm" src="https://github.com/user-attachments/assets/629adbc0-600a-4a22-95c7-84ab14084cda" />
+<img width="777" src="https://github.com/user-attachments/assets/87f1ae7e-e427-4587-9b8e-57a41ff6259a" />
 
 </details>
 
@@ -324,6 +323,8 @@ set.seed(711)
 rarefied_physeq<-rarefy_even_depth(physeq, rngseed = FALSE, sample.size = min(sample_sums(physeq)), trimOTUs = TRUE)
 ```
 
+> More red writing that is fine :)
+
 See that the samples are all have the same number of reads now:
 ```
 sample_sums(rarefied_physeq)
@@ -332,7 +333,7 @@ sample_sums(rarefied_physeq)
 <details>
 <summary><h5>Tutorial results</h5></summary>
 
-<img width="964" alt="Screenshot 2025-06-17 at 8 06 12 pm" src="https://github.com/user-attachments/assets/f15486e3-ae00-47a5-ae5a-316bd0e8e754" />
+<img width="964" src="https://github.com/user-attachments/assets/b65b9bac-f251-4593-b11d-f94cd51184c6" />
 
 </details>
 
@@ -375,31 +376,31 @@ Now that you hopefully understand alpha and beta diversity... we'll get to looki
 
 First, we'll use a phyloseq plot function to look at alpha diversity within our samples:
 ```
-plot_richness(physeq = rarefied_physeq, color = "Depth", measures = c("Observed", "Shannon", "Fisher", "Simpson")) + theme(axis.text.x = element_text(angle = 45, vjust = 1, hjust=1))
+plot_richness(physeq = rarefied_physeq, color = "Sample_type", measures = c("Observed", "Shannon", "Simpson")) + theme(axis.text.x = element_text(angle = 45, vjust = 1, hjust=1))
 ```
 
-Note that if this is difficult to see your sample names, try clicking "Show in New Window" (the left of these three icons that will show above your plot!): 
-<img width="84" alt="Screenshot 2025-06-17 at 8 13 16 pm" src="https://github.com/user-attachments/assets/0727abba-cbd3-4c6f-a68b-e6c4b9891d62" />
+This probably doesn't look very nice because we have too many samples for the x axis, so let's make a boxplot instead:
+```
+plot_richness(rarefied_physeq, x = "Sample_type", color = "Sample_type", measures = c("Observed", "Shannon", "Simpson")) + theme(axis.text.x = element_text(angle = 45, vjust = 1, hjust=1)) + geom_boxplot()
+```
 
+
+Note that if this is difficult to see, try clicking "Show in New Window" (the left of these three icons that will show above your plot!): 
+<img width="84" src="https://github.com/user-attachments/assets/0727abba-cbd3-4c6f-a68b-e6c4b9891d62" />
 
 <details>
 <summary><h5>Tutorial results</h5></summary>
 
-<img width="1282" alt="Screenshot 2025-06-17 at 8 12 55 pm" src="https://github.com/user-attachments/assets/a0f12ffb-3fb1-467f-8682-21f98764a037" />
+<img width="1282" src="https://github.com/user-attachments/assets/f805a7d2-10a2-4ae1-a430-b595e3e15de7" />
 
 </details>
 
-You'll see that I've coloured them by `Depth`, which is one of the categories in the metadata that I'm using. You should switch this to whatever is of interest to you. You could also add a second variable using the `shape = ""` option. 
-
-If you have a lot of samples, you might like to plot these as a boxplot instead:
-```
-plot_richness(physeq = rarefied_physeq, color = "Depth", x = "Depth", measures = c("Observed", "Shannon", "Fisher", "Simpson")) + theme(axis.text.x = element_text(angle = 45, vjust = 1, hjust=1)) + geom_boxplot()
-```
+You'll see that I've coloured them by `Sample_type`, which is our main metadata category. If you'd like to add something else, try using the `shape = ""` option. 
 
 Now we'll calculate the Bray-Curtis dissimilarity between our samples and perform a PERMANOVA (ADONIS2) test to see whether they're significantly different from one another based on any of our metadata categories:
 ```
 distance <- phyloseq::distance(relabun_physeq, method="bray", weighted=F)
-ads = adonis2(distance ~ sample_data(relabun_physeq)$Depth + sample_data(relabun_physeq)$geographic_location_.latitude. + sample_data(relabun_physeq)$geographic_location_.longitude., by="margin", parallel=2)
+ads = adonis2(distance ~ sample_data(relabun_physeq)$Sample_type + sample_data(relabun_physeq)$Age + sample_data(relabun_physeq)$sex_at_birth, by="margin", parallel=2)
 ads
 ```
 I've used a few different metadata categories here and have used the `+` to look at them all together. The two key values we're interested in here are the R2 and the p-value (PR>F). The R2 tells us how much of the variation between our samples is accounted for by this category, and p tells us whether it's statistically significant or not. The residual R2 value tells you how much variation within your samples is unaccounted for by the metadata categories that you're looking at. You could use `*` instead of `+` if you wanted to look at the interaction between any of your variables. 
@@ -407,7 +408,7 @@ I've used a few different metadata categories here and have used the `+` to look
 <details>
 <summary><h5>Tutorial results</h5></summary>
 
-<img width="798" alt="Screenshot 2025-06-17 at 8 14 48 pm" src="https://github.com/user-attachments/assets/2ecbb8f1-c809-488c-b4b0-efd426a4df88" />
+<img width="709" src="https://github.com/user-attachments/assets/0e79c180-2e09-4f75-a3e4-7fb3f67c288c" />
 
 </details>
 
@@ -416,47 +417,53 @@ I've used a few different metadata categories here and have used the `+` to look
 Now we'll do the same but with Weighted UniFrac distance:
 ```
 distance <- phyloseq::distance(relabun_physeq, method="unifrac", weighted=T)
-ads = adonis2(distance ~ sample_data(relabun_physeq)$Depth + sample_data(relabun_physeq)$geographic_location_.latitude. + sample_data(relabun_physeq)$geographic_location_.longitude., by="margin", parallel=2)
+ads = adonis2(distance ~ sample_data(relabun_physeq)$Sample_type + sample_data(relabun_physeq)$Age + sample_data(relabun_physeq)$sex_at_birth, by="margin", parallel=2)
 ads
 ```
 
 <details>
 <summary><h5>Tutorial results</h5></summary>
 
-<img width="790" alt="Screenshot 2025-06-17 at 8 15 15 pm" src="https://github.com/user-attachments/assets/189432e2-7c55-4df4-81e2-79ea34731360" /><br>
-If you compare these to the Bray-Curtis results, you should see that the R2 value for Latitude is about the same for both (indicating that Latitude accounts for ~11% of the variation between samples), the R2 value is higher for UniFrac than Bray-Curtis for Depth, and lower for UniFrac than Bray-Curtis for Longitude. This would suggest to me that some of the Longitude differences that Bray-Curtis picks up on are from organisms that are relatively closely related phylogenetically, but some of the Depth differences that Bray-Curtis shows are from less closely related organisms.
+<img width="700" src="https://github.com/user-attachments/assets/1f28cdd6-7457-46f8-bb1a-cf6cd51b04fd" />
+
+If you compare these to the Bray-Curtis results, you should see that there aren't significant differences for Age or sex_at_birth with either, and that the R2 value for Sample_type is much higher for the Weighted UniFrac than for Bray-Curtis. This suggests that some of the abundance differences we're seeing are from less closely related related organisms, which is why the R2 is higher when we're taking phylogeny into account. 
+
+There might not be many differences with age and sex because we have quite a small sample size, or not much diversity in these variables here!
 
 </details>
+
+You can also see what happens with Unweighted UniFrac by changing `weighted=T` to `weighted=F` in the UniFrac command.
 
 Now we'll plot the samples on PCoA plots. PCoA plots attempt to represent the variation between our samples in fewer dimensions, and we can interpret them as that points that are closer together indicate that samples are similar, and points that are further apart indicate that samples are less similar. We'll also often add an ellipse to show each group. The percentages on the axes represent the amount of variation between our samples that is represented on that axes. 
 
 Plot Bray-Curtis dissimilarity:
 ```
 ordination<-ordinate(relabun_physeq, "PCoA", "bray")
-plot_ordination(relabun_physeq, ordination, color = "geographic_location_.longitude.") +
+plot_ordination(relabun_physeq, ordination, color = "Sample_type") +
   geom_point(size=10, alpha=0.1) + geom_point(size=5) + stat_ellipse(type = "t", linetype = 2) + theme(text = element_text(size = 20)) +  ggtitle("Beta Diversity", subtitle = "Bray-Curtis dissimilarity")
 ```
-You'll notice that I decided to colour my points by longitude here, as that was what the PERMANOVA/ADONIS2 test showed had the largest impact on variation between my samples, but you can choose any of your metadata categories here, and again, you could also used the `shape = ""` parameter if you have more than one variable of interest. 
+You'll notice that I decided to colour my points by Sample_type here, as that was what the PERMANOVA/ADONIS2 test showed had the largest impact on variation between my samples, but you can choose any of your metadata categories here, and again, you could also used the `shape = ""` parameter if you have more than one variable of interest. 
 
 <details>
 <summary><h5>Tutorial results</h5></summary>
 
-<img width="1370" alt="Screenshot 2025-06-17 at 8 18 28 pm" src="https://github.com/user-attachments/assets/20a285c3-952b-453c-bf22-f72f1145f031" />
+<img width="693" height="443" alt="Screenshot 2026-03-17 at 10 37 01 am" src="https://github.com/user-attachments/assets/bcaebd78-ba92-43a7-be62-f89b1430d3de" />
 
 </details>
 
 Plot Weighted UniFrac distance:
 ```
 ordination<-ordinate(relabun_physeq, "PCoA", "wunifrac")
-plot_ordination(relabun_physeq, ordination, color = "geographic_location_.longitude.") +
+plot_ordination(relabun_physeq, ordination, color = "Sample_type") +
   geom_point(size=10, alpha=0.1) + geom_point(size=5) + stat_ellipse(type = "t", linetype = 2) + theme(text = element_text(size = 20)) +  ggtitle("Beta Diversity", subtitle = "Weighted UniFrac distance")
 ```
 
 <details>
 <summary><h5>Tutorial results</h5></summary>
 
-<img width="1329" alt="Screenshot 2025-06-17 at 8 19 04 pm" src="https://github.com/user-attachments/assets/f36004a7-d5c8-4c15-b4be-7b63f3f09475" />
-It's a bit difficult to see too much on these PCoA plots with a continuous variable like Longitude! It does seem like there is mainly a shift towards higher Longitudes as we move to the right of the plot, though. 
+<img width="695" height="435" alt="Screenshot 2026-03-17 at 10 37 43 am" src="https://github.com/user-attachments/assets/32291dc1-8a5e-43e2-88cd-1b0951df2212" />
+
+You can see some good separation between samples according to Sample_type with both of the beta diversity metrics, but more variation is accounted for by the axes in the Weighted UniFrac than Bray-Curtis. 
 
 </details>
 
@@ -468,14 +475,15 @@ Plot the top 20 most abundant ASVs:
 ```
 relabun_physeq_top<-prune_taxa(names(sort(taxa_sums(relabun_physeq),decreasing=TRUE)[1:20]), relabun_physeq)
 
-plot_bar(relabun_physeq_top, fill="ta7") + facet_wrap(c(~geographic_location_.longitude., ~Depth), scales="free_x", nrow=1) + theme(legend.text=element_text(size=5), legend.key.size = unit(0.3, "cm")) + guides(fill=guide_legend(ncol=1))
+plot_bar(relabun_physeq_top, fill="ta7") + facet_wrap(c(~Sample_type), scales="free_x", nrow=1) + theme(legend.text=element_text(size=5), legend.key.size = unit(0.3, "cm")) + guides(fill=guide_legend(ncol=1))
 ```
 You should see here that we're first of all creating a new phyloseq object with only the top 20 most abundant taxa, and then we're plotting them. We're also grouping our samples by both longitude and depth (again, change these to whatever makes sense for you!). Hopefully you'll start to see some patterns here... 
 
 <details>
 <summary><h5>Tutorial results</h5></summary>
 
-<img width="1213" alt="Screenshot 2025-06-17 at 8 20 31 pm" src="https://github.com/user-attachments/assets/a756f9a8-2fec-45ef-9e77-c76119d0c99f" />
+<img width="690" height="432" src="https://github.com/user-attachments/assets/4fde48c5-8e6a-4e57-a2ab-c8ef75f8c131" />
+
 Note that you'll see some of the bars being the same colours - we're plotting ASVs but colouring them by their species name, so this just means that multiple ASVs are the same species!
 
 </details>
@@ -492,31 +500,22 @@ ps.phylum = tax_glom(relabun_physeq, taxrank="ta2", NArm=FALSE)
 print(ps.phylum)
 
 #you can see that now there's only ten taxa, so we'll get a colour palette that has 10 unique colours
-palette = distinctColorPalette(10)
+palette = distinctColorPalette(12)
 
 #now we'll make the bar plot
-plot_bar(ps.phylum, fill="ta2") + facet_wrap(c(~geographic_location_.longitude., ~Depth), scales="free_x", nrow=1) + theme(legend.text=element_text(size=5), legend.key.size = unit(0.3, "cm")) + guides(fill=guide_legend(ncol=1)) + scale_fill_manual(values=palette)
+plot_bar(ps.phylum, fill="ta2") + facet_wrap(c(~Sample_type), scales="free_x", nrow=1) + theme(legend.text=element_text(size=5), legend.key.size = unit(0.3, "cm")) + guides(fill=guide_legend(ncol=1)) + scale_fill_manual(values=palette)
 #you can see here that first we're plotting the barplot, and then we're adding some other options - we're telling it how to make the legend, and also which colours to use for plotting
 ```
 Hopefully you can follow the comments on each line to see what they're doing!
 
-<details>
-<summary><h5>Tutorial results</h5></summary>
-
-<img width="1184" alt="Screenshot 2025-06-17 at 8 22 08 pm" src="https://github.com/user-attachments/assets/b6db0ffc-bfe9-4ebb-b27e-90713cd7cba2" />
-Now you should be able to start seeing some differences more easily! It looks like Verrucomicrobia are more abundant in the deeper samples, Cyanobacteria appear to be especially abundant in the samples taken from ~7.79 Longitude, and Pseudomonadota are especially abundant at ~12.39 Longitude.
-
-</details>
-
-And now we'll do the same, but only grouping the samples by longitude:
-```
-plot_bar(ps.phylum, fill="ta2") + facet_wrap(c(~geographic_location_.longitude.), scales="free_x", nrow=1) + theme(legend.text=element_text(size=5), legend.key.size = unit(0.3, "cm")) + guides(fill=guide_legend(ncol=1)) + scale_fill_manual(values=palette)
-```
+> If you don't like the colours, just re-run the last two lines of code again and you'll get a different random set of colours. 
 
 <details>
 <summary><h5>Tutorial results</h5></summary>
 
-<img width="1176" alt="Screenshot 2025-06-17 at 8 24 27 pm" src="https://github.com/user-attachments/assets/bdba8f09-e95f-41be-a9ef-11971bcd3184" />
+<img width="702" height="430" src="https://github.com/user-attachments/assets/6c4104d3-6437-45f4-bfc3-637085a3acfa" />
+
+Now you should be able to start seeing some differences more easily! You should see that we have a lot more Bacteroidota in the gut, with more Firmicutes_D in the oral samples. 
 
 </details>
 
@@ -529,39 +528,16 @@ ps.genus_top<-prune_taxa(names(sort(taxa_sums(ps.genus),decreasing=TRUE)[1:20]),
 palette = distinctColorPalette(20)
 
 #now we'll make the bar plot
-plot_bar(ps.genus_top, fill="ta6") + facet_wrap(c(~geographic_location_.longitude., ~Depth), scales="free_x", nrow=1) + theme(legend.text=element_text(size=5), legend.key.size = unit(0.3, "cm")) + guides(fill=guide_legend(ncol=1)) + scale_fill_manual(values=palette)
+plot_bar(ps.genus_top, fill="ta6") + facet_wrap(c(~Sample_type), scales="free_x", nrow=1) + theme(legend.text=element_text(size=5), legend.key.size = unit(0.3, "cm")) + guides(fill=guide_legend(ncol=1)) + scale_fill_manual(values=palette)
 #you can see here that first we're plotting the barplot, and then we're adding some other options - we're telling it how to make the legend, and also which colours to use for plotting
 ```
 
 <details>
 <summary><h5>Tutorial results</h5></summary>
 
-<img width="1176" alt="Screenshot 2025-06-17 at 8 25 01 pm" src="https://github.com/user-attachments/assets/eb275ae1-e14e-407f-890a-2a9102438c34" />
-Now you can see that specifically, you have Synechococcus_C in the samples from 7.79 Longitude, and Pelagibacter_A in the ~12.39 Longitude samples. 
+<img width="695" height="431" alt="Screenshot 2026-03-17 at 10 42 47 am" src="https://github.com/user-attachments/assets/666a3790-893c-4100-9d43-296f69505a0e" />
 
-</details>
-
-And genus only grouped by longitude:
-```
-plot_bar(ps.genus_top, fill="ta6") + facet_wrap(c(~geographic_location_.longitude.), scales="free_x", nrow=1) + theme(legend.text=element_text(size=5), legend.key.size = unit(0.3, "cm")) + guides(fill=guide_legend(ncol=1)) + scale_fill_manual(values=palette)
-```
-
-<details>
-<summary><h5>Tutorial results</h5></summary>
-
-<img width="1172" alt="Screenshot 2025-06-17 at 8 26 35 pm" src="https://github.com/user-attachments/assets/ee507010-20a7-4d15-8ca1-2d9875b7ffbc" />
-
-</details>
-
-And genus only grouped by Depth:
-```
-plot_bar(ps.genus_top, fill="ta6") + facet_wrap(c(~Depth), scales="free_x", nrow=1) + theme(legend.text=element_text(size=5), legend.key.size = unit(0.3, "cm")) + guides(fill=guide_legend(ncol=1)) + scale_fill_manual(values=palette)
-```
-
-<details>
-<summary><h5>Tutorial results</h5></summary>
-
-<img width="1301" alt="Screenshot 2025-06-17 at 8 27 12 pm" src="https://github.com/user-attachments/assets/90a83789-bd0b-4b58-b173-d29eed6a608f" />
+You should see that we have a lot of *Phocaeicola* in the gut samples and *Streptococcus* and *Veillonella* in the oral samples. 
 
 </details>
 
@@ -573,13 +549,13 @@ While stacked bar plots can be great for getting an overview of our microbial co
 
 We'll use the same phyloseq object as we created above to create a plot of the top 20 genera in our samples:
 ```
-plot_heatmap(ps.genus_top, method = "PCoA", distance = "bray", low = "white", high = "red", na.value = "grey", sample.label="geographic_location_.longitude.", taxa.label="ta6")
+plot_heatmap(ps.genus_top, method = "PCoA", distance = "bray", low = "white", high = "red", na.value = "grey", sample.label="Sample_type", taxa.label="ta6")
 ```
 
 <details>
 <summary><h5>Tutorial results</h5></summary>
 
-<img width="768" alt="Screenshot 2025-06-17 at 8 27 37 pm" src="https://github.com/user-attachments/assets/3df4aeaf-48a4-41b3-b206-5fc0905a2681" />
+<img width="687" height="424" src="https://github.com/user-attachments/assets/fbe49529-a5dc-4dcf-8918-89086fa281cb" />
 
 </details>
 
@@ -594,7 +570,7 @@ You'll see that this also adds a dendrogram to our taxa, but it's important to n
 <details>
 <summary><h5>Tutorial results</h5></summary>
 
-<img width="824" alt="Screenshot 2025-06-17 at 8 28 18 pm" src="https://github.com/user-attachments/assets/7dd0ecc1-9829-4491-a9ad-c87dcfd1cfed" />
+<img width="559" height="444" src="https://github.com/user-attachments/assets/30ebe237-44c8-4413-a262-cc2e65a41901" />
 
 </details>
 
@@ -604,14 +580,14 @@ The final type of plot we'll go through is a phylogenetic tree plot with the abu
 
 Again, we're plotting the top 20 genera:
 ```
-plot_tree(ps.genus_top, nodelabf=nodeplotblank, color="geographic_location_.longitude.", label.tips = "ta6", ladderize="left", size="Abundance")
+plot_tree(ps.genus_top, nodelabf=nodeplotblank, color="Sample_type", label.tips = "ta6", ladderize="left", size="Abundance")
 ```
 You can see from the legend that the abundance within samples is represented by the size of the point, and we've chosen to colour them based on longitude. 
 
 <details>
 <summary><h5>Tutorial results</h5></summary>
 
-<img width="1320" alt="Screenshot 2025-06-17 at 8 28 52 pm" src="https://github.com/user-attachments/assets/a37e21f1-d32a-40a3-ad27-e3386538a14a" />
+<img width="682" height="418" src="https://github.com/user-attachments/assets/e9b8f4ed-d799-48c9-84e1-32f844b7b08b" />
 
 </details>
 
@@ -619,7 +595,7 @@ These are probably quite difficult to see, though.
 
 So what we often want to do is save a figure:
 ```
-tree_fig <- plot_tree(ps.genus_top, nodelabf=nodeplotblank, color="geographic_location_.longitude.", label.tips = "ta6", ladderize="left", size="Abundance") #assign the plot to an object
+tree_fig <- plot_tree(ps.genus_top, nodelabf=nodeplotblank, color="Sample_type", label.tips = "ta6", ladderize="left", size="Abundance") #assign the plot to an object
 
 png(filename=paste(folder, "tree_plot.png", sep=""), width=40, height=20, units="cm", res=300) #open a figure and tell it how big this should be
 plot(tree_fig) #plot our tree object
@@ -629,7 +605,10 @@ dev.off() #and tell the plotting that we're finished
 <details>
 <summary><h5>Tutorial results</h5></summary>
 
-<img width="1352" alt="Screenshot 2025-06-17 at 8 29 46 pm" src="https://github.com/user-attachments/assets/ae734f64-406f-4bb2-95e3-76c7e1951b61" />
+This will be the output from the chunk:
+<img width="713" height="67" alt="Screenshot 2026-03-17 at 10 46 34 am" src="https://github.com/user-attachments/assets/495d9191-e58d-4844-9bfc-fec3b33cf6d5" />
+
+And now if you go to find this in the Files explorer in the bottom right (`tree_plot.png`) and click on it to open it, it should look nicer!
 
 </details>
 
@@ -653,7 +632,7 @@ dev.off()
 <details>
 <summary><h5>Tutorial results</h5></summary>
 
-<img width="690" alt="Screenshot 2025-06-17 at 8 30 52 pm" src="https://github.com/user-attachments/assets/f86e5b4d-8cfd-4df6-a680-76d0770e216d" />
+<img width="654" height="633" src="https://github.com/user-attachments/assets/00ca1846-8669-4523-92de-8a37515478e4" />
 
 </details>
 
@@ -663,329 +642,11 @@ You can modify this same code to save any of the other plots that we've made!
 
 Tens (if not more) of tools have been used for differential abundance testing of microbiome samples - identifying taxa that differ in abundance between sample groups (for example, treatment versus control) or with variables of interest (for example, correlations with pH or blood metabolite measurements). While these tools/methods have often been used interchangeably in the literature, there are large differences in the performance of different tools even on the same sample group. There have now been several large scale comparisons of different tools (e.g., [Calgaro et al.](https://link.springer.com/article/10.1186/s13059-020-02104-1), [Thorsen et al.](https://link.springer.com/article/10.1186/s40168-016-0208-8)), and our lab also carried one out (published [here](https://www.nature.com/articles/s41467-022-28034-z)). While these studies have typically found that different methods lead to different biases in the results, as there is no one single best method for determining differentially abundant taxa, the best practice that we have for overcoming these issues currently is to use multiple differential abundance tests, report these clearly, and focus on the taxa that are identified by multiple tests.
 
-We'll be using the most recent versions of several different tools here: [ALDEx](https://pmc.ncbi.nlm.nih.gov/articles/PMC4030730/), [MaAsLin](https://pubmed.ncbi.nlm.nih.gov/39713460/) and [radEmu](https://arxiv.org/html/2402.05231v1). 
+We'll be using two different tools here: [ALDEx](https://pmc.ncbi.nlm.nih.gov/articles/PMC4030730/) and [MaAsLin](https://pubmed.ncbi.nlm.nih.gov/39713460/). 
 
-If you are using the tutorial data, we're going to do the comparisons between Illumina and PacBio. So first we'll read in the other data and then look at a basic overview before continuing on with the others.
-
-<details>
-<summary><h3>Combine Illumina and PacBio</h3></summary>
-
-We used PacBio above, so we'll use Illumina here, but if you did the opposite then you'll need to switch some of these commands to reflect that. 
-
-Set the new folder name:
-```
-folder_2 = '~/robyn/arctic_ocean_illumina/'
-```
-
-Read in the ASV table:
-```
-asv_table_2 <- read.csv(paste(folder, "illumina/denoised_output_exported/feature-table_w_tax.txt", sep=""), sep='\t', skip=1, header=T)
-asv_table_num_2 = data.matrix(asv_table_2[,2:40]) #convert the ASV table to a numeric matrix. Note that if you didn't use the tutorial data, you might need to change this "40" to make sure that you don't cut off any samples. It should be the number of samples + 1. Have a look at the asv_table object in the upper right corner!
-rownames(asv_table_num_2) = asv_table_2[,1] #give the matrix row names
-ASV_2 = otu_table(asv_table_num_2, taxa_are_rows = TRUE) #convert asv_table_num to an otu_table
-```
-
-<details>
-<summary><h5>Tutorial results</h5></summary>
-
-`View(ASV_2)`:<br>
-<img width="968" alt="Screenshot 2025-06-17 at 10 05 23 pm" src="https://github.com/user-attachments/assets/2c1edce3-2547-4b7e-8c7d-ba67e1a7e321" /><br>
-You should notice that in the sample names now they say "short" instead of "full"!
-
-</details>
-
-Get the taxonomy information:
-```
-taxonomy_2 <- data.frame(asv_table_2[,"taxonomy"])
-rownames(taxonomy_2) <- asv_table_2[,1]
-colnames(taxonomy_2) = c("taxonomy")
-taxonomy_split_2 <- separate(data = taxonomy_2, col = taxonomy, into = c("Domain", "Phylum", "Class", "Order", "Family", "Genus", "Species"), sep = "\\; ") #separate the taxonomy table so each phylogenetic level is its own column. Note that if you are using 18S then you might need to separate this differently!
-TAX_2 = tax_table(taxonomy_split_2) #convert taxonomy_split to a tax_table
-taxa_names(TAX_2) <- rownames(taxonomy_split_2) #add names to TAX/the tax_table
-```
-
-<details>
-<summary><h5>Tutorial results</h5></summary>
-
-`View(TAX_2)`:<br>
-<img width="1026" alt="Screenshot 2025-06-17 at 10 14 03 pm" src="https://github.com/user-attachments/assets/da815683-4188-4233-8ae3-2e7434d63e64" />
-
-</details>
-
-Get the metadata:
-```
-metadata_2 <- read.csv(paste(folder, "illumina/arctic_study_metadata.txt", sep=""), sep='\t')
-samples_2 = data.frame(metadata_2[,c(3,4,5,6,7)], stringsAsFactors = FALSE) #convert this to a data frame - again, if you didn't use the 16S data, you have some extra variables here that you will need to include, rather than only column 2, you may need another, too. 
-rownames(samples_2) = metadata_2[,1] #add the sample names as row names
-samples_2[, c(2,4,5)] <- sapply(samples_2[, c(2,4,5)], as.numeric) #convert numeric columns to numeric
-samples_2[, 'Sequencing'] = 'Illumina'
-SAMPLE_2 = sample_data(samples_2) #convert samples to a sample_data
-```
-
-<details>
-<summary><h5>Tutorial results</h5></summary>
-
-`View(SAMPLE_2)`:<br>
-<img width="1025" alt="Screenshot 2025-06-17 at 10 18 02 pm" src="https://github.com/user-attachments/assets/38f6f927-cefc-4032-b3d8-fb10c241a743" />
-
-</details>
-
-Get the phylogenetic tree:
-```
-phy_tree_2 <- read_tree(paste(folder, "illumina/denoised_output_exported/tree.nwk", sep=""))
-```
-
-Combine this into a Phyloseq object:
-```
-physeq_2 = phyloseq(ASV_2, TAX_2, phy_tree_2, SAMPLE_2) #combine these all to make a phyloseq object
-physeq_2 #print this out to see what the phyloseq object looks like
-```
-
-<details>
-<summary><h5>Tutorial results</h5></summary>
-
-<img width="729" alt="Screenshot 2025-06-17 at 10 19 54 pm" src="https://github.com/user-attachments/assets/dab21c50-fc18-4f0d-806e-8744150189fc" />
-
-</details>
-
-Note that if you are looking at this for the first time, it would be good to run the same checks on this as you did above (looking at the rarefaction curves, looking at the number of taxa and how many reads there are assigned to each, etc.), but here I'll just filter the Phyloseq object.
-
-Prune taxa:
-```
-physeq_2 <- prune_taxa(taxa_sums(physeq_2)>=200,physeq_2)
-physeq_2
-```
-
-<details>
-<summary><h5>Tutorial results</h5></summary>
-
-<img width="708" alt="Screenshot 2025-06-17 at 10 21 10 pm" src="https://github.com/user-attachments/assets/f5e736c1-b3a6-46ea-9df1-e4eb30e4dde3" />
-
-</details>
-
-Prune samples:
-```
-physeq_2 <- prune_samples(sample_sums(physeq_2)>=2000, physeq_2)
-```
-
-And now rarefy:
-```
-set.seed(711)
-rarefied_physeq_2<-rarefy_even_depth(physeq_2, rngseed = FALSE, sample.size = min(sample_sums(physeq_2)), trimOTUs = TRUE)
-```
-
-Convert to relative abundance:
-```
-relabun_physeq_2 <- transform_sample_counts(physeq_2, function(x) x*100 / sum(x))
-```
-
-Now that we've got these normalised Phyloseq objects, you can perform the same analyses (alpha/beta diversity, bar plots, etc.) as we did above if you like. Just below we will show these analyses for both together, though. 
-
-#### Merge the Phyloseq objects
-
-Note that the trees don't combine so easily and we don't need them for the differential abundance analyses, so we're not adding them here. We also would not expect the two different sequencing types to match ASV names because they were from different length sequences, so we will group both at the species level and rename all of the taxa to be these species names. 
-```
-physeq_pacbio = phyloseq(otu_table(physeq), sample_data(physeq), tax_table(physeq))
-physeq_illum = phyloseq(otu_table(physeq_2), sample_data(physeq_2), tax_table(physeq_2))
-
-physeq_species_pacbio = tax_glom(physeq_pacbio, taxrank="ta7")
-all_tax_pacbio = paste(tax_table(physeq_species_pacbio)[,2], tax_table(physeq_species_pacbio)[,3], tax_table(physeq_species_pacbio)[,4], tax_table(physeq_species_pacbio)[,5], tax_table(physeq_species_pacbio)[,6], tax_table(physeq_species_pacbio)[,7], sep=';')
-taxa_names(physeq_species_pacbio) = all_tax_pacbio
-
-physeq_species_illum = tax_glom(physeq_illum, taxrank="ta7")
-all_tax_illum = paste(tax_table(physeq_species_illum)[,2], tax_table(physeq_species_illum)[,3], tax_table(physeq_species_illum)[,4], tax_table(physeq_species_illum)[,5], tax_table(physeq_species_illum)[,6], tax_table(physeq_species_illum)[,7], sep=';')
-taxa_names(physeq_species_illum) = all_tax_illum
-
-merged_physeq = merge_phyloseq(physeq_illum, physeq_pacbio)
-```
-
-<details>
-<summary><h5>Tutorial results</h5></summary>
-
-`merged_physeq`:<br>
-<img width="582" alt="Screenshot 2025-06-17 at 10 46 20 pm" src="https://github.com/user-attachments/assets/6dc7a8ce-bfba-400d-9c75-cc764f385177" />
-
-</details>
-
-Rarefy together:
-```
-set.seed(711)
-rarefied_merged_physeq<-rarefy_even_depth(merged_physeq, rngseed = FALSE, sample.size = min(sample_sums(merged_physeq)), trimOTUs = TRUE)
-```
-
-Convert to relative abundance together:
-```
-relabun_merged_physeq <- transform_sample_counts(merged_physeq, function(x) x*100 / sum(x))
-```
-
-Note that these next parts are optional and are for exploring the data together, but are not required for differential abundance analyses.
-
-#### Alpha diversity
-
-```
-plot_richness(physeq = rarefied_merged_physeq, x = "Sequencing", color = "Sequencing", measures = c("Observed", "Shannon", "Fisher", "Simpson")) + geom_boxplot() + theme(axis.text.x = element_text(angle = 45, vjust = 1, hjust=1))
-```
-
-> Note that here we added in the `+ geom_boxplot()` part of this plot. This means that now we get a boxplot for each unique value of the x-axis (which we told to be the sequencing method with `x = "Sequencing"`!)
-
-<details>
-<summary><h5>Tutorial results</h5></summary>
-
-<img width="766" alt="Screenshot 2025-06-17 at 10 46 58 pm" src="https://github.com/user-attachments/assets/20ca1c6e-1292-442d-9993-6f90381e246d" /><br>
-So you can see that even though we have rarefied all of our samples to the same depth, we still have more ASVs in our Illumina samples than the PacBio samples. 
-
-</details>
-
-#### Beta diversity
-
-Because Beta diversity is the *between* sample diversity and we don't have a phylogenetic tree here, it doesn't really make sense to do this at the ASV level because we wouldn't expect to have any shared taxa between the two different datasets (where our sequences are different lengths!). To compare them, we'll instead group the taxa at the species and then at the genus levels. 
-
-##### Species level
-
-PERMANOVA test:
-```
-distance <- phyloseq::distance(relabun_merged_physeq, method="bray", weighted=F)
-ads = adonis2(distance ~ sample_data(relabun_merged_physeq)$Sequencing + sample_data(relabun_merged_physeq)$Depth + sample_data(relabun_merged_physeq)$geographic_location_.latitude. + sample_data(relabun_merged_physeq)$geographic_location_.longitude., by="margin", parallel=2)
-ads
-```
-
-<details>
-<summary><h5>Tutorial results</h5></summary>
-
-<img width="940" alt="Screenshot 2025-06-17 at 10 48 09 pm" src="https://github.com/user-attachments/assets/69b3bede-5f6c-4f59-ae55-9bc5d70896d8" />
-<br>
-So sequencing is still having the largest impact on the variation between samples, even though we grouped the taxa at the species level. This is likely because we have only 382/750 species-level classifications for the Illumina ASVs while we have 458/818 species-level classifications for the PacBio ASVs. This is not so bad at the genus level, where we have 584 genus-level classifications for Illumina and 691 for PacBio. Note that all of these numbers are before filtering out low abundance, but it's likely that we'd still have similar proportions!
-
-</details>
-
-Plot PCoA:
-```
-ordination<-ordinate(relabun_merged_physeq, "PCoA", "bray")
-plot_ordination(relabun_merged_physeq, ordination, color = "Sequencing") +
-  geom_point(size=10, alpha=0.1) + geom_point(size=5) + stat_ellipse(type = "t", linetype = 2) + theme(text = element_text(size = 20)) +  ggtitle("Beta Diversity", subtitle = "Bray-Curtis dissimilarity")
-```
-
-<details>
-<summary><h5>Tutorial results</h5></summary>
-
-<img width="778" alt="Screenshot 2025-06-17 at 10 49 16 pm" src="https://github.com/user-attachments/assets/e943aee0-cc9b-462f-a6b1-678dc11be92e" />
-<br>
-Given how different the samples are based on the Sequencing variable, it's not very surprising that all of the samples group separately!
-
-</details>
-
-##### Genus level
-
-Now let's try this at the genus level.
-
-Group at the genus level:
-```
-ps.genus = tax_glom(relabun_merged_physeq, taxrank="ta6", NArm=FALSE)
-```
-
-PERMANOVA test:
-```
-distance <- phyloseq::distance(ps.genus, method="bray", weighted=F)
-ads = adonis2(distance ~ sample_data(ps.genus)$Sequencing + sample_data(ps.genus)$Depth + sample_data(ps.genus)$geographic_location_.latitude. + sample_data(ps.genus)$geographic_location_.longitude., by="margin", parallel=2)
-ads
-```
-
-<details>
-<summary><h5>Tutorial results</h5></summary>
-
-<img width="938" alt="Screenshot 2025-06-17 at 10 49 53 pm" src="https://github.com/user-attachments/assets/2d52dcc5-6d4f-4e2e-8a06-c7fbb13c0f7a" /><br>
-Interestingly, it actually seems to make very little difference here that we've grouped at the genus rather than the species level!
-
-</details>
-
-Plot PCoA:
-```
-ordination<-ordinate(ps.genus, "PCoA", "bray")
-plot_ordination(ps.genus, ordination, color = "Sequencing") +
-  geom_point(size=10, alpha=0.1) + geom_point(size=5) + stat_ellipse(type = "t", linetype = 2) + theme(text = element_text(size = 20)) +  ggtitle("Beta Diversity", subtitle = "Bray-Curtis dissimilarity")
-```
-
-<details>
-<summary><h5>Tutorial results</h5></summary>
-
-<img width="776" alt="Screenshot 2025-06-17 at 10 50 22 pm" src="https://github.com/user-attachments/assets/a1135f0a-6814-4ac3-bcb1-b59911555788" />
-
-</details>
-
-#### Heatmap
-
-First, we'll group the Phyloseq objects at a few different taxonomic ranks.
-
-Genus level:
-```
-ps.genus = tax_glom(relabun_merged_physeq, taxrank="ta6", NArm=FALSE)
-ps.genus_top<-prune_taxa(names(sort(taxa_sums(ps.genus),decreasing=TRUE)[1:50]), ps.genus)
-```
-
-Family level:
-```
-ps.family = tax_glom(relabun_merged_physeq, taxrank="ta5", NArm=FALSE)
-ps.family_top<-prune_taxa(names(sort(taxa_sums(ps.family),decreasing=TRUE)[1:50]), ps.family)
-```
-
-Phylum level:
-```
-ps.phylum = tax_glom(relabun_merged_physeq, taxrank="ta2", NArm=FALSE)
-ps.phylum_top<-prune_taxa(names(sort(taxa_sums(ps.phylum),decreasing=TRUE)[1:50]), ps.phylum)
-```
-
-And make the heatmaps at each of these levels.
-
-Genus:
-```
-plot_heatmap(ps.genus_top, method = "PCoA", distance = "bray", low = "white", high = "red", na.value = "grey", sample.label="Sequencing", taxa.label="ta6")
-```
-
-<details>
-<summary><h5>Tutorial results</h5></summary>
-
-<img width="1145" alt="Screenshot 2025-06-17 at 10 51 17 pm" src="https://github.com/user-attachments/assets/456f3514-454e-40e1-a5d7-ffcde5c881b3" />
-
-</details>
-
-Family:
-```
-plot_heatmap(ps.family_top, method = "PCoA", distance = "bray", low = "white", high = "red", na.value = "grey", sample.label="Sequencing", taxa.label="ta5")
-```
-
-<details>
-<summary><h5>Tutorial results</h5></summary>
-
-<img width="1142" alt="Screenshot 2025-06-17 at 10 52 31 pm" src="https://github.com/user-attachments/assets/3f5b626f-ad7b-4730-af58-97b018585e04" />
-
-</details>
-
-Phylum:
-```
-plot_heatmap(ps.phylum_top, method = "PCoA", distance = "bray", low = "white", high = "red", na.value = "grey", sample.label="Sequencing", taxa.label="ta2")
-```
-
-<details>
-<summary><h5>Tutorial results</h5></summary>
-
-<img width="758" alt="Screenshot 2025-06-17 at 10 53 15 pm" src="https://github.com/user-attachments/assets/e90107e5-685b-4a71-9366-f4a8ac8ab113" />
-
-</details>
-
-</details>
+If you are using the tutorial data, we're going to do the comparisons between Gut and Oral samples. 
 
 ### Preprocessing
-
-> Note that if you merged the two Phyloseq objects then you may want to rename this to `physeq` to match the commands below, or you can change the commands. 
-
-<details>
-<summary><h5>Tutorial results</h5></summary>
-
-```
-physeq = merged_physeq
-```
-
-</details>
 
 First, we'll get a table at the genus level and add names to these that include all taxonomic ranks:
 ```
@@ -994,26 +655,6 @@ all_tax = paste(tax_table(physeq_genus)[,2], tax_table(physeq_genus)[,3], tax_ta
 taxa_names(physeq_genus) = all_tax
 otu_table(physeq_genus)
 ```
-
-<details>
-<summary><h5>Tutorial results</h5></summary>
-
-Here, we are really just checking that our ASVs (or species) have been renamed at the genus level:<br>
-<img width="742" alt="Screenshot 2025-06-17 at 10 54 59 pm" src="https://github.com/user-attachments/assets/cb583200-7b59-4adb-89a2-a36313155605" />
-
-</details>
-
-Add the sample sums to the metadata (for MaAsLin3 - this is a variable that it takes into account):
-```
-sample_data(physeq_genus)$sample_sums <- sample_sums(physeq_genus)
-```
-
-Then, I wanted to make some new sample groups here when I was using only the PacBio tutorial data - I had a lot of different values within my categories, so I wanted to group these together, but this part is entirely optional:
-```
-sample_data(physeq_genus)$depth_group <- c('below_100', 'below_100', 'below_100', 'below_100', 'below_100', 'below_100', 'below_100', 'above_100', 'below_100', 'below_100', 'below_100', 'below_100', 'above_100', 'above_100')
-sample_data(physeq_genus)$longitude_group <- c('above_10', 'below_10', 'above_10', 'above_10', 'above_10', 'above_10', 'above_10', 'above_10', 'below_10', 'below_10', 'below_10', 'below_10', 'below_10', 'above_10')
-```
-If you do decide to do something like this, it's important to think about what is biologically relevant, and whether your groupings make sense. For example, with my depth grouping, it's likely that there's some light above 100m but little light below.
 
 Now we'll create a rarefied genus table:
 ```
@@ -1032,7 +673,7 @@ metadata = data.frame(sample_data(physeq_rare), stringsAsFactors = F)
 
 Next, we'll run ALDEx2. Note that here the first step is to normalise the samples using a CLR normalisation, so you can see how both of the methods require similar steps - normalisation and then testing - but this is done in a slightly different way for each. We then use a Kruskal-Wallis test and a GLM ANOVA on the data, and we can do this test with multiple cores (`useMC=2`):
 ```
-x <- aldex.clr(otu_table(physeq_genus), sample_data(physeq_genus)$Sequencing, mc.samples = 128, verbose=F, denom="all")
+x <- aldex.clr(otu_table(physeq_genus), sample_data(physeq_genus)$Sample_type, mc.samples = 128, verbose=F, denom="all")
 kw.test <- aldex.kw(x, useMC=2, verbose=FALSE)
 write.csv(kw.test, paste(folder, "ALDEx2.csv", sep=""))
 ```
@@ -1040,8 +681,7 @@ We could repeat this with multiple variables if we wanted, but it can be a littl
 
 If you take a look at these results files then you'll see that we have 4 columns: kw.ep, kw.eBH, glm.ep, glm.eBH - the p-values and Benjamini-Hochberg (BH)-corrected p-values for the Kruskal-Wallis and GLM ANOVA tests between the sample groups. There are several other options for testing within the ALDEx2 R package (including aldex.ttest and aldex.glm), but in this case, we can use the GLM ANOVA results for parametric tests and the Kruskal-Wallis results for non-parametric tests. We could also use aldex.effect to see the magnitude of the differences between groups.
 
-> Note: parametric tests make assumptions about the distribution of the population that the samples are taken from (typically that it is normally distributed), while non-parametric tests are distribution free and can be used for non-normal variables. Microbiome data are not typically normally distributed, but we can test this. You don't need to run this next part, but can do if you like (if you have the `microbiome` R package installed - the AWS image does not because `microbiome` needs a different R version than some of the other packages!)
-
+> Note: parametric tests make assumptions about the distribution of the population that the samples are taken from (typically that it is normally distributed), while non-parametric tests are distribution free and can be used for non-normal variables. Microbiome data are not typically normally distributed, but we can test this. You don't need to run this next part, but can do if you like (if you have the `microbiome` R package installed.
 
 ```
 shapiro.test(as.data.frame(otu_table(physeq_genus))$"M19_1_full")
@@ -1052,83 +692,53 @@ Transformations/normalisations of microbiome data are often used to make the usu
 
 ### MaAsLin
 
-Run MaAsLin3:
+Run MaAsLin2:
 ```
-fit_out <- maaslin3(input_data = feat_table,
-                    input_metadata = metadata,
-                    output = 'maaslin3',
-                    formula = '~ Sequencing + sample_sums',
-                    normalization = 'TSS',
-                    transform = 'LOG',
-                    augment = TRUE,
-                    standardize = TRUE,
-                    max_significance = 0.1,
-                    median_comparison_abundance = TRUE,
-                    median_comparison_prevalence = FALSE,
-                    max_pngs = 100,
-                    cores = 1,
-                    save_models = TRUE)
+fit_out = Maaslin2(feat_table,
+         metadata,
+         paste(folder, "maaslin2_out", sep=""),
+         fixed_effects = c("Sample_type"))
 ```
 
-If you have used another dataset, you can run this step more than once with each of the variables! Or you can run both together by including them in the formula as `~ variable1 + variable2`. If you combined the Phyloseq objects then you may like to use `Sequencing` here!
+If you have used another dataset, you can run this step more than once with each of the variables! 
 
-Take a look at `?maaslin3` to see what each of the inputs to this function are! 
+Take a look at `?Maaslin2` to see what each of the inputs to this function are! 
 
-MaAsLin will save the results into a folder, so you can take a look in these folders and look at the `all_results.tsv` as well as `significant_results.tsv` files. You'll see that `significant_results.tsv` is just a subsection of `all_results.tsv` - have a look at one of these files. It also makes some nice plots for you of the significant results - have a look through these and see if you can work out what they're showing you.
+MaAsLin will save the results into a folder (`maaslin2_out`), so you can take a look in these folders and look at the `all_results.tsv` as well as `significant_results.tsv` files. You'll see that `significant_results.tsv` is just a subsection of `all_results.tsv` - have a look at one of these files. It also makes some nice plots for you of the significant results - have a look through these and see if you can work out what they're showing you.
 
-There are a lot of columns in the output; you'll see some of the ones we're interested in are: (1) the genus ("feature"), (2) the metadata variable being tested ("metadata"), (3) for categorical features, the specific feature level for which the coefficient and significance of association is being reported ("value"), (4) the model effect size/coefficient value ("coef"), (5) the standard error from the model ("stderr"), (6) pval_individual (7) qval_individual (8) pval_joint (9) qval_joint (10) error (11) model (12) N (13) N_not_zero
-
-### radEmu
-
-Now we can run radEmu:
-```
-physeq_genus_no_zero <- prune_taxa(taxa_sums(physeq_genus)>0,physeq_genus) #this first step just removes any genera with zero abundance across all samples that would cause issues for radEmu!
-
-radEmu_fit <- emuFit(formula = ~ Sequencing, 
-                 Y = physeq_genus_no_zero, run_score_tests=FALSE) 
-
-write.csv(radEmu_fit$coef, paste(folder, "radEmu.csv", sep=""))
-```
-
-If you are mainly interested in a single variable, then you can set the `run_score_tests` variable to be `TRUE`, but it might take quite a long time to run!:
-```
-radEmu_fit <- emuFit(formula = ~ Sequencing, 
-                 Y = physeq_genus_no_zero, run_score_tests=TRUE) 
-```
+In the output you will see several columns: (1) the genus ("feature"), (2) the metadata variable being tested ("metadata") (if you include multiple variables in your tests by using the fixed/random effects, then you will see several in this column), (3) for categorical features, the specific feature level for which the coefficient and significance of association is being reported ("value"), (4) the model effect size/coefficient value ("coef"), (5) the standard error from the model ("stderr"), (6) N (number of samples), (7) N.not.0 (number of samples where this taxon has non-zero abundance), (8) pval (9) qval (False Discovery Rate adjusted p-value)).
 
 ### Combine the results
 
 In order to compare the results that we've got from the three differential abundance tools, we'll want to first import the results and do some manipulations on these tables.
 
-MaAsLin3:
+MaAsLin:
 ```
-maaslin = read.csv(paste(folder, "maaslin3/significant_results.tsv", sep=""), sep="\t")
-maaslin = maaslin[maaslin$metadata == 'Sequencing', ] #we only want to look at Sequencing for now, as that is what we ran with the other tests
-maaslin = maaslin[maaslin$model == 'abundance', ] #Maaslin3 compares both abundance and prevalence, but as it is the only one to do prevalence, we will just look at abundance for now
-rownames(maaslin) = maaslin[,1]
+maaslin = read.csv(paste(folder, "maaslin2_out/significant_results.tsv", sep=""), sep="\t", header=1, check.names=F)
+maaslin = maaslin[maaslin$qval <= 0.1, ]
+rownames(maaslin) = maaslin$feature
+rownames(maaslin) <- gsub(".c__", ";c__", rownames(maaslin))
+rownames(maaslin) <- gsub(".o__", ";o__", rownames(maaslin))
+rownames(maaslin) <- gsub(".f__", ";f__", rownames(maaslin))
+rownames(maaslin) <- gsub(".g__", ";g__", rownames(maaslin))
 ```
+You'll see that first we are filtering to keep only the taxa that were significantly differentially abundant (q-value <= 0.1), and then we're just changing the names of the genera to match what we had previously (it's a little annoying that Maaslin likes to change the names to remove the `;` and replaces these with `.`.
 
 Now we'll do the same for ALDEx2:
 ```
 aldex = read.csv(paste(folder, "ALDEx2.csv", sep=""))
-aldex = aldex[aldex$kw.eBH <= 0.1, ] #keep only taxa with Benjamini-Hochberg (BH)-adjusted p<=0.1 (the same as MaAsLin3 default)
+aldex = aldex[aldex$kw.eBH <= 0.1, ] #keep only taxa with Benjamini-Hochberg (BH)-adjusted p<=0.1 (the same as MaAsLin)
 rownames(aldex) = aldex[,1]
 ```
 
-And for radEmu:
-```
-rademu = read.csv(paste(folder, "radEmu.csv", sep=""))
-rademu = rademu[rademu$pval <= 0.1, ] #keep only taxa with p<=0.1 (the same as MaAsLin3 default)
-rownames(rademu) = rademu[,3]
-```
-
-We often consider those taxa found by >=2 tests to be significantly differentially abundant as actually being differentially abundant. With this dataset, a lot of taxa are found to be differentially abundant, so I'm actually going to take only the taxa that are found by all three tests to narrow this down as much as possible. 
+We often consider those taxa found by >=2 tests to be significantly differentially abundant as actually being differentially abundant. With this dataset, a lot of taxa are found to be differentially abundant, so I'm actually going to take only the taxa that are found by both tests to narrow this down as much as possible. 
 
 Get the taxa found in all tables of significant results:
 ```
 taxa = intersect(rownames(maaslin), rownames(aldex))
-taxa = intersect(taxa, rownames(rademu))
 ```
+
+Try looking at how many taxa this is with `length(taxa)`.
 
 We still have a lot here! This isn't necessary, but we'll actually narrow this down even further and only look at those within the 20 most abundant genera.
 
@@ -1145,6 +755,8 @@ length(taxa)
 physeq_genus_relabun_da<-prune_taxa(taxa, physeq_genus_relabun_top20)
 ```
 
+So now we should just have 14 of them, which is more reasonable to look at. 
+
 And rename them so that the names will display a little better (add line breaks):
 ```
 new_names = c()
@@ -1160,7 +772,7 @@ taxa_names(physeq_genus_relabun_da) = new_names
 Finally, we'll plot them!
 ```
 psmelt(physeq_genus_relabun_da) %>%
-ggplot(data = ., aes(x = Sequencing, y = Abundance)) +
+ggplot(data = ., aes(x = Sample_type, y = Abundance)) +
 geom_boxplot(outlier.shape = NA) +
 geom_jitter(aes(color = OTU), height = 0, width = .2) +
 labs(x = "", y = "Abundance\n") +
@@ -1168,26 +780,36 @@ facet_wrap(~ OTU, scales = "free") +
 theme(legend.position = "none")
 ```
 
-> Note: you'll probably want to open this up in a bigger window so that you can see all of the taxa properly!
+> Note: you'll probably want to open this up in a bigger window so that you can see all of the taxa properly! And remember that you can modify the code from above to save this as a larger figure if you like. 
 
 <details>
 <summary><h5>Tutorial results</h5></summary>
 
-<img width="1370" alt="Screenshot 2025-06-17 at 11 11 59 pm" src="https://github.com/user-attachments/assets/0f163870-f407-46b2-a392-8f6df1e25935" />
+<img width="1349" height="681" src="https://github.com/user-attachments/assets/b4d80dfd-87e6-4131-b819-c11c614f8556" />
+
+```
+da_plot <- psmelt(physeq_genus_relabun_da) %>%
+ggplot(data = ., aes(x = Sample_type, y = Abundance)) +
+geom_boxplot(outlier.shape = NA) +
+geom_jitter(aes(color = OTU), height = 0, width = .2) +
+labs(x = "", y = "Abundance\n") +
+facet_wrap(~ OTU, scales = "free") +
+theme(legend.position = "none")
+
+png(filename=paste(folder, "da_plot_all.png", sep=""), width=40, height=40, units="cm", res=300)
+plot(da_plot)
+dev.off()
+```
+<img width="668" height="666" src="https://github.com/user-attachments/assets/9b9bd47b-f09a-45f7-9947-b51d72ef22cf" />
 
 </details>
 
-## Output R Notebook
+Finally, if we want to then we can make individual plots for each of these taxa:
+```
+for(i in 1:length(taxa_names(physeq_genus_relabun_da))) {
+  print(microbiome::boxplot_abundance(physeq_genus_relabun_da, x='Sample_type', y=taxa_names(physeq_genus_relabun_da)[i], line = NULL, violin = FALSE, na.rm = FALSE, show.points = TRUE) + ggtitle(taxa_names(physeq_genus_relabun_da)[i]) + ylab('Relative abundance (%)'))
+}
+```
 
-The really nice thing about R notebooks is that you can save them as an HTML document so that anyone can see your figures as long as the code that you've used to generate them. When you'd like to do this, you can simply click on the dropdown menu next to the Preview button and click "Knit to HTML". This will be working for a little while because it needs to re-run all of the code, but it should pop up with an HTML document when it's done!
+You can click through each of them to see them!
 
-## Other things to be added at a later date
-
-* Metagenomics taxonomic data
-* Functional data (PICRUSt2 predictions or metagenomic annotations)
-* Stratified data
-* Fundamentals of adding plots together (e.g. ordering by taxa so that a heatmap will appear in the same order as the tree and can be linked?)
-* Taxonomic contributions to function of interest
-* Longitudinal analysis
-* Combining taxonomic/functional visualisations with JarrVis
-* ANCOM?
