@@ -722,8 +722,10 @@ qiime feature-table filter-seqs \
 Finally, you can make a new summary of the final filtered abundance table:
 ```
 qiime feature-table summarize \
-   --i-table denoised_output/table_final.qza \
-   --o-visualization denoised_output/table_final_summary.qzv
+    --i-table denoised_output/table_final.qza \
+    --o-feature-frequencies denoised_output/table_final_summary_feature_frequencies.qza \
+    --o-sample-frequencies denoised_output/table_final_summary_sample_frequencies.qza \
+    --o-summary denoised_output/table_final_summary.qzv
 ```
 
 ## 5. Build tree
