@@ -42,17 +42,24 @@ Create your tutorial directory, replace "<your_name>" with your actual first nam
 
 ```
 mkdir ~/<your_name>_lab/
-
-cd ~/<your_name>_lab/
-
 ```
 
-Download the tutorial data:
+Change into the directory you just made:
+
+```
+cd ~/<your_name>_lab/
+```
+
+Copy the tutorial data into your directory:
 ```
 cp ~/16S_chemerin_tutorial.zip ./
-
+```
+Unzip the file (this will print a bunch of details about the files that it is unzipping)
+```
 unzip 16S_chemerin_tutorial.zip
-
+```
+Change into the unzipped directory
+```
 cd 16S_chemerin_tutorial
 ```
 
