@@ -22,6 +22,12 @@ For those in BIOC4010, the command to ssh will be provided in Brightspace.
 
 ## Getting set up
 
+Activate Conda
+
+```
+source /opt/anaconda3/bin/activate
+```
+
 Activate your QIIME2 conda environment
 
 ```
