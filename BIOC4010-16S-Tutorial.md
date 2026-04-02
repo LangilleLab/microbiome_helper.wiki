@@ -410,6 +410,10 @@ ssh student@kronos.pharmacology.dal.ca
 ```
 
 ```
+source /opt/anaconda3/bin/activate
+```
+
+```
 conda activate qiime2-amplicon-2026.1
 ```
 
