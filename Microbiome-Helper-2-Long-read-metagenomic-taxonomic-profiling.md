@@ -6,15 +6,19 @@
 ## Initial points
 
 * The below options are not necessarily best for your data; it is important to explore different options, especially at the read QC stage.
-* You should check that only the FASTQs of interest are being specified at each step (e.g. with the `ls` command). If you are re-running commands multiple times or using optional steps the input filenames and/or folders could differ.
-* The tool `parallel` comes up several times in this workflow. Be sure to check out our tutorial on this tool [here](https://github.com/LangilleLab/microbiome_helper/wiki/Quick-Introduction-to-GNU-Parallel).
-* You can always run parallel with the `--dry-run` option to see what commands are being run to double-check they are doing what you want!
+* You should check that only the FASTAs of interest are being specified at each step (e.g. with the `ls` command). While converting FASTQ to FASTA, make sure that the renaming is done correctly. 
 
 ## Requirements
 
-* **PacBio platforms output demultiplexed HiFi data in fastq.gz data. The input for this pipeline requires that data to be converted in .FASTA format. **
+* **PacBio platforms output demultiplexed HiFi data in fastq.gz format. The input for PB-metagenomic-pipeline requires that data to be converted in .FASTA format. **
+
+
 * If you do not have your own data and would like to run this, you can use some of our tutorial data from [here]().
-* `concat_lanes.pl` script ([here](https://github.com/LangilleLab/microbiome_helper))
+* 
+
+Requirements for running:
+
+`concat_lanes.pl` script ([here](https://github.com/LangilleLab/microbiome_helper))
 * `fastqc`
 * `multiqc`
 * `kneaddata`
