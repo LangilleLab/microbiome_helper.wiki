@@ -3,6 +3,10 @@
 
 > **Please note: We are still testing/developing this so use with caution :) 
 
+PB-metagenomics-tools offer several pipelines for taxonomic profiling that use Sourmash (decomposes reads into k-mers), Minimap-MEGAN (aligns HiFi reads with Minimap and summarizes with MEGAN-LR), and Diamond-MEGAN (translation alignment to the nr db and summarizes with MEGAN-LR). Both Minimap-MEGAN and Diamond-MEGAN help profile annotations from NCBI and GTDB, and outputs NCBI taxonomic counts in kraken (kreport) and metaphlan (mpa) formats, which is a plus if the PacBio data needs to be compared with Illumina Kraken-profiled data. 
+Overall, I like to go with Diamond-MEGAN pipeline as it also performs functional classification and provides annotations based on multiple databases (EC, SEED, InterPro2GO, eggNOG), with new KEGG option available.
+
+
 ## Initial points
 
 * The below options are not necessarily best for your data; it is important to explore different options, especially at the read QC stage.
@@ -10,24 +14,20 @@
 
 ## Requirements
 
-* **PacBio platforms output demultiplexed HiFi data in fastq.gz format. The input for PB-metagenomic-pipeline requires that data to be converted in .FASTA format. **
-
+* **PacBio platforms output demultiplexed HiFi data in fastq.gz format. The PB-metagenomic-pipeline input requires the data to be converted to FASTA format. **
 
 * If you do not have your own data and would like to run this, you can use some of our tutorial data from [here]().
 * 
 
 Requirements for running:
 
-`concat_lanes.pl` script ([here](https://github.com/LangilleLab/microbiome_helper))
-* `fastqc`
-* `multiqc`
-* `kneaddata`
-* `bowtie2`
-* `Trimmomatic`
-* `trf`
-* `parallel`
+* `Taxonomic-Profiling-Diamond-Megan directory (https://github.com/PacificBiosciences/pb-metagenomics-tools/tree/master)`
+* `[Anaconda](https://docs.anaconda.com/anaconda/)/[Conda](https://docs.conda.io/projects/conda/en/latest/index.html)`
+* `[Snakemake](https://snakemake.readthedocs.io/en/stable/)`
+* `MEGAN6 community edition (version 6.19.+) (https://software-ab.cs.uni-tuebingen.de/download/megan6/welcome.html)`
+* `NCBI-nr database (ftp://ftp.ncbi.nlm.nih.gov/blast/db/FASTA/nr.gz)`
 
-You can see how we set up a conda environment called `kneaddata-v0.12.2` for carrying out these steps [here](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Setting-up-environments-for-analysis).
+
 
 ## 1. First Steps
 
