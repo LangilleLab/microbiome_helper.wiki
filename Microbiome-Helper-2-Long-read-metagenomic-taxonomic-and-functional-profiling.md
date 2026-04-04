@@ -3,7 +3,7 @@
 
 > **Please note: We are still testing/developing this so use with caution :) 
 
-PB-metagenomics-tools offer several pipelines for taxonomic profiling that use Sourmash (decomposes reads into k-mers), Minimap-MEGAN (aligns HiFi reads with Minimap and summarizes with MEGAN-LR), and Diamond-MEGAN (translation alignment to the nr db and summarizes with MEGAN-LR). Both Minimap-MEGAN and Diamond-MEGAN help profile annotations from NCBI and GTDB, and outputs NCBI taxonomic counts in kraken (kreport) and metaphlan (mpa) formats, which is a plus if the PacBio data needs to be compared with Illumina Kraken-profiled data. 
+PB-metagenomics-tools offer several pipelines for taxonomic profiling that use Sourmash (decomposes reads into k-mers), Minimap-MEGAN (aligns HiFi reads with Minimap and summarizes with MEGAN-LR), and Diamond-MEGAN (translation alignment to the nr db and summarizes with MEGAN-LR). Both Minimap-MEGAN and Diamond-MEGAN help profile annotations from NCBI and GTDB, and outputs NCBI taxonomic counts in kraken (kreport) and metaphlan (mpa) formats, which is a plus if the PacBio data needs to be compared with Illumina Kraken-profiled data for the same set of samples. 
 Overall, I like to go with Diamond-MEGAN pipeline as it also performs functional classification and provides annotations based on multiple databases (EC, SEED, InterPro2GO, eggNOG), with new KEGG option available.
 
 
