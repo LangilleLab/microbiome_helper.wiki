@@ -4,7 +4,7 @@
 > **Please note: We are still testing/developing this so use with caution :) 
 
 PB-metagenomics-tools offer several pipelines for taxonomic profiling that use Sourmash (decomposes reads into k-mers), Minimap-MEGAN (aligns HiFi reads with Minimap and summarizes with MEGAN-LR), and Diamond-MEGAN (translation alignment to the nr db and summarizes with MEGAN-LR). Both Minimap-MEGAN and Diamond-MEGAN help profile annotations from NCBI and GTDB, and outputs NCBI taxonomic counts in kraken (kreport) and metaphlan (mpa) formats, which is a plus if the PacBio data needs to be compared with Illumina Kraken-profiled data for the same set of samples. 
-Overall, I like to go with Diamond-MEGAN pipeline as it also performs functional classification and provides annotations based on multiple databases (EC, SEED, InterPro2GO, eggNOG), with new KEGG option available.
+Overall, I like to go with Diamond-MEGAN pipeline as it also performs functional classification and provides annotations based on multiple databases (EC, SEED, InterPro2GO, eggNOG), with a new KEGG option available.
 
 
 ## Initial points
@@ -16,19 +16,38 @@ Overall, I like to go with Diamond-MEGAN pipeline as it also performs functional
 
 * **PacBio platforms output demultiplexed HiFi data in fastq.gz format. The PB-metagenomic-pipeline input requires the data to be converted to FASTA format. **
 
-* If you do not have your own data and would like to run this, you can use some of our tutorial data from [here]().
-* 
 
-Requirements for running:
+### Requirements for running:
+
+Memory and disk space requirements:
+Running this pipeline using the default settings should require <60GB of memory. Approximately 150GB disk space is required for the DIAMOND-indexed NCBI-nr database. Additionally, depending on the size of the HiFi reads fasta file, 40-200GB disk space may be required per sample (using the default setting for hit_limit:--top 5):
+
+    Very large HiFi reads fasta files (>2 million reads @ 10kb) can produce protein-SAM outputs 100-180GB in size, which can result in RMA files 20-35GB in size (150-215GB total).
+    Smaller HiFi reads fasta files (<1 million reads @ 8kb) can produce protein-SAM outputs 40-80GB in size, which can result in RMA files 6-11GB in size (40-90GB total).
+
+After completion, the large protein-SAM files can be deleted. The protein-SAM files are not removed automatically in case different formats of RMA files need to be produced by the user.** The run time and the size of output protein-SAM files can be greatly reduced by changing the hit_limit setting to -k 5 instead (see [Configuring the Analysis](https://github.com/PacificBiosciences/pb-metagenomics-tools/blob/master/docs/Tutorial-Taxonomic-Profiling-Diamond-Megan.md#CTA) section below)** .
+
+### Repository and dependencies:
 
 * `Taxonomic-Profiling-Diamond-Megan directory (https://github.com/PacificBiosciences/pb-metagenomics-tools/tree/master)`
+
 * `[Anaconda](https://docs.anaconda.com/anaconda/)/[Conda](https://docs.conda.io/projects/conda/en/latest/index.html)`
 * `[Snakemake](https://snakemake.readthedocs.io/en/stable/)`
+In order to run a snakemake workflow, you will need to have an anaconda or conda installation. Conda is essential because it will be used to install the dependencies within the workflow and setup the correct environments.
+
+Snakemake will also need to be installed. Snakemake v8+ is now required, and the workflows have been tested using v8.25.
+
+You can install the snakemake environment file in the main directory [snakemake-environment.yaml](https://github.com/PacificBiosciences/pb-metagenomics-tools/blob/master/snakemake-environment.yml) to obtain snakemake v8.25 and the packages required for cluster execution.
+
+    You can install snakemake 8.25+ via the provided conda environment file via conda env create -f snakemake-environment.yml, and then activate this environment via conda activate pb-metagenomics-tools to run the workflows.
+
+Alternatively, instructions for installing snakemake using conda can be found [here](https://snakemake.readthedocs.io/en/stable/getting_started/installation.html).
+
+
+
+
 * `MEGAN6 community edition (version 6.19.+) (https://software-ab.cs.uni-tuebingen.de/download/megan6/welcome.html)`
 * `NCBI-nr database (ftp://ftp.ncbi.nlm.nih.gov/blast/db/FASTA/nr.gz)`
-
-
-
 ## 1. First Steps
 
 ### 1.1 Join lanes together (only some Illumina)
