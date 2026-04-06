@@ -50,7 +50,7 @@ If you already have these things, feel free to proceed. If you have no idea what
 
 * Metagenomic taxonomic annotation:
     - [Annotation of reads with Kraken2, taxonomic profiling with Bracken, and checking coverage of annotations with GeCoCheck](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Annotation-of-reads-with-Kraken2-(and-taxonomic-profiling-with-Bracken))
-    - [Taxonomic profiling for metagenomic reads with Sylph](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Taxonomic-profiling-with-Sylph)
+    - [Taxonomic profiling of metagenomic reads with Sylph](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Taxonomic-profiling-with-Sylph)
     - [Taxonomic profiling with MetaPhlAn](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Annotation-with-MetaPhlAn)
     - [Getting a phylogenetic tree for metagenome taxonomic annotations](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Getting-a-phylogenetic-taxonomic-tree-(metagenome))
 * Metagenomic functional annotation:
