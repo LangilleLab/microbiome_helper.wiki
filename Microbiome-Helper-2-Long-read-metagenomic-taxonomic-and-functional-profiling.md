@@ -9,12 +9,10 @@ Overall, I like to go with Diamond-MEGAN pipeline as it also performs functional
 
 ## Initial points
 
-* The below options are not necessarily best for your data; it is important to explore different options, especially at the read QC stage.
+The options below are not necessarily best for your data; it is important to explore different options, especially at the read QC stage.
 * You should check that only the FASTAs of interest are being specified at each step (e.g. with the `ls` command). While converting FASTQ to FASTA, make sure that the renaming is done correctly. 
 
 ## Requirements
-
-* **PacBio platforms output demultiplexed HiFi data in fastq.gz format. The PB-metagenomic-pipeline input requires the data to be converted to FASTA format. **
 
 
 ### Requirements for running:
@@ -22,33 +20,42 @@ Overall, I like to go with Diamond-MEGAN pipeline as it also performs functional
 Memory and disk space requirements:
 Running this pipeline using the default settings should require <60GB of memory. Approximately 150GB disk space is required for the DIAMOND-indexed NCBI-nr database. Additionally, depending on the size of the HiFi reads fasta file, 40-200GB disk space may be required per sample (using the default setting for hit_limit:--top 5):
 
-    Very large HiFi reads fasta files (>2 million reads @ 10kb) can produce protein-SAM outputs 100-180GB in size, which can result in RMA files 20-35GB in size (150-215GB total).
-    Smaller HiFi reads fasta files (<1 million reads @ 8kb) can produce protein-SAM outputs 40-80GB in size, which can result in RMA files 6-11GB in size (40-90GB total).
+* Very large HiFi reads fasta files (>2 million reads @ 10kb) can produce protein-SAM outputs 100-180GB in size, which can result in RMA files 20-35GB in size (150-215GB total).
+* Smaller HiFi reads fasta files (<1 million reads @ 8kb) can produce protein-SAM outputs 40-80GB in size, which can result in RMA files 6-11GB in size (40-90GB total).
 
-After completion, the large protein-SAM files can be deleted. The protein-SAM files are not removed automatically in case different formats of RMA files need to be produced by the user.** The run time and the size of output protein-SAM files can be greatly reduced by changing the hit_limit setting to -k 5 instead (see [Configuring the Analysis](https://github.com/PacificBiosciences/pb-metagenomics-tools/blob/master/docs/Tutorial-Taxonomic-Profiling-Diamond-Megan.md#CTA) section below)** .
+After completion, the large protein-SAM files can be deleted. The protein-SAM files are not removed automatically in case different formats of RMA files need to be produced by the user.
+**The run time and the size of output protein-SAM files can be greatly reduced by changing the hit_limit setting to -k 5 instead (see [Configuring the Analysis](https://github.com/PacificBiosciences/pb-metagenomics-tools/blob/master/docs/Tutorial-Taxonomic-Profiling-Diamond-Megan.md#CTA) section below)** .
 
 ### Repository and dependencies:
 
-* `Taxonomic-Profiling-Diamond-Megan directory (https://github.com/PacificBiosciences/pb-metagenomics-tools/tree/master)`
+* Taxonomic-Profiling-Diamond-Megan directory (https://github.com/PacificBiosciences/pb-metagenomics-tools/tree/master)
+Clone this directory.
 
-* `[Anaconda](https://docs.anaconda.com/anaconda/)/[Conda](https://docs.conda.io/projects/conda/en/latest/index.html)`
-* `[Snakemake](https://snakemake.readthedocs.io/en/stable/)`
+* Anaconda(https://docs.anaconda.com/anaconda/)/[Conda](https://docs.conda.io/projects/conda/en/latest/index.html)
+* Snakemake(https://snakemake.readthedocs.io/en/stable/)
 In order to run a snakemake workflow, you will need to have an anaconda or conda installation. Conda is essential because it will be used to install the dependencies within the workflow and setup the correct environments.
 
 Snakemake will also need to be installed. Snakemake v8+ is now required, and the workflows have been tested using v8.25.
 
 You can install the snakemake environment file in the main directory [snakemake-environment.yaml](https://github.com/PacificBiosciences/pb-metagenomics-tools/blob/master/snakemake-environment.yml) to obtain snakemake v8.25 and the packages required for cluster execution.
-
-    You can install snakemake 8.25+ via the provided conda environment file via conda env create -f snakemake-environment.yml, and then activate this environment via conda activate pb-metagenomics-tools to run the workflows.
+> > To install snakemake 8.25+, try the provided conda environment file via conda env create -f snakemake-environment.yml, and then activate this environment via conda activate pb-metagenomics-tools to run the workflows.
 
 Alternatively, instructions for installing snakemake using conda can be found [here](https://snakemake.readthedocs.io/en/stable/getting_started/installation.html).
 
+* MEGAN6 community edition (version 6.19.+) (https://software-ab.cs.uni-tuebingen.de/download/megan6/welcome.html)
+To obtain MEGAN6 community edition, clone the directory as follow:
+``git clone https://github.com/husonlab/megan-ce.git`` 
+The sam2rma and rma2info binaries are required for this pipeline. Both binaries should be present in the tools bin distributed with MEGAN. The full path to sam2rma and rma2info must be specified in ``config.yaml``. The binaries will be slightly different between the community and ultimate editions. 
+**If you want to access KEGG annotations, use the ultimate edition.
+
+The newest MEGAN mapping file for NCBI-nr accessions should also be downloaded from the [MEGAN download page](https://software-ab.cs.uni-tuebingen.de/download/megan6/megan-map-Feb2022.db.zip). It must be unpacked to use it. The current unpacked file is ~7GB. The full path to the unpacked database file (ending with .db) must be specified in config.yaml. Note that there is one file for the community edition, and one for the ultimate edition. If you want access to KEGG annotations, use the ultimate edition.MEGAN6 community edition or ultimate edition should be downloaded from the [MEGAN download page](https://software-ab.informatik.uni-tuebingen.de/download/megan6/welcome.html). The sam2rma and rma2info binaries are required for this pipeline. Both binaries should be present in the tools bin distributed with MEGAN. The full path to sam2rma and rma2info must be specified in config.yaml. The binaries will be slightly different between the community and ultimate editions. If you want to access KEGG annotations, use the ultimate edition.
+
+The newest MEGAN mapping file for NCBI-nr accessions should also be downloaded from the [MEGAN download page](https://software-ab.informatik.uni-tuebingen.de/download/megan6/welcome.html). It must be unpacked to use it. The current unpacked file is ~7GB. The full path to the unpacked database file (ending with .db) must be specified in config.yaml. Note that there is one file for the community edition, and one for the ultimate edition. If you want access to KEGG annotations, use the ultimate edition.
 
 
-
-* `MEGAN6 community edition (version 6.19.+) (https://software-ab.cs.uni-tuebingen.de/download/megan6/welcome.html)`
-* `NCBI-nr database (ftp://ftp.ncbi.nlm.nih.gov/blast/db/FASTA/nr.gz)`
+* NCBI-nr database (ftp://ftp.ncbi.nlm.nih.gov/blast/db/FASTA/nr.gz)
 ## 1. First Steps
+* **PacBio platforms output demultiplexed HiFi data in fastq.gz format. The PB-metagenomic-pipeline input requires the data to be converted to FASTA format. **
 
 ### 1.1 Join lanes together (only some Illumina)
 
@@ -217,3 +224,4 @@ Now that you've carried out the initial steps, you can carry out taxonomic or fu
 * [Taxonomic annotation with Kraken 2](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Annotation-of-reads-with-Kraken2-(and-taxonomic-profiling-with-Bracken))
 * Functional annotation
 * [MAG assembly](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-MAG-assembly,-binning,-and-curation-with-Anvi'o)
+***
