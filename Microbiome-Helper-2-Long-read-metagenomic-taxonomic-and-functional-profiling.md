@@ -111,36 +111,4 @@ Upon execution, the first step will be conda downloading packages and creating t
 
 Successful runs will result in several new directories:
 
-`Taxonomic-Profiling-Diamond-Megan`
-`│`
-`├── configs/`
-`├── envs/`
-`├── inputs/`
-`├── scripts/`
-`├── Snakefile-diamond-megan.smk`
-`├── Snakefile-diamond-megan-ue.smk`
-`├── config.yaml`
-`│`
-`├── benchmarks/`
-`├── logs/`
-`│`
-`├── 3-merged/`
-`│`
-`├── 4-rma/`
-`│`
-`├── 5-r2c/`
-`│`
-`├── 6-c2c/`
-`│`
-`└── 7-kraken-mpa-reports/`
-
-``   ` benchmarks/` contains benchmark information on memory usage and I/O for each rule executed.``
-```logs/ `contains log files for each rule executed.``
-```3-merged/` contains the filtered and merged protein-SAM files for each sample. These can be deleted if no other RMA files will be created.``
-``` 4-rma/` contains final RMA files for MEGAN. These are the main files of interest. This includes {sample}_filtered.protein.{mode}.rma and {sample}_unfiltered.protein.{mode}.rma, which are the optimal filtered and unfiltered RMA files, respectively.``
- ```5-r2c/` holds the per-sample read assignment files for each database. For protein RMA, this includes EC, EGGNOG, GTDB, INTERPRO2GO, NCBI (full and bacteria-only), and SEED. For nucleotide RMA, this will only include NCBI reads. These files are temporary and will be deleted before completion if no errors occur.``
-```6-c2c/` holds the per-sample class count files for each database. For protein RMA, this includes EC, EGGNOG, GTDB, INTERPRO2GO, NCBI (full and bacteria-only), and SEED class counts. For nucleotide RMA, this will only include NCBI class counts.``
-```7-kraken-mpa-reports/` contains the taxonomic class counts in kraken report (kreport) and metaphlan (mpa) format. These two taxonomic count files allow comparisons to other taxonomic profiling programs.``
-
-If no additional RMA files are to be generated, you should remove all the large protein-SAM files from the 3-merged/ folder.
 
