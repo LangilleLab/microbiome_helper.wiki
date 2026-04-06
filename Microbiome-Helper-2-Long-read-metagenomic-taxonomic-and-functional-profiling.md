@@ -24,7 +24,7 @@ Running this pipeline using the default settings should require <60GB of memory.
 * Smaller HiFi reads fasta files (<1 million reads @ 8kb) can produce protein-SAM outputs 40-80GB in size, which can result in RMA files 6-11GB in size (40-90GB total).
 
 After completion, the large protein-SAM files can be deleted. The protein-SAM files are not removed automatically in case different formats of RMA files need to be produced by the user.
-**The run time and the size of output protein-SAM files can be greatly reduced by changing the hit_limit setting to -k 5 instead (see [Configuring the Analysis](https://github.com/PacificBiosciences/pb-metagenomics-tools/blob/master/docs/Tutorial-Taxonomic-Profiling-Diamond-Megan.md#CTA) section below)** .
+**The run time and the size of output protein-SAM files can be greatly reduced by changing the hit_limit setting to -k 5 instead (see [Configuring the Analysis](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Long-read-metagenomic-taxonomic-and-functional-profiling/_edit#configuring-the-analysis) section below)** .
 
 ### Repository and dependencies:
 
