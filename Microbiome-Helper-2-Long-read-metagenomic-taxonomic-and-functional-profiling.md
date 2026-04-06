@@ -10,7 +10,7 @@ Overall, I like to go with Diamond-MEGAN pipeline as it also performs functional
 ## Initial points
 
 The options below are not necessarily best for your data; it is important to explore different options, especially at the read QC stage.
-* PacBio platforms output demultiplexed HiFi data in fastq.gz format. The PB-metagenomic-pipeline input requires the data to be converted to FASTA format. While converting FASTQ to FASTA, make sure that the renaming is done correctly. You should check that only the FASTAs of interest are being specified at each step (e.g. with the `ls` command).  * **. **
+* PacBio platforms output demultiplexed HiFi data in fastq.gz format. The PB-metagenomic-pipeline input requires the data to be converted to FASTA format. While converting FASTQ to FASTA, make sure that the renaming is done correctly. You should check that only the FASTAs of interest are being specified at each step (e.g. with the `ls` command).
 
 ## Requirements
 
