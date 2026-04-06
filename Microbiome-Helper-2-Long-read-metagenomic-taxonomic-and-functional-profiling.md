@@ -24,7 +24,7 @@ Running this pipeline using the default settings should require <60GB of memory.
 * Smaller HiFi reads fasta files (<1 million reads @ 8kb) can produce protein-SAM outputs 40-80GB in size, which can result in RMA files 6-11GB in size (40-90GB total).
 
 After completion, the large protein-SAM files can be deleted. The protein-SAM files are not removed automatically in case different formats of RMA files need to be produced by the user.
-**The run time and the size of output protein-SAM files can be greatly reduced by changing the hit_limit setting to -k 5 instead (see [Configuring the Analysis](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Long-read-metagenomic-taxonomic-and-functional-profiling/_edit#configuring-the-analysis) section below)** .
+**The run time and the size of output protein-SAM files can be greatly reduced by changing the hit_limit setting to -k 5 instead (see [Configuring the Analysis](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Long-read-metagenomic-taxonomic-and-functional-profiling/_edit#configuring-the-analysis) section below)**.
 
 ### Repository and dependencies:
 
@@ -111,36 +111,36 @@ Upon execution, the first step will be conda downloading packages and creating t
 
 Successful runs will result in several new directories:
 
-Taxonomic-Profiling-Diamond-Megan
-│
-├── configs/
-├── envs/
-├── inputs/
-├── scripts/
-├── Snakefile-diamond-megan.smk
-├── Snakefile-diamond-megan-ue.smk
-├── config.yaml
-│
-├── benchmarks/
-├── logs/
-│
-├── 3-merged/
-│
-├── 4-rma/
-│
-├── 5-r2c/
-│
-├── 6-c2c/
-│
-└── 7-kraken-mpa-reports/
+`Taxonomic-Profiling-Diamond-Megan`
+`│`
+`├── configs/`
+`├── envs/`
+`├── inputs/`
+`├── scripts/`
+`├── Snakefile-diamond-megan.smk`
+`├── Snakefile-diamond-megan-ue.smk`
+`├── config.yaml`
+`│`
+`├── benchmarks/`
+`├── logs/`
+`│`
+`├── 3-merged/`
+`│`
+`├── 4-rma/`
+`│`
+`├── 5-r2c/`
+`│`
+`├── 6-c2c/`
+`│`
+`└── 7-kraken-mpa-reports/`
 
-    benchmarks/ contains benchmark information on memory usage and I/O for each rule executed.
-    logs/ contains log files for each rule executed.
-    3-merged/ contains the filtered and merged protein-SAM files for each sample. These can be deleted if no other RMA files will be created.
-    4-rma/ contains final RMA files for MEGAN. These are the main files of interest. This includes {sample}_filtered.protein.{mode}.rma and {sample}_unfiltered.protein.{mode}.rma, which are the optimal filtered and unfiltered RMA files, respectively.
-    5-r2c/ holds the per-sample read assignment files for each database. For protein RMA, this includes EC, EGGNOG, GTDB, INTERPRO2GO, NCBI (full and bacteria-only), and SEED. For nucleotide RMA, this will only include NCBI reads. These files are temporary and will be deleted before completion if no errors occur.
-    6-c2c/ holds the per-sample class count files for each database. For protein RMA, this includes EC, EGGNOG, GTDB, INTERPRO2GO, NCBI (full and bacteria-only), and SEED class counts. For nucleotide RMA, this will only include NCBI class counts.
-    7-kraken-mpa-reports/ contains the taxonomic class counts in kraken report (kreport) and metaphlan (mpa) format. These two taxonomic count files allow comparisons to other taxonomic profiling programs.
+``   ` benchmarks/` contains benchmark information on memory usage and I/O for each rule executed.``
+```logs/ `contains log files for each rule executed.``
+```3-merged/` contains the filtered and merged protein-SAM files for each sample. These can be deleted if no other RMA files will be created.``
+``` 4-rma/` contains final RMA files for MEGAN. These are the main files of interest. This includes {sample}_filtered.protein.{mode}.rma and {sample}_unfiltered.protein.{mode}.rma, which are the optimal filtered and unfiltered RMA files, respectively.``
+ ```5-r2c/` holds the per-sample read assignment files for each database. For protein RMA, this includes EC, EGGNOG, GTDB, INTERPRO2GO, NCBI (full and bacteria-only), and SEED. For nucleotide RMA, this will only include NCBI reads. These files are temporary and will be deleted before completion if no errors occur.``
+```6-c2c/` holds the per-sample class count files for each database. For protein RMA, this includes EC, EGGNOG, GTDB, INTERPRO2GO, NCBI (full and bacteria-only), and SEED class counts. For nucleotide RMA, this will only include NCBI class counts.``
+```7-kraken-mpa-reports/` contains the taxonomic class counts in kraken report (kreport) and metaphlan (mpa) format. These two taxonomic count files allow comparisons to other taxonomic profiling programs.``
 
 If no additional RMA files are to be generated, you should remove all the large protein-SAM files from the 3-merged/ folder.
 
