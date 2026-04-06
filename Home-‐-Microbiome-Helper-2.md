@@ -50,6 +50,7 @@ If you already have these things, feel free to proceed. If you have no idea what
 
 * Metagenomic taxonomic annotation:
     - [Annotation of reads with Kraken2, taxonomic profiling with Bracken, and checking coverage of annotations with GeCoCheck](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Annotation-of-reads-with-Kraken2-(and-taxonomic-profiling-with-Bracken))
+    - [Taxonomic profiling for metagenomic reads with Sylph](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Taxonomic-profiling-with-Sylph)
     - [Taxonomic profiling with MetaPhlAn](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Annotation-with-MetaPhlAn)
     - [Getting a phylogenetic tree for metagenome taxonomic annotations](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Getting-a-phylogenetic-taxonomic-tree-(metagenome))
 * Metagenomic functional annotation:
@@ -65,6 +66,7 @@ If you already have these things, feel free to proceed. If you have no idea what
 ### More advanced/custom analyses
 
 * [Making Kraken2 and Bracken databases](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Making-Kraken2-and-Bracken-databases)
+* [Taxonomic and functional annotation of long reads with PB-metagenomics-tools](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Long-read-metagenomic-taxonomic-and-functional-profiling)
 * [Obtaining annotations for gene of interest with HMM](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Functional-annotation-of-metagenomic-reads-with-HMMs)
 
 ## Downstream/statistical analysis workflow
@@ -92,11 +94,6 @@ If you already have these things, feel free to proceed. If you have no idea what
     * radEmu
 * [Longitudinal analysis](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Longitudinal-Analysis)
 * Combining taxonomic/functional visualisations with JarrVis
-
-## Other planned additions to this page
-
-* [Taxonomic profiling for metagenomic reads with Sylph](https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-2-Taxonomic-profiling-with-Sylph)
-* Taxonomic annotation of long reads
 
 ## Other useful things
 
