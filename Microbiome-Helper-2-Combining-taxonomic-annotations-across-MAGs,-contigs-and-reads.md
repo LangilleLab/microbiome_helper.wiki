@@ -175,21 +175,10 @@ conda activate kraken2-v2.17.1
 
 mkdir kraken2_outraw
 mkdir kraken2_kreport
-
-parallel -j 2 --eta --progress 'kraken2 --db /bigpool/ramdisk/RefSeqV214_5Oct2022_AllBacArcVir_CompEuk_KrakOther/ \
-    --threads 12 --output kraken2_outraw/{/.}.kraken --report kraken2_kreport/{/.}_0.1.kreport \
-    --use-names --confidence 0.1 --memory-mapping {}' \
-    ::: read_mapping/*.fastq
-    
-kraken2 --db /bigpool/ramdisk/RefSeqV214_5Oct2022_AllBacArcVir_CompEuk_KrakOther/ \
-    --threads 12 --output kraken2_outraw/contigs_not_in_mags.kraken --report kraken2_kreport/contigs_not_in_mags_0.1.kreport \
-    --use-names --confidence 0.1 --memory-mapping contigs/contigs_not_in_mags.fasta
-    
-rm kraken2_outraw/*
     
 parallel -j 2 --eta 'kraken2 --db /bigpool/ramdisk/RefSeqV214_5Oct2022_AllBacArcVir_CompEuk_KrakOther/ \
     --threads 12 --output kraken2_outraw/{/.}.kraken --report kraken2_kreport/{/.}.kreport \
-    --use-names --confidence 0 --memory-mapping {}' \
+    --use-names --confidence 0 --memory-mapping --paired {}' \
     ::: read_mapping/*.fastq
     
 kraken2 --db /bigpool/ramdisk/RefSeqV214_5Oct2022_AllBacArcVir_CompEuk_KrakOther/ \
@@ -224,7 +213,7 @@ mkdir kraken2_kreport_gtdb
 
 parallel -j 2 --eta --progress 'kraken2 --db /bigpool/ramdisk/k2_gtdb_genome_reps_20250609/ \
     --threads 12 --output kraken2_outraw_gtdb/{/.}.kraken --report kraken2_kreport_gtdb/{/.}.kreport \
-    --use-names --confidence 0 --memory-mapping {}' \
+    --use-names --confidence 0 --memory-mapping --paired {}' \
     ::: seqs_for_gtdb_classification/*.fasta
 ```
 
