@@ -51,7 +51,7 @@ There are many other possible options for GNU Parallel as well, which you can re
 
 We first need to set up the blast database and decompress the query files.
 
-This command isn't absolutely needed, but if you're working a cluster that uses SLURM, such as a Alliance Canada server, you can start an interactive session with five cores for one hour with (where XXXXXXXX is the account to use):
+_The next two commands will depend on what computer you're using to run these tests_. If you're working a cluster that uses SLURM, such as a Alliance Canada server, you can start an interactive session with five cores for one hour with (where XXXXXXXX is the account to use):
 
 ```bash
 salloc --account=XXXXXXXX --nodes=1 --ntasks-per-node=5 --time=01:00:00
@@ -61,6 +61,8 @@ Similarly, you need to have blastp and GNU parallel installed. On an Alliance Ca
 ```bash
 module load blast+/2.17.0
 ```
+
+Otherwise, you may need to load a conda environment where blastp is available.
 
 First, decompress the *S. aureus* proteome (subset to 100 random proteins as an example) and build the BLAST database:
 
