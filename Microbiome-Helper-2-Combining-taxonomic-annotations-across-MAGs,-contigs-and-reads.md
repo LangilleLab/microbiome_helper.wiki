@@ -37,6 +37,7 @@ Optional: Run GeCoCheck on the GTDB/MicroEuk output
 Python commands used:
 ```
 #conda activate GeCoCheck-v0.0.5
+#mkdir mags
 import os
 from Bio import SeqIO
 import pickle
