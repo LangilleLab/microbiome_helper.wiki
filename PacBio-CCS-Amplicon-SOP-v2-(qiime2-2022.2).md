@@ -65,7 +65,7 @@ mkdir reads_qza
 
 qiime tools import \
     --type SampleData[SequencesWithQuality] \
-    --input-path PacBioCCSmanifest.tsv \
+    --input-path PacBio_manifest.txt \
     --output-path reads_qza/raw_reads.qza \
     --input-format SingleEndFastqManifestPhred33V2
 ```
