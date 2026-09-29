@@ -2,6 +2,8 @@
 <img width="320" height="320" alt="image" src="https://github.com/user-attachments/assets/4077d461-161b-4157-bd77-1986a0c9df91" />
 </p>
 
+**Note that we are currently in the process of migrating all of our SOPs over to our new [Microbiome Helper website](https://microbiomehelper.ca/)*.* You can already find a recent (September 2026) tutorial there, and this is where future updates will be. 
+
 We have been continually been updating our SOPs and workflows, and as they are now substantially different than they were at the time of publication and release of Microbiome Helper (2017), we will be working on updating our scripts, SOPs, workflows and tutorials for a second release of Microbiome Helper (i.e., Microbiome Helper 2). The pages that we have linked from this page should be fully functional, but please do be aware that we are still updating them so take note of the commands that you use if you use these pages. Please let us know if you run into any issues. 
 
 The idea is that there will be a lot of different workflows for analyses that we often carry out. These cover both marker gene (e.g. 16S, 18S, ITS as well as others) and metagenomic sequencing. Some parts of this are "core", but some parts will depend on what you want to get from your data and what your questions are. This is not a comprehensive list of all of the options that are out there!! These are some tools that we use the most, but there are many others out there - we encourage you to do your own research and decide which is the best for your purposes. 
