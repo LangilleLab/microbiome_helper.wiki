@@ -14,7 +14,6 @@
 ## Requirements
 
 * **This workflow starts with raw paired-end sequencing data in demultiplexed FASTQ format assumed to be located within a folder called `raw_data`.**
-* If you do not have your own data and would like to run this, you can use some of our tutorial data from [here]().
 * `concat_lanes.pl` script ([here](https://github.com/LangilleLab/microbiome_helper))
 * `fastqc`
 * `multiqc`
